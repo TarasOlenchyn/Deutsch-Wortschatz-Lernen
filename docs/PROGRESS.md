@@ -73,3 +73,41 @@
    ```
    Then reload the site: an "Адмін" link appears in the header (`#admin/users`).
 7. **Acceptance check** (done 2026-12-18, all passed): register at the site → confirm from the email → log in in two browsers → change something on `#account` and see it in the other browser after reload → log out in one (the other stays logged in) → "Забули пароль?" → set a new password from the email.
+
+## Session 3 — Vocabulary in Supabase, admin vocabulary (2026-12-18)
+
+**Done** (code; the database part waits for Taras, see below)
+- Migrations: `vocabulary` (id = words.json `n`, sequence from 12241, `vocab_fold()` = lower + ß→ss + `unaccent`, `search_text` / `updated_at` / `needs_classification` trigger, `pg_trgm` GIN index, unique `(lower(lemma), pos, article)` for active/proposed, all SCHEMA.md indexes, length checks), BEFORE DELETE and BEFORE TRUNCATE triggers that block deletes (archive instead), `vocabulary_audit_log` + SECURITY DEFINER audit trigger (actor, action insert/update/approve/reject/archive/restore, changed fields, old/new row, source admin_ui/import/proposal), column grants (users can never touch `status`, `created_by`), RLS: anon active only; users active + own proposed/rejected; only admins insert/update; nobody deletes.
+- RPCs: `vocab_delta()` (client sync, keyset on `(updated_at, id)`, archived rows as ids only, proposals never), `propose_word()` (active users, 50/day), `admin_vocab_search/stats/history/save/set_status/import/import_base`, all with an explicit `is_admin()` check raising 42501.
+- `tools/derewo_gaps.py` (replaces `tools/derewo.py`, whose parser missed entries like `jede(r,s)`): DeReWo downloaded to git-ignored `tools/derewo/`; 26 derived ranks (`data/derived_ranks.tsv`), 214 words stay unranked, 6,543 missing TOP-15000 lemmas (`data/missing_top15000.tsv`, 181 with translations from `tools/candidates.tsv`, the rest without — never guessed). Source, SHA-256 and licence in `docs/DATA_SOURCES.md`; results in CORPORA.md §4.
+- `tools/import_vocab.py`: validation report (12,223 rows, ids 1–12240 with 17 gaps, 0 duplicates lemma+POS+article, 0 invalid POS/level/article, 0 missing uk, 6 missing en, 214 missing rank, 0 proposal clashes); `--apply` signs in with the admin's own account (password typed only in the terminal; no service-role key anywhere) and calls `admin_vocab_import_base` in batches of 500 (insert-only, `--overwrite` must be asked for); `--proposals` adds the TSV as `status = 'proposed'`; `--verify` compares the public table with words.json.
+- ADR 0001 delivery: `tools/export_vocab.py` → `data/vocab-snapshot.json` (12,223 rows, 2.2 MB; built with `--local` for now, so `snapshot_at = null`); `js/data/vocab.js`: IndexedDB → snapshot → `vocab_delta` pages of 1,000, 2-minute overlap, archived rows removed, `dwl:vocab-change` event. The legacy `js/app.js` now gets its words from this module instead of `data/words.json`.
+- Local custom words: ids move once to 1,000,001+ (with their progress) so they never collide with shared ids 12241+; a backup is stored first in `localStorage['dwl.backup.customRemap']`.
+- New route `#vocab` (tab "Словник"/"Vocabulary"): search de/uk/en (folded like the server), filters POS / level / TOP-N or custom rank range, sort by rank / A–Z / number / newest, windowed list (fixed 60 px rows, ~40 rows in the DOM), word dialog with "not checked" markers (e.g. derived ranks).
+- New route `#admin/vocab` (+ sub-navigation with `#admin/users`): views all / proposed / incomplete / duplicates, filters, server paging with counts, edit/create dialog (all fields, alternatives, unverified flags, status buttons, change history), bulk approve/reject/archive/restore, CSV/TSV import with dry-run preview (DB and in-file duplicates, ignored columns) and status proposed/active, CSV/JSON export of the current filter.
+- 158 new i18n keys (uk + en, 264 each). `tools/convert.py` and `tools/derewo.py` removed. README numbers and `index.html` meta ("12 000+") updated. `css/style.css?v=4`, `app.js?v=4`, `main.js?v=5`, i18n `?v=2`, `CACHE = 'wortschatz-v7'` (pre-caches the snapshot instead of words.json).
+
+**Files changed**
+- New: `supabase/migrations/20261218170000_vocabulary.sql`, `supabase/migrations/20261218170100_vocabulary_rpc.sql`, `supabase/tests/rls_vocabulary.sql`, `tools/derewo_gaps.py`, `tools/import_vocab.py`, `tools/export_vocab.py`, `data/derived_ranks.tsv`, `data/missing_top15000.tsv`, `data/vocab-snapshot.json`, `js/data/vocab.js`, `js/views/vocab.js`, `js/admin/vocab.js`, `js/admin/nav.js`, `docs/DATA_SOURCES.md`.
+- Changed: `index.html`, `sw.js`, `css/style.css`, `js/app.js`, `js/main.js`, `js/core/router.js` (route loader gets the argument), `js/core/dom.js` (`openDialog`, `download`), `js/core/i18n.js`, `js/admin/users.js`, `i18n/uk.json`, `i18n/en.json`, `.gitignore`, `README.md`, `docs/SCHEMA.md`, `docs/CORPORA.md`, `docs/ROADMAP.md`.
+- Removed: `tools/convert.py`, `tools/derewo.py`.
+
+**Migrations**: `20261218170000_vocabulary.sql`, `20261218170100_vocabulary_rpc.sql` — not applied yet (Taras).
+
+**Tests run**
+- `python tools/import_vocab.py`: report as above, exit 0. `python tools/export_vocab.py --local`: 12,223 rows.
+- Local browser (`python -m http.server`, real project without the new tables): legacy app boots from the snapshot via `js/data/vocab.js` ("Знайдено слів: 12223"), `#word/116` works; delta sync fails softly (`vocab_delta` not found yet) and the local copy is kept; `#vocab` search "strasse" → Straße/Hauptstraße…, "вулиця" → 5 hits, windowing keeps ~38 rows in the DOM at row 8,000, word dialog shows "≈98 … not checked" for the derived rank of *jeder*; 375 px layout; `#admin/vocab` without a session → `#login/admin/vocab`. Admin page rendered with stubbed RPC responses: stats, 50-row page + pager, edit dialog payload, history, import preview (new / DB duplicate / in-file duplicate / ignored column).
+- **Not run:** the SQL itself (no Postgres on this machine) and `supabase/tests/rls_vocabulary.sql`; the import and the live admin page need the migrations first.
+
+**Open issues**
+- `#words` (legacy, with Leitner status filters) and `#vocab` coexist until session 4.
+- `data/vocab-snapshot.json` is built from words.json (`snapshot_at = null`): until it is regenerated from the database, each browser downloads the full table once (13 small RPC pages) on its first visit after the import.
+- 6,362 proposals have no translation and many are proper nouns or regional/sports terms (DeReWo is a newspaper/Wikipedia corpus): they need admin triage (bulk reject works on a page of 50 at a time).
+- Admin bulk actions work per page (50); a "select all results" option may be needed for the 6,543 proposals.
+
+**Needs Taras**
+1. Apply the migrations: `supabase db push --linked --dry-run`, then `supabase db push --linked` (the list must show the two `20261218170…` files).
+2. Run the RLS test: SQL Editor → paste `supabase/tests/rls_vocabulary.sql` → Run → confirm "Run query". Expected last row `rls_vocabulary: PASS`; a `FAIL n: …` error names the check (nothing is kept either way).
+3. Import the words: `python tools/import_vocab.py --apply --proposals` in the project folder; enter your admin email and password **in the terminal only**. Expected: base import inserted 12223, proposals new 6543, then "database active words: 12223; … missing ids: 0". Re-running is safe (nothing is inserted twice, nothing is overwritten).
+4. Check on the site (after the deploy): `#vocab` shows 12,223 words; `#admin/vocab` → edit a word → the "Change history" of that word shows your edit.
+5. Push when ready (commit is local only).

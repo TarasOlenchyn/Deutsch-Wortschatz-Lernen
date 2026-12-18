@@ -1,0 +1,27 @@
+id	lemma	pos	freq_rank	freq_class	derewo_lemma	derewo_pos	rule
+83	kein	Pronomen	54	6	kein(e,er,es)		listed form of a DeReWo lemma
+99	deren	Pronomen	9	3	der,die,das	PRON	pronoun form
+100	dessen	Pronomen	9	3	der,die,das	PRON	pronoun form
+101	bester, beste, bestes	Adjektiv	5693	13	best(e,er,es)		multi-form entry
+116	jeder, jede, jedes	Pronomen	98	7	jede(r,s)		multi-form entry
+171	weiterer, weitere, weiteres	Adjektiv	426	9	weiter		multi-form entry
+180	wem	Pronomen	169	8	wer		pronoun form
+183	zweite	Numerale	136	7	zweite(r,s)		listed form of a DeReWo lemma
+250	welcher, welche, welches	Pronomen	202	8	welch(e,er,es)		multi-form entry
+252	solch, solcher, solche, solches	Pronomen	230	8	solch(e,er,es)		multi-form entry
+280	denen	Pronomen	9	3	der,die,das	PRON	pronoun form
+314	ein paar	Pronomen	665	10	paar	PRON	pronoun form
+322	letzter, letzte, letztes	Adjektiv	129	7	letzte(r,s)		multi-form entry
+332	hintere, hinterer, hinteres	Adjektiv	3003	12	hinter	ADJ	multi-form entry
+419	jener, jene, jenes	Pronomen	662	10	jene(r,s)		multi-form entry
+523	mancher, manche, manches	Pronomen	522	9	manch(e,er,es)		multi-form entry
+1257	derselbe, dieselbe, dasselbe	Pronomen	1025	10	der/die/dasselbe		multi-form entry
+1278	derjenige, diejenige, dasjenige	Pronomen	1702	11	der/die/dasjenige		multi-form entry
+1471	äußerst	Adverb	2122	11	äußerst(e,er,es)		listed form of a DeReWo lemma
+1942	jegliche	Pronomen	3190	12	jegliche(r,s)		listed form of a DeReWo lemma
+2006	vierte	Numerale	872	10	vierte(r,s)		listed form of a DeReWo lemma
+2109	irgendein	Pronomen	3046	12	irgendein(e,er,es)		listed form of a DeReWo lemma
+2111	irgendwelcher, irgendwelche, irgendwelches	Pronomen	4417	13	irgendwelch(e,er,es)		multi-form entry
+2278	sämtlich	Pronomen	1837	11	sämtlich(e,er,es)		listed form of a DeReWo lemma
+3503	vorige, voriger, voriges	Adjektiv	2864	12	vorig		multi-form entry
+5551	sechste	Numerale	2162	11	sechst(e,er,es)		listed form of a DeReWo lemma

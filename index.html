@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Deutsch Wortschatz lernen — 6000+ німецьких слів з перекладом українською та англійською, формами слів, картками, тестами й інтервальним повторенням.">
+  <meta name="description" content="Deutsch Wortschatz lernen — 12 000+ німецьких слів з перекладом українською та англійською, формами слів, картками, тестами й інтервальним повторенням.">
   <meta name="theme-color" content="#7b1e2e">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Deutsch Wortschatz lernen">
-  <meta property="og:title" content="Deutsch Wortschatz lernen — 6000+ німецьких слів">
+  <meta property="og:title" content="Deutsch Wortschatz lernen — 12 000+ німецьких слів">
   <meta property="og:description" content="Вебдодаток для вивчення німецької лексики A1–B2+: переклад UK/EN, інтервальне повторення, картки, тести, відмінювання й часові форми, вимова, Duden і DWDS. Ідея — Тарас Оленчин, реалізація — Claude Code.">
   <meta property="og:url" content="https://tarasolenchyn.github.io/Deutsch-Wortschatz-Lernen/">
   <meta property="og:image" content="https://tarasolenchyn.github.io/Deutsch-Wortschatz-Lernen/icons/og-image.png">
@@ -22,7 +22,7 @@
   <title>Deutsch Wortschatz lernen</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <header class="topbar">
@@ -31,6 +31,7 @@
       <span class="brand-text">Deutsch <b>Wortschatz</b> lernen</span>
     </a>
     <nav class="tabs" id="tabs">
+      <a href="#vocab" data-shell-view="vocab" data-i18n-title="nav.vocab"><span class="ico">🔎</span><span data-i18n="nav.vocab">Словник</span></a>
       <a href="#words" title="Слова" data-view="words"><span class="ico">📚</span><span>Слова</span></a>
       <a href="#today" title="Сьогодні" data-view="today"><span class="ico">📅</span><span>Сьогодні</span><em class="badge" id="badge-today" hidden></em></a>
       <a href="#cards" title="Картки" data-view="cards"><span class="ico">🃏</span><span>Картки</span></a>
@@ -68,7 +69,8 @@
   }
   </script>
   <script src="js/forms.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
-  <script type="module" src="js/main.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+  <script type="module" src="js/data/vocab.js"></script>
+  <script type="module" src="js/main.js?v=5"></script>
 </body>
 </html>

@@ -48,3 +48,33 @@ export async function busy(form, fn) {
     form.removeAttribute('aria-busy');
   }
 }
+
+/**
+ * Modal dialog on top of the page (native <dialog>: focus trap, Esc to close).
+ * Returns the element; it is removed from the DOM when closed.
+ */
+export function openDialog(html, { onClose, wide = false, label = '' } = {}) {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'shell-dialog' + (wide ? ' wide' : '');
+  if (label) dlg.setAttribute('aria-label', label);
+  dlg.innerHTML = `<div class="dlg-body">${html}</div>`;
+  document.body.appendChild(dlg);
+  dlg.addEventListener('close', () => { dlg.remove(); if (onClose) onClose(dlg.returnValue); });
+  // A click on the backdrop (the <dialog> itself, outside .dlg-body) closes it.
+  dlg.addEventListener('mousedown', e => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelectorAll('[data-dlg-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+  dlg.showModal();
+  return dlg;
+}
+
+/** Save text as a file download. */
+export function download(name, text, type = 'text/plain') {
+  const blob = new Blob([text], { type: type + ';charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}

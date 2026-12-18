@@ -4,6 +4,7 @@ import { supabase } from '../core/supabase.js';
 import { t, getLang } from '../core/i18n.js';
 import { esc } from '../core/dom.js';
 import { errorText } from '../core/errors.js';
+import { adminNav } from './nav.js';
 
 export async function render({ root }) {
   root.innerHTML = `<div class="loading">${esc(t('common.loading'))}</div>`;
@@ -23,6 +24,7 @@ export async function render({ root }) {
       <td>${esc(new Date(p.created_at).toLocaleDateString(loc))}</td>
     </tr>`).join('');
   root.innerHTML = `
+  ${adminNav('users')}
   <div class="page-head"><div><h1>${esc(t('admin.users.title'))}</h1>
     <div class="muted">${esc(t('admin.users.count', { n: count ?? data.length }))}</div></div></div>
   <div class="card table-wrap"><table class="stats admin-table">

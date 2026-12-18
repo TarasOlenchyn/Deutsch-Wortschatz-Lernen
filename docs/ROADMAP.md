@@ -6,7 +6,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 |---|---|---|
 | 1 | Audit and architecture | done |
 | 2 | Supabase foundation, auth, profiles, i18n core | done (SMTP + email templates open) |
-| 3 | Vocabulary in Supabase, admin vocabulary | next |
+| 3 | Vocabulary in Supabase, admin vocabulary | code done; waiting for Taras: migrations, RLS test, import |
 | 4 | FSRS engine, Active Recall, voice, migration | — |
 | 5 | My Progress | — |
 | 6 | Leaderboard | — |
@@ -37,6 +37,8 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 - Admin → Vocabulary: CRUD, alternatives, CSV/TSV import with preview + duplicate check, export CSV/JSON, views duplicates / incomplete / proposed (approve/reject).
 - Retire `tools/convert.py`; update README numbers and `index.html` meta ("6000+").
 - `supabase/tests/rls_vocabulary.sql`.
+- Implemented 2026-12-18 with these decisions: the vocabulary page is a new shell route `#vocab` next to the legacy `#words` list (which keeps progress filters until session 4 splits `app.js`); proposals may have empty uk/pos/level while not active (SCHEMA.md §2.2); delta sync uses an RPC `vocab_delta()` with keyset paging so archived words reach clients; the base import runs with the admin's own login, never a service-role key; local custom-word ids move to 1,000,001+ so they never collide with shared ids.
+- Carried to session 4: merge `#words` into `#vocab`; regenerate `data/vocab-snapshot.json` from the database (`tools/export_vocab.py`) once the import is verified, then remove `data/words.json`.
 
 ## Session 4 — Learning engine
 

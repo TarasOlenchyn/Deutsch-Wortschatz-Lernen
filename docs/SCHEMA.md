@@ -76,6 +76,8 @@ create type public.tag_status      as enum ('auto', 'verified', 'needs_review');
 | `created_by` | uuid null | FK `profiles(id) on delete set null` (proposals) |
 | `created_at`, `updated_at` | timestamptz not null default now() | `updated_at` by trigger |
 
+- **Session 3 deviation (implemented):** `pos` and `level` are nullable and `uk` may be empty while `status <> 'active'` (check `vocabulary_active_complete`): DeReWo proposals arrive without translation, POS or level and these are never guessed. An active word always has all three. The unique index uses `coalesce(pos, '')`. Text columns have length limits and `unverified_fields` is limited to `{uk,en,pos,level,article,plural,rank,ipa,example,forms}`.
+- Status changes are not column-granted to users; admins change status only through `admin_vocab_set_status()`. Audit source comes from `set_config('dwl.audit_source', …)` in the RPCs (`admin_ui`, `import`, `proposal`).
 - The `th` field (empty) is not imported; topics live in `tag_assignments`.
 - Unique: `create unique index vocabulary_lemma_pos_article_uq on vocabulary (lower(lemma), pos, coalesce(article,'')) where status in ('active','proposed');` (0 conflicts in current data).
 - Indexes: `(freq_rank, id) where status = 'active'`; `(level)`; `(pos)`; `(updated_at, id)` for delta sync; `(status)`; GIN `search_text gin_trgm_ops` (extension `pg_trgm`); `(created_by) where created_by is not null`.
@@ -211,7 +213,11 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 | `my_leaderboard_position(p_period text)` | SECURITY DEFINER | authenticated | own row even if hidden |
 | `admin_list_users(…)`, `admin_user_detail(uuid)` | SECURITY DEFINER | authenticated (checks `is_admin()`, raises 42501) | reads `auth.users` email / last_sign_in_at; never hashes or tokens |
 | `admin_set_status(uuid, account_status)`, `admin_set_role(uuid, app_role)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | refuses self-action and removing the last admin; writes `admin_audit_log` |
-| `admin_vocab_*` (approve, reject, archive, bulk import) | SECURITY DEFINER | authenticated (checks `is_admin()`) | status transitions with audit rows |
+| `vocab_delta(p_since, p_after_id, p_limit)` | SECURITY DEFINER, stable | anon, authenticated | client cache sync (ADR 0001): active rows with data, archived rows as id only, keyset on `(updated_at, id)` |
+| `vocab_fold(text)` | immutable | all | lower case, ß→ss, `unaccent`; used for `search_text` and admin search |
+| `admin_vocab_search(…)`, `admin_vocab_stats()`, `admin_vocab_history(id)` | SECURITY DEFINER | authenticated (checks `is_admin()`, raises 42501) | admin list views (all / proposed / incomplete / duplicates), counts, audit history |
+| `admin_vocab_save(p jsonb)`, `admin_vocab_set_status(int[], vocab_status)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | create/edit; approve / reject / archive / restore with audit rows |
+| `admin_vocab_import(rows, status, dry_run)`, `admin_vocab_import_base(rows, overwrite)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | CSV/TSV and proposal import with duplicate check; one-time base import keeping ids 1–12240 |
 
 ## 4. RLS policy matrix
 

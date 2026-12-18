@@ -11,7 +11,7 @@ let current = null;
 let seq = 0;
 let started = false;
 
-/** def: { load: () => import(...), auth?: true, admin?: true, guest?: true } */
+/** def: { load: (arg) => import(...), auth?: true, admin?: true, guest?: true } */
 export function route(name, def) { routes[name] = def; }
 export function owns(name) { return name in routes; }
 
@@ -60,7 +60,7 @@ export async function refresh() {
   }
 
   let mod;
-  try { mod = await def.load(); } catch (e) {
+  try { mod = await def.load(arg); } catch (e) {
     console.error(e);
     if (token === seq) root.innerHTML = `<div class="empty">${esc(t('err.loadView'))}</div>`;
     return;

@@ -6,6 +6,7 @@ import { initAuth, getState, onAuthChange, updateProfile, isAdminHint } from './
 import { route, startRouter, refresh, navigate, isShellRoute, parse } from './core/router.js';
 import { esc, toast, setFlash } from './core/dom.js';
 import { errorText } from './core/errors.js';
+import './data/vocab.js'; // also loaded on its own by index.html; same module instance
 
 route('login',    { load: () => import('./views/auth/login.js'), guest: true });
 route('register', { load: () => import('./views/auth/register.js'), guest: true });
@@ -13,7 +14,8 @@ route('confirm',  { load: () => import('./views/auth/confirm.js') });
 route('forgot',   { load: () => import('./views/auth/forgot.js') });
 route('reset',    { load: () => import('./views/auth/reset.js') });
 route('account',  { load: () => import('./views/account.js'), auth: true });
-route('admin',    { load: () => import('./admin/users.js'), auth: true, admin: true });
+route('vocab',    { load: () => import('./views/vocab.js') });
+route('admin',    { load: arg => (arg.split('/')[0] === 'vocab' ? import('./admin/vocab.js') : import('./admin/users.js')), auth: true, admin: true });
 
 function renderAuthBar() {
   const bar = document.getElementById('authbar');

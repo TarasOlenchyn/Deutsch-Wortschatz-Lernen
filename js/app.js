@@ -1,5 +1,6 @@
 /* Deutsch Wortschatz lernen — логіка додатку.
-   Дані: data/words.json (згенеровано з Google-таблиці tools/convert.py).
+   Дані: словник із Supabase (public.vocabulary) через js/data/vocab.js
+   (IndexedDB + data/vocab-snapshot.json + дельта-синхронізація, ADR 0001).
    Прогрес, власні слова й правки зберігаються в localStorage. */
 (function () {
   'use strict';
@@ -86,13 +87,38 @@
   /* =====================================================================
      Дані
      ===================================================================== */
+  // Words come from js/data/vocab.js (module script); it announces itself with 'dwl:vocab'.
+  function vocabWords() {
+    return new Promise((resolve, reject) => {
+      const go = () => window.DWLVocab.load().then(resolve, reject);
+      if (window.DWLVocab) { go(); return; }
+      window.addEventListener('dwl:vocab', go, { once: true });
+      setTimeout(() => { if (!window.DWLVocab) reject(new Error('js/data/vocab.js did not load')); }, 20000);
+    });
+  }
+  // Local custom words used ids max+1, which collide with shared ids from 12241 on.
+  // Move them (and their progress) to 1,000,001+ once; a backup is kept first.
+  const CUSTOM_BASE = 1000000;
+  function remapCustomIds() {
+    const old = S.custom.filter(c => +c.n <= CUSTOM_BASE);
+    if (!old.length) return;
+    try {
+      localStorage.setItem('dwl.backup.customRemap', JSON.stringify({ at: new Date().toISOString(), custom: S.custom, progress: S.progress }));
+    } catch (e) { console.warn('custom remap: no backup possible, skipped', e); return; }
+    let next = nextCustomNr();
+    for (const c of old) {
+      const from = c.n, to = next++;
+      c.n = to;
+      if (S.progress[from]) { S.progress[to] = S.progress[from]; delete S.progress[from]; }
+    }
+    save(LS.custom, S.custom); save(LS.progress, S.progress);
+  }
+  function nextCustomNr() { return S.custom.reduce((m, c) => Math.max(m, +c.n || 0), CUSTOM_BASE) + 1; }
+
   async function loadData() {
-    const res = await fetch('data/words.json?v=4');
-    const data = await res.json();
-    const f = data.fields;
-    for (const r of data.rows) {
-      const w = {};
-      f.forEach((k, i) => { w[k] = r[i]; });
+    remapCustomIds();
+    const list = await vocabWords();
+    for (const w of list) {
       S.base.set(w.n, Object.assign({}, w));
       S.words.push(w);
     }
@@ -110,7 +136,6 @@
     w._k = Forms.lookupWord(w.w).toLowerCase();
     w._s = fold([w.w, w.a ? w.a + ' ' + w.w : '', w.uk, w.en, w.p, w.th, w.no].join(' | '));
   }
-  function maxNr() { return S.words.reduce((m, w) => Math.max(m, w.n), 0); }
   function themes() {
     const set = new Set();
     S.words.forEach(w => String(w.th || '').split(/\s*,\s*/).forEach(t => t && set.add(t)));
@@ -1119,7 +1144,7 @@
         save(LS.over, S.over);
         toast('Зміни збережено');
       } else {
-        const nw = Object.assign({ n: maxNr() + 1 }, data, S.pendingRank || {});
+        const nw = Object.assign({ n: nextCustomNr() }, data, S.pendingRank || {});
         S.pendingRank = null;
         S.custom.push(nw); save(LS.custom, S.custom);
         const obj = Object.assign({}, nw, { custom: true }); prep(obj);
@@ -1159,7 +1184,7 @@
   const candCfg = { lvl: '', type: '', show: 30 };
 
   function addCustomWord(data) {
-    const nw = Object.assign({ n: maxNr() + 1 }, data);
+    const nw = Object.assign({ n: nextCustomNr() }, data);
     S.custom.push(nw); save(LS.custom, S.custom);
     const obj = Object.assign({}, nw, { custom: true }); prep(obj);
     S.words.push(obj); S.byNr.set(obj.n, obj);
