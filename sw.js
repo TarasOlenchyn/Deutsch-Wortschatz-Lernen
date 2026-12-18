@@ -1,6 +1,6 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія. */
-const CACHE = 'wortschatz-v3';
-const SHELL = ['./', 'index.html', 'css/style.css?v=2', 'js/forms.js?v=2', 'js/app.js?v=2', 'data/words.json?v=3', 'data/candidates.json?v=2', 'icons/icon.svg', 'manifest.webmanifest'];
+const CACHE = 'wortschatz-v4';
+const SHELL = ['./', 'index.html', 'css/style.css?v=2', 'js/forms.js?v=2', 'js/app.js?v=2', 'data/words.json?v=4', 'data/candidates.json?v=3', 'icons/icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
