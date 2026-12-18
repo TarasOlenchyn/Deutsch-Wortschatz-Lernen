@@ -87,7 +87,7 @@
      Дані
      ===================================================================== */
   async function loadData() {
-    const res = await fetch('data/words.json?v=2');
+    const res = await fetch('data/words.json?v=3');
     const data = await res.json();
     const f = data.fields;
     for (const r of data.rows) {
@@ -1177,7 +1177,7 @@
     const box = document.getElementById('cand-box');
     if (!box) return;
     if (!CANDS) {
-      try { CANDS = await fetch('data/candidates.json?v=1').then(r => r.json()); }
+      try { CANDS = await fetch('data/candidates.json?v=2').then(r => r.json()); }
       catch (e) { box.innerHTML = '<div class="empty">Не вдалося завантажити пропозиції</div>'; return; }
     }
     const have = new Set(S.words.map(w => w._k));
