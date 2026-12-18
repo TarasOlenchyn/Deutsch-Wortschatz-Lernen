@@ -38,7 +38,7 @@
 - New: `supabase/migrations/20261218160000_types.sql`, `supabase/migrations/20261218160100_profiles.sql`, `supabase/tests/rls_profiles.sql`, `js/config.js`, `js/config.example.js`, `js/main.js`, `js/core/*.js`, `js/views/account.js`, `js/views/auth/*.js`, `js/admin/users.js`, `i18n/uk.json`, `i18n/en.json`, `docs/EMAIL_TEMPLATES.md`, `.claude/launch.json` (local static server on port 8000).
 - Changed: `index.html` (importmap, module script, header auth bar, `?v=3`), `js/app.js` (skips shell routes; `window.LegacyApp.setSetting`), `css/style.css` (auth/account styles), `sw.js`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
 
-**Migrations**: `20261218160000_types.sql`, `20261218160100_profiles.sql`. Not applied yet; Taras applies them with the Supabase CLI (below).
+**Migrations**: `20261218160000_types.sql`, `20261218160100_profiles.sql`, applied by Taras with the Supabase CLI on 2026-12-18.
 
 **Tests run**
 - Local browser (`python -m http.server 8000`, against the real project): shell boots without errors; register/login/forgot/reset/confirm render in uk and en, also at 375 px width; `#account` and `#admin/users` redirect to `#login/…` without a session; wrong login → "Неправильна пошта або пароль." from the real Auth API; a fake `?token_hash=…&type=recovery` is removed from the URL and ends on `#forgot` with "link expired"; `#reset` without a session shows "request a new link"; legacy `#today` still renders.
@@ -53,9 +53,10 @@
 1. **Apply the migrations with the Supabase CLI** (PowerShell, in the project folder). The database password is typed only into your own terminal; never send it or the secret key to Claude.
    - Install (once): `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, `irm get.scoop.sh | iex`, `scoop bucket add supabase https://github.com/supabase/scoop-bucket.git`, `scoop install supabase`
    - `supabase login`
-   - `supabase init` (only creates `supabase/config.toml`; answer "N" to the editor-settings questions)
+   - `supabase init` (creates `supabase/config.jsonc`; answer "N" to the editor-settings questions)
    - `supabase link --project-ref pmjyxoerszutonbfvzdf`
-   - `supabase db push --dry-run`, then `supabase db push`
+   - `supabase db push --linked --dry-run`, then `supabase db push --linked` (CLI 3.x defaults to a local database without `--linked`)
+   - Done 2026-12-18: both migrations applied; checked via the public API (`is_admin()` → false for anon, `is_active()` and `profiles` → 42501 for anon).
 2. **Run the RLS test**: Dashboard → SQL Editor → paste `supabase/tests/rls_profiles.sql` → Run. Expected last row: `rls_profiles: PASS`. Any `FAIL n: …` error names the failed check; the test users are rolled back automatically.
 3. **Email templates**: paste the three templates from `docs/EMAIL_TEMPLATES.md` (Confirm signup, Reset password, Change email address) into Authentication → Emails → Templates.
 4. **SMTP**: Authentication → Emails → SMTP Settings → enable custom SMTP (e.g. Brevo, Resend, Postmark, or a Gmail app password), sender e.g. `noreply@…`. Without it Supabase sends only a few emails per hour and only to members of your Supabase team, so a second test user on another address gets no confirmation email. After SMTP, raise the email rate limit (Authentication → Rate Limits).
