@@ -1,0 +1,244 @@
+# Database schema (Supabase Postgres)
+
+Status: approved design (session 1). Implemented by migrations in `supabase/migrations/` from session 2 on. Every table has RLS enabled. Every SECURITY DEFINER function sets `search_path = ''` and uses schema-qualified names.
+
+Roles used below: **anon** (not logged in), **USER** (`authenticated`, `profiles.status = 'active'`), **ADMIN** (`is_admin()`), **service** (`service_role`, Edge Functions only; bypasses RLS).
+
+## 1. Types
+
+```sql
+create type public.app_role        as enum ('user', 'admin');
+create type public.account_status  as enum ('active', 'deactivated');
+create type public.cefr_level      as enum ('A1', 'A2', 'B1', 'B2', 'B2+', 'C1', 'C2');
+create type public.vocab_status    as enum ('active', 'proposed', 'rejected', 'archived');
+create type public.rank_source     as enum ('derewo', 'derived', 'manual');
+create type public.audit_action    as enum ('insert', 'update', 'delete', 'approve', 'reject', 'archive', 'restore');
+create type public.points_event    as enum ('learned', 'review', 'daily_goal', 'streak7');
+create type public.tag_type        as enum ('pos', 'gender', 'grammar', 'topic', 'subtopic');
+create type public.tag_source      as enum ('rule', 'ai', 'admin');
+create type public.tag_status      as enum ('auto', 'verified', 'needs_review');
+-- FSRS state and rating are smallint with CHECKs (ts-fsrs numeric values):
+--   state 0 New, 1 Learning, 2 Review, 3 Relearning; rating 1 Again, 2 Hard, 3 Good, 4 Easy
+```
+
+## 2. Tables
+
+### 2.1 `profiles`
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid PK | FK `auth.users(id) on delete cascade` |
+| `display_name` | text not null | `check (char_length(display_name) between 1 and 40)`; default from email local part at signup |
+| `role` | app_role not null default `'user'` | changed only by `admin_set_role()` |
+| `status` | account_status not null default `'active'` | changed only by `admin_set_status()` |
+| `leaderboard_visible` | boolean not null default true | |
+| `corpus_size` | int null default 5000 | `check (corpus_size in (5000,7000,10000,15000))`; NULL = All words |
+| `ui_language` | text not null default `'uk'` | `check (ui_language in ('uk','en'))` |
+| `translation_language` | text not null default `'uk'` | `check (… in ('uk','en','both'))` |
+| `daily_new_limit` | int not null default 10 | `check (between 5 and 50)` |
+| `daily_goal` | int not null default 20 | `check (between 5 and 500)`, graded reviews/day |
+| `tz` | text not null default `'Europe/Berlin'` | validated against `pg_timezone_names` by trigger |
+| `prefs` | jsonb not null default `'{}'` | UI-only: theme, audio, rate, practice configs, quiz records; `check (pg_column_size(prefs) < 16384)` |
+| `local_migrated_at` | timestamptz null | set by `import-local-progress` |
+| `created_at`, `updated_at` | timestamptz not null default now() | `updated_at` by trigger |
+
+- Created by trigger `on_auth_user_created` (AFTER INSERT on `auth.users`, SECURITY DEFINER).
+- Column privileges: `revoke update on profiles from authenticated; grant update (display_name, leaderboard_visible, corpus_size, ui_language, translation_language, daily_new_limit, daily_goal, tz, prefs) on profiles to authenticated;` so `role`, `status`, `local_migrated_at` cannot be changed by a user even on their own row.
+- Indexes: PK; `(role) where role = 'admin'`; `(status)`.
+
+### 2.2 `vocabulary`
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | int PK | = current `n`. Default `nextval('vocabulary_id_seq')`, sequence starts at 12241. Never reused. |
+| `lemma` | text not null | `w` |
+| `article` | text null | `check (article in ('der','die','das'))` |
+| `plural` | text null | `p` |
+| `pos` | text not null | `t`; `check (pos in ('Substantiv','Verb','Adjektiv','Adverb','Präposition','Pronomen','Konjunktion','Interjektion','Numerale','Artikel','Partikel','Wendung'))` |
+| `level` | cefr_level not null | `l` |
+| `importance` | smallint null | `h` (Häufigkeit 1–5 from the sheet), `check (between 1 and 5)` |
+| `uk` | text not null | primary Ukrainian translation |
+| `en` | text null | |
+| `alt_uk`, `alt_en` | text[] not null default `'{}'` | alternative translations accepted by Active Recall |
+| `ipa` | text null | |
+| `praeteritum`, `perfekt` | text null | `prt`, `prf` |
+| `steigerung` | text null | `stg` |
+| `rektion` | text null | `rek` |
+| `example_de`, `example_uk` | text null | `bde`, `buk` |
+| `notes` | text null | `no` |
+| `freq_rank` | int null | `fr`, `check (freq_rank > 0)` |
+| `freq_class` | smallint null | `fk` |
+| `rank_source` | rank_source null | `'derewo'` for imported ranks |
+| `unverified_fields` | text[] not null default `'{}'` | e.g. `{example,ipa,rank,uk}`; non-empty = needs review |
+| `status` | vocab_status not null default `'active'` | |
+| `needs_classification` | boolean not null default true | set by trigger when lemma/uk/pos change |
+| `search_text` | text not null | folded `lemma article uk en alt_*` (lowercase, ß→ss, unaccent); maintained by trigger |
+| `created_by` | uuid null | FK `profiles(id) on delete set null` (proposals) |
+| `created_at`, `updated_at` | timestamptz not null default now() | `updated_at` by trigger |
+
+- The `th` field (empty) is not imported; topics live in `tag_assignments`.
+- Unique: `create unique index vocabulary_lemma_pos_article_uq on vocabulary (lower(lemma), pos, coalesce(article,'')) where status in ('active','proposed');` (0 conflicts in current data).
+- Indexes: `(freq_rank, id) where status = 'active'`; `(level)`; `(pos)`; `(updated_at, id)` for delta sync; `(status)`; GIN `search_text gin_trgm_ops` (extension `pg_trgm`); `(created_by) where created_by is not null`.
+- Trigger `vocabulary_audit` AFTER INSERT/UPDATE/DELETE → `vocabulary_audit_log`. A BEFORE DELETE trigger raises: words are archived, never deleted.
+
+### 2.3 `user_word_progress`
+
+| Column | Type | Notes |
+|---|---|---|
+| `user_id` | uuid | FK `profiles(id) on delete cascade` |
+| `vocab_id` | int | FK `vocabulary(id) on delete restrict` |
+| `due` | timestamptz not null | ts-fsrs `Card.due` |
+| `stability` | double precision not null | `check (stability >= 0)` |
+| `difficulty` | double precision not null | `check (difficulty between 0 and 10)` |
+| `elapsed_days` | int not null default 0 | |
+| `scheduled_days` | int not null default 0 | |
+| `learning_steps` | int not null default 0 | |
+| `reps` | int not null default 0 | optimistic lock in `apply_review()` |
+| `lapses` | int not null default 0 | |
+| `state` | smallint not null | `check (state between 0 and 3)` |
+| `last_review` | timestamptz null | |
+| `first_reviewed_at` | timestamptz not null | first introduction (new-cards-today count) |
+| `learned_at` | timestamptz null | first time `state = 2 and stability >= 21` |
+| `source` | text not null default `'review'` | `check (source in ('review','migration'))` |
+| `created_at`, `updated_at` | timestamptz not null default now() | |
+
+- PK `(user_id, vocab_id)`.
+- Indexes: `(user_id, due)`; `(user_id, state)`; `(user_id, first_reviewed_at)`; `(vocab_id)` (FK).
+
+### 2.4 `review_history` (append-only)
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | bigint identity PK | |
+| `user_id` | uuid not null | FK `profiles(id) on delete cascade` |
+| `vocab_id` | int not null | FK `vocabulary(id) on delete restrict` |
+| `client_review_id` | uuid not null | from the client queue |
+| `reviewed_at` | timestamptz not null | clamped by the Edge Function |
+| `received_at` | timestamptz not null default now() | |
+| `local_date` | date not null | `reviewed_at` in `profiles.tz` |
+| `rating` | smallint not null | `check (rating between 1 and 4)` |
+| `state_before`, `state_after` | smallint not null | |
+| `due_before` | timestamptz null | NULL for a new card |
+| `due_after` | timestamptz not null | |
+| `stability_before`, `stability_after` | double precision | |
+| `difficulty_before`, `difficulty_after` | double precision | |
+| `elapsed_days`, `scheduled_days` | int not null | |
+| `was_due` | boolean not null | `due_before <= reviewed_at` |
+| `typed_answer` | text null | `check (char_length(typed_answer) <= 200)` |
+| `was_correct` | boolean null | result of the answer check |
+| `answer_mode` | text not null | `check (answer_mode in ('typed','voice','none'))` |
+
+- Unique `(user_id, client_review_id)`.
+- Indexes: `(user_id, reviewed_at desc)`; `(user_id, vocab_id, reviewed_at)`; `(user_id, local_date)`; `(vocab_id)`.
+
+### 2.5 `daily_activity` and `user_stats` (server-maintained summaries)
+
+`daily_activity`: PK `(user_id, local_date)`; `reviews int`, `correct int`, `again int`, `new_cards int`, `goal_reached boolean`, `updated_at`. FK `profiles on delete cascade`.
+
+`user_stats`: PK `user_id`; `streak_current int`, `streak_start date`, `streak_best int`, `last_goal_date date`, `points_total int`, `learned_count int`, `reviews_total int`, `active_days int`, `updated_at`. FK `profiles on delete cascade`.
+
+Both are written only by `apply_review()`. Index `daily_activity (local_date)`.
+
+### 2.6 `points_ledger` (append-only)
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | bigint identity PK | |
+| `user_id` | uuid not null | FK `profiles(id) on delete cascade` |
+| `event_type` | points_event not null | |
+| `event_key` | text not null | see ADR 0004 |
+| `points` | int not null | `check (points > 0)` |
+| `vocab_id` | int null | FK `vocabulary(id)` |
+| `review_id` | bigint null | FK `review_history(id)` |
+| `local_date` | date not null | |
+| `occurred_at` | timestamptz not null | review time, used for weekly/monthly boards |
+| `created_at` | timestamptz not null default now() | |
+
+- Unique `(user_id, event_key)`.
+- Indexes: `(occurred_at)`; `(user_id, occurred_at)`; `(review_id)`; `(vocab_id)`.
+
+### 2.7 `vocabulary_audit_log` (append-only)
+
+`id bigint identity PK`, `vocab_id int not null` FK `vocabulary(id)`, `actor_id uuid null` FK `profiles(id) on delete set null` (`auth.uid()`, NULL for service imports), `action audit_action not null`, `changed_fields text[]`, `old_row jsonb`, `new_row jsonb`, `source text` (`'admin_ui'`, `'import'`, `'proposal'`), `at timestamptz default now()`.
+Indexes: `(vocab_id, at desc)`, `(actor_id, at desc)`, `(at desc)`.
+
+### 2.8 `admin_audit_log` (append-only, session 7)
+
+`id bigint identity PK`, `actor_id uuid not null`, `target_user_id uuid null`, `action text not null` (`set_status`, `set_role`, …), `details jsonb`, `at timestamptz default now()`. FKs to `profiles on delete set null`. Index `(target_user_id, at desc)`, `(at desc)`.
+
+### 2.9 `tags`, `tag_parents`
+
+`tags`: `id int identity PK`, `slug text not null unique` (`check (slug ~ '^[a-z0-9-]+$')`), `type tag_type not null`, `name_de`, `name_uk`, `name_en text not null`, `description text`, `parent_id int null` FK `tags(id) on delete restrict` (primary parent, for the tree), `sort_order int default 0`, `created_at`, `updated_at`.
+Indexes: `(type)`, `(parent_id)`.
+
+`tag_parents` (extra parents for multi-parent subtopics): PK `(tag_id, parent_id)`, both FK `tags(id) on delete cascade`, `check (tag_id <> parent_id)`. Index `(parent_id)`.
+
+POS and gender tags exist as rows (`type in ('pos','gender')`, slugs like `pos-substantiv`, `gender-m`) for names and filtering, but are **derived**: view `vocab_tags` = `tag_assignments` ∪ rows computed from `vocabulary.pos` / `vocabulary.article`. A trigger rejects manual assignments of `pos`/`gender` tags.
+
+### 2.10 `tag_assignments`
+
+| Column | Type | Notes |
+|---|---|---|
+| `vocab_id` | int | FK `vocabulary(id) on delete restrict` |
+| `tag_id` | int | FK `tags(id) on delete restrict` (taxonomy delete needs usage 0 or explicit reassign RPC) |
+| `source` | tag_source not null | |
+| `confidence` | numeric(3,2) null | `check (between 0 and 1)` |
+| `status` | tag_status not null | `needs_review` when confidence < 0.7 |
+| `assigned_by` | uuid null | FK `profiles on delete set null` |
+| `batch_id` | text null | e.g. `batch_012` |
+| `created_at`, `updated_at` | timestamptz | |
+
+PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verified'`. Imports never overwrite `status = 'verified'`.
+
+### 2.11 `classification_log` (append-only)
+
+`id bigint identity PK`, `vocab_id int not null` FK `vocabulary`, `tag_id int null` FK `tags on delete set null`, `action text not null` (`add`, `remove`, `update`, `accept`, `reject`), `source tag_source not null`, `old jsonb`, `new jsonb`, `confidence numeric(3,2)`, `batch_id text`, `model text null`, `actor_id uuid null` FK `profiles on delete set null`, `at timestamptz default now()`. Indexes: `(vocab_id, at desc)`, `(batch_id)`, `(at desc)`.
+
+## 3. Functions
+
+| Function | Kind | EXECUTE granted to | Purpose |
+|---|---|---|---|
+| `is_admin()` | SECURITY DEFINER, stable | anon, authenticated | `exists (select 1 from profiles where id = auth.uid() and role = 'admin' and status = 'active')` |
+| `is_active()` | SECURITY DEFINER, stable | authenticated | caller's status is active |
+| `handle_new_user()` | trigger, SECURITY DEFINER | — | creates `profiles` row |
+| `apply_review(…)` | SECURITY DEFINER | service_role | progress + history + stats + points in one transaction (ADR 0005) |
+| `apply_migration(…)` | SECURITY DEFINER | service_role | writes imported cards (`source = 'migration'`), sets `local_migrated_at` |
+| `get_daily_queue(p_tag_ids int[] default null, p_limit int default 100)` | SECURITY INVOKER | authenticated | queue order per ARCHITECTURE §2.4, scoped by `auth.uid()` |
+| `get_corpus_counts()` | SECURITY INVOKER | anon, authenticated | words per corpus; for the caller also studied/learning/unstudied |
+| `get_my_stats(p_days int)` | SECURITY INVOKER | authenticated | dashboard numbers and series |
+| `propose_word(p jsonb)` | SECURITY DEFINER | authenticated | inserts `status = 'proposed'`, `created_by = auth.uid()`; max 50/day/user |
+| `leaderboard(p_period text, p_limit int)` | SECURITY DEFINER | anon, authenticated | ADR 0004; exposes display_name only |
+| `my_leaderboard_position(p_period text)` | SECURITY DEFINER | authenticated | own row even if hidden |
+| `admin_list_users(…)`, `admin_user_detail(uuid)` | SECURITY DEFINER | authenticated (checks `is_admin()`, raises 42501) | reads `auth.users` email / last_sign_in_at; never hashes or tokens |
+| `admin_set_status(uuid, account_status)`, `admin_set_role(uuid, app_role)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | refuses self-action and removing the last admin; writes `admin_audit_log` |
+| `admin_vocab_*` (approve, reject, archive, bulk import) | SECURITY DEFINER | authenticated (checks `is_admin()`) | status transitions with audit rows |
+
+## 4. RLS policy matrix
+
+S = select, I = insert, U = update, D = delete. "own" = `user_id = auth.uid()` (or `id = auth.uid()` for profiles). "—" = no policy/grant (denied). USER policies also require `is_active()` for every write. Service role bypasses RLS and is used only by Edge Functions.
+
+| Table | anon | USER | ADMIN |
+|---|---|---|---|
+| `profiles` | — | S own · U own (granted columns only) · I — (trigger) · D — | S all · U via `admin_set_*` RPC only · I — · D — (account deletion via Auth admin API) |
+| `vocabulary` | S `status = 'active'` | S active + own proposed/rejected · I/U/D — (`propose_word` RPC) | S all · I · U · D — (archive instead; delete trigger raises) |
+| `user_word_progress` | — | S own · I/U/D — (Edge Function) | S all · I/U/D — |
+| `review_history` | — | S own · I/U/D — | S all · I/U/D — |
+| `daily_activity` | — | S own · I/U/D — | S all · I/U/D — |
+| `user_stats` | — | S own · I/U/D — | S all · I/U/D — |
+| `points_ledger` | — (boards via RPC) | S own · I/U/D — | S all · I/U/D — |
+| `vocabulary_audit_log` | — | — | S · I/U/D — (trigger only) |
+| `admin_audit_log` | — | — | S · I/U/D — (RPC only) |
+| `tags` | S | S | S · I · U · D (FK restrict while in use) |
+| `tag_parents` | S | S | S · I · U · D |
+| `tag_assignments` | S (for active words) | S (for active words) | S · I · U · D |
+| `classification_log` | — | — | S · I/U/D — (import/Edge Function, trigger) |
+
+Deactivated users: every USER write path requires `is_active()`, the Edge Functions reject them, and `leaderboard()` excludes them. They can still sign in and read their own data.
+
+## 5. Tests (written with the migrations)
+
+- `supabase/tests/rls_profiles.sql`: user A cannot read/update user B; cannot set own `role`/`status`.
+- `supabase/tests/rls_vocabulary.sql`: user insert/update/delete via REST rejected; anon sees only active words.
+- `supabase/tests/rls_progress.sql`: user cannot insert/update progress, history, points directly; sees only own rows.
+- `supabase/tests/points_idempotency.sql`: same `client_review_id` / event twice → one ledger row.
+- `supabase/tests/admin_rpc.sql`: every `admin_*` RPC raises 42501 for a regular user; last admin cannot be demoted.

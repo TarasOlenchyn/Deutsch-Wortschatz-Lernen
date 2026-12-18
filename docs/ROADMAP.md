@@ -1,0 +1,119 @@
+# Roadmap
+
+Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions ([ADRs](adr/), [SCHEMA.md](SCHEMA.md)). One session = one goal = one commit series. Status is tracked in [PROGRESS.md](PROGRESS.md).
+
+| Session | Goal | Status |
+|---|---|---|
+| 1 | Audit and architecture | done |
+| 2 | Supabase foundation, auth, profiles, i18n core | next |
+| 3 | Vocabulary in Supabase, admin vocabulary | — |
+| 4 | FSRS engine, Active Recall, voice, migration | — |
+| 5 | My Progress | — |
+| 6 | Leaderboard | — |
+| 7 | Admin users | — |
+| 8 | Tags and classification | — |
+| 8b | Data enrichment (IPA, examples) | — |
+| 9 | Full i18n, navigation, branding, performance | — |
+| 10 | Security pass and release | — |
+
+## Session 2 — Supabase foundation
+
+- Migrations: types; `profiles` + `handle_new_user` trigger; `is_admin()`, `is_active()`; column grants on `profiles`; RLS per matrix.
+- `js/config.example.js` (committed) and `js/config.js` (public URL + publishable key only); importmap with pinned `@supabase/supabase-js` exact version (latest 2.x at the time, verified as `+esm` without a bundler).
+- **i18n core** (moved from session 9): `js/core/i18n.js`, `i18n/uk.json`, `i18n/en.json`; all new auth/account strings through `t()`.
+- Module skeleton: `js/main.js`, `js/core/router.js` with guards; the legacy `app.js` keeps running inside the new shell until session 4 splits it.
+- Auth UI: register (+ leaderboard visibility checkbox), confirmation notice, login, logout, forgot password, reset page via `?token_hash=&type=recovery` + `verifyOtp()`, session restore, uk/en error messages.
+- Account page: display name, leaderboard visibility, UI language, translation language, daily new limit (5–50, default 10), daily goal, time zone.
+- `supabase/tests/rls_profiles.sql`.
+- Needs Taras: create the project (EU region), Site URL + redirect URLs, email templates with `token_hash` links, SMTP, SQL to make the first admin.
+
+## Session 3 — Vocabulary
+
+- Migrations: `vocabulary` (+ sequence from 12241, `search_text` trigger, `pg_trgm`), `vocabulary_audit_log` + trigger, delete-blocking trigger, `propose_word()`, `admin_vocab_*` RPCs.
+- `tools/import_vocab.py`: `words.json` → table, `id = n`, upsert, report (duplicates, missing uk/en, missing rank). Counts must equal 12,223.
+- DeReWo: download from IDS Mannheim into git-ignored `tools/derewo/`, `docs/DATA_SOURCES.md`; derived ranks for the 240 unranked words (CORPORA.md §3); `data/missing_top15000.tsv` → `status = 'proposed'`.
+- ADR 0001 delivery: `tools/export_vocab.py` → `data/vocab-snapshot.json`; `js/data/vocab.js` with IndexedDB + delta sync (moved from session 9).
+- Vocabulary page: search de/uk/en, filters POS/level/rank range, sort by rank, windowed list.
+- Admin → Vocabulary: CRUD, alternatives, CSV/TSV import with preview + duplicate check, export CSV/JSON, views duplicates / incomplete / proposed (approve/reject).
+- Retire `tools/convert.py`; update README numbers and `index.html` meta ("6000+").
+- `supabase/tests/rls_vocabulary.sql`.
+
+## Session 4 — Learning engine
+
+- Migrations: `user_word_progress`, `review_history`, `daily_activity`, `user_stats`, `apply_review()`, `apply_migration()`, `get_daily_queue()`, `get_corpus_counts()`. (`points_ledger` insert is added in session 6; until then `apply_review()` awards nothing.)
+- Edge Functions `submit-review` (ts-fsrs 5.4.2, batch, clamp, optimistic lock) and `import-local-progress`.
+- Client: `js/learn/fsrs.js`, IndexedDB review queue with `client_review_id`, Active Recall view, keys 1–4 with interval previews (≈), `normalize.js` (trim, spaces, case, punctuation, apostrophes ’ ' ʼ, alternatives split on `; , /`, "close" without auto-accept), voice input uk-UA.
+- Anonymous mode on local ts-fsrs + local review log; legacy Leitner data converted once.
+- Migration dialog (ARCHITECTURE §2.6); custom words → proposals.
+- Home: «Продовжити вивчення слів», counts new/learning/due/overdue/today, button «Продовжити навчання».
+- Split `app.js` into modules; Cards/Test/Quiz move to `#practice/*` without FSRS effects.
+- Tests: `node --test` for normalization and queue ordering; two-user different-due check.
+
+## Session 5 — My Progress
+
+- `get_my_stats()` and views; definitions: learned = Review & stability ≥ 21.
+- Dashboard tiles, charts (inline SVG, no library), lists Learned/Learning/Unlearned/Due with search/sort/filter, word drawer with FSRS state and history.
+- Streak in user tz (from `user_stats`). Cross-device check with two browsers.
+
+## Session 6 — Leaderboard
+
+- `points_ledger` migration; awards inside `apply_review()` per ADR 0004; `leaderboard()`, `my_leaderboard_position()`.
+- Leaderboard page (all-time / month / ISO week Europe/Berlin), own position always shown, formula shown; `docs/SCORING.md`.
+- Tests: idempotency, hidden user not visible, deactivated user excluded.
+
+## Session 7 — Admin users
+
+- `admin_list_users`, `admin_user_detail`, `admin_set_status`, `admin_set_role`, `admin_audit_log`; server-side pagination/filters; corpus analytics.
+- Admin pages lazy-loaded. Test: every admin RPC → 42501 for a regular user.
+
+## Session 8 — Tags and classification
+
+- Migrations: `tags`, `tag_parents`, `tag_assignments`, `classification_log`, view `vocab_tags` (POS/gender derived), seed taxonomy (de/uk/en).
+- Offline classification by Claude in batches of ~300 → `tools/classification/batch_NNN.json`, resumable; `proposed_tags.tsv`; idempotent import, never overwrites verified.
+- `needs_classification` trigger; optional Edge Function `classify-words` (only if Taras adds an API key).
+- Admin Classification Manager; user tag chips, tag-tree filter, "Learn this topic" → `get_daily_queue(p_tag_ids)`.
+
+## Session 8b — Data enrichment (new, from ADR 0006)
+
+- IPA from a Wiktionary dump (licence CC BY-SA, attribution in DATA_SOURCES.md), only exact lemma+POS matches.
+- Example sentences generated in batches with `'example'` in `unverified_fields`, shown with a "не перевірено" marker; admin review queue.
+- Optional: B2/C1 split if Taras provides a source list.
+
+## Session 9 — i18n completion, navigation, branding, performance
+
+- Move all remaining legacy strings to `i18n/*.json` (core already exists from session 2); tag names via their uk/en fields.
+- Navigation (bottom on mobile, top on desktop), a11y (focus, ARIA, AA contrast).
+- Branding banner + footer.
+- Lighthouse mobile ≥ 90 performance and accessibility.
+
+## Session 10 — Security and release
+
+As in PROMPTS.md: all tests → `docs/TEST_REPORT.md`, secret grep, Supabase advisors, live browser check, two-user scenario, final report.
+
+## Risks
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Edge Function latency / cold start | slow ratings | client queue; UI never waits |
+| Edge Function quota | blocked reviews on free tier | batch up to 100 reviews per call |
+| ts-fsrs version drift between browser and server | wrong previews | one shared parameter module; bump both pins in one commit |
+| Re-running `tools/convert.py` | loses 5,886 words | retired in session 3; DB is the source |
+| Corpora smaller than their name (4,168 for TOP 5000) | confusing | real counts shown; gap filling in session 3 |
+| Thin data (273 examples, 5,320 IPA) | weaker recall screen | session 8b; UI hides empty blocks |
+| DeReWo CC BY-NC | blocks any commercial use | attribution kept; revisit before monetising |
+| Unofficial Google TTS endpoint | may break any time | browser `speechSynthesis` fallback exists |
+| Import maps on old Safari (< 16.4) | app won't start | out of scope; documented |
+| Supabase email limits without custom SMTP | signups fail | SMTP is a "Needs Taras" item in session 2 |
+
+## Contradictions resolved
+
+1. i18n is required from the start (CLAUDE.md) but created in session 9 → core moved to session 2.
+2. `daily_new_limit` default 20 (session 4) → 10 (ADR 0006).
+3. "One RPC `submit_review()`" (session 4) vs. server-side trust → Edge Function + `apply_review()` RPC, still one transaction (ADR 0005).
+4. "Everyone incl. anon can SELECT vocabulary" (session 3) → only `status = 'active'`; proposals stay private.
+5. Admin "delete" of words (session 3) vs. "never delete vocabulary IDs" (CLAUDE.md) → archive.
+6. Vocabulary cache "in session 9" vs. ADR 0001 needing it in session 3 → moved to session 3.
+7. "Daily goal" and "streak" undefined (sessions 5–6) → defined in ADR 0004/0006.
+8. Session 4 normalisation mentions "ё/е-type" variants, which do not occur in Ukrainian → apostrophe variants and case only; ґ/г and і/ї are **not** folded (they distinguish words).
+9. Session 4 "audio if present": there are no audio files → TTS button.
+10. `corpus_size ∈ {…, all}` → `NULL` means All words.
