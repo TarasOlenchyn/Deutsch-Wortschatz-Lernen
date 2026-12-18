@@ -8,7 +8,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 2 | Supabase foundation, auth, profiles, i18n core | done (SMTP + email templates open) |
 | 3 | Vocabulary in Supabase, admin vocabulary | done (RLS PASS, live admin edit audited) |
 | 4 | FSRS engine, Active Recall, voice, migration | done (live; RLS PASS; import dialog and voice not checked on real data/device) |
-| 5 | My Progress | — |
+| 5 | My Progress | done (live; RLS PASS; second real device not tested, simulated by clearing local data) |
 | 6 | Leaderboard | — |
 | 7 | Admin users | — |
 | 8 | Tags and classification | — |

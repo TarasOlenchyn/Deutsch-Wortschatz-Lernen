@@ -172,3 +172,38 @@
 3. (done 2026-12-18, by Claude) Edge Functions deployed.
 4. (done 2026-12-18, partly) Acceptance check — see "Deployment and live checks". Still worth doing yourself once: on a phone, `#learn` with the microphone button; and, in a browser where you used the old app without an account, sign in and check that the import dialog appears once.
 5. (done 2026-12-18) Pushed (`cfba656`, `e367b27`, `fbe1a7f`).
+
+## Session 5 — My Progress (2026-12-18)
+
+**Done**
+- Migration `get_my_stats(p_days)` (SECURITY INVOKER, `search_path = ''`, signed-in only, scoped by `auth.uid()`): corpus counts (total / studied / learning / review / learned / not studied), overall counts, due today / overdue / learning now, today vs daily goal, totals (reviews, learned, active days, live streak and best), accuracy (all, period, typed) and a daily series in the user's time zone. Definitions documented in `docs/SCHEMA.md` §6 (learned = review state and stability ≥ 21 days).
+- Fix migration: typed accuracy counts only reviews with an actual typed/spoken answer.
+- New page `#progress` «Мій прогрес» (sign-in required; `#stats` sends signed-in users there, anonymous users keep the local statistics page; nav tab now «Прогрес», Home links to it):
+  - 11 tiles: in corpus, started, learned, learning, not started, due today, overdue, accuracy (+ typed), total ratings (+ active days), streak (+ best), today X / goal.
+  - Charts as inline SVG, no library (`js/views/charts.js`): ratings per day 30/90 days (stacked "not Again" / "Again", dashed goal line), activity by week/month, accuracy trend by week/month, corpus words by state (stacked bar), year calendar (levels relative to the daily goal). Every chart has hover tooltips and a «Показати таблицею» table view; colours from the validated reference palette, separate light/dark steps.
+  - Word lists: До повторення / Вивчаються / Вивчені / Не розпочаті with counts, search (German/Ukrainian/English, umlaut-insensitive), sort (frequency, due date, alphabet, lapses, recent), level and part-of-speech filters, 100 rows + «Показати ще».
+  - Word drawer: FSRS state, stability, difficulty, reps/lapses, due, last review, first studied, learned date, and the full rating history from `review_history` (date, rating, typed answer with ✓/✗, next interval, state change, "early" flag).
+- Router: a redirect may return `null` (render normally); a nav item can match several routes (`data-shell-view="stats progress"`).
+- 108 new i18n keys (uk + en, 564 each), i18n `VERSION = '4'`; `css/style.css?v=6`, `main.js?v=8`, `CACHE = 'wortschatz-v12'`, new modules in the SW pre-cache.
+
+**Files changed**
+- New: `supabase/migrations/20261218190000_my_stats.sql`, `supabase/migrations/20261218190100_my_stats_typed.sql`, `supabase/tests/rls_my_stats.sql`, `js/views/progress.js`, `js/views/charts.js`.
+- Changed: `js/main.js`, `js/core/router.js`, `js/core/i18n.js`, `js/views/home.js`, `js/views/stats.js`, `index.html`, `sw.js`, `css/style.css`, `i18n/uk.json`, `i18n/en.json`, `docs/SCHEMA.md`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
+
+**Migrations**: `20261218190000_my_stats.sql`, `20261218190100_my_stats_typed.sql` — applied on the linked project 2026-12-18 by Claude (`supabase db push --linked`).
+
+**Tests run**
+- `supabase/tests/rls_my_stats.sql` on the live database: **PASS** (after both migrations). User A sees own counts, history and a 30-day series; user B sees zeros and none of A's history; `p_days` 5000 → 400 and 0 → 1; anon → insufficient_privilege; test users removed.
+- Browser unit tests `tests/index.html`: **PASS 26/26**.
+- Local, anonymous: `#stats` still shows local statistics; `#progress` → `#login/progress`.
+- Live, signed in as Taras: page loads with server numbers (corpus 4,193; started 3; learning 3; ratings 5; today 5/30; accuracy 80%); tabs and counts (due 1, learning 3, learned 0, not started 4,190); drawer for *der, die, das* shows 2 ratings with intervals and state changes. Checked in dark and light themes and at phone width (375 px).
+- Cross-device: local IndexedDB (`dwl-learn`, `dwl-vocab`) deleted + reload → same numbers and lists from the server. A second real device/browser profile was not used.
+
+**Open issues**
+- No real second device tested (simulated by clearing local data; settings and language come from the profile, as in session 2/4).
+- Taras's account has only 5 ratings, so the charts were checked with little data; long histories (365 days, thousands of words in "Not started") were not load-tested beyond the 100-row paging.
+- `#words` (old local list with progress filters) and the new lists in `#progress` overlap; merge in session 9.
+- Week/month buckets are aggregated in the browser from the server's daily series (display only; nothing is written back).
+
+**Needs Taras**
+- Nothing required. Optional: open «Прогрес» on your phone (same account) to see it on a real second device.

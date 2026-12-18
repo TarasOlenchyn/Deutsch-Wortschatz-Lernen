@@ -207,7 +207,7 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 | `apply_migration(…)` | SECURITY DEFINER | service_role | writes imported cards (`source = 'migration'`), sets `local_migrated_at` |
 | `get_daily_queue(p_tag_ids int[] default null, p_limit int default 100)` | SECURITY INVOKER | authenticated | queue order per ARCHITECTURE §2.4, scoped by `auth.uid()` |
 | `get_corpus_counts()` | SECURITY INVOKER | anon, authenticated | per corpus (5000/7000/10000/15000/all): total; for a signed-in caller also studied/learning/learned/unstudied (anon: 0 / total) |
-| `get_my_stats(p_days int)` | SECURITY INVOKER | authenticated | dashboard numbers and series |
+| `get_my_stats(p_days int default 30)` | SECURITY INVOKER, stable | authenticated | "My Progress" (session 5): corpus and overall counts, due/overdue, today vs goal, totals with the live streak, accuracy, daily series of `p_days` (clamped 1–400) in the user's time zone; scoped by `auth.uid()`, raises 42501 without a profile. Definitions: §6 |
 | `propose_word(p jsonb)` | SECURITY DEFINER | authenticated | inserts `status = 'proposed'`, `created_by = auth.uid()`; max 50/day/user |
 | `leaderboard(p_period text, p_limit int)` | SECURITY DEFINER | anon, authenticated | ADR 0004; exposes display_name only |
 | `my_leaderboard_position(p_period text)` | SECURITY DEFINER | authenticated | own row even if hidden |
@@ -247,4 +247,17 @@ Deactivated users: every USER write path requires `is_active()`, the Edge Functi
 - `supabase/tests/rls_vocabulary.sql`: user insert/update/delete via REST rejected; anon sees only active words.
 - `supabase/tests/rls_progress.sql`: user cannot insert/update progress, history, points directly; sees only own rows.
 - `supabase/tests/points_idempotency.sql`: same `client_review_id` / event twice → one ledger row.
+- `supabase/tests/rls_my_stats.sql`: `get_my_stats` counts only the caller's rows (A sees own numbers, B zeros), `p_days` clamped, anon denied.
 - `supabase/tests/admin_rpc.sql`: every `admin_*` RPC raises 42501 for a regular user; last admin cannot be demoted.
+
+## 6. Progress definitions (session 5, `get_my_stats`)
+
+- **Studied / started**: the word has a `user_word_progress` row (any state, also imported cards).
+- **Learning**: state 1 (learning) or 3 (relearning).
+- **Review (consolidating)**: state 2 with stability < 21 days.
+- **Learned**: state 2 (review) **and** stability ≥ 21 days (same rule as `learned_at`).
+- **Not studied**: words of the chosen corpus (`freq_rank <= corpus_size`, or all active words) without a card.
+- **Due today**: review cards (state 2) due before the end of the local day; **overdue**: due before the start of the local day. Learning cards due now are reported separately (`learning_now`).
+- **Accuracy**: share of ratings Hard/Good/Easy (rating ≥ 2) among all ratings. **Typed accuracy**: among reviews with a typed or spoken answer (`typed_answer` present), share the checker marked correct; "I don't know" is not counted.
+- **Streak**: consecutive local days with the daily goal reached (`user_stats`, recomputed by `apply_review`); shown as 0 when the last goal day is older than yesterday.
+- Days and "today" use `profiles.timezone`. The client only aggregates the returned daily series into weeks/months for charts.
