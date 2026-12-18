@@ -1,7 +1,7 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія.
    Модулі з jsDelivr мають закріплені версії, тому для них — спершу кеш.
    Запити до Supabase (API, Auth) ніколи не кешуються. */
-const CACHE = 'wortschatz-v11';
+const CACHE = 'wortschatz-v12';
 const SHELL = [
   './', 'index.html', 'css/style.css?v=6', 'js/forms.js?v=3', 'js/main.js?v=8', 'js/admin/nav.js',
   'js/admin/users.js', 'js/admin/vocab.js', 'js/config.js', 'js/core/auth.js',

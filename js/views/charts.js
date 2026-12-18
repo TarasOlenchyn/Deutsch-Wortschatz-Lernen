@@ -57,7 +57,7 @@ export function columnChart({ items, series, ref = null, height = 190, ariaLabel
       }
       base += p.v;
     });
-    if (i % every === 0 || i === items.length - 1) {
+    if ((items.length - 1 - i) % every === 0) { // labels anchored to the newest item, never overlapping
       s += `<text class="viz-tick" x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${esc(it.label)}</text>`;
     }
     s += `<rect class="viz-hit" x="${L + i * band}" y="${T}" width="${band}" height="${ph}" data-tip="${esc(it.tip)}"/>`;
@@ -104,7 +104,7 @@ export function lineChart({ points, max = 100, unit = '%', height = 170, ariaLab
     s += `<text class="viz-end" x="${x(lastIdx) + 8}" y="${y(lv) + 4}">${fmtNum(Math.round(lv))}${unit}</text>`;
   }
   points.forEach((p, i) => {
-    if (i % every === 0 || i === n - 1) s += `<text class="viz-tick" x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(p.label)}</text>`;
+    if ((n - 1 - i) % every === 0) s += `<text class="viz-tick" x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(p.label)}</text>`;
     const hw = n <= 1 ? pw : pw / (n - 1);
     s += `<g class="viz-hover"><line class="viz-cross" x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T + ph}"/>` +
       (p.value != null ? `<circle class="viz-dot" cx="${x(i)}" cy="${y(p.value)}" r="5"/>` : '') +
@@ -127,11 +127,20 @@ export function calendar({ days, monthLabel, dayLabels, ariaLabel = '' }) {
   let s = `<svg class="viz viz-cal" viewBox="0 0 ${Wc} ${Hc}" role="img" aria-label="${esc(ariaLabel)}">`;
   [0, 2, 4].forEach(r => { s += `<text class="viz-tick" x="${L - 4}" y="${T + r * (cell + gap) + 9}" text-anchor="end">${esc(dayLabels[r])}</text>`; });
   let lastMonth = '';
+  let lastLabelCol = -99;
   days.forEach((p, i) => {
     const k = i + offset, col = Math.floor(k / 7), row = k % 7;
     const x = L + col * (cell + gap), y = T + row * (cell + gap);
     const m = p.d.slice(0, 7);
-    if (m !== lastMonth && row <= 1) { s += `<text class="viz-tick" x="${x}" y="${T - 5}">${esc(monthLabel(p.d))}</text>`; lastMonth = m; }
+    if (m !== lastMonth) {
+      lastMonth = m;
+      // Label a month above its first full week; skip it when too close to the previous label.
+      const labelCol = row === 0 ? col : col + 1;
+      if (labelCol - lastLabelCol >= 3 && labelCol < weeks) {
+        s += `<text class="viz-tick" x="${L + labelCol * (cell + gap)}" y="${T - 5}">${esc(monthLabel(p.d))}</text>`;
+        lastLabelCol = labelCol;
+      }
+    }
     s += `<rect class="viz-cal-${p.level}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" data-tip="${esc(p.tip)}"/>`;
   });
   return s + '</svg>';
@@ -147,7 +156,8 @@ export function stackBar({ parts, ariaLabel = '' }) {
   shown.forEach((p, i) => {
     const w = (p.value / total) * W;
     const gap = i < shown.length - 1 ? 2 : 0;
-    if (w - gap > 0) s += `<rect class="${p.cls}" x="${x}" y="0" width="${Math.max(0.5, w - gap)}" height="${H}" data-tip="${esc(p.tip)}"/>`;
+    // Non-zero parts stay visible (at least 3 units wide) even when tiny next to the rest.
+    s += `<rect class="${p.cls}" x="${x}" y="0" width="${Math.max(3, w - gap)}" height="${H}" data-tip="${esc(p.tip)}"/>`;
     x += w;
   });
   return s + '</svg>';

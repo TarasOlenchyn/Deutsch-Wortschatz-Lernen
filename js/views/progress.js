@@ -200,7 +200,7 @@ function calendarCard() {
 
 // ---- Word lists ------------------------------------------------------------------------------
 
-function listWords() {
+function listWords(tab = ui.tab) {
   const cards = progress.allCards();
   const q = vocab.fold(ui.q.trim());
   const now = Date.now();
@@ -212,7 +212,7 @@ function listWords() {
     if (q && !(vocab.fold(w.lemma).includes(q) || vocab.fold(w.uk || '').includes(q) || vocab.fold(w.en || '').includes(q))) return;
     out.push({ w, c });
   };
-  if (ui.tab === 'unstudied') {
+  if (tab === 'unstudied') {
     for (const w of vocab.list()) if (!cards.has(w.id) && inCorpus(w)) take(w, null);
   } else {
     for (const c of cards.values()) {
@@ -220,9 +220,9 @@ function listWords() {
       if (!w) continue;
       const st = cardStatus(c);
       const due = Date.parse(c.due);
-      if (ui.tab === 'learned' && st !== 'learned') continue;
-      if (ui.tab === 'learning' && st !== 'learning' && st !== 'review') continue;
-      if (ui.tab === 'due' && !((c.state === 2 && due < dayEnd) || ((c.state === 1 || c.state === 3) && due <= now))) continue;
+      if (tab === 'learned' && st !== 'learned') continue;
+      if (tab === 'learning' && st !== 'learning' && st !== 'review') continue;
+      if (tab === 'due' && !((c.state === 2 && due < dayEnd) || ((c.state === 1 || c.state === 3) && due <= now))) continue;
       take(w, c);
     }
   }
@@ -290,8 +290,10 @@ function drawList() {
     ? `<div class="muted small plist-count">${esc(t('progress.list.count', { n: num(list.length) }))}</div>${shown.map(rowHtml).join('')}
        ${list.length > shown.length ? `<button type="button" class="btn small" id="p-more">${esc(t('progress.list.more', { n: num(Math.min(PAGE, list.length - shown.length)) }))}</button>` : ''}`
     : `<div class="empty">${esc(t(ui.q || ui.level || ui.pos ? 'progress.list.noMatch' : 'progress.list.empty.' + ui.tab))}</div>`;
-  const cnt = el.querySelector(`[data-count="${ui.tab}"]`);
-  if (cnt) cnt.textContent = num(list.length);
+  // Counts on every tab (same filters), so the user sees where the words are.
+  for (const x of el.querySelectorAll('[data-count]')) {
+    x.textContent = num(x.dataset.count === ui.tab ? list.length : listWords(x.dataset.count).length);
+  }
 }
 
 // ---- Drawer ----------------------------------------------------------------------------------
@@ -363,7 +365,7 @@ async function openDrawer(id) {
       <td><span class="rate-tag rate-${RATING_KEYS[r.rating]}">${esc(t('learn.rate.' + RATING_KEYS[r.rating]))}</span></td>
       <td>${r.typed_answer ? `${mode(r)}${esc(r.typed_answer)} <b>${verdict(r)}</b>` : `<span class="muted">${esc(t('progress.drawer.noAnswer'))}</span>`}</td>
       <td>${esc(ivlText(Date.parse(r.due_after) - Date.parse(r.reviewed_at)))}</td>
-      <td class="muted small">${esc(t('progress.fsrsState.' + STATE_KEYS[r.state_before]))} → ${esc(t('progress.fsrsState.' + STATE_KEYS[r.state_after]))}${r.was_due ? '' : ' · ' + esc(t('progress.drawer.notDue'))}</td></tr>`).join('')}
+      <td class="muted small">${esc(t('progress.fsrsState.' + STATE_KEYS[r.state_before]))} → ${esc(t('progress.fsrsState.' + STATE_KEYS[r.state_after]))}${r.was_due || r.state_before === 0 ? '' : ' · ' + esc(t('progress.drawer.notDue'))}</td></tr>`).join('')}
     </tbody></table></div>
     <p class="muted small">${esc(t('progress.drawer.count', { n: num(data.length) }))}</p>`;
 }
@@ -401,7 +403,6 @@ function bind() {
     if (tab) {
       ui.tab = tab.dataset.tab; ui.limit = PAGE;
       el.querySelectorAll('[data-tab]').forEach(b => { const on = b.dataset.tab === ui.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-      el.querySelectorAll('[data-count]').forEach(x => { x.textContent = ''; });
       drawList();
       return;
     }
