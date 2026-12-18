@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Deutsch Wortschatz lernen — 6000+ німецьких слів з перекладом українською та англійською, формами слів, картками, тестами й інтервальним повторенням.">
+  <meta name="theme-color" content="#7b1e2e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Deutsch Wortschatz lernen">
+  <meta property="og:title" content="Deutsch Wortschatz lernen — 6000+ німецьких слів">
+  <meta property="og:description" content="Вебдодаток для вивчення німецької лексики A1–B2+: переклад UK/EN, інтервальне повторення, картки, тести, відмінювання й часові форми, вимова, Duden і DWDS. Ідея — Тарас Оленчин, реалізація — Claude Code.">
+  <meta property="og:url" content="https://tarasolenchyn.github.io/Deutsch-Wortschatz-Lernen/">
+  <meta property="og:image" content="https://tarasolenchyn.github.io/Deutsch-Wortschatz-Lernen/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Логотип Deutsch Wortschatz lernen — бордова піктограма з літерою W з умлаутом">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Taras Olenchyn">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <title>Deutsch Wortschatz lernen</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#words" title="Deutsch Wortschatz lernen">
+      <img class="brand-logo" src="icons/icon.svg" alt="" aria-hidden="true">
+      <span class="brand-text">Deutsch <b>Wortschatz</b> lernen</span>
+    </a>
+    <nav class="tabs" id="tabs">
+      <a href="#words" data-view="words"><span class="ico">📚</span><span>Слова</span></a>
+      <a href="#today" data-view="today"><span class="ico">📅</span><span>Сьогодні</span><em class="badge" id="badge-today" hidden></em></a>
+      <a href="#cards" data-view="cards"><span class="ico">🃏</span><span>Картки</span></a>
+      <a href="#test" data-view="test"><span class="ico">✍️</span><span>Тест</span></a>
+      <a href="#stats" data-view="stats"><span class="ico">📊</span><span>Статистика</span></a>
+      <a href="#add" data-view="add"><span class="ico">➕</span><span>Додати</span></a>
+      <a href="#settings" data-view="settings"><span class="ico">⚙️</span><span>Налаштування</span></a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" title="Світла / темна тема" aria-label="Змінити тему">◐</button>
+  </header>
+
+  <main id="app">
+    <div class="loading" id="loading">Завантаження словника…</div>
+  </main>
+
+  <footer class="footer">
+    <div>Ідея — <a href="https://www.linkedin.com/in/tarasolenchyn/" target="_blank" rel="noopener">Тарас Оленчин</a> · Виконавець — Claude Code</div>
+    <div class="muted small">Прогрес і власні слова зберігаються у вашому браузері. Зробіть резервну копію в «Налаштуваннях».</div>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" id="modal-box"></div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/forms.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Deutsch Wortschatz lernen",
+  "short_name": "Wortschatz",
+  "description": "Німецька лексика A1–B2+: переклад, форми слів, картки, тести, інтервальне повторення.",
+  "lang": "uk",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#7b1e2e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
