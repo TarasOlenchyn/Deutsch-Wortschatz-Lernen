@@ -363,3 +363,38 @@ table.stats td:first-child, table.stats th:first-child { text-align: left; }
   .tabs a:not(.active) span:not(.ico) { display: none; }
   .tabs a .ico { font-size: 17px; }
 }
+
+/* ---------- акаунт і авторизація (модульна оболонка, сесія 2) ---------- */
+input[type="email"], input[type="password"] {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; padding: 8px 10px; min-width: 0; font-size: 15px;
+}
+.authbar { display: flex; align-items: center; gap: 4px; flex: none; }
+.authbar .nav-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 9px;
+  color: var(--muted); text-decoration: none; white-space: nowrap; font-weight: 500;
+}
+.authbar .nav-link:hover { background: var(--surface-2); color: var(--text); }
+.authbar .nav-link.active { background: var(--primary); color: #fff; }
+[data-theme="dark"] .authbar .nav-link.active { color: #0f141b; }
+.authbar .nav-name { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; }
+.lang-btn { font-size: 12px; font-weight: 700; min-width: 36px; }
+.auth-wrap { display: flex; justify-content: center; padding: 12px 0 28px; }
+.auth-card { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; }
+.auth-card h1 { margin-bottom: 0; }
+.auth-card p { margin: 0; }
+.auth-links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.hint { font-size: 12.5px; color: var(--muted); margin: 0; }
+.msg { border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 4px; }
+.msg-error { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); }
+.msg-ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); }
+.msg-info { background: var(--surface-2); color: var(--text); }
+.account-form { display: flex; flex-direction: column; gap: 14px; }
+.account-form + .msg, .page-head + .msg { margin-bottom: 12px; }
+.table-wrap { overflow-x: auto; padding: 8px 12px; }
+.admin-table td, .admin-table th { text-align: left !important; }
+form[aria-busy="true"] { cursor: progress; }
+@media (max-width: 760px) {
+  .authbar .nav-link span:not(.ico) { display: none; }
+  .authbar .nav-link { padding: 8px; }
+  .auth-card { padding: 14px; }
+}

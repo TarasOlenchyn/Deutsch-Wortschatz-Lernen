@@ -1531,6 +1531,8 @@
   function route() {
     const h = (location.hash || '#words').slice(1);
     const [view, arg] = h.split('/');
+    // Routes of the new module shell (js/main.js, js/core/router.js) are rendered there.
+    if (window.DWLRouter && window.DWLRouter.owns(view)) { S.view = ''; closeModal(); markTab(''); return; }
     const views = { words: renderWords, today: renderToday, cards: renderCards, test: renderTest, quiz: renderQuiz, stats: renderStats, add: () => renderAdd(arg), settings: renderSettings };
     if (view === 'word' && arg) { if (S.view !== 'words') { S.view = 'words'; renderWords(); markTab('words'); } openWord(+arg, filteredWords().map(w => w.n)); return; }
     const fn = views[view] || renderWords;
@@ -1553,6 +1555,15 @@
     window.scrollTo(0, y);
   }
   window.addEventListener('hashchange', route);
+
+  // Bridge for the new shell: the account page keeps legacy settings in step.
+  window.LegacyApp = {
+    setSetting(key, value) {
+      if (!(key in DEFAULTS)) return;
+      S.settings[key] = value; save(LS.settings, S.settings);
+      if (S.view === 'today') renderToday();
+    },
+  };
 
   document.addEventListener('keydown', e => {
     const tag = (e.target.tagName || '').toLowerCase();

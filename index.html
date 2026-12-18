@@ -22,7 +22,7 @@
   <title>Deutsch Wortschatz lernen</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -41,6 +41,7 @@
       <a href="#settings" title="Налаштування" data-view="settings"><span class="ico">⚙️</span><span>Налаштування</span></a>
     </nav>
     <button class="icon-btn" id="theme-toggle" title="Світла / темна тема" aria-label="Змінити тему">◐</button>
+    <div class="authbar" id="authbar"></div>
   </header>
 
   <main id="app">
@@ -59,7 +60,15 @@
   </div>
   <div class="toast" id="toast" hidden></div>
 
-  <script src="js/forms.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm"
+    }
+  }
+  </script>
+  <script src="js/forms.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+  <script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>
