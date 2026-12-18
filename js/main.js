@@ -40,7 +40,14 @@ route('today',    { redirect: () => '#home' });
 route('cards',    { redirect: () => '#practice/cards' });
 route('test',     { redirect: () => '#practice/test' });
 route('quiz',     { redirect: () => '#practice/quiz' });
-route('admin',    { load: arg => (arg.split('/')[0] === 'vocab' ? import('./admin/vocab.js') : import('./admin/users.js')), auth: true, admin: true });
+// Admin pages are lazy-loaded (ADR 0003); every admin RPC checks is_admin() itself.
+const ADMIN_PAGES = {
+  vocab: () => import('./admin/vocab.js'),
+  user: () => import('./admin/user.js'),
+  audit: () => import('./admin/audit.js'),
+  analytics: () => import('./admin/analytics.js'),
+};
+route('admin',    { load: arg => (ADMIN_PAGES[arg.split('/')[0]] || (() => import('./admin/users.js')))(), auth: true, admin: true });
 
 function renderAuthBar() {
   const bar = document.getElementById('authbar');

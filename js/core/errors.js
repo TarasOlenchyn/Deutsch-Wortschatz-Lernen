@@ -17,7 +17,9 @@ export function errorText(err) {
   if (err.code === '23514') return t('err.db.check');
   if (err.code === '22023') return t('err.db.tz');
   if (err.code === '42501') return t('err.db.forbidden');
-  if (err.code === 'PGRST116') return t('err.db.notFound');
+  if (err.code === 'PGRST116' || err.code === 'P0002') return t('err.db.notFound');
+  if (err.code === 'DW001') return t('err.db.selfAction');
+  if (err.code === 'DW002') return t('err.db.lastAdmin');
   if (err.code === '42P01' || err.code === 'PGRST205') return t('err.db.missingTable');
 
   let code = err.code || err.error_code || '';
