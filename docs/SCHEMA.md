@@ -209,8 +209,10 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 | `get_corpus_counts()` | SECURITY INVOKER | anon, authenticated | per corpus (5000/7000/10000/15000/all): total; for a signed-in caller also studied/learning/learned/unstudied (anon: 0 / total) |
 | `get_my_stats(p_days int default 30)` | SECURITY INVOKER, stable | authenticated | "My Progress" (session 5): corpus and overall counts, due/overdue, today vs goal, totals with the live streak, accuracy, daily series of `p_days` (clamped 1–400) in the user's time zone; scoped by `auth.uid()`, raises 42501 without a profile. Definitions: §6 |
 | `propose_word(p jsonb)` | SECURITY DEFINER | authenticated | inserts `status = 'proposed'`, `created_by = auth.uid()`; max 50/day/user |
-| `leaderboard(p_period text, p_limit int)` | SECURITY DEFINER | anon, authenticated | ADR 0004; exposes display_name only |
-| `my_leaderboard_position(p_period text)` | SECURITY DEFINER | authenticated | own row even if hidden |
+| `award_points(user, type, key, points, vocab_id, review_id, local_date, at)` | SECURITY DEFINER | — (called by `apply_review`) | `INSERT … ON CONFLICT (user_id, event_key) DO NOTHING`; adds to `user_stats.points_total` only for a new row; returns the points added |
+| `leaderboard(p_period text default 'week', p_limit int default 50)` | SECURITY DEFINER, stable | anon, authenticated | ADR 0004, `docs/SCORING.md`: periods `week`/`month` (Europe/Berlin)/`all`; returns pos, display_name, points, learned, streak, active_days, is_me; visible + active + points > 0; limit 1–100 |
+| `my_leaderboard_position(p_period text default 'week')` | SECURITY DEFINER, stable | authenticated | own row even if hidden: pos (NULL with 0 points or deactivated), numbers, visible, active, ranked, period_start |
+| `leaderboard_rows(p_period, p_include uuid)`, `leaderboard_since(p_period)` | SECURITY DEFINER / stable | rows: — (internal); since: all | shared rows of both boards (with user ids, so not callable by clients); period start, 22023 for an unknown period |
 | `admin_list_users(…)`, `admin_user_detail(uuid)` | SECURITY DEFINER | authenticated (checks `is_admin()`, raises 42501) | reads `auth.users` email / last_sign_in_at; never hashes or tokens |
 | `admin_set_status(uuid, account_status)`, `admin_set_role(uuid, app_role)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | refuses self-action and removing the last admin; writes `admin_audit_log` |
 | `vocab_delta(p_since, p_after_id, p_limit)` | SECURITY DEFINER, stable | anon, authenticated | client cache sync (ADR 0001): active rows with data, archived rows as id only, keyset on `(updated_at, id)` |
@@ -246,7 +248,8 @@ Deactivated users: every USER write path requires `is_active()`, the Edge Functi
 - `supabase/tests/rls_profiles.sql`: user A cannot read/update user B; cannot set own `role`/`status`.
 - `supabase/tests/rls_vocabulary.sql`: user insert/update/delete via REST rejected; anon sees only active words.
 - `supabase/tests/rls_progress.sql`: user cannot insert/update progress, history, points directly; sees only own rows.
-- `supabase/tests/points_idempotency.sql`: same `client_review_id` / event twice → one ledger row.
+- `supabase/tests/points_idempotency.sql`: same `client_review_id` / event twice → one ledger row; every award rule and every no-points case (session 6).
+- `supabase/tests/rls_leaderboard.sql`: hidden, deactivated and zero-point users not on the board; only public columns; own row for a hidden user; anon denied own position and ledger (session 6).
 - `supabase/tests/rls_my_stats.sql`: `get_my_stats` counts only the caller's rows (A sees own numbers, B zeros), `p_days` clamped, anon denied.
 - `supabase/tests/admin_rpc.sql`: every `admin_*` RPC raises 42501 for a regular user; last admin cannot be demoted.
 

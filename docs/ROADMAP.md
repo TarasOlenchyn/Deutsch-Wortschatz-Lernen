@@ -9,7 +9,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 3 | Vocabulary in Supabase, admin vocabulary | done (RLS PASS, live admin edit audited) |
 | 4 | FSRS engine, Active Recall, voice, migration | done (live; RLS PASS; import dialog and voice not checked on real data/device) |
 | 5 | My Progress | done (live; RLS PASS; second real device not tested, simulated by clearing local data) |
-| 6 | Leaderboard | — |
+| 6 | Leaderboard | done (live; points + RLS tests PASS; formula in SCORING.md) |
 | 7 | Admin users | — |
 | 8 | Tags and classification | — |
 | 8b | Data enrichment (IPA, examples) | — |

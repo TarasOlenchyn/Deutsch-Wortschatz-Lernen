@@ -207,3 +207,37 @@
 
 **Needs Taras**
 - Nothing required. Optional: open «Прогрес» on your phone (same account) to see it on a real second device.
+
+## Session 6 — Leaderboard (2026-12-18)
+
+**Done**
+- Migration `points_ledger` (append-only, `UNIQUE (user_id, event_key)`, points > 0, `occurred_at` = rating time; UPDATE trigger refuses even for `postgres`; RLS: users read only their own rows, admins all; no INSERT/UPDATE/DELETE grants for `anon`/`authenticated`).
+- `award_points()` (internal, SECURITY DEFINER, not executable by clients): `INSERT … ON CONFLICT DO NOTHING`, raises `user_stats.points_total` only when a row was really inserted.
+- `apply_review()` replaced (same code as session 4 + awards in the same transaction, returns `points`): +2 due review rated Hard/Good/Easy (not a new card, once per card per local day), +10 first time a word becomes learned (once per word ever), +20 daily goal reached (once per day), +50 every 7th consecutive goal day (key per streak start and multiple). Nothing for Again, not-due reviews, practice modes, imported progress, deactivated accounts. Rules in `docs/SCORING.md` and on the page.
+- `leaderboard(p_period, p_limit)` (anon + authenticated) and `my_leaderboard_position(p_period)` (authenticated): periods week / month (Europe/Berlin) / all; columns position, display_name, points, learned words, streak, active days, `is_me`; never id or e-mail; only `leaderboard_visible` + active + points > 0; ties share a position. Own row always, also when hidden (`visible = false`), with position among the ranked players; NULL position with 0 points or a deactivated account. Shared internal `leaderboard_rows()` is not executable by clients.
+- New page `#leaderboard` «Рейтинг» (nav 🏆, also for anonymous visitors with a sign-in prompt): period switch, "Your position" tiles with notes for hidden / deactivated / no points, board table with own row highlighted, scoring rules (with the user's own daily goal). 42 new i18n keys (uk + en, 606 each).
+- No back-fill: points start with this migration; earlier ratings stay without points (ADR 0004: awards happen only inside `apply_review`).
+- Speed measured on the live DB: `leaderboard('all')` 11 ms, `('week')` 7 ms → no summary table yet (SCORING.md says when to add it).
+
+**Files changed**
+- New: `supabase/migrations/20261218200000_points_leaderboard.sql`, `supabase/tests/points_idempotency.sql`, `supabase/tests/rls_leaderboard.sql`, `js/views/leaderboard.js`, `docs/SCORING.md`.
+- Changed: `js/main.js` (route), `index.html` (nav, `css/style.css?v=7`, `main.js?v=9`), `sw.js` (`CACHE = 'wortschatz-v13'`, new module, i18n `?v=5`), `js/core/i18n.js` (`VERSION = '5'`), `css/style.css`, `i18n/uk.json`, `i18n/en.json`, `docs/SCHEMA.md`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
+
+**Migrations**: `20261218200000_points_leaderboard.sql` — applied on the linked project 2026-12-18 by Claude (`supabase db push --linked`). Edge Functions unchanged (no redeploy needed: `submit-review` calls the same `apply_review` signature).
+
+**Tests run**
+- `supabase/tests/points_idempotency.sql` on the live DB: **PASS** (12 checks: due Good + learned = 12; replay of the same `client_review_id` = duplicate, no new rows; second review of the same card the same day = 0; Again = 0; not due = 0; new word = 0 but the 5th rating gives goal +20 and, after six earlier goal days, streak +50; already learned word = +2 only; ledger 5 rows = 84 = `points_total`; same event key again = 0; ledger UPDATE refused; user cannot read others', insert, call `award_points` or `apply_review`; deactivated account refused).
+- `supabase/tests/rls_leaderboard.sql` on the live DB: **PASS** (8 checks: hidden, deactivated and zero-point users not on the board for anon or anyone, also not for the hidden user themself; only the 7 public columns; week/month exclude points from 40 days ago; anon has no own position, no `leaderboard_rows`, no ledger; bad period → 22023; own row marked `is_me` and matches `my_leaderboard_position`; hidden user gets own row and the right position; deactivated → no position; zero points → no position).
+- Re-run after the `apply_review` change: `rls_progress`, `rls_my_stats`, `rls_profiles`, `rls_vocabulary` — all **PASS**. 0 test users left.
+- Browser unit tests `tests/index.html`: **PASS 26/26**.
+- Local (anonymous, live DB): `#leaderboard` shows the board and the sign-in prompt, period switch, uk ↔ en, no console errors.
+- Live, signed in as Taras (after `wortschatz-v13` was served and all 57 pre-cached files were reloaded): «Ваше місце» #1 of 1, 2 points, own row highlighted, rule text shows his goal (30); checked at 375 px. The 2 points are real: Taras reviewed a due card right after the migration (`review:7:2026-12-18`, +2) — the award path works end to end through `submit-review`.
+
+**Open issues**
+- Visibility off/on was verified by the SQL test, not by toggling Taras's real account setting.
+- With «Адмін» and the name in the top bar the desktop nav gets crowded (the active «Рейтинг» pill touches the language button); the navigation redesign is session 9.
+- Learned words of imported cards count in the "all"/period columns by their `learned_at` (no points, by design).
+- Joining two streak runs by a late offline rating can give the joined run its own 7-day bonus (documented in SCORING.md; rare).
+
+**Needs Taras**
+- Nothing required. Optional: in «Акаунт», untick «Показувати мене в таблиці лідерів» and open «Рейтинг» — you should see your position with the note that others don't see you.
