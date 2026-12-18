@@ -1,5 +1,7 @@
 # Auth email templates (Supabase Dashboard → Authentication → Emails → Templates)
 
+The dashboard allows editing templates only after custom SMTP is configured (Authentication → Emails → SMTP Settings).
+
 Supabase keeps one template per email type, so each email carries Ukrainian and English text.
 All links use `token_hash` (handled by `js/core/supabase.js` → `verifyOtp()`), not `{{ .ConfirmationURL }}`:
 the link works on any device and keeps tokens out of the `#` used by the router.
