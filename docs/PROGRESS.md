@@ -46,7 +46,7 @@
 - Pushed to GitHub Pages on 2026-12-18 (Taras delegated the choice): live site serves the new shell; `#login` renders; all `sw.js` pre-cache files return 200. (The built-in test browser cannot register any service worker, also not Google's sample, so SW install was not checked live.)
 - Taras on the live site: registration + email confirmation, admin role via SQL, `#admin/users` list, account save (15 / Europe/Kyiv), client range check (60 rejected), EN switch.
 - Fixed after Taras's check: the header language switch re-rendered the account page before saving `ui_language`, so the select showed the old language (a later Save would have reverted it). Now saves first; `main.js?v=4`, `CACHE = 'wortschatz-v6'`.
-- Not run yet (needs Taras's account): real signup → confirm → login on two browsers → password reset, account save.
+- Acceptance by Taras on the live site, 2026-12-18, all passed: signup → email confirmation (default Supabase email, `#access_token` fallback) → login; account changes visible in a second browser (incognito) after reload; logout in one browser keeps the other logged in; forgot password → default reset email → `#reset` → new password works, old one rejected; language switch fix confirmed.
 
 **Open issues**
 - Module files under `js/core`, `js/views` are imported without `?v=`; after a deploy a browser may use a cached copy for up to 10 minutes (GitHub Pages cache). The SW cache bump covers installed PWAs.
@@ -63,13 +63,13 @@
    - Done 2026-12-18: both migrations applied; checked via the public API (`is_admin()` → false for anon, `is_active()` and `profiles` → 42501 for anon).
 2. **Run the RLS test**: Dashboard → SQL Editor → paste `supabase/tests/rls_profiles.sql` → Run. Expected last row: `rls_profiles: PASS`. Any `FAIL n: …` error names the failed check; the test users are rolled back automatically. Done 2026-12-18: PASS. (The editor shows a "destructive operations" warning because the test deletes its own two temporary users; confirm with Run query.)
 3. **Email templates** (only after step 4: the dashboard locks template editing until custom SMTP is set up): paste the three templates from `docs/EMAIL_TEMPLATES.md` (Confirm signup, Reset password, Change email address) into Authentication → Emails. Until then the default English emails are sent; the app handles their `#access_token=…` links (confirmation → `#account`, recovery → `#reset`).
-4. **SMTP**: Authentication → Emails → SMTP Settings → enable custom SMTP (e.g. Brevo, Resend, Postmark, or a Gmail app password), sender e.g. `noreply@…`. Without it Supabase sends only a few emails per hour and only to members of your Supabase team, so a second test user on another address gets no confirmation email. After SMTP, raise the email rate limit (Authentication → Rate Limits).
-5. **Password length**: Authentication → Providers → Email → minimum password length 8 (the app already asks for 8; the server default is 6).
-6. **Make your account admin** (after you registered and confirmed), SQL Editor:
+4. **SMTP** (still open; needed before the templates in step 3 and before other people can sign up): Authentication → Emails → SMTP Settings → enable custom SMTP (e.g. Brevo, Resend, Postmark, or a Gmail app password), sender e.g. `noreply@…`. Without it Supabase sends only a few emails per hour and only to members of your Supabase team, so a second test user on another address gets no confirmation email. After SMTP, raise the email rate limit (Authentication → Rate Limits).
+5. **Password length** (Taras, 2026-12-18): Authentication → Providers → Email → minimum password length 8 (the app already asks for 8; the server default is 6).
+6. **Make your account admin** (done 2026-12-18), SQL Editor:
    ```sql
    update public.profiles set role = 'admin'
    where id = (select id from auth.users where email = 'YOUR-EMAIL');
    select display_name, role, status from public.profiles where role = 'admin';
    ```
    Then reload the site: an "Адмін" link appears in the header (`#admin/users`).
-7. **Acceptance check**: register at the site → confirm from the email → log in in two browsers → change something on `#account` and see it in the other browser after reload → log out in one (the other stays logged in) → "Забули пароль?" → set a new password from the email.
+7. **Acceptance check** (done 2026-12-18, all passed): register at the site → confirm from the email → log in in two browsers → change something on `#account` and see it in the other browser after reload → log out in one (the other stays logged in) → "Забули пароль?" → set a new password from the email.
