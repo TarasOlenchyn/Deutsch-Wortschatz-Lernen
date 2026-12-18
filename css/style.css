@@ -580,3 +580,20 @@ tr.imp-invalid td { color: var(--bad); }
 .rate-tag.rate-again { background: var(--bad); } .rate-tag.rate-hard { background: var(--st-lerne); color: #1b2330; }
 .rate-tag.rate-good { background: var(--ok); } .rate-tag.rate-easy { background: var(--st-festigen); }
 [data-theme="dark"] .rate-tag { color: #0f141b; }
+/* Leaderboard (session 6) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.lb-me { margin-bottom: 14px; }
+.lb-me h2 { margin: 0 0 10px; font-size: 18px; }
+.lb-me .stat-tiles { margin-bottom: 8px; }
+.lb-table td.lb-name, .lb-table th:nth-child(2) { text-align: left; overflow-wrap: anywhere; }
+.lb-table td.lb-pos { color: var(--muted); width: 1%; white-space: nowrap; }
+.lb-table tr.lb-mine td { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.lb-table tr.lb-mine td.lb-pos { color: var(--text); font-weight: 700; }
+.lb-rules { margin-top: 14px; }
+.lb-rules summary { cursor: pointer; list-style-position: inside; }
+.lb-rules summary h2 { display: inline; font-size: 18px; margin: 0; }
+.lb-rules p { margin: 10px 0 0; font-size: 14px; }
+.lb-rules td.lb-pts { color: var(--ok); font-weight: 700; }
+@media (max-width: 560px) {
+  .lb-table th:nth-child(6), .lb-table td:nth-child(6) { display: none; }
+}

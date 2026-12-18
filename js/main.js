@@ -32,6 +32,7 @@ route('practice', { load: arg => {
 // Signed in: "My Progress" from the server; anonymous: the local statistics page.
 route('stats',    { load: () => import('./views/stats.js'), redirect: () => (getState().session ? '#progress' : null) });
 route('progress', { load: () => import('./views/progress.js'), auth: true });
+route('leaderboard', { load: () => import('./views/leaderboard.js') });
 route('add',      { load: () => import('./views/add.js') });
 route('settings', { load: () => import('./views/settings.js') });
 // Old routes of the legacy app (bookmarks keep working).

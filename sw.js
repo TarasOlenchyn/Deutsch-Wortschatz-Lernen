@@ -1,20 +1,20 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія.
    Модулі з jsDelivr мають закріплені версії, тому для них — спершу кеш.
    Запити до Supabase (API, Auth) ніколи не кешуються. */
-const CACHE = 'wortschatz-v12';
+const CACHE = 'wortschatz-v13';
 const SHELL = [
-  './', 'index.html', 'css/style.css?v=6', 'js/forms.js?v=3', 'js/main.js?v=8', 'js/admin/nav.js',
+  './', 'index.html', 'css/style.css?v=7', 'js/forms.js?v=3', 'js/main.js?v=9', 'js/admin/nav.js',
   'js/admin/users.js', 'js/admin/vocab.js', 'js/config.js', 'js/core/auth.js',
   'js/core/db.js', 'js/core/dom.js', 'js/core/errors.js', 'js/core/i18n.js', 'js/core/router.js',
   'js/core/settings.js', 'js/core/speech.js', 'js/core/supabase.js', 'js/data/migrate.js',
   'js/data/progress.js', 'js/data/vocab.js', 'js/data/words.js', 'js/learn/fsrs.js', 'js/learn/normalize.js',
   'js/learn/queue.js', 'js/learn/recall.js', 'js/learn/voice.js', 'js/views/account.js', 'js/views/add.js',
   'js/views/auth/confirm.js', 'js/views/auth/forgot.js', 'js/views/auth/login.js',
-  'js/views/auth/register.js', 'js/views/auth/reset.js', 'js/views/home.js', 'js/views/migrate-dialog.js',
+  'js/views/auth/register.js', 'js/views/auth/reset.js', 'js/views/home.js', 'js/views/leaderboard.js', 'js/views/migrate-dialog.js',
   'js/views/progress.js', 'js/views/charts.js', 'js/views/practice/cards.js', 'js/views/practice/common.js', 'js/views/practice/quiz.js',
   'js/views/practice/test.js', 'js/views/settings.js', 'js/views/stats.js', 'js/views/ui.js',
   'js/views/vocab.js', 'js/views/word-detail.js', 'js/views/words.js', 'supabase/functions/_shared/cards.js',
-  'supabase/functions/_shared/fsrs-params.js', 'i18n/uk.json?v=4', 'i18n/en.json?v=4',
+  'supabase/functions/_shared/fsrs-params.js', 'i18n/uk.json?v=5', 'i18n/en.json?v=5',
   'data/vocab-snapshot.json?v=2', 'data/candidates.json?v=3', 'icons/icon.svg', 'manifest.webmanifest',
 ];
 const CDN = 'https://cdn.jsdelivr.net';
