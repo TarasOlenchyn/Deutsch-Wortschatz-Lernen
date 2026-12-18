@@ -142,14 +142,24 @@
 - Changed: `index.html`, `sw.js`, `css/style.css`, `i18n/uk.json`, `i18n/en.json`, `js/main.js`, `js/core/router.js`, `js/core/auth.js`, `js/core/i18n.js`, `js/data/vocab.js` (legacy bridge removed), `js/views/account.js`, `supabase/config.jsonc`, `docs/SCHEMA.md` (`was_due` rule, `get_corpus_counts` columns), `docs/ARCHITECTURE.md` (Leitner stability `max(I, 1)`, intervals), `docs/ROADMAP.md`.
 - Removed: `js/app.js`.
 
-**Migrations**: `20261218180000_progress.sql`, `20261218180100_progress_rpc.sql` — **not applied yet** (Taras, see below).
+**Migrations**: `20261218180000_progress.sql`, `20261218180100_progress_rpc.sql` — applied on the linked project 2026-12-18 (`supabase migration list` shows both local = remote).
 
 **Tests run**
 - Node is not installed here, so `node --test` was not run. The same test files run in the browser: `tests/index.html` on `python -m http.server` → **PASS 26/26** (normalisation 13, queue order incl. two users with different cards 7, ts-fsrs wrapper / Leitner mapping / local day 6).
 - Local browser, anonymous: `#home` counts; `#learn` answer "артикль" for *der, die, das* → "close" with the expected text, intervals ≈1 min / ≈6 min / ≈10 min / ≈7 d, key 3 → next word; empty Enter → answer, key 1; reload → progress kept (learning 2, ratings 2); leaving `#learn` while a rating is saved keeps the rating (race fixed). Redirects `#today/#cards/#test/#quiz`, `#nonsense → #home`, `#account → #login/account`; `#words`, `#word/1` (dialog), `#practice/*`, `#stats`, `#add`, `#settings`, `#vocab` render. Legacy conversion: `dwl.progress` with stages 3/1 and a custom id → cards state 2 (stability 7, difficulty 5.5) and state 1, custom id skipped, backup written, original kept. No console errors after the fixes. Test data removed from the test browser afterwards.
 - **Not run:** the SQL (no Postgres here), `supabase/tests/rls_progress.sql`, the Edge Functions (no Deno/CLI deploy from here), signed-in learning, the import dialog against the server, two-browser sync, offline mode with the service worker (the test browser cannot register service workers).
 
+**Deployment and live checks (2026-12-18, Taras: «зроби все сам»)**
+- Edge Functions deployed by Claude with the CLI (`supabase functions deploy … --no-verify-jwt --yes`, no Docker needed): `submit-review` and `import-local-progress` ACTIVE, version 1, `verify_jwt false`. Without a session both answer `401 {"error":"not_signed_in"}`; CORS preflight from the Pages origin → `Access-Control-Allow-Origin: https://tarasolenchyn.github.io`.
+- RLS tests run on the live database with `supabase db query --remote -f …`: `rls_progress: PASS`, and again `rls_profiles: PASS`, `rls_vocabulary: PASS`. Afterwards 0 leftover test users, 0 progress rows.
+- Pushed `cfba656`. The live site then stayed on «Завантаження…»: GitHub Pages runs Jekyll, which does not publish folders starting with `_`, so `supabase/functions/_shared/cards.js` was 404. Fixed with an empty `.nojekyll` (`e367b27`, ~1 min outage).
+- Then the test browser showed raw i18n keys: it still had the old `js/core/i18n.js` from the 10-minute HTTP cache (modules are imported without `?v=`). Fix `fbe1a7f`: the service worker revalidates every same-origin request (`cache: 'no-cache'`, cheap 304s), `CACHE = 'wortschatz-v10'`. Same commit: the auth bar is redrawn after the session is restored (it showed «Увійти» while signed in — older bug), `main.js?v=7`.
+- Live, signed in as Taras (built-in browser): `#home` shows the server counts (limit 15, goal 30, corpus top 5,000 = 4,193 words); `#learn` 3 words rated Good / Again / Good → `review_history` 3 rows, `user_word_progress` 3 cards (state 1; Good due +10 min, Again +1 min). Local IndexedDB deleted + reload (= a fresh device with the same account) → home shows learning 3, ratings 3/30, «Знову» 1, new left 12 — from the server. These 3 ratings stay in Taras's account (real learning data).
+- Two users with different dues: proven on the live database by `rls_progress.sql` (check 1c), not with a second real account.
+- **Not verified live:** the import dialog with real old local progress (running it would set `local_migrated_at` on Taras's account for good, so it was not faked), offline mode on a phone, voice input on a real microphone.
+
 **Open issues**
+- Modules are imported without `?v=`: a browser without the service worker can mix old and new files for up to 10 minutes after a deploy. Versioned module URLs (import map entries generated at release) are a session-9 task.
 - The views ported from `app.js` (cards, test, quiz, words list, add, stats, word dialog) still contain their old Ukrainian texts; only new texts go through `t()`. Full i18n is session 9.
 - `#words` (progress filters) and `#vocab` (server search) still coexist; merge in session 5/9. `data/words.json` stays because `tools/import_vocab.py`, `export_vocab.py --local` and `derewo_gaps.py` read it.
 - Progress of local custom words is not imported after an admin approves the proposal (ARCHITECTURE §2.6 last step); they stay practice-only.
@@ -157,8 +167,8 @@
 - Supabase CLI may warn about the `functions` block in `config.jsonc`; deploying with `--no-verify-jwt` gives the same result.
 
 **Needs Taras**
-1. Apply the migrations: `supabase db push --linked --dry-run` (the list must show exactly `20261218180000_progress.sql` and `20261218180100_progress_rpc.sql`), then `supabase db push --linked`.
-2. Run the RLS test: SQL Editor → paste `supabase/tests/rls_progress.sql` → Run → confirm "Run query". Expected last row `rls_progress: PASS`.
-3. Deploy the Edge Functions: `supabase functions deploy submit-review --no-verify-jwt` and `supabase functions deploy import-local-progress --no-verify-jwt`. No secrets to set: Supabase provides the service key to functions itself (never paste it anywhere).
-4. Acceptance check after 1–3 (on localhost or after the push): signed in, learn 3 words in `#learn`, reload → the counts stay; open the site in a second browser with the same account → same counts; a second account sees different due words. In a browser that has old local progress: sign in → the import dialog appears once.
-5. Push when ready (commit is local only).
+1. (done 2026-12-18) Migrations applied.
+2. (done 2026-12-18, PASS, run by Claude via CLI) RLS test.
+3. (done 2026-12-18, by Claude) Edge Functions deployed.
+4. (done 2026-12-18, partly) Acceptance check — see "Deployment and live checks". Still worth doing yourself once: on a phone, `#learn` with the microphone button; and, in a browser where you used the old app without an account, sign in and check that the import dialog appears once.
+5. (done 2026-12-18) Pushed (`cfba656`, `e367b27`, `fbe1a7f`).
