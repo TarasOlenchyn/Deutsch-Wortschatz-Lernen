@@ -42,7 +42,8 @@
 
 **Tests run**
 - Local browser (`python -m http.server 8000`, against the real project): shell boots without errors; register/login/forgot/reset/confirm render in uk and en, also at 375 px width; `#account` and `#admin/users` redirect to `#login/…` without a session; wrong login → "Неправильна пошта або пароль." from the real Auth API; a fake `?token_hash=…&type=recovery` is removed from the URL and ends on `#forgot` with "link expired"; `#reset` without a session shows "request a new link"; legacy `#today` still renders.
-- Not run yet (needs the migrations and Taras's account): `supabase/tests/rls_profiles.sql`, real signup → confirm → login on two browsers → password reset, account save.
+- `supabase/tests/rls_profiles.sql` run by Taras in the SQL Editor on 2026-12-18: **PASS** (A cannot read/update B, cannot set own role/status/local_migrated_at, cannot insert/delete; anon denied; deactivated user read-only; admin reads all).
+- Not run yet (needs Taras's account): real signup → confirm → login on two browsers → password reset, account save.
 
 **Open issues**
 - Module files under `js/core`, `js/views` are imported without `?v=`; after a deploy a browser may use a cached copy for up to 10 minutes (GitHub Pages cache). The SW cache bump covers installed PWAs.
@@ -57,7 +58,7 @@
    - `supabase link --project-ref pmjyxoerszutonbfvzdf`
    - `supabase db push --linked --dry-run`, then `supabase db push --linked` (CLI 3.x defaults to a local database without `--linked`)
    - Done 2026-12-18: both migrations applied; checked via the public API (`is_admin()` → false for anon, `is_active()` and `profiles` → 42501 for anon).
-2. **Run the RLS test**: Dashboard → SQL Editor → paste `supabase/tests/rls_profiles.sql` → Run. Expected last row: `rls_profiles: PASS`. Any `FAIL n: …` error names the failed check; the test users are rolled back automatically.
+2. **Run the RLS test**: Dashboard → SQL Editor → paste `supabase/tests/rls_profiles.sql` → Run. Expected last row: `rls_profiles: PASS`. Any `FAIL n: …` error names the failed check; the test users are rolled back automatically. Done 2026-12-18: PASS. (The editor shows a "destructive operations" warning because the test deletes its own two temporary users; confirm with Run query.)
 3. **Email templates**: paste the three templates from `docs/EMAIL_TEMPLATES.md` (Confirm signup, Reset password, Change email address) into Authentication → Emails → Templates.
 4. **SMTP**: Authentication → Emails → SMTP Settings → enable custom SMTP (e.g. Brevo, Resend, Postmark, or a Gmail app password), sender e.g. `noreply@…`. Without it Supabase sends only a few emails per hour and only to members of your Supabase team, so a second test user on another address gets no confirmation email. After SMTP, raise the email rate limit (Authentication → Rate Limits).
 5. **Password length**: Authentication → Providers → Email → minimum password length 8 (the app already asks for 8; the server default is 6).
