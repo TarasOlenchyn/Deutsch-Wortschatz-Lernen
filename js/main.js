@@ -33,11 +33,12 @@ function renderAuthBar() {
   const { name } = parse();
   bar.querySelectorAll('[data-shell-view]').forEach(a => a.classList.toggle('active', a.dataset.shellView === name));
   bar.querySelector('#lang-toggle').addEventListener('click', async () => {
-    await setLang(other);
+    // Save to the profile first, so a re-rendered account page shows the new value.
     const s = getState();
     if (s.session && s.profile && s.profile.ui_language !== other) {
       try { await updateProfile({ ui_language: other }); } catch (e) { console.warn(e); }
     }
+    await setLang(other);
   });
 }
 

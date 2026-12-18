@@ -44,6 +44,8 @@
 - Local browser (`python -m http.server 8000`, against the real project): shell boots without errors; register/login/forgot/reset/confirm render in uk and en, also at 375 px width; `#account` and `#admin/users` redirect to `#login/…` without a session; wrong login → "Неправильна пошта або пароль." from the real Auth API; a fake `?token_hash=…&type=recovery` is removed from the URL and ends on `#forgot` with "link expired"; `#reset` without a session shows "request a new link"; legacy `#today` still renders.
 - `supabase/tests/rls_profiles.sql` run by Taras in the SQL Editor on 2026-12-18: **PASS** (A cannot read/update B, cannot set own role/status/local_migrated_at, cannot insert/delete; anon denied; deactivated user read-only; admin reads all).
 - Pushed to GitHub Pages on 2026-12-18 (Taras delegated the choice): live site serves the new shell; `#login` renders; all `sw.js` pre-cache files return 200. (The built-in test browser cannot register any service worker, also not Google's sample, so SW install was not checked live.)
+- Taras on the live site: registration + email confirmation, admin role via SQL, `#admin/users` list, account save (15 / Europe/Kyiv), client range check (60 rejected), EN switch.
+- Fixed after Taras's check: the header language switch re-rendered the account page before saving `ui_language`, so the select showed the old language (a later Save would have reverted it). Now saves first; `main.js?v=4`, `CACHE = 'wortschatz-v6'`.
 - Not run yet (needs Taras's account): real signup → confirm → login on two browsers → password reset, account save.
 
 **Open issues**
