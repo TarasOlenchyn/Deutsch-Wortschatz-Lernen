@@ -81,6 +81,7 @@ async function boot() {
   const st = getState();
   const hashType = hashLinkType();
   if (st.profile && st.profile.ui_language !== getLang()) await setLang(st.profile.ui_language);
+  renderAuthBar(); // the restored session (name / admin link) instead of «Увійти»
 
   onAuthChange(({ userChanged }) => {
     renderAuthBar();

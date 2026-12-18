@@ -1,9 +1,9 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія.
    Модулі з jsDelivr мають закріплені версії, тому для них — спершу кеш.
    Запити до Supabase (API, Auth) ніколи не кешуються. */
-const CACHE = 'wortschatz-v9';
+const CACHE = 'wortschatz-v10';
 const SHELL = [
-  './', 'index.html', 'css/style.css?v=5', 'js/forms.js?v=3', 'js/main.js?v=6', 'js/admin/nav.js',
+  './', 'index.html', 'css/style.css?v=5', 'js/forms.js?v=3', 'js/main.js?v=7', 'js/admin/nav.js',
   'js/admin/users.js', 'js/admin/vocab.js', 'js/config.js', 'js/core/auth.js',
   'js/core/db.js', 'js/core/dom.js', 'js/core/errors.js', 'js/core/i18n.js', 'js/core/router.js',
   'js/core/settings.js', 'js/core/speech.js', 'js/core/supabase.js', 'js/data/migrate.js',
@@ -43,8 +43,10 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // Revalidate with the server (ETag → 304 is cheap): modules are imported without ?v=,
+  // so the browser's HTTP cache (10 min on GitHub Pages) could mix old and new files.
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(e.request, { cache: 'no-cache' }).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
