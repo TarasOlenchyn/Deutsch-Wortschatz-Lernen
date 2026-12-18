@@ -103,6 +103,8 @@
 - Read-only checks via the public API afterwards: anon sees 12,223 active words and 0 proposals; 4,193 active words with rank ≤ 5000; 26 derived ranks. (Anonymous write attempts against the live database were not run from here; they are covered by the RLS test.)
 - `data/vocab-snapshot.json` regenerated from the database (`snapshot_at 2026-12-18T16:37:58.850824Z`), `SNAPSHOT_VERSION = 2`, `CACHE = 'wortschatz-v8'`; local browser: cold start from the new snapshot, `vocab_delta` sync returns 0 changes.
 
+- Pushed to GitHub Pages on 2026-12-18 (Taras: «Так, пуш»): live `sw.js` = `wortschatz-v8`, all new files return 200; live `#vocab` shows «12 223 з 12 223 слів … оновлено 18.12.2026» (delta sync against the real table works). The built-in test browser cannot register service workers (same as session 2).
+
 **Open issues**
 - `#words` (legacy, with Leitner status filters) and `#vocab` coexist until session 4.
 - 6,362 proposals have no translation and many are proper nouns or regional/sports terms (DeReWo is a newspaper/Wikipedia corpus): they need admin triage (bulk reject works on a page of 50 at a time).
@@ -112,5 +114,5 @@
 1. (done 2026-12-18) Apply the migrations: `supabase db push --linked --dry-run`, then `supabase db push --linked` (the list must show the two `20261218170…` files).
 2. Run the RLS test: SQL Editor → paste `supabase/tests/rls_vocabulary.sql` → Run → confirm "Run query". Expected last row `rls_vocabulary: PASS`; a `FAIL n: …` error names the check (nothing is kept either way).
 3. (done 2026-12-18) Import the words: `python tools/import_vocab.py --apply --proposals` in the project folder; enter your admin email and password **in the terminal only**. Expected: base import inserted 12223, proposals new 6543, then "database active words: 12223; … missing ids: 0". Re-running is safe (nothing is inserted twice, nothing is overwritten).
-4. Check on the site (after the deploy): `#vocab` shows 12,223 words; `#admin/vocab` → edit a word → the "Change history" of that word shows your edit.
+4. Check on the site (deployed 2026-12-18): `#vocab` shows 12,223 words; `#admin/vocab` → edit a word → the "Change history" of that word shows your edit.
 5. Push when ready (commit is local only).
