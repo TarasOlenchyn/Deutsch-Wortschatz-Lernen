@@ -125,7 +125,7 @@ create type public.tag_status      as enum ('auto', 'verified', 'needs_review');
 | `stability_before`, `stability_after` | double precision | |
 | `difficulty_before`, `difficulty_after` | double precision | |
 | `elapsed_days`, `scheduled_days` | int not null | |
-| `was_due` | boolean not null | `due_before <= reviewed_at` |
+| `was_due` | boolean not null | card was not new and `due_before` < end of the review's local day (user tz) — same rule as `get_daily_queue()` |
 | `typed_answer` | text null | `check (char_length(typed_answer) <= 200)` |
 | `was_correct` | boolean null | result of the answer check |
 | `answer_mode` | text not null | `check (answer_mode in ('typed','voice','none'))` |
@@ -206,7 +206,7 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 | `apply_review(…)` | SECURITY DEFINER | service_role | progress + history + stats + points in one transaction (ADR 0005) |
 | `apply_migration(…)` | SECURITY DEFINER | service_role | writes imported cards (`source = 'migration'`), sets `local_migrated_at` |
 | `get_daily_queue(p_tag_ids int[] default null, p_limit int default 100)` | SECURITY INVOKER | authenticated | queue order per ARCHITECTURE §2.4, scoped by `auth.uid()` |
-| `get_corpus_counts()` | SECURITY INVOKER | anon, authenticated | words per corpus; for the caller also studied/learning/unstudied |
+| `get_corpus_counts()` | SECURITY INVOKER | anon, authenticated | per corpus (5000/7000/10000/15000/all): total; for a signed-in caller also studied/learning/learned/unstudied (anon: 0 / total) |
 | `get_my_stats(p_days int)` | SECURITY INVOKER | authenticated | dashboard numbers and series |
 | `propose_word(p jsonb)` | SECURITY DEFINER | authenticated | inserts `status = 'proposed'`, `created_by = auth.uid()`; max 50/day/user |
 | `leaderboard(p_period text, p_limit int)` | SECURITY DEFINER | anon, authenticated | ADR 0004; exposes display_name only |

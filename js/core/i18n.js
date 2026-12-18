@@ -5,7 +5,7 @@
 export const LANGS = ['uk', 'en'];
 const FALLBACK = 'uk';
 const LS_KEY = 'dwl.uiLang';
-const VERSION = '2';
+const VERSION = '3';
 
 const dicts = {};
 let lang = FALLBACK;

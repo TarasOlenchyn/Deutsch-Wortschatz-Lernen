@@ -22,37 +22,38 @@
   <title>Deutsch Wortschatz lernen</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#words" title="Deutsch Wortschatz lernen">
+    <a class="brand" href="#home" title="Deutsch Wortschatz lernen">
       <img class="brand-logo" src="icons/icon.svg" alt="" aria-hidden="true">
       <span class="brand-text">Deutsch <b>Wortschatz</b> lernen</span>
     </a>
     <nav class="tabs" id="tabs">
-      <a href="#vocab" data-shell-view="vocab" data-i18n-title="nav.vocab"><span class="ico">🔎</span><span data-i18n="nav.vocab">Словник</span></a>
-      <a href="#words" title="Слова" data-view="words"><span class="ico">📚</span><span>Слова</span></a>
-      <a href="#today" title="Сьогодні" data-view="today"><span class="ico">📅</span><span>Сьогодні</span><em class="badge" id="badge-today" hidden></em></a>
-      <a href="#cards" title="Картки" data-view="cards"><span class="ico">🃏</span><span>Картки</span></a>
-      <a href="#test" title="Тест" data-view="test"><span class="ico">✍️</span><span>Тест</span></a>
-      <a href="#quiz" title="Квіз" data-view="quiz"><span class="ico">🎯</span><span>Квіз</span></a>
-      <a href="#stats" title="Статистика" data-view="stats"><span class="ico">📊</span><span>Статистика</span></a>
-      <a href="#add" title="Додати" data-view="add"><span class="ico">➕</span><span>Додати</span></a>
-      <a href="#settings" title="Налаштування" data-view="settings"><span class="ico">⚙️</span><span>Налаштування</span></a>
+      <a href="#home" data-shell-view="home" data-i18n-title="nav.home"><span class="ico" aria-hidden="true">🏠</span><span data-i18n="nav.home"></span></a>
+      <a href="#learn" data-shell-view="learn" data-i18n-title="nav.learn"><span class="ico" aria-hidden="true">🧠</span><span data-i18n="nav.learn"></span></a>
+      <a href="#vocab" data-shell-view="vocab" data-i18n-title="nav.vocab"><span class="ico" aria-hidden="true">🔎</span><span data-i18n="nav.vocab"></span></a>
+      <a href="#words" data-shell-view="words" data-i18n-title="nav.words"><span class="ico" aria-hidden="true">📚</span><span data-i18n="nav.words"></span></a>
+      <a href="#practice/cards" data-shell-view="practice/cards" data-i18n-title="nav.cards"><span class="ico" aria-hidden="true">🃏</span><span data-i18n="nav.cards"></span></a>
+      <a href="#practice/test" data-shell-view="practice/test" data-i18n-title="nav.test"><span class="ico" aria-hidden="true">✍️</span><span data-i18n="nav.test"></span></a>
+      <a href="#practice/quiz" data-shell-view="practice/quiz" data-i18n-title="nav.quiz"><span class="ico" aria-hidden="true">🎯</span><span data-i18n="nav.quiz"></span></a>
+      <a href="#stats" data-shell-view="stats" data-i18n-title="nav.stats"><span class="ico" aria-hidden="true">📊</span><span data-i18n="nav.stats"></span></a>
+      <a href="#add" data-shell-view="add" data-i18n-title="nav.add"><span class="ico" aria-hidden="true">➕</span><span data-i18n="nav.add"></span></a>
+      <a href="#settings" data-shell-view="settings" data-i18n-title="nav.settings"><span class="ico" aria-hidden="true">⚙️</span><span data-i18n="nav.settings"></span></a>
     </nav>
-    <button class="icon-btn" id="theme-toggle" title="Світла / темна тема" aria-label="Змінити тему">◐</button>
+    <button class="icon-btn" id="theme-toggle" type="button" data-i18n-title="nav.theme" data-i18n-aria="nav.theme">◐</button>
     <div class="authbar" id="authbar"></div>
   </header>
 
   <main id="app">
-    <div class="loading" id="loading">Завантаження словника…</div>
+    <div class="loading" id="loading" data-i18n="common.loading">Завантаження…</div>
   </main>
 
   <footer class="footer">
     <div>Ідея — <a href="https://www.linkedin.com/in/tarasolenchyn/" target="_blank" rel="noopener">Тарас Оленчин</a> · Виконавець — Claude Code</div>
     <div class="muted small">Частотні ранги: <a href="https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/" target="_blank" rel="noopener">DeReWo</a> © Institut für Deutsche Sprache, Mannheim (CC BY-NC 3.0)</div>
-    <div class="muted small">Прогрес і власні слова зберігаються у вашому браузері. Зробіть резервну копію в «Налаштуваннях».</div>
+    <div class="muted small" data-i18n="footer.storage"></div>
   </footer>
 
   <div class="modal" id="modal" hidden>
@@ -64,13 +65,12 @@
   <script type="importmap">
   {
     "imports": {
-      "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm"
+      "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm",
+      "ts-fsrs": "https://cdn.jsdelivr.net/npm/ts-fsrs@5.4.2/+esm"
     }
   }
   </script>
   <script src="js/forms.js?v=3"></script>
-  <script src="js/app.js?v=4"></script>
-  <script type="module" src="js/data/vocab.js"></script>
-  <script type="module" src="js/main.js?v=5"></script>
+  <script type="module" src="js/main.js?v=6"></script>
 </body>
 </html>

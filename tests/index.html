@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tests — Deutsch Wortschatz lernen</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; }
+    .ok { color: #15803d; } .bad { color: #c2410c; }
+    li { margin: 2px 0; } code { white-space: pre-wrap; }
+  </style>
+  <script type="importmap">
+  { "imports": { "ts-fsrs": "https://cdn.jsdelivr.net/npm/ts-fsrs@5.4.2/+esm" } }
+  </script>
+</head>
+<body>
+  <h1>Unit tests</h1>
+  <p>Normalisation, queue order, ts-fsrs wrapper and Leitner mapping. Same files run with <code>node --test tests/</code> (except fsrs, which needs the import map).</p>
+  <p id="summary">Running…</p>
+  <ul id="list"></ul>
+  <script type="module">
+    import { done } from './harness.js';
+    const files = ['./normalize.test.js', './queue.test.js', './fsrs.test.js'];
+    const loadErrors = [];
+    for (const f of files) { try { await import(f); } catch (e) { loadErrors.push(f + ': ' + e.message); } }
+    const res = await done();
+    const failed = res.filter(r => !r.ok);
+    const list = document.getElementById('list');
+    for (const r of res) {
+      const li = document.createElement('li');
+      li.className = r.ok ? 'ok' : 'bad';
+      li.textContent = (r.ok ? '✓ ' : '✗ ') + r.name + (r.ok ? '' : ' — ' + r.error);
+      list.appendChild(li);
+    }
+    for (const e of loadErrors) {
+      const li = document.createElement('li'); li.className = 'bad'; li.textContent = '✗ load ' + e; list.appendChild(li);
+    }
+    const s = document.getElementById('summary');
+    const pass = !failed.length && !loadErrors.length;
+    s.className = pass ? 'ok' : 'bad';
+    s.textContent = (pass ? 'PASS' : 'FAIL') + ': ' + (res.length - failed.length) + ' / ' + res.length + ' tests passed' + (loadErrors.length ? ', ' + loadErrors.length + ' files failed to load' : '');
+    window.__testResult = { pass, total: res.length, failed: failed.length + loadErrors.length };
+  </script>
+</body>
+</html>

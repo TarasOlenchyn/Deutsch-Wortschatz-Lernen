@@ -7,7 +7,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 1 | Audit and architecture | done |
 | 2 | Supabase foundation, auth, profiles, i18n core | done (SMTP + email templates open) |
 | 3 | Vocabulary in Supabase, admin vocabulary | done (RLS PASS, live admin edit audited) |
-| 4 | FSRS engine, Active Recall, voice, migration | — |
+| 4 | FSRS engine, Active Recall, voice, migration | code done, waits for migrations + Edge Function deploy (Taras) |
 | 5 | My Progress | — |
 | 6 | Leaderboard | — |
 | 7 | Admin users | — |
@@ -50,6 +50,8 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 - Home: «Продовжити вивчення слів», counts new/learning/due/overdue/today, button «Продовжити навчання».
 - Split `app.js` into modules; Cards/Test/Quiz move to `#practice/*` without FSRS effects.
 - Tests: `node --test` for normalization and queue ordering; two-user different-due check.
+- Implemented 2026-12-18 with these decisions: one shared module for FSRS parameters and the Leitner mapping (`supabase/functions/_shared/*.js`, imported by browser and Edge Functions); the browser shows ratings immediately (local ts-fsrs overlay) while the server recomputes the card from the stored one; the queue falls back to local ordering while ratings are pending or offline; custom words are practice-only (not in the FSRS queue); `#words` kept next to `#vocab`; `#stats` and `#settings` ported to FSRS; tests are plain ES modules that run under `node --test` and in `tests/index.html` (no Node on the dev machine).
+- Carried on: merge `#words` into `#vocab`; i18n of the ported legacy views (session 9); import of custom-word progress after approval; `data/words.json` stays while the tools need it.
 
 ## Session 5 — My Progress
 

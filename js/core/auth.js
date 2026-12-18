@@ -5,7 +5,7 @@ import { supabase } from './supabase.js';
 const state = { ready: false, session: null, user: null, profile: null, profileError: null };
 const listeners = new Set();
 
-export const PROFILE_FIELDS = 'id, display_name, role, status, leaderboard_visible, corpus_size, ui_language, translation_language, daily_new_limit, daily_goal, tz, created_at';
+export const PROFILE_FIELDS = 'id, display_name, role, status, leaderboard_visible, corpus_size, ui_language, translation_language, daily_new_limit, daily_goal, tz, local_migrated_at, created_at';
 // Columns a user may write (matches the column grants in the profiles migration).
 export const EDITABLE = ['display_name', 'leaderboard_visible', 'corpus_size', 'ui_language', 'translation_language', 'daily_new_limit', 'daily_goal', 'tz', 'prefs'];
 

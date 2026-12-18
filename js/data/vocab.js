@@ -193,7 +193,7 @@ async function doSync() {
   return changed;
 }
 
-/** Shape used by the legacy js/app.js (short field names from the old words.json). */
+/** Short-field shape used by the views ported from the old app (old words.json names). */
 export function toLegacy(w) {
   return {
     n: w.id, w: w.lemma, a: w.article || '', p: w.plural || '', t: w.pos || '', l: w.level || '',
@@ -204,8 +204,3 @@ export function toLegacy(w) {
   };
 }
 
-// Bridge for the classic-script legacy app (js/app.js waits for this).
-if (typeof window !== 'undefined') {
-  window.DWLVocab = { load: () => load().then(ws => ws.map(toLegacy)), sync, onChange, size };
-  window.dispatchEvent(new Event('dwl:vocab'));
-}

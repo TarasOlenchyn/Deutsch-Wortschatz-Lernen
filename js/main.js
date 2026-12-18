@@ -1,12 +1,16 @@
-// Bootstrap of the new module shell: i18n → email link → auth session → router.
-// The legacy js/app.js (classic script) keeps rendering its own routes.
+// Bootstrap: i18n → email link → auth session → learning progress → router.
+// Every view is an ES module (render/destroy); js/app.js is gone since session 4.
 import { initI18n, t, setLang, getLang, onLangChange } from './core/i18n.js';
 import { consumeAuthLink, consumeHashError, hashLinkType } from './core/supabase.js';
 import { initAuth, getState, onAuthChange, updateProfile, isAdminHint } from './core/auth.js';
 import { route, startRouter, refresh, navigate, isShellRoute, parse } from './core/router.js';
 import { esc, toast, setFlash } from './core/dom.js';
 import { errorText } from './core/errors.js';
-import './data/vocab.js'; // also loaded on its own by index.html; same module instance
+import { initTheme } from './core/settings.js';
+import './core/speech.js'; // global [data-speak] buttons
+import * as progress from './data/progress.js';
+import { maybeOfferImport } from './views/migrate-dialog.js';
+import './data/vocab.js';
 
 route('login',    { load: () => import('./views/auth/login.js'), guest: true });
 route('register', { load: () => import('./views/auth/register.js'), guest: true });
@@ -15,6 +19,24 @@ route('forgot',   { load: () => import('./views/auth/forgot.js') });
 route('reset',    { load: () => import('./views/auth/reset.js') });
 route('account',  { load: () => import('./views/account.js'), auth: true });
 route('vocab',    { load: () => import('./views/vocab.js') });
+route('home',     { load: () => import('./views/home.js') });
+route('learn',    { load: () => import('./learn/recall.js') });
+route('words',    { load: () => import('./views/words.js') });
+route('word',     { load: () => import('./views/words.js') });
+route('practice', { load: arg => {
+  const kind = arg.split('/')[0];
+  if (kind === 'test') return import('./views/practice/test.js');
+  if (kind === 'quiz') return import('./views/practice/quiz.js');
+  return import('./views/practice/cards.js');
+} });
+route('stats',    { load: () => import('./views/stats.js') });
+route('add',      { load: () => import('./views/add.js') });
+route('settings', { load: () => import('./views/settings.js') });
+// Old routes of the legacy app (bookmarks keep working).
+route('today',    { redirect: () => '#home' });
+route('cards',    { redirect: () => '#practice/cards' });
+route('test',     { redirect: () => '#practice/test' });
+route('quiz',     { redirect: () => '#practice/quiz' });
 route('admin',    { load: arg => (arg.split('/')[0] === 'vocab' ? import('./admin/vocab.js') : import('./admin/users.js')), auth: true, admin: true });
 
 function renderAuthBar() {
@@ -34,6 +56,7 @@ function renderAuthBar() {
   bar.innerHTML = langBtn + links;
   const { name } = parse();
   bar.querySelectorAll('[data-shell-view]').forEach(a => a.classList.toggle('active', a.dataset.shellView === name));
+
   bar.querySelector('#lang-toggle').addEventListener('click', async () => {
     // Save to the profile first, so a re-rendered account page shows the new value.
     const s = getState();
@@ -46,6 +69,7 @@ function renderAuthBar() {
 
 async function boot() {
   await initI18n();
+  initTheme();
   renderAuthBar();
 
   // 1. Email links (?token_hash=…&type=…) are consumed before the router starts.
@@ -60,7 +84,11 @@ async function boot() {
 
   onAuthChange(({ userChanged }) => {
     renderAuthBar();
-    if (userChanged && isShellRoute()) refresh();
+    if (userChanged) {
+      progress.ensure().catch(e => console.warn('progress', e));
+      if (isShellRoute()) refresh();
+      offerImportSoon();
+    }
   });
   onLangChange(() => {
     renderAuthBar();
@@ -85,7 +113,22 @@ async function boot() {
     setFlash('error', errorText({ code: hashError.code, message: hashError.message }));
     navigate('#login', { replace: true });
   }
+  progress.ensure().catch(e => console.warn('progress', e));
   startRouter();
+  offerImportSoon();
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+// After sign-in: offer once to move this browser's local progress to the account.
+let offerTimer = null;
+function offerImportSoon() {
+  clearTimeout(offerTimer);
+  offerTimer = setTimeout(() => {
+    if (getState().session) maybeOfferImport().catch(e => console.warn('import dialog', e));
+  }, 800);
 }
 
 boot().catch(err => {

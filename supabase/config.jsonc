@@ -465,6 +465,14 @@
     // },
   },
 
+  // Session 4: both functions verify the caller's token themselves (auth.getUser) and
+  // require an active profile, so the gateway JWT check is off (works with the new
+  // publishable/secret API keys). Deploy: supabase functions deploy <name> --no-verify-jwt
+  "functions": {
+    "submit-review": { "verify_jwt": false },
+    "import-local-progress": { "verify_jwt": false }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,

@@ -3,6 +3,27 @@ import { getState, loadProfile, updateProfile, signOut } from '../core/auth.js';
 import { t, setLang, getLang } from '../core/i18n.js';
 import { esc, showMsg, busy, toast } from '../core/dom.js';
 import { errorText } from '../core/errors.js';
+import { supabase } from '../core/supabase.js';
+import { corpusLabel } from './settings.js';
+
+const CORPORA = [5000, 7000, 10000, 15000];
+
+async function corpusCounts() {
+  if (navigator.onLine === false) return null;
+  const { data, error } = await supabase.rpc('get_corpus_counts');
+  if (error) { console.warn('get_corpus_counts', error); return null; }
+  return data;
+}
+
+function corpusTable(counts) {
+  if (!counts || !counts.length) return '';
+  const fmt = n => Number(n || 0).toLocaleString();
+  const rows = counts.map(r => `<tr><td>${esc(r.corpus_size ? t('corpus.top', { n: r.corpus_size.toLocaleString() }) : t('corpus.all'))}</td>
+    <td>${fmt(r.total)}</td><td>${fmt(r.studied)}</td><td>${fmt(r.learning)}</td><td>${fmt(r.learned)}</td><td>${fmt(r.unstudied)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table class="stats corpus-table"><thead><tr><th>${esc(t('corpus.label'))}</th>
+    <th>${esc(t('corpus.col.total'))}</th><th>${esc(t('corpus.col.studied'))}</th><th>${esc(t('corpus.col.learning'))}</th>
+    <th>${esc(t('corpus.col.learned'))}</th><th>${esc(t('corpus.col.unstudied'))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
 
 function timeZones(current) {
   let list = [];
@@ -19,7 +40,7 @@ function opt(value, label, selected) {
 export async function render({ root, navigate }) {
   const st = getState();
   root.innerHTML = `<div class="loading">${esc(t('common.loading'))}</div>`;
-  const p = await loadProfile();
+  const [p, counts] = await Promise.all([loadProfile(), corpusCounts()]);
   if (!p) {
     root.innerHTML = `<div class="auth-wrap"><div class="card auth-card"><h1>${esc(t('account.title'))}</h1>
       <div class="msg msg-error" role="alert">${esc(t('account.noProfile'))} ${esc(st.profileError ? errorText(st.profileError) : '')}</div>
@@ -58,6 +79,10 @@ export async function render({ root, navigate }) {
         <input type="number" name="daily_goal" min="5" max="500" step="1" required value="${esc(p.daily_goal)}">
         <span class="hint">${esc(t('account.dailyGoalHint'))}</span>
       </label>
+      <label class="field span2">${esc(t('corpus.label'))}
+        <select name="corpus_size">${CORPORA.map(n => opt(n, corpusLabel(n, counts), p.corpus_size)).join('')}${opt('all', corpusLabel(null, counts), p.corpus_size == null ? 'all' : '')}</select>
+        <span class="hint">${esc(t('corpus.hint'))}</span>
+      </label>
       <label class="field span2">${esc(t('account.tz'))}
         <select name="tz">${timeZones(p.tz).map(z => opt(z, z.replace(/_/g, ' '), p.tz)).join('')}</select>
         <span class="hint">${esc(t('account.tzHint'))}</span>
@@ -69,7 +94,8 @@ export async function render({ root, navigate }) {
       </div>
     </div>
     <div class="row"><button class="btn primary" type="submit">${esc(t('common.save'))}</button></div>
-  </form>`;
+  </form>
+  ${counts ? `<div class="card"><h2>${esc(t('corpus.tableTitle'))}</h2>${corpusTable(counts)}</div>` : ''}`;
 
   root.querySelector('#acc-logout').addEventListener('click', async () => {
     await signOut();
@@ -94,16 +120,12 @@ export async function render({ root, navigate }) {
       daily_new_limit: dailyNew,
       daily_goal: dailyGoal,
       tz: form.tz.value,
+      corpus_size: form.corpus_size.value === 'all' ? null : Number(form.corpus_size.value),
       leaderboard_visible: form.leaderboard_visible.checked,
     };
     await busy(form, async () => {
       try {
         const saved = await updateProfile(patch);
-        // Keep the legacy views (still on localStorage) in step until session 4.
-        if (window.LegacyApp) {
-          window.LegacyApp.setSetting('trLang', saved.translation_language);
-          window.LegacyApp.setSetting('newPerDay', saved.daily_new_limit);
-        }
         if (saved.ui_language !== getLang()) {
           await setLang(saved.ui_language); // re-renders this page in the new language
           toast(t('account.saved'));

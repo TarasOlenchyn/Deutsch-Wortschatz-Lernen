@@ -156,7 +156,9 @@ On first login on a device with old `dwl.*` data (or anonymous FSRS data), the a
   |---|---|---|---|---|---|
   | 0 / missing | not imported | — | — | — | — |
   | 1–2 | Learning (1) | `max(I, 1)` | `min(10, 5 + 0.5·f)` | `s` | `f` |
-  | 3–5 | Review (2) | `I` | `min(10, 5 + 0.5·f)` | `s` | `f` |
+  | 3–5 | Review (2) | `max(I, 1)` | `min(10, 5 + 0.5·f)` | `s` | `f` |
+
+  `I` = the user's Leitner interval of stage `s` (`dwl.settings.intervals`, default 1/3/7/14/30 days, as in the old app); `last_review` = the stage date at 12:00 in the user's time zone; `due = last_review + I days`. Implemented once in `supabase/functions/_shared/cards.js`, used by both the browser (anonymous conversion) and the Edge Function.
 
 - Anonymous FSRS cards with a local review log: the server replays the log through ts-fsrs (it never trusts the local card).
 - Imported cards get `source = 'migration'`, produce no `review_history` rows of type review and **no points**. Later genuine reviews earn points normally.

@@ -1,6 +1,5 @@
-// Hash router for the new modules, with auth/admin guards.
-// Routes not registered here belong to the legacy js/app.js, which keeps
-// its own hashchange handler and asks window.DWLRouter.owns(name) first.
+// Hash router with auth/admin guards (ADR 0003). Every page is a module with
+// render(ctx) and an optional destroy(). Old routes redirect (def.redirect).
 import { supabase } from './supabase.js';
 import { getState } from './auth.js';
 import { t } from './i18n.js';
@@ -11,7 +10,8 @@ let current = null;
 let seq = 0;
 let started = false;
 
-/** def: { load: (arg) => import(...), auth?: true, admin?: true, guest?: true } */
+/** def: { load: (arg) => import(...), auth?: true, admin?: true, guest?: true } or { redirect: arg => '#…' } */
+export const DEFAULT_ROUTE = '#home';
 export function route(name, def) { routes[name] = def; }
 export function owns(name) { return name in routes; }
 
@@ -30,9 +30,12 @@ export function navigate(hash, { replace = false } = {}) {
   else location.hash = hash;
 }
 
-function markNav(name) {
-  document.querySelectorAll('[data-shell-view]').forEach(a => a.classList.toggle('active', a.dataset.shellView === name));
-  if (owns(name)) document.querySelectorAll('#tabs a[data-view]').forEach(a => a.classList.remove('active'));
+function markNav(name, arg) {
+  const full = arg ? name + '/' + arg : name;
+  document.querySelectorAll('[data-shell-view]').forEach(a => {
+    const v = a.dataset.shellView;
+    a.classList.toggle('active', v === name || v === full || (v.includes('/') && full.startsWith(v)));
+  });
 }
 
 async function isAdmin() {
@@ -43,11 +46,12 @@ async function isAdmin() {
 export async function refresh() {
   const { name, arg } = parse();
   const def = routes[name];
+  if (!def) { navigate(DEFAULT_ROUTE, { replace: true }); return; }
+  if (def.redirect) { navigate(def.redirect(arg), { replace: true }); return; }
   const token = ++seq;
   if (current && current.destroy) { try { current.destroy(); } catch (e) { console.error(e); } }
   current = null;
-  markNav(name);
-  if (!def) return; // legacy view
+  markNav(name, arg);
 
   const root = document.getElementById('app');
   const st = getState();
@@ -66,12 +70,17 @@ export async function refresh() {
     return;
   }
   if (token !== seq) return;
+  // Each render gets its own container: a view that is still awaiting data when the
+  // user moves on writes into a detached element, never into the next page.
+  const view = document.createElement('div');
+  view.className = 'view';
   root.innerHTML = '';
+  root.appendChild(view);
   current = mod;
   window.scrollTo(0, 0);
-  try { await mod.render({ root, arg, navigate }); } catch (e) {
+  try { await mod.render({ root: view, arg, navigate }); } catch (e) {
     console.error(e);
-    if (token === seq) root.innerHTML = `<div class="empty">${esc(t('err.loadView'))}</div>`;
+    if (token === seq) view.innerHTML = `<div class="empty">${esc(t('err.loadView'))}</div>`;
   }
 }
 
@@ -84,5 +93,3 @@ export function startRouter() {
   window.addEventListener('hashchange', refresh);
   refresh();
 }
-
-window.DWLRouter = { owns };

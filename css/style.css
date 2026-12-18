@@ -461,3 +461,43 @@ tr.imp-invalid td { color: var(--bad); }
   .dlg-body { padding: 16px; }
   .av-bulk { top: 0; }
 }
+
+/* ---- Session 4: Active Recall (#learn), home, corpus table ---- */
+.recall-card { margin-top: 14px; }
+.recall-meta { gap: 6px; }
+.recall-word { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 32px; font-weight: 600; margin: 14px 0 4px; text-align: center; flex-wrap: wrap; }
+.recall-sub { text-align: center; }
+.recall-form { display: flex; gap: 8px; margin-top: 16px; }
+.recall-form input { flex: 1; min-width: 0; font-size: 18px; }
+.recall-form input.interim { color: var(--muted); font-style: italic; }
+.recall-voice { min-height: 1.4em; margin: 6px 0; }
+#r-mic.on { background: var(--bad); border-color: var(--bad); color: #fff; }
+.recall-given { margin-top: 12px; }
+.recall-answer { margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.recall-tr { font-size: 22px; font-weight: 600; }
+.recall-alts { gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.recall-answer .example { display: flex; gap: 8px; margin-top: 10px; align-items: flex-start; }
+.feedback.close { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); }
+.chip.unverified { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--text); }
+.chip.kind-new { background: color-mix(in srgb, var(--st-neu) 25%, transparent); }
+.chip.kind-learning { background: color-mix(in srgb, var(--st-lerne) 25%, transparent); }
+.chip.kind-due { background: color-mix(in srgb, var(--st-festigen) 25%, transparent); }
+.chip.kind-overdue { background: color-mix(in srgb, var(--bad) 22%, transparent); }
+.rate-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.rate-row .btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; }
+.rate-row .btn small { font-size: 12px; opacity: .85; font-variant-numeric: tabular-nums; }
+.rate-row .btn .kbd { font-size: 11px; }
+.btn.hard { background: var(--st-lerne); border-color: var(--st-lerne); color: #1b2330; }
+.btn.easy { background: var(--st-festigen); border-color: var(--st-festigen); color: #fff; }
+[data-theme="dark"] .btn.easy { color: #0f141b; }
+.btn.hard .kbd, .btn.easy .kbd { color: inherit; border-color: currentColor; opacity: .75; }
+.rate-row .btn.suggest { outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent); outline-offset: 2px; }
+@media (max-width: 520px) {
+  .rate-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recall-word { font-size: 26px; }
+}
+.tile .hint { display: block; font-size: 12px; margin-top: 2px; }
+.home-goal { margin-top: 14px; }
+.home-link { display: block; color: inherit; text-decoration: none; }
+.home-link:hover { border-color: var(--primary); }
+.corpus-table td, .corpus-table th { white-space: nowrap; }

@@ -1,0 +1,221 @@
+// Word dialog (from js/app.js): translation, example, generated forms, dictionary links and
+// the FSRS state of the word. Ratings happen only in Active Recall (#learn).
+import { S, saveCustom, saveOver, prep } from '../data/words.js';
+import * as progress from '../data/progress.js';
+import { t } from '../core/i18n.js';
+import { toast } from '../core/dom.js';
+import {
+  esc, headHtml, lvlChip, stars, pluralText, speakBtn, speakText, TYPE_UK, DEREWO_URL,
+  statusOf, statusLabel, STATUS_DOT, fmtDateTime,
+} from './ui.js';
+
+const EDITABLE = ['w', 'a', 'p', 't', 'l', 'h', 'uk', 'en', 'ipa', 'prt', 'prf', 'stg', 'rek', 'bde', 'buk', 'th', 'no'];
+const $modal = document.getElementById('modal');
+const $mbox = document.getElementById('modal-box');
+let modalNr = null;
+let modalList = [];
+const changeListeners = new Set();
+
+/** Called after a word was edited, deleted or reverted from the dialog. */
+export function onWordsChanged(fn) { changeListeners.add(fn); return () => changeListeners.delete(fn); }
+function changed() { changeListeners.forEach(fn => { try { fn(); } catch (e) { console.error(e); } }); }
+
+export function dictLinks(w) {
+  const q = window.Forms.lookupWord(w.w);
+  const e = encodeURIComponent(q);
+  const L = [
+    ['Duden', 'тлумачення, граматика', 'https://www.duden.de/suchen/dudenonline/' + e],
+    ['DWDS', 'словник, корпус, частотність', 'https://www.dwds.de/wb/' + e],
+    ['Google Translate', 'переклад і вимова 🔊', 'https://translate.google.com/?sl=de&tl=uk&text=' + encodeURIComponent(speakText(w)) + '&op=translate'],
+    ['Wiktionary', 'усі форми слова', 'https://de.wiktionary.org/wiki/' + e],
+  ];
+  if (w.t === 'Verb') L.push(['Verbformen', 'дієвідмінювання', 'https://www.verbformen.de/konjugation/?w=' + e]);
+  else if (w.t === 'Substantiv') L.push(['Verbformen', 'відмінювання', 'https://www.verbformen.de/deklination/substantive/?w=' + e]);
+  else if (w.t === 'Adjektiv') L.push(['Verbformen', 'відмінювання, ступені', 'https://www.verbformen.de/deklination/adjektive/?w=' + e]);
+  L.push(
+    ['Glosbe', 'DE → UK приклади', 'https://glosbe.com/de/uk/' + e],
+    ['Reverso Context', 'речення в контексті', 'https://context.reverso.net/translation/german-english/' + e],
+    ['Linguee', 'DE ↔ EN приклади', 'https://www.linguee.com/german-english/search?query=' + e],
+    ['Forvo', 'вимова носіями', 'https://forvo.com/word/' + e + '/#de'],
+    ['Leipzig Corpora', 'частотність', 'https://corpora.uni-leipzig.de/de/res?corpusId=deu_news_2024&word=' + e],
+    ['Google Images', 'картинки', 'https://www.google.com/search?tbm=isch&q=' + e],
+  );
+  return '<div class="links">' + L.map(l => '<a href="' + l[2] + '" target="_blank" rel="noopener">' + esc(l[0]) + ' <b>' + esc(l[1]) + '</b></a>').join('') + '</div>';
+}
+
+function table(head, rows) {
+  return '<table class="ftab">' + (head ? '<tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr>' : '') +
+    rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</table>';
+}
+function tabbed(id, items) {
+  return '<div class="forms-tabs" data-tabs="' + id + '">' + items.map((it, i) =>
+    '<button type="button" data-tab="' + i + '" class="' + (i ? '' : 'on') + '">' + esc(it.name) + '</button>').join('') + '</div>' +
+    items.map((it, i) => '<div data-pane="' + id + '-' + i + '"' + (i ? ' hidden' : '') + '>' + it.html + '</div>').join('');
+}
+
+function formsHtml(w) {
+  const F = window.Forms;
+  const NOTE = '<div class="gen-note">Форми згенеровано автоматично за правилами граматики — для рідкісних і нерегулярних слів перевіряйте в Duden / Verbformen.</div>';
+  if (w.t === 'Substantiv') {
+    const d = F.declineNoun(w);
+    let h = '<div class="kv" style="margin-bottom:8px"><dt>Однина</dt><dd>' + headHtml(w) + '</dd><dt>Множина</dt><dd>' +
+      (w.p && w.p !== '-' ? '<span class="art die">die</span> ' + esc(w.p) : '<span class="muted">немає (тільки однина)</span>') + '</dd></div>';
+    if (d) h += table(['Відмінок', 'Однина', 'Множина'], d.rows) +
+      (d.type === 'weak' ? '<div class="gen-note">Слабка відміна (n-Deklination): -(e)n у всіх відмінках, крім Nominativ.</div>' : '') +
+      (d.type === 'adj' ? '<div class="gen-note">Іменник відмінюється як прикметник (з неозначеним артиклем: ein ' + esc(String(w.w).replace(/\(r\)$/, '')) + (w.a === 'der' ? 'r' : '') + ').</div>' : '') +
+      (d.rare ? '<div class="gen-note">Множина вживається рідко.</div>' : '') + NOTE;
+    return h;
+  }
+  if (w.t === 'Verb') {
+    const c = F.conjugate(w);
+    let h = '<div class="kv" style="margin-bottom:8px"><dt>Infinitiv</dt><dd><b>' + esc(w.w) + '</b></dd>' +
+      '<dt>Präteritum</dt><dd>' + esc(w.prt || '—') + '</dd><dt>Perfekt</dt><dd>' + esc(w.prf || '—') + '</dd>' +
+      (c ? '<dt>Partizip I</dt><dd>' + esc(c.partizip1) + '</dd>' : '') + '</div>';
+    if (c) h += tabbed('v' + w.n, c.tenses.map(x => ({ name: x.name, html: (x.note ? '<div class="gen-note">' + esc(x.note) + '</div>' : '') + table(null, x.rows) }))) + NOTE;
+    return h;
+  }
+  if (w.t === 'Adjektiv') {
+    const c = F.comparison(w);
+    const d = F.declineAdj(w);
+    let h = '';
+    if (c) h += '<div class="kv" style="margin-bottom:8px"><dt>Positiv</dt><dd><b>' + esc(c.pos) + '</b></dd><dt>Komparativ</dt><dd>' + esc(c.comp) +
+      '</dd><dt>Superlativ</dt><dd>' + esc(c.sup) + '</dd></div>' +
+      (c.generated ? '<div class="gen-note">Ступені порівняння згенеровано (без можливого умлауту: alt → älter). Деякі прикметники не мають ступенів.</div>' : '');
+    if (d) h += tabbed('a' + w.n, d.tables.map(x => ({ name: x.name, html: table(d.head, x.rows) }))) + NOTE;
+    return h;
+  }
+  return '';
+}
+
+function progressHtml(w) {
+  const c = progress.card(w.n);
+  const st = statusOf(w.n);
+  const note = w.custom ? t('word.progress.custom') : t('word.progress.note');
+  if (!c) {
+    return '<div class="srs-box"><div><b>' + esc(statusLabel('new')) + '</b><span>' + esc(t('word.progress.none')) + '</span></div></div>' +
+      '<p class="muted small">' + esc(note) + '</p>';
+  }
+  return '<div class="srs-box">' +
+    '<div><b><span class="dot st-' + STATUS_DOT[st] + '"></span> ' + esc(statusLabel(st)) + '</b><span>' + esc(t('word.progress.state')) + (c._pending ? ' · ' + esc(t('word.progress.pending')) : '') + '</span></div>' +
+    '<div><b>' + esc(fmtDateTime(c.last_review)) + '</b><span>' + esc(t('word.progress.last')) + '</span></div>' +
+    '<div><b>' + esc(fmtDateTime(c.due)) + '</b><span>' + esc(t('word.progress.due')) + '</span></div>' +
+    '<div><b>' + esc(c.reps) + ' / ' + esc(c.lapses) + '</b><span>' + esc(t('word.progress.repsLapses')) + '</span></div>' +
+    '<div><b>' + esc(t('word.progress.days', { n: (Math.round(c.stability * 10) / 10).toLocaleString() })) + '</b><span>' + esc(t('word.progress.stability')) + '</span></div>' +
+    '</div><p class="muted small">' + esc(note) + '</p>';
+}
+
+function wordDetail(w) {
+  const n = w.n;
+  const forms = formsHtml(w);
+  const idx = modalList.indexOf(n);
+  const nav = modalList.length > 1 && idx >= 0 ?
+    '<button class="btn small" data-act="prev" ' + (idx <= 0 ? 'disabled' : '') + ' title="Попереднє (←)">←</button>' +
+    '<span class="muted small">' + (idx + 1) + ' / ' + modalList.length + '</span>' +
+    '<button class="btn small" data-act="next" ' + (idx >= modalList.length - 1 ? 'disabled' : '') + ' title="Наступне (→)">→</button>' : '';
+  return '' +
+    '<div class="wd-head">' +
+      '<div style="min-width:0">' +
+        '<div class="row"><h2 class="wd-title">' + headHtml(w) + '</h2>' + speakBtn(speakText(w)) + '</div>' +
+        '<div class="wd-sub">' +
+          '<span>№ ' + n + '</span>' + lvlChip(w.l) + '<span class="chip">' + esc(w.t) + (TYPE_UK[w.t] ? ' · ' + TYPE_UK[w.t] : '') + '</span>' +
+          (w.custom ? '<span class="chip mine">моє слово</span>' : '') + (w.edited ? '<span class="chip mine">змінено</span>' : '') +
+          (w.ipa ? '<span>' + esc(w.ipa) + '</span>' : '') +
+          (w.h ? '<span class="freq" style="color:var(--accent)" title="Частотність (1–5)">' + stars(w.h) + '</span>' : '') +
+          (w.fr ? '<a class="small" href="' + DEREWO_URL + '" target="_blank" rel="noopener" title="Ранг у частотному списку DeReWo (IDS Mannheim): місце серед 326 946 лем, частотний клас ' + w.fk + '">DeReWo № ' + w.fr + ' · клас ' + w.fk + '</a>' : '') +
+          (pluralText(w) ? '<span>' + esc(pluralText(w)) + '</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="row wd-close">' + nav + '<button class="btn small" data-close title="Закрити (Esc)">✕</button></div>' +
+    '</div>' +
+    '<div class="wd-section"><h3>Переклад</h3><div class="tr-grid">' +
+      '<b>UK</b><div>' + esc(w.uk || '—') + '</div><b>EN</b><div>' + esc(w.en || '—') + '</div></div></div>' +
+    (w.bde ? '<div class="wd-section"><h3>Приклад</h3><div class="example">' + speakBtn(w.bde) +
+      '<div><div class="de">' + esc(w.bde) + '</div><div class="muted">' + esc(w.buk || '') + '</div></div></div></div>' : '') +
+    (w.rek || w.th || w.no ? '<div class="wd-section"><dl class="kv">' +
+      (w.rek ? '<dt>Керування (Rektion)</dt><dd>' + esc(w.rek) + '</dd>' : '') +
+      (w.th ? '<dt>Тема</dt><dd>' + esc(w.th) + '</dd>' : '') +
+      (w.no ? '<dt>Нотатка</dt><dd>' + esc(w.no) + '</dd>' : '') + '</dl></div>' : '') +
+    (forms ? '<div class="wd-section"><h3>Форми слова</h3>' + forms + '</div>' : '') +
+    '<div class="wd-section"><h3>Словники та вимова</h3>' + dictLinks(w) + '</div>' +
+    '<div class="wd-section"><h3>' + esc(t('word.progress.title')) + '</h3>' + progressHtml(w) +
+      '<div class="row">' +
+        '<span class="spacer"></span>' +
+        '<a class="btn small" href="#add/' + n + '">✎ Редагувати</a>' +
+        (w.custom ? '<button class="btn small" data-act="delete">🗑 Видалити</button>' : '') +
+        (w.edited ? '<button class="btn small" data-act="revert">↺ Повернути оригінал</button>' : '') +
+      '</div>' +
+    '</div>';
+}
+
+export function openWord(n, list) {
+  const w = S.byNr.get(+n);
+  if (!w) return;
+  if (list) modalList = list;
+  modalNr = w.n;
+  $mbox.innerHTML = wordDetail(w);
+  $modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  $modal.scrollTop = 0;
+}
+export function closeModal() {
+  if ($modal.hidden) return;
+  $modal.hidden = true; modalNr = null; document.body.style.overflow = '';
+}
+export function isOpen() { return !$modal.hidden; }
+function stepModal(d) {
+  const i = modalList.indexOf(modalNr);
+  if (i < 0) return;
+  const j = i + d;
+  if (j >= 0 && j < modalList.length) openWord(modalList[j]);
+}
+
+function deleteCustom(n) {
+  const w = S.byNr.get(n);
+  if (!w || !w.custom || !confirm('Видалити слово «' + w.w + '»? Його прогрес на цьому пристрої теж буде видалено.')) return;
+  S.custom = S.custom.filter(c => c.n !== n); saveCustom();
+  S.words = S.words.filter(x => x.n !== n); S.byNr.delete(n);
+  closeModal(); changed(); toast('Слово видалено');
+}
+function revertWord(n) {
+  const w = S.byNr.get(n), orig = S.base.get(n);
+  if (!w || !orig || !confirm('Повернути оригінальні дані зі словника?')) return;
+  EDITABLE.forEach(k => { w[k] = orig[k]; }); w.edited = false; prep(w);
+  delete S.over[n]; saveOver();
+  openWord(n); changed(); toast('Оригінал повернуто');
+}
+
+$modal.addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) { closeModal(); return; }
+  if (e.target.closest('a[href^="#add/"]')) { closeModal(); return; }
+  const a = e.target.closest('[data-act]');
+  if (!a) return;
+  const act = a.getAttribute('data-act');
+  if (act === 'prev') stepModal(-1);
+  if (act === 'next') stepModal(1);
+  if (act === 'delete') deleteCustom(modalNr);
+  if (act === 'revert') revertWord(modalNr);
+});
+
+// Tabs inside the forms tables.
+$modal.addEventListener('click', e => {
+  const b = e.target.closest('.forms-tabs button');
+  if (!b) return;
+  const box = b.parentElement, id = box.getAttribute('data-tabs');
+  box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  box.parentElement.querySelectorAll('[data-pane^="' + id + '-"]').forEach(p => { p.hidden = p.getAttribute('data-pane') !== id + '-' + b.getAttribute('data-tab'); });
+});
+
+// Keys while the dialog is open (capture phase, before the views' own handlers).
+document.addEventListener('keydown', e => {
+  if ($modal.hidden) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+  if (e.key === 'Escape') { closeModal(); e.stopPropagation(); }
+  else if (!typing && e.key === 'ArrowLeft') { stepModal(-1); e.stopPropagation(); }
+  else if (!typing && e.key === 'ArrowRight') { stepModal(1); e.stopPropagation(); }
+  else if (!typing) e.stopPropagation(); // other shortcuts belong to the page behind the dialog
+}, true);
+
+// Close when the route changes; refresh when progress changes while open.
+window.addEventListener('hashchange', () => { if (!/^#word\//.test(location.hash)) closeModal(); });
+progress.onChange(() => { if (modalNr != null && !$modal.hidden) { const y = $modal.scrollTop; openWord(modalNr); $modal.scrollTop = y; } });
