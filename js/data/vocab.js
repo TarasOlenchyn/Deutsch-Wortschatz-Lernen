@@ -4,7 +4,7 @@
 // legacy app gets its words even if the auth shell fails to start. supabase-js is imported
 // lazily, only for the delta sync.
 
-export const SNAPSHOT_VERSION = 1; // bump with every new data/vocab-snapshot.json (and sw.js CACHE)
+export const SNAPSHOT_VERSION = 2; // bump with every new data/vocab-snapshot.json (and sw.js CACHE)
 const SNAPSHOT_URL = `data/vocab-snapshot.json?v=${SNAPSHOT_VERSION}`;
 export const FIELDS = ['id', 'lemma', 'article', 'plural', 'pos', 'level', 'importance', 'uk', 'en', 'alt_uk', 'alt_en', 'ipa',
   'praeteritum', 'perfekt', 'steigerung', 'rektion', 'example_de', 'example_uk', 'notes',

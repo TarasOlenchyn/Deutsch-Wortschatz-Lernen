@@ -140,6 +140,7 @@ export async function render({ root }) {
   cleanup = [() => window.removeEventListener('scroll', onScroll), () => window.removeEventListener('resize', onScroll), offChange];
 
   refilter();
+  vocab.sync().then(() => { if (state) syncLine(); }).catch(() => {});
 }
 
 function syncLine() {

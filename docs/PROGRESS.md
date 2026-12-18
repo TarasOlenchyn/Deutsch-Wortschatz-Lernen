@@ -92,22 +92,25 @@
 - Changed: `index.html`, `sw.js`, `css/style.css`, `js/app.js`, `js/main.js`, `js/core/router.js` (route loader gets the argument), `js/core/dom.js` (`openDialog`, `download`), `js/core/i18n.js`, `js/admin/users.js`, `i18n/uk.json`, `i18n/en.json`, `.gitignore`, `README.md`, `docs/SCHEMA.md`, `docs/CORPORA.md`, `docs/ROADMAP.md`.
 - Removed: `tools/convert.py`, `tools/derewo.py`.
 
-**Migrations**: `20261218170000_vocabulary.sql`, `20261218170100_vocabulary_rpc.sql` — not applied yet (Taras).
+**Migrations**: `20261218170000_vocabulary.sql`, `20261218170100_vocabulary_rpc.sql`, applied by Taras with the Supabase CLI on 2026-12-18.
 
 **Tests run**
 - `python tools/import_vocab.py`: report as above, exit 0. `python tools/export_vocab.py --local`: 12,223 rows.
 - Local browser (`python -m http.server`, real project without the new tables): legacy app boots from the snapshot via `js/data/vocab.js` ("Знайдено слів: 12223"), `#word/116` works; delta sync fails softly (`vocab_delta` not found yet) and the local copy is kept; `#vocab` search "strasse" → Straße/Hauptstraße…, "вулиця" → 5 hits, windowing keeps ~38 rows in the DOM at row 8,000, word dialog shows "≈98 … not checked" for the derived rank of *jeder*; 375 px layout; `#admin/vocab` without a session → `#login/admin/vocab`. Admin page rendered with stubbed RPC responses: stats, 50-row page + pager, edit dialog payload, history, import preview (new / DB duplicate / in-file duplicate / ignored column).
 - **Not run:** the SQL itself (no Postgres on this machine) and `supabase/tests/rls_vocabulary.sql`; the import and the live admin page need the migrations first.
 
+- Taras ran `python tools/import_vocab.py --apply --proposals` on 2026-12-18 (in a normal Windows PowerShell window; the terminal inside the Claude app did not pass the hidden password, so the script now prints how many characters it received): proposals new 6543, invalid 0; `database active words: 12223; words.json: 12223; missing ids: 0; lemma differs: 0`.
+- Read-only checks via the public API afterwards: anon sees 12,223 active words and 0 proposals; 4,193 active words with rank ≤ 5000; 26 derived ranks. (Anonymous write attempts against the live database were not run from here; they are covered by the RLS test.)
+- `data/vocab-snapshot.json` regenerated from the database (`snapshot_at 2026-12-18T16:37:58.850824Z`), `SNAPSHOT_VERSION = 2`, `CACHE = 'wortschatz-v8'`; local browser: cold start from the new snapshot, `vocab_delta` sync returns 0 changes.
+
 **Open issues**
 - `#words` (legacy, with Leitner status filters) and `#vocab` coexist until session 4.
-- `data/vocab-snapshot.json` is built from words.json (`snapshot_at = null`): until it is regenerated from the database, each browser downloads the full table once (13 small RPC pages) on its first visit after the import.
 - 6,362 proposals have no translation and many are proper nouns or regional/sports terms (DeReWo is a newspaper/Wikipedia corpus): they need admin triage (bulk reject works on a page of 50 at a time).
 - Admin bulk actions work per page (50); a "select all results" option may be needed for the 6,543 proposals.
 
 **Needs Taras**
-1. Apply the migrations: `supabase db push --linked --dry-run`, then `supabase db push --linked` (the list must show the two `20261218170…` files).
+1. (done 2026-12-18) Apply the migrations: `supabase db push --linked --dry-run`, then `supabase db push --linked` (the list must show the two `20261218170…` files).
 2. Run the RLS test: SQL Editor → paste `supabase/tests/rls_vocabulary.sql` → Run → confirm "Run query". Expected last row `rls_vocabulary: PASS`; a `FAIL n: …` error names the check (nothing is kept either way).
-3. Import the words: `python tools/import_vocab.py --apply --proposals` in the project folder; enter your admin email and password **in the terminal only**. Expected: base import inserted 12223, proposals new 6543, then "database active words: 12223; … missing ids: 0". Re-running is safe (nothing is inserted twice, nothing is overwritten).
+3. (done 2026-12-18) Import the words: `python tools/import_vocab.py --apply --proposals` in the project folder; enter your admin email and password **in the terminal only**. Expected: base import inserted 12223, proposals new 6543, then "database active words: 12223; … missing ids: 0". Re-running is safe (nothing is inserted twice, nothing is overwritten).
 4. Check on the site (after the deploy): `#vocab` shows 12,223 words; `#admin/vocab` → edit a word → the "Change history" of that word shows your edit.
 5. Push when ready (commit is local only).

@@ -197,6 +197,10 @@ class Api:
     def login(self):
         email = os.environ.get('DWL_ADMIN_EMAIL') or input('Admin email (your login on the site): ').strip()
         password = getpass.getpass('Password (not shown, not stored): ')
+        print(f'(received {len(password)} characters)')
+        if not password:
+            raise SystemExit('Empty password: this terminal did not pass the typed characters. '
+                             'Run the command in a normal Windows PowerShell window.')
         _, data, _ = self.call('POST', '/auth/v1/token?grant_type=password', {'email': email, 'password': password})
         self.token = data['access_token']
         _, is_admin, _ = self.call('POST', '/rest/v1/rpc/is_admin', {})
