@@ -15,6 +15,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 8b | Data enrichment (IPA, examples) | — |
 | 9 | Full i18n, navigation, branding, performance | — |
 | 10 | Security pass and release | — |
+| 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | — |
 
 ## Session 2 — Supabase foundation
 
@@ -93,6 +94,17 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 ## Session 10 — Security and release
 
 As in PROMPTS.md: all tests → `docs/TEST_REPORT.md`, secret grep, Supabase advisors, live browser check, two-user scenario, final report.
+
+## Session 11 — Corpus pipeline by Claude Code (Taras, 2026-12-18; after the main plan)
+
+Taras's architecture remark, to be done after sessions 7–10:
+- **The word base is the platform's content, not admin work.** Admins do not add words in the app. Taras gives the task to Claude Code; Claude Code builds the corpus (scripts in `tools/`, sources documented) and deploys it to the platform (idempotent import / migration). The platform is a machine for learning words: it takes the loaded corpus and runs scheduling, statistics, points on it.
+- **Quality of the current vocabulary must be audited.** Example from Taras: the numbering of words is wrong.
+- **Grow the corpus to 20,000 words** using frequency dictionaries published online (sources and licences in `docs/DATA_SOURCES.md` / `docs/CORPORA.md`).
+
+Constraints that stay (CLAUDE.md): vocabulary IDs are never deleted or renumbered and learning progress is never dropped. A wrong "numbering" is therefore fixed in `freq_rank` (and the display order), never by changing `id`. Translations, ranks and grammar are not invented: uncertain data is marked for review. Destructive data operations need a backup first.
+
+To decide in this session (they touch earlier work): what happens to the admin vocabulary editor and CSV import (session 3), user word proposals (`propose_word`, custom words → proposals), the corpus choices 5k/7k/10k/15k/all (add 20k?), and the classification manager (session 8). Until then sessions 7–10 should not add new admin word-entry features.
 
 ## Risks
 
