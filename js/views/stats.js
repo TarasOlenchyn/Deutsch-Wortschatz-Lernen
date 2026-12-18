@@ -1,4 +1,5 @@
-// #stats (from js/app.js), now on FSRS states. The full "My Progress" page is session 5.
+// #stats (from js/app.js): local statistics for anonymous learning. Signed-in users are
+// redirected to #progress (views/progress.js, server data).
 import * as progress from '../data/progress.js';
 import { S } from '../data/words.js';
 import { supabase } from '../core/supabase.js';

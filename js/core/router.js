@@ -34,7 +34,9 @@ function markNav(name, arg) {
   const full = arg ? name + '/' + arg : name;
   document.querySelectorAll('[data-shell-view]').forEach(a => {
     const v = a.dataset.shellView;
-    a.classList.toggle('active', v === name || v === full || (v.includes('/') && full.startsWith(v)));
+    // data-shell-view may list several route names separated by spaces ("stats progress").
+    const on = v.split(' ').some(x => x === name || x === full || (x.includes('/') && full.startsWith(x)));
+    a.classList.toggle('active', on);
   });
 }
 
@@ -47,7 +49,10 @@ export async function refresh() {
   const { name, arg } = parse();
   const def = routes[name];
   if (!def) { navigate(DEFAULT_ROUTE, { replace: true }); return; }
-  if (def.redirect) { navigate(def.redirect(arg), { replace: true }); return; }
+  if (def.redirect) {
+    const to = def.redirect(arg); // null = no redirect, render def.load
+    if (to) { navigate(to, { replace: true }); return; }
+  }
   const token = ++seq;
   if (current && current.destroy) { try { current.destroy(); } catch (e) { console.error(e); } }
   current = null;

@@ -29,7 +29,9 @@ route('practice', { load: arg => {
   if (kind === 'quiz') return import('./views/practice/quiz.js');
   return import('./views/practice/cards.js');
 } });
-route('stats',    { load: () => import('./views/stats.js') });
+// Signed in: "My Progress" from the server; anonymous: the local statistics page.
+route('stats',    { load: () => import('./views/stats.js'), redirect: () => (getState().session ? '#progress' : null) });
+route('progress', { load: () => import('./views/progress.js'), auth: true });
 route('add',      { load: () => import('./views/add.js') });
 route('settings', { load: () => import('./views/settings.js') });
 // Old routes of the legacy app (bookmarks keep working).

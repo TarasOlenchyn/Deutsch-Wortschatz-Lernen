@@ -501,3 +501,82 @@ tr.imp-invalid td { color: var(--bad); }
 .home-link { display: block; color: inherit; text-decoration: none; }
 .home-link:hover { border-color: var(--primary); }
 .corpus-table td, .corpus-table th { white-space: nowrap; }
+
+/* ---- Session 5: My Progress (#progress), inline-SVG charts, word drawer ---- */
+/* Chart colours: categorical slots 1–2 and the blue sequential ramp of the validated
+   reference palette (dataviz skill, palette.md); card states use the app's state colours. */
+:root {
+  --viz-s1: #257de0; --viz-s2: #f47230;
+  --viz-grid: #e5e9ef; --viz-ref: #667085;
+  --viz-cal-0: #eef1f5; --viz-cal-1: #b6d5f8; --viz-cal-2: #6aabf1; --viz-cal-3: #2370cd; --viz-cal-4: #0e3d7e;
+}
+[data-theme="dark"] {
+  --viz-s1: #338ced; --viz-s2: #e76624;
+  --viz-grid: #2b3544; --viz-ref: #98a2b3;
+  --viz-cal-0: #222b38; --viz-cal-1: #0f4a96; --viz-cal-2: #1b64be; --viz-cal-3: #338ced; --viz-cal-4: #84b9f3;
+}
+.progress-tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.tile-ok b { color: var(--ok); }
+.viz-grid-2 { margin-top: 14px; }
+.viz-card { margin-bottom: 14px; min-width: 0; }
+.viz-head { gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+.viz-head h3, .viz-head h2 { margin: 0; }
+.viz { display: block; width: 100%; height: auto; overflow: visible; }
+.viz text { font: 11px system-ui, sans-serif; fill: var(--muted); }
+.viz .viz-end { fill: var(--text); font-weight: 600; }
+.viz-grid { stroke: var(--viz-grid); stroke-width: 1; }
+.viz-ref { stroke: var(--viz-ref); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.viz .viz-ref-label { fill: var(--muted); }
+.viz-s1 { fill: var(--viz-s1); } .viz-s2 { fill: var(--viz-s2); }
+.viz-line { fill: none; stroke: var(--viz-s1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.viz-dot { fill: var(--viz-s1); stroke: var(--surface); stroke-width: 2; }
+.viz-hit { fill: transparent; cursor: crosshair; }
+.viz-hover .viz-cross, .viz-hover .viz-dot { opacity: 0; pointer-events: none; }
+.viz-cross { stroke: var(--viz-ref); stroke-width: 1; }
+.viz-hover:hover .viz-cross, .viz-hover:hover .viz-dot { opacity: 1; }
+.viz-cal-0 { fill: var(--viz-cal-0); } .viz-cal-1 { fill: var(--viz-cal-1); } .viz-cal-2 { fill: var(--viz-cal-2); }
+.viz-cal-3 { fill: var(--viz-cal-3); } .viz-cal-4 { fill: var(--viz-cal-4); }
+.viz-cal-wrap { overflow-x: auto; }
+.viz-cal { min-width: 640px; }
+.viz-stack { height: 24px; border-radius: 6px; margin: 8px 0; }
+.viz-st-learning { fill: var(--st-lerne); } .viz-st-review { fill: var(--st-festigen); }
+.viz-st-learned { fill: var(--st-kann); } .viz-st-new { fill: var(--viz-cal-0); }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+.viz-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.viz-legend-values { color: var(--text); }
+.viz-key { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+.viz-key.viz-s1 { background: var(--viz-s1); } .viz-key.viz-s2 { background: var(--viz-s2); }
+.viz-key.viz-st-learning { background: var(--st-lerne); } .viz-key.viz-st-review { background: var(--st-festigen); }
+.viz-key.viz-st-learned { background: var(--st-kann); } .viz-key.viz-st-new { background: var(--viz-cal-0); border: 1px solid var(--border); }
+.viz-key.viz-cal-0 { background: var(--viz-cal-0); } .viz-key.viz-cal-1 { background: var(--viz-cal-1); }
+.viz-key.viz-cal-2 { background: var(--viz-cal-2); } .viz-key.viz-cal-3 { background: var(--viz-cal-3); }
+.viz-key.viz-cal-4 { background: var(--viz-cal-4); }
+.viz-table { margin-top: 8px; font-size: 13px; }
+.viz-table summary { cursor: pointer; color: var(--muted); }
+.viz-table .table-wrap { max-height: 260px; overflow: auto; }
+.viz-tip { position: fixed; z-index: 1000; pointer-events: none; max-width: 280px; padding: 6px 9px; border-radius: 8px;
+  background: var(--text); color: var(--surface); font-size: 12px; line-height: 1.35; box-shadow: var(--shadow); }
+.tabs-row { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin: 8px 0 10px; }
+.tabs-row button { border: none; background: none; padding: 8px 12px; cursor: pointer; color: var(--muted); font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs-row button.on { color: var(--text); border-bottom-color: var(--primary); }
+.tabs-row .count { font-weight: 400; color: var(--muted); font-size: 12px; }
+.plist-count { margin: 6px 0; }
+.prow { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 6px; border: none; border-bottom: 1px solid var(--border); background: none; color: inherit; cursor: pointer; font: inherit; }
+.prow:hover, .prow:focus-visible { background: var(--surface-2); }
+.prow-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.prow-de { font-weight: 600; }
+.prow-tr { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prow-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+#p-more { margin-top: 10px; }
+.drawer-wrap { position: fixed; inset: 0; z-index: 900; }
+.drawer-backdrop { position: absolute; inset: 0; background: rgba(15, 20, 27, .45); }
+.drawer { position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 100%); overflow-y: auto; background: var(--surface);
+  padding: 18px 18px 30px; box-shadow: -8px 0 30px rgba(0, 0, 0, .2); outline: none; }
+.drawer h2 { margin: 0; } .drawer h3 { margin: 18px 0 8px; }
+.drawer-chips { gap: 6px; margin-top: 8px; }
+.drawer-srs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hist-table td, .hist-table th { text-align: left !important; vertical-align: top; }
+.rate-tag { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #fff; }
+.rate-tag.rate-again { background: var(--bad); } .rate-tag.rate-hard { background: var(--st-lerne); color: #1b2330; }
+.rate-tag.rate-good { background: var(--ok); } .rate-tag.rate-easy { background: var(--st-festigen); }
+[data-theme="dark"] .rate-tag { color: #0f141b; }

@@ -54,7 +54,8 @@ async function draw(root) {
     <a class="card home-link" href="#practice/test"><h3>✍️ ${esc(t('nav.test'))}</h3><p class="muted small">${esc(t('home.practiceHint'))}</p></a>
     <a class="card home-link" href="#practice/quiz"><h3>🎯 ${esc(t('nav.quiz'))}</h3><p class="muted small">${esc(t('home.practiceHint'))}</p></a>
   </div>
-  <p class="muted small">${esc(t('home.stats', { studied: c.studied, learned: c.learned, unstudied: c.unstudied }))}</p>`;
+  <p class="muted small">${esc(t('home.stats', { studied: c.studied, learned: c.learned, unstudied: c.unstudied }))}
+    ${signedIn ? ` · <a href="#progress">${esc(t('progress.title'))} →</a>` : ''}</p>`;
 }
 
 export async function render({ root }) {
