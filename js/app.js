@@ -17,6 +17,7 @@
   };
   const FIELDS = ['n', 'w', 'a', 'p', 't', 'l', 'h', 'uk', 'en', 'ipa', 'prt', 'prf', 'stg', 'rek', 'bde', 'buk', 'th', 'no'];
   const EDITABLE = FIELDS.filter(f => f !== 'n');
+  const DEREWO_URL = 'https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/';
   const LEVELS = ['A1', 'A2', 'B1', 'B2+'];
   const LVL_ORDER = { A1: 1, A2: 2, B1: 3, 'B2+': 4 };
   const TYPES = ['Substantiv', 'Verb', 'Adjektiv', 'Adverb', 'Präposition', 'Pronomen', 'Konjunktion', 'Interjektion', 'Numerale', 'Artikel', 'Partikel', 'Wendung'];
@@ -86,7 +87,7 @@
      Дані
      ===================================================================== */
   async function loadData() {
-    const res = await fetch('data/words.json?v=1');
+    const res = await fetch('data/words.json?v=2');
     const data = await res.json();
     const f = data.fields;
     for (const r of data.rows) {
@@ -105,6 +106,7 @@
   }
   function prep(w) {
     w.h = +w.h || 0;
+    w.fr = +w.fr || 0; w.fk = +w.fk || 0;
     w._k = Forms.lookupWord(w.w).toLowerCase();
     w._s = fold([w.w, w.a ? w.a + ' ' + w.w : '', w.uk, w.en, w.p, w.th, w.no].join(' | '));
   }
@@ -336,6 +338,7 @@
             (w.custom ? '<span class="chip mine">моє слово</span>' : '') + (w.edited ? '<span class="chip mine">змінено</span>' : '') +
             (w.ipa ? '<span>' + esc(w.ipa) + '</span>' : '') +
             (w.h ? '<span class="freq" style="color:var(--accent)" title="Частотність (1–5)">' + stars(w.h) + '</span>' : '') +
+            (w.fr ? '<a class="small" href="' + DEREWO_URL + '" target="_blank" rel="noopener" title="Ранг у частотному списку DeReWo (IDS Mannheim): місце серед 326 946 лем, частотний клас ' + w.fk + '">DeReWo № ' + w.fr + ' · клас ' + w.fk + '</a>' : '') +
             (pluralText(w) ? '<span>' + esc(pluralText(w)) + '</span>' : '') +
           '</div>' +
         '</div>' +
@@ -462,6 +465,7 @@
       alpha: (a, b) => collator.compare(a._k, b._k) || a.n - b.n,
       level: (a, b) => (LVL_ORDER[a.l] || 9) - (LVL_ORDER[b.l] || 9) || a.n - b.n,
       freq: (a, b) => b.h - a.h || a.n - b.n,
+      rank: (a, b) => (a.fr || 1e9) - (b.fr || 1e9) || a.n - b.n,
       errors: (a, b) => errors(b.n) - errors(a.n) || a.n - b.n,
       stage: (a, b) => stage(b.n) - stage(a.n) || a.n - b.n,
     }[f.sort] || ((a, b) => a.n - b.n);
@@ -487,7 +491,7 @@
         '<select id="f-status" title="Статус">' + opts([['', 'Усі статуси'], ['neu', 'Neu — нові'], ['lerne', 'Lerne — вчу'], ['festigen', 'Festigen — закріплюю'],
           ['kann', 'Kann ich — знаю'], ['due', 'Повторити сьогодні'], ['hard', 'Важкі (Fehler ≥ 2)'], ['mine', 'Мої слова'], ['edited', 'Змінені мною']], f.status) + '</select>' +
         '<select id="f-theme" title="Тема">' + opts([['', 'Усі теми']].concat(themes()), f.theme) + '</select>' +
-        '<select id="f-sort" title="Сортування">' + opts([['nr', 'За номером'], ['alpha', 'За алфавітом'], ['level', 'За рівнем'], ['freq', 'За частотністю'],
+        '<select id="f-sort" title="Сортування">' + opts([['nr', 'За номером'], ['alpha', 'За алфавітом'], ['level', 'За рівнем'], ['freq', 'За частотністю (1–5)'], ['rank', 'За рангом DeReWo'],
           ['stage', 'За прогресом'], ['errors', 'За помилками']], f.sort) + '</select>' +
         '<button class="btn" id="f-dir" title="Напрям сортування">' + (f.dir > 0 ? '↑ А→Я' : '↓ Я→А') + '</button>' +
       '</div>' +
@@ -805,13 +809,14 @@
         if (w.a) return vars.some(v => x === normDe(w.a + ' ' + v));
         return vars.some(v => x === normDe(v)) || normDe(w.w) === x;
       };
-    } else if (mode === 'mc' || mode === 'mc-de') {
-      const same = pool.filter(x => x.t === w.t && x.n !== w.n && x.uk !== w.uk);
+    } else if (mode === 'mc' || mode === 'mc-de' || mode === 'mc-en') {
+      const tr = mode === 'mc-en' ? 'en' : 'uk';
+      const same = pool.filter(x => x.t === w.t && x.n !== w.n && x[tr] && x[tr] !== w[tr] && x.w !== w.w);
       const others = shuffle(same.slice()).slice(0, 3);
       const all = shuffle([w].concat(others));
-      q.prompt = mode === 'mc' ? headHtml(w) : esc(w.uk); q.hint = w.t;
-      q.choices = all.map(x => ({ n: x.n, html: mode === 'mc' ? esc(x.uk) : headHtml(x) }));
-      q.answer = mode === 'mc' ? w.uk : (w.a ? w.a + ' ' : '') + w.w;
+      q.prompt = mode === 'mc-de' ? esc(w.uk) : headHtml(w); q.hint = w.t;
+      q.choices = all.map(x => ({ n: x.n, html: mode === 'mc-de' ? headHtml(x) : esc(x[tr]) }));
+      q.answer = mode === 'mc-de' ? (w.a ? w.a + ' ' : '') + w.w : w[tr];
       q.check = a => +a === w.n;
     } else if (mode === 'art') {
       q.prompt = esc(String(w.w).split(',')[0]); q.hint = esc(w.uk);
@@ -1055,7 +1060,8 @@
         '<button class="btn primary big">' + (w ? '💾 Зберегти зміни' : '➕ Додати слово') + '</button></div></form>' +
       '<div class="card" style="margin-top:14px"><div class="row"><h2 style="margin:0">Мої слова (' + mine.length + ')</h2><span class="spacer"></span>' +
         (mine.length ? '<button class="btn small" id="a-cards">🃏 Вчити картками</button>' : '') + '</div>' +
-        (mine.length ? miniList(mine.slice().reverse(), x => '<a class="btn small" href="#add/' + x.n + '">✎</a>') : '<div class="empty">Ви ще не додали власних слів.</div>') + '</div>';
+        (mine.length ? miniList(mine.slice().reverse(), x => '<a class="btn small" href="#add/' + x.n + '">✎</a>') : '<div class="empty">Ви ще не додали власних слів.</div>') + '</div>' +
+      (w ? '' : '<div class="card" style="margin-top:14px" id="cand-box"><div class="empty">Завантаження пропозицій…</div></div>');
 
     const val = id => document.getElementById('a-' + id).value.trim();
     const dupCheck = () => {
@@ -1090,6 +1096,7 @@
     });
     const cancel = document.getElementById('a-cancel');
     if (cancel) cancel.addEventListener('click', () => history.back());
+    if (!w) renderCandidates();
     const cards = document.getElementById('a-cards');
     if (cards) cards.addEventListener('click', () => { startSession('mine', mine.map(x => x.n), 'Мої слова'); location.hash = '#cards'; });
 
@@ -1101,7 +1108,7 @@
       if (data.t !== 'Substantiv') data.a = data.a || '';
       if (w && w.custom) {
         Object.assign(w, data); prep(w);
-        S.custom = S.custom.map(c => c.n === w.n ? Object.assign({ n: w.n }, data) : c);
+        S.custom = S.custom.map(c => c.n === w.n ? Object.assign({}, c, data) : c);
         save(LS.custom, S.custom);
         toast('Зміни збережено');
       } else if (w) {
@@ -1112,7 +1119,8 @@
         save(LS.over, S.over);
         toast('Зміни збережено');
       } else {
-        const nw = Object.assign({ n: maxNr() + 1 }, data);
+        const nw = Object.assign({ n: maxNr() + 1 }, data, S.pendingRank || {});
+        S.pendingRank = null;
         S.custom.push(nw); save(LS.custom, S.custom);
         const obj = Object.assign({}, nw, { custom: true }); prep(obj);
         S.words.push(obj); S.byNr.set(obj.n, obj);
@@ -1141,6 +1149,291 @@
     EDITABLE.forEach(k => { w[k] = orig[k]; }); w.edited = false; prep(w);
     delete S.over[n]; save(LS.over, S.over);
     S.listCache = null; openWord(n); refreshView(); toast('Оригінал повернуто');
+  }
+
+  /* =====================================================================
+     Пропозиції з частотного словника DeReWo
+     ===================================================================== */
+  let CANDS = null;
+  let candHidden = load('dwl.candHidden', []);
+  const candCfg = { lvl: '', type: '', show: 30 };
+
+  function addCustomWord(data) {
+    const nw = Object.assign({ n: maxNr() + 1 }, data);
+    S.custom.push(nw); save(LS.custom, S.custom);
+    const obj = Object.assign({}, nw, { custom: true }); prep(obj);
+    S.words.push(obj); S.byNr.set(obj.n, obj);
+    S.listCache = null;
+    return obj;
+  }
+  function candToWord(c) {
+    const d = {};
+    EDITABLE.forEach(k => { d[k] = c[k] == null ? '' : c[k]; });
+    d.h = +c.h || 3; d.fr = c.fr; d.fk = c.fk;
+    d.no = 'Додано з частотного списку DeReWo';
+    return d;
+  }
+  async function renderCandidates() {
+    const box = document.getElementById('cand-box');
+    if (!box) return;
+    if (!CANDS) {
+      try { CANDS = await fetch('data/candidates.json?v=1').then(r => r.json()); }
+      catch (e) { box.innerHTML = '<div class="empty">Не вдалося завантажити пропозиції</div>'; return; }
+    }
+    const have = new Set(S.words.map(w => w._k));
+    const all = CANDS.filter(c => !have.has(Forms.lookupWord(c.w).toLowerCase()) && !candHidden.includes(c.w));
+    const list = all.filter(c => (!candCfg.lvl || c.l === candCfg.lvl) && (!candCfg.type || c.t === candCfg.type));
+    const part = list.slice(0, candCfg.show);
+    box.innerHTML = '' +
+      '<div class="row" style="margin-bottom:6px"><h2 style="margin:0">💡 Пропозиції: частотні слова, яких немає у словнику (' + all.length + ')</h2></div>' +
+      '<p class="muted small" style="margin:0 0 10px">Ваш словник зіставлено з частотним списком <a href="' + DEREWO_URL + '" target="_blank" rel="noopener">DeReWo</a> ' +
+        '(Institut für Deutsche Sprache, Mannheim; CC BY-NC 3.0): для ' + S.words.filter(w => w.fr).length + ' слів визначено ранг. ' +
+        'Нижче — загальновживані слова з першої ~8000 лем, яких бракує. Переклади, рівні й форми підготовлені автоматично (Claude) — перегляньте перед додаванням. ' +
+        'Додані слова потрапляють у «Мої слова».</p>' +
+      '<div class="row" style="margin-bottom:8px">' +
+        '<select id="cd-lvl">' + opts([['', 'Усі рівні']].concat(LEVELS), candCfg.lvl) + '</select>' +
+        '<select id="cd-type">' + opts([['', 'Усі частини мови'], 'Substantiv', 'Verb', 'Adjektiv', 'Adverb', 'Präposition', 'Konjunktion', 'Pronomen'], candCfg.type) + '</select>' +
+        '<span class="spacer"></span>' +
+        (part.length ? '<button class="btn small primary" id="cd-all">➕ Додати всі показані (' + part.length + ')</button>' : '') +
+        (candHidden.length ? '<button class="btn small ghost" id="cd-unhide">Повернути приховані (' + candHidden.length + ')</button>' : '') +
+      '</div>' +
+      (part.length ? '<table class="res-table"><tr><th>DeReWo</th><th>Слово</th><th>Переклад</th><th></th></tr>' + part.map(c =>
+        '<tr><td class="muted">№ ' + c.fr + '</td>' +
+        '<td><b>' + headHtml(c) + '</b>' + (c.p && c.p !== '-' ? '<div class="muted small">Pl. ' + esc(c.p) + '</div>' : '') +
+          (c.prf ? '<div class="muted small">' + esc(c.prt) + ' · ' + esc(c.prf) + '</div>' : '') +
+          '<div class="row" style="gap:4px;margin-top:2px"><span class="chip">' + esc(c.t) + '</span>' + lvlChip(c.l) + '</div></td>' +
+        '<td>' + esc(c.uk) + '<div class="muted small">' + esc(c.en) + '</div></td>' +
+        '<td style="white-space:nowrap">' + speakBtn(speakText(c)) +
+          ' <a class="btn small ghost" href="https://www.duden.de/suchen/dudenonline/' + encodeURIComponent(c.w) + '" target="_blank" rel="noopener" title="Перевірити в Duden">Duden</a>' +
+          ' <button class="btn small" data-cadd="' + esc(c.w) + '">➕</button>' +
+          ' <button class="btn small ghost" data-chide="' + esc(c.w) + '" title="Приховати">✕</button></td></tr>').join('') + '</table>'
+        : '<div class="empty">Немає пропозицій з такими фільтрами.</div>') +
+      (list.length > part.length ? '<div class="more"><button class="btn" id="cd-more">Показати ще (' + (list.length - part.length) + ')</button></div>' : '');
+
+    const re = () => renderCandidates();
+    document.getElementById('cd-lvl').addEventListener('change', e => { candCfg.lvl = e.target.value; candCfg.show = 30; re(); });
+    document.getElementById('cd-type').addEventListener('change', e => { candCfg.type = e.target.value; candCfg.show = 30; re(); });
+    const more = document.getElementById('cd-more'); if (more) more.addEventListener('click', () => { candCfg.show += 50; re(); });
+    const un = document.getElementById('cd-unhide'); if (un) un.addEventListener('click', () => { candHidden = []; save('dwl.candHidden', candHidden); re(); });
+    const addAll = document.getElementById('cd-all');
+    if (addAll) addAll.addEventListener('click', () => {
+      if (!confirm('Додати ' + part.length + ' слів до «Мої слова»?')) return;
+      part.forEach(c => addCustomWord(candToWord(c)));
+      toast('Додано слів: ' + part.length); renderAdd();
+    });
+    box.querySelectorAll('[data-cadd]').forEach(b => b.addEventListener('click', () => {
+      const c = CANDS.find(x => x.w === b.getAttribute('data-cadd'));
+      const o = addCustomWord(candToWord(c));
+      toast('Слово № ' + o.n + ' «' + o.w + '» додано'); renderAdd();
+    }));
+    box.querySelectorAll('[data-chide]').forEach(b => b.addEventListener('click', () => {
+      candHidden.push(b.getAttribute('data-chide')); save('dwl.candHidden', candHidden); re();
+    }));
+  }
+
+  /* =====================================================================
+     Вкладка «Квіз»
+     ===================================================================== */
+  const QUIZ_GAMES = [
+    ['time', '⏱ На час — 60 секунд'], ['survival', '❤️ Виживання — 3 життя, 10 с на питання'], ['sprint', '⚡ Спринт — 20 питань якнайшвидше'],
+  ];
+  const QUIZ_TYPES = [
+    ['mix', 'Змішані питання'], ['mc', 'DE → UK'], ['mc-de', 'UK → DE'], ['mc-en', 'DE → EN'], ['art', 'Артикль der / die / das'],
+  ];
+  const quizCfg = Object.assign({ game: 'time', type: 'mix', lvl: '', set: 'all' }, load('dwl.quizcfg', {}));
+  let quizRec = load('dwl.quiz', {});
+  let Q = null;
+
+  function quizPool() {
+    return S.words.filter(w => {
+      if (!w.uk) return false;
+      if (quizCfg.lvl && w.l !== quizCfg.lvl) return false;
+      if (quizCfg.set === 'learned' && !stage(w.n)) return false;
+      if (quizCfg.set === 'hard' && errors(w.n) < 2) return false;
+      if (quizCfg.type === 'art' && !(w.t === 'Substantiv' && w.a && !/,/.test(w.w))) return false;
+      if (quizCfg.type === 'mc-en' && !w.en) return false;
+      return true;
+    });
+  }
+  function quizNext() {
+    const pool = Q.pool;
+    let w, type = quizCfg.type;
+    for (let tries = 0; tries < 50; tries++) {
+      w = pool[Math.floor(Math.random() * pool.length)];
+      if (!Q.used.has(w.n)) break;
+    }
+    Q.used.add(w.n);
+    if (type === 'mix') {
+      const opts2 = ['mc', 'mc-de'];
+      if (w.en) opts2.push('mc-en');
+      if (w.t === 'Substantiv' && w.a && !/,/.test(w.w)) opts2.push('art', 'art');
+      type = opts2[Math.floor(Math.random() * opts2.length)];
+    }
+    Q.q = makeQuestion(w, type, pool);
+    Q.qStart = Date.now();
+    Q.locked = false;
+  }
+  function quizStart() {
+    const pool = quizPool();
+    if (pool.length < 8) return toast('Замало слів для квізу з такими фільтрами');
+    Q = { pool, used: new Set(), score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0, lives: 3, start: Date.now(), mistakes: [], over: false, fb: null };
+    quizNext();
+    renderQuiz();
+    clearInterval(quizTick);
+    quizTick = setInterval(quizTimer, 100);
+  }
+  let quizTick = null;
+  function quizTimer() {
+    if (!Q || Q.over) { clearInterval(quizTick); return; }
+    if (S.view !== 'quiz') { clearInterval(quizTick); Q = null; return; }
+    const now = Date.now();
+    const bar = document.getElementById('qz-bar');
+    const lbl = document.getElementById('qz-time');
+    if (quizCfg.game === 'time') {
+      const left = Math.max(0, 60000 - (now - Q.start));
+      if (bar) bar.style.width = (100 * left / 60000) + '%';
+      if (lbl) lbl.textContent = Math.ceil(left / 1000) + ' с';
+      if (!left) quizEnd();
+    } else if (quizCfg.game === 'survival') {
+      if (Q.locked) return;
+      const left = Math.max(0, 10000 - (now - Q.qStart));
+      if (bar) bar.style.width = (100 * left / 10000) + '%';
+      if (lbl) lbl.textContent = Math.ceil(left / 1000) + ' с';
+      if (!left) quizAnswer(null);
+    } else {
+      const sec = (now - Q.start) / 1000;
+      if (lbl) lbl.textContent = sec.toFixed(1) + ' с';
+      if (bar) bar.style.width = (100 * Q.total / 20) + '%';
+    }
+  }
+  function quizAnswer(a) {
+    if (!Q || Q.locked || Q.over) return;
+    Q.locked = true;
+    const q = Q.q;
+    const ok = a !== null && !!q.check(a);
+    Q.total++;
+    if (ok) {
+      Q.correct++; Q.streak++; Q.bestStreak = Math.max(Q.bestStreak, Q.streak);
+      const mult = Math.min(5, 1 + Math.floor(Q.streak / 5));
+      Q.score += 10 * mult;
+    } else {
+      Q.streak = 0;
+      Q.mistakes.push({ n: q.n, prompt: q.prompt, answer: q.answer });
+      if (quizCfg.game === 'survival') Q.lives--;
+    }
+    Q.fb = { ok, a };
+    renderQuiz();
+    if (ok && (q.mode === 'art' || q.mode === 'mc-de')) speak(speakText(S.byNr.get(q.n)));
+    setTimeout(() => {
+      if (!Q || Q.over) return;
+      if ((quizCfg.game === 'survival' && Q.lives <= 0) || (quizCfg.game === 'sprint' && Q.total >= 20)) return quizEnd();
+      Q.fb = null; quizNext(); renderQuiz();
+    }, ok ? 450 : 1400);
+  }
+  function quizEnd() {
+    if (!Q || Q.over) return;
+    Q.over = true; clearInterval(quizTick);
+    Q.secs = (Date.now() - Q.start) / 1000;
+    if (quizCfg.game === 'sprint') Q.score += Math.max(0, Math.round(120 - Q.secs)) * (Q.correct / 20 >= 0.5 ? 1 : 0);
+    const key = quizCfg.game + '|' + quizCfg.type;
+    const prev = quizRec[key];
+    Q.record = !prev || Q.score > prev.best;
+    if (Q.record && Q.score > 0) quizRec[key] = { best: Q.score, d: today(), streak: Q.bestStreak };
+    quizRec._history = (quizRec._history || []).concat([{ d: today(), g: quizCfg.game, t: quizCfg.type, s: Q.score, c: Q.correct, n: Q.total }]).slice(-50);
+    save('dwl.quiz', quizRec);
+    S.log[today()] = (S.log[today()] || 0); save(LS.log, S.log);
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    if (!Q) return renderQuizSetup();
+    if (Q.over) return renderQuizResult();
+    const q = Q.q, fb = Q.fb;
+    const mult = Math.min(5, 1 + Math.floor(Q.streak / 5));
+    $app.innerHTML = '' +
+      '<div class="flash-wrap">' +
+        '<div class="quiz-hud">' +
+          '<div><b>' + Q.score + '</b><span>очки</span></div>' +
+          '<div><b>' + (Q.streak ? '🔥 ' + Q.streak : '0') + '</b><span>серія' + (mult > 1 ? ' · ×' + mult : '') + '</span></div>' +
+          (quizCfg.game === 'survival' ? '<div><b>' + '❤️'.repeat(Math.max(0, Q.lives)) + '<span style="opacity:.25">' + '❤️'.repeat(3 - Math.max(0, Q.lives)) + '</span></b><span>життя</span></div>' : '') +
+          (quizCfg.game === 'sprint' ? '<div><b>' + Q.total + ' / 20</b><span>питань</span></div>' : '') +
+          '<div><b id="qz-time">…</b><span>час</span></div>' +
+          '<button class="btn small ghost" id="qz-stop">Стоп</button>' +
+        '</div>' +
+        '<div class="progress"><i id="qz-bar" style="width:100%"></i></div>' +
+        '<div class="card quiz-card' + (fb ? (fb.ok ? ' flash-ok' : ' flash-bad') : '') + '">' +
+          '<div class="test-q">' + q.prompt + '</div>' +
+          '<div class="test-hint">' + esc({ mc: 'Оберіть переклад', 'mc-de': 'Оберіть німецьке слово', 'mc-en': 'Choose the translation', art: 'Оберіть артикль: ' + q.hint }[q.mode] || '').replace(/&amp;/g, '&') + '</div>' +
+          '<div class="choices' + (q.mode === 'art' ? ' art3' : '') + '">' + q.choices.map((c, i) => {
+            let cls = 'btn';
+            if (fb) {
+              if (q.check(c.n)) cls += ' ok';
+              else if (String(c.n) === String(fb.a)) cls += ' bad';
+            }
+            return '<button class="' + cls + '" data-qa="' + esc(c.n) + '"' + (fb ? ' disabled' : '') + '><span class="kbd">' + (i + 1) + '</span> ' + c.html + '</button>';
+          }).join('') + '</div>' +
+          (fb && !fb.ok ? '<div class="feedback bad">' + (fb.a === null ? '⏰ Час вийшов. ' : '✗ ') + 'Правильно: <b>' + esc(q.answer) + '</b></div>' : '') +
+        '</div>' +
+      '</div>';
+    document.querySelectorAll('[data-qa]').forEach(b => b.addEventListener('click', () => quizAnswer(b.getAttribute('data-qa'))));
+    document.getElementById('qz-stop').addEventListener('click', quizEnd);
+    quizTimer();
+  }
+
+  function quizRecordsHtml() {
+    const rows = QUIZ_GAMES.map(g => '<tr><td>' + esc(g[1].split(' — ')[0]) + '</td>' + QUIZ_TYPES.map(t => {
+      const r = quizRec[g[0] + '|' + t[0]];
+      return '<td>' + (r ? '<b>' + r.best + '</b><div class="muted small">' + fmtDate(r.d) + '</div>' : '<span class="muted">—</span>') + '</td>';
+    }).join('') + '</tr>').join('');
+    return '<div class="card" style="margin-top:14px"><h3>🏆 Мої рекорди</h3><div style="overflow-x:auto"><table class="stats"><tr><th></th>' +
+      QUIZ_TYPES.map(t => '<th>' + esc(t[1]) + '</th>').join('') + '</tr>' + rows + '</table></div></div>';
+  }
+  function renderQuizSetup() {
+    $app.innerHTML = '' +
+      '<div class="page-head"><div><h1>🎯 Квіз — тренування на швидкість</h1><div class="muted">Обирайте правильну відповідь з варіантів. Серія з 5 правильних відповідей підвищує множник очок (до ×5).</div></div></div>' +
+      '<div class="card"><div class="form-grid">' +
+        '<label class="field span2">Гра<select id="qz-game">' + opts(QUIZ_GAMES, quizCfg.game) + '</select></label>' +
+        '<label class="field span2">Тип питань<select id="qz-type">' + opts(QUIZ_TYPES, quizCfg.type) + '</select></label>' +
+        '<label class="field span2">Рівень<select id="qz-lvl">' + opts([['', 'Усі']].concat(LEVELS), quizCfg.lvl) + '</select></label>' +
+        '<label class="field span2">Слова<select id="qz-set">' + opts([['all', 'Усі'], ['learned', 'Тільки ті, що вчу/знаю'], ['hard', 'Важкі (Fehler ≥ 2)']], quizCfg.set) + '</select></label>' +
+      '</div><div class="row" style="margin-top:14px"><span class="muted" id="qz-avail"></span><span class="spacer"></span>' +
+        '<button class="btn primary big" id="qz-start">▶ Грати</button></div></div>' +
+      '<p class="muted small" style="text-align:center">Клавіші <span class="kbd">1</span>–<span class="kbd">4</span> — вибір відповіді.</p>' +
+      quizRecordsHtml();
+    const avail = () => { document.getElementById('qz-avail').textContent = 'Слів для квізу: ' + quizPool().length; };
+    ['game', 'type', 'lvl', 'set'].forEach(k => document.getElementById('qz-' + k).addEventListener('change', e => { quizCfg[k] = e.target.value; save('dwl.quizcfg', quizCfg); avail(); }));
+    avail();
+    document.getElementById('qz-start').addEventListener('click', quizStart);
+  }
+  function renderQuizResult() {
+    const key = quizCfg.game + '|' + quizCfg.type;
+    const best = quizRec[key];
+    const uniq = [...new Map(Q.mistakes.map(m => [m.n, m])).values()];
+    $app.innerHTML = '' +
+      '<div class="flash-wrap"><div class="card" style="text-align:center">' +
+        (Q.record && Q.score > 0 ? '<div style="font-size:42px">🏆</div><h2>Новий рекорд!</h2>' : '<div style="font-size:42px">🎯</div><h2>Гру завершено</h2>') +
+        '<div class="quiz-hud" style="justify-content:center">' +
+          '<div><b>' + Q.score + '</b><span>очки</span></div>' +
+          '<div><b>' + Q.correct + ' / ' + Q.total + '</b><span>правильно</span></div>' +
+          '<div><b>🔥 ' + Q.bestStreak + '</b><span>найдовша серія</span></div>' +
+          '<div><b>' + Math.round(Q.secs) + ' с</b><span>час</span></div>' +
+          '<div><b>' + (best ? best.best : 0) + '</b><span>рекорд</span></div>' +
+        '</div>' +
+        '<div class="row" style="justify-content:center;margin-top:12px">' +
+          '<button class="btn primary big" id="qz-again">↻ Ще раз</button>' +
+          '<button class="btn big" id="qz-setup">Налаштування</button>' +
+          (uniq.length ? '<button class="btn big" id="qz-learn">🃏 Вчити помилки</button>' : '') +
+        '</div></div>' +
+      (uniq.length ? '<div class="card" style="margin-top:14px"><h3>Помилки</h3><table class="res-table">' + uniq.map(m =>
+        '<tr><td>' + m.prompt + '</td><td><b>' + esc(m.answer) + '</b></td><td><button class="btn small ghost" data-open="' + m.n + '">Про слово</button></td></tr>').join('') +
+        '</table><div class="row" style="margin-top:8px"><button class="btn small" id="qz-mark">Позначити як важкі (Fehler +1)</button></div></div>' : '') +
+      '</div>';
+    document.getElementById('qz-again').addEventListener('click', quizStart);
+    document.getElementById('qz-setup').addEventListener('click', () => { Q = null; renderQuiz(); });
+    const ln = document.getElementById('qz-learn');
+    if (ln) ln.addEventListener('click', () => { startSession('list', uniq.map(m => m.n), 'Помилки з квізу'); Q = null; location.hash = '#cards'; });
+    const mk = document.getElementById('qz-mark');
+    if (mk) mk.addEventListener('click', () => { uniq.forEach(m => rate(m.n, 'error')); mk.disabled = true; toast('Fehler +1 для ' + uniq.length + ' слів'); });
   }
 
   /* =====================================================================
@@ -1210,12 +1503,12 @@
   }
   function exportCsv() {
     const head = ['Nr.', 'Wort', 'Artikel', 'Plural', 'Wortart', 'Niveau', 'Häufigkeit (1–5)', 'Übersetzung (UK)', 'Übersetzung (EN)', 'Aussprache',
-      'Stufe', 'Zuletzt wiederholt', 'Fehler', 'Nächste Wiederholung', 'Status', 'Präteritum', 'Perfekt', 'Steigerung', 'Rektion', 'Beispiel (DE)', 'Beispiel (UK)', 'Thema', 'Notiz'];
+      'Stufe', 'Zuletzt wiederholt', 'Fehler', 'Nächste Wiederholung', 'Status', 'Präteritum', 'Perfekt', 'Steigerung', 'Rektion', 'Beispiel (DE)', 'Beispiel (UK)', 'Thema', 'Notiz', 'DeReWo-Rang', 'DeReWo-Klasse'];
     const q = v => { const s = String(v == null ? '' : v); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const rows = S.words.slice().sort((a, b) => a.n - b.n).map(w => {
       const p = prog(w.n) || {};
       return [w.n, w.w, w.a, w.p, w.t, w.l, w.h, w.uk, w.en, w.ipa, p.s || '', p.d ? fmtDate(p.d) : '', p.f || '', nextDate(w.n) ? fmtDate(nextDate(w.n)) : '',
-        statusOf(w.n), w.prt, w.prf, w.stg, w.rek, w.bde, w.buk, w.th, w.no].map(q).join(',');
+        statusOf(w.n), w.prt, w.prf, w.stg, w.rek, w.bde, w.buk, w.th, w.no, w.fr || '', w.fk || ''].map(q).join(',');
     });
     download('woerter-' + today() + '.csv', '\ufeff' + [head.map(q).join(',')].concat(rows).join('\r\n'), 'text/csv;charset=utf-8');
   }
@@ -1238,7 +1531,7 @@
   function route() {
     const h = (location.hash || '#words').slice(1);
     const [view, arg] = h.split('/');
-    const views = { words: renderWords, today: renderToday, cards: renderCards, test: renderTest, stats: renderStats, add: () => renderAdd(arg), settings: renderSettings };
+    const views = { words: renderWords, today: renderToday, cards: renderCards, test: renderTest, quiz: renderQuiz, stats: renderStats, add: () => renderAdd(arg), settings: renderSettings };
     if (view === 'word' && arg) { if (S.view !== 'words') { S.view = 'words'; renderWords(); markTab('words'); } openWord(+arg, filteredWords().map(w => w.n)); return; }
     const fn = views[view] || renderWords;
     S.view = views[view] ? view : 'words';
@@ -1278,6 +1571,9 @@
       else if (e.key === '1' && s.shown) cardAction(st ? 'bad' : 'new');
       else if (e.key === '2' && s.shown) cardAction(st ? 'good' : 'known');
       else if (e.key === 'ArrowRight') cardAction('skip');
+    }
+    if (S.view === 'quiz' && Q && !Q.over && !Q.locked && ['1', '2', '3', '4'].includes(e.key)) {
+      const c = Q.q.choices[+e.key - 1]; if (c) quizAnswer(String(c.n));
     }
     if (S.view === 'test' && S.test && S.test.i < S.test.qs.length) {
       const q = S.test.qs[S.test.i];

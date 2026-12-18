@@ -22,7 +22,7 @@
   <title>Deutsch Wortschatz lernen</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
   <header class="topbar">
@@ -31,13 +31,14 @@
       <span class="brand-text">Deutsch <b>Wortschatz</b> lernen</span>
     </a>
     <nav class="tabs" id="tabs">
-      <a href="#words" data-view="words"><span class="ico">📚</span><span>Слова</span></a>
-      <a href="#today" data-view="today"><span class="ico">📅</span><span>Сьогодні</span><em class="badge" id="badge-today" hidden></em></a>
-      <a href="#cards" data-view="cards"><span class="ico">🃏</span><span>Картки</span></a>
-      <a href="#test" data-view="test"><span class="ico">✍️</span><span>Тест</span></a>
-      <a href="#stats" data-view="stats"><span class="ico">📊</span><span>Статистика</span></a>
-      <a href="#add" data-view="add"><span class="ico">➕</span><span>Додати</span></a>
-      <a href="#settings" data-view="settings"><span class="ico">⚙️</span><span>Налаштування</span></a>
+      <a href="#words" title="Слова" data-view="words"><span class="ico">📚</span><span>Слова</span></a>
+      <a href="#today" title="Сьогодні" data-view="today"><span class="ico">📅</span><span>Сьогодні</span><em class="badge" id="badge-today" hidden></em></a>
+      <a href="#cards" title="Картки" data-view="cards"><span class="ico">🃏</span><span>Картки</span></a>
+      <a href="#test" title="Тест" data-view="test"><span class="ico">✍️</span><span>Тест</span></a>
+      <a href="#quiz" title="Квіз" data-view="quiz"><span class="ico">🎯</span><span>Квіз</span></a>
+      <a href="#stats" title="Статистика" data-view="stats"><span class="ico">📊</span><span>Статистика</span></a>
+      <a href="#add" title="Додати" data-view="add"><span class="ico">➕</span><span>Додати</span></a>
+      <a href="#settings" title="Налаштування" data-view="settings"><span class="ico">⚙️</span><span>Налаштування</span></a>
     </nav>
     <button class="icon-btn" id="theme-toggle" title="Світла / темна тема" aria-label="Змінити тему">◐</button>
   </header>
@@ -48,6 +49,7 @@
 
   <footer class="footer">
     <div>Ідея — <a href="https://www.linkedin.com/in/tarasolenchyn/" target="_blank" rel="noopener">Тарас Оленчин</a> · Виконавець — Claude Code</div>
+    <div class="muted small">Частотні ранги: <a href="https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/" target="_blank" rel="noopener">DeReWo</a> © Institut für Deutsche Sprache, Mannheim (CC BY-NC 3.0)</div>
     <div class="muted small">Прогрес і власні слова зберігаються у вашому браузері. Зробіть резервну копію в «Налаштуваннях».</div>
   </footer>
 
@@ -57,7 +59,7 @@
   </div>
   <div class="toast" id="toast" hidden></div>
 
-  <script src="js/forms.js?v=1"></script>
-  <script src="js/app.js?v=1"></script>
+  <script src="js/forms.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

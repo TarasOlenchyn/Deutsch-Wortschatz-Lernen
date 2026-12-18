@@ -22,6 +22,8 @@
 - **«Сьогодні»:** слова на повтор і нові слова з денним лімітом та фільтрами.
 - **Картки** в напрямках DE↔UK і DE↔EN, з клавіатурними скороченнями та автовимовою.
 - **Тести:** письмовий переклад, вибір з 4 варіантів, артикль, множина, Präteritum, Perfekt.
+- **Квіз:** гра на швидкість з трьома режимами (60 секунд, «Виживання» з трьома життями, спринт на 20 питань), серіями правильних відповідей, множником очок і рекордами.
+- **Частотність DeReWo.** Слова зіставлено з корпусним списком DeReWo (IDS Mannheim): для 6211 з 6350 слів визначено ранг, за ним можна сортувати словник. На сторінці «Додати» є 449 частотних слів, яких бракувало. Їх можна переглянути й додати по одному або групою.
 - **Статистика:** прогрес за рівнями й частинами мови, активність за 14 днів, найважчі слова.
 - **Власні слова.** Можна додавати нові слова й редагувати наявні. Для дієслів і прикметників є автозаповнення форм.
 - **Резервна копія.** Експорт та імпорт у JSON, а також експорт у CSV з тими самими колонками, що й в аркуші «Wörter».
@@ -34,7 +36,14 @@
 ```powershell
 curl.exe -L -o words.csv "https://docs.google.com/spreadsheets/d/1pXWDgXPuNSacSw6ES7fg5BOGFxXmk-10JQI15A-ttT8/gviz/tq?tqx=out:csv&sheet=W%C3%B6rter"
 python tools/convert.py words.csv data/words.json
+python tools/derewo.py derewo-v-ww-bll-320000g-2012-12-31-1.0.txt
 ```
+
+Другий крок додає ранги DeReWo і перебудовує `data/candidates.json` зі списку `tools/candidates.tsv`.
+
+## Джерела
+
+Частотні ранги взято з Korpusbasierte Wortgrundformenliste [DeReWo](https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/), v-ww-bll-320000g-2012-12-31-1.0, © Institut für Deutsche Sprache, Mannheim, 2013, ліцензія [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/deed.de).
 
 ## Структура
 
@@ -43,7 +52,8 @@ python tools/convert.py words.csv data/words.json
 | `index.html` | сторінка, мета-теги Open Graph |
 | `js/app.js` | інтерфейс, повторення, картки, тести, статистика |
 | `js/forms.js` | генерація граматичних форм |
-| `data/words.json` | словник |
+| `data/words.json` | словник (з рангами DeReWo) |
+| `data/candidates.json` | пропозиції нових частотних слів |
 | `css/style.css` | стилі (світла й темна тема) |
 | `icons/` | логотип, іконки, прев'ю для соцмереж |
 | `tools/` | конвертер CSV → JSON і шаблони для рендеру іконок |

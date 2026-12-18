@@ -345,3 +345,21 @@ table.stats td:first-child, table.stats th:first-child { text-align: left; }
   .modal-box { border-radius: 0; min-height: 100vh; }
 }
 .btn.primary .kbd, .btn.ok .kbd, .btn.bad .kbd { color: inherit; border-color: currentColor; opacity: .75; }
+
+/* ---------- квіз ---------- */
+.quiz-hud { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.quiz-hud > div { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; min-width: 84px; text-align: center; }
+.quiz-hud b { display: block; font-size: 20px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.quiz-hud span { font-size: 12px; color: var(--muted); }
+.quiz-hud .btn { margin-left: auto; }
+.quiz-card { transition: box-shadow .2s, border-color .2s; }
+.quiz-card.flash-ok { border-color: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 30%, transparent); }
+.quiz-card.flash-bad { border-color: var(--bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 30%, transparent); }
+.choices .btn.ok:disabled, .choices .btn.bad:disabled { opacity: 1; }
+
+/* навігація на середніх екранах: підпис лише в активної вкладки */
+.tabs { min-width: 0; }
+@media (max-width: 1240px) and (min-width: 761px) {
+  .tabs a:not(.active) span:not(.ico) { display: none; }
+  .tabs a .ico { font-size: 17px; }
+}
