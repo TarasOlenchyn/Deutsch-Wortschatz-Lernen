@@ -105,6 +105,10 @@
 
 - Pushed to GitHub Pages on 2026-12-18 (Taras: «Так, пуш»): live `sw.js` = `wortschatz-v8`, all new files return 200; live `#vocab` shows «12 223 з 12 223 слів … оновлено 18.12.2026» (delta sync against the real table works). The built-in test browser cannot register service workers (same as session 2).
 
+- 2026-12-18, Supabase Dashboard (Taras signed in, Claude ran it in the built-in browser): `supabase/tests/rls_vocabulary.sql` → `rls_vocabulary: PASS`.
+- Read-only settings check: migrations applied = 20261218160000 types, 20261218160100 profiles, 20261218170000 vocabulary, 20261218170100 vocabulary_rpc; RLS on for profiles (2 policies), vocabulary (4), vocabulary_audit_log (1); every SECURITY DEFINER function in public has a fixed search_path; anon cannot execute any `admin_*` function; 1 admin, 1 user; vocabulary active 12,223, proposed 6,543; audit log 18,766 rows (source import); extensions pg_trgm/unaccent in `extensions`. Auth: Site URL = the Pages URL, redirect URLs = Pages URL/** and http://localhost:8000/**; custom SMTP still off.
+- Security Advisor: 0 errors, 15 warnings. 14 are "SECURITY DEFINER function executable by anon/signed-in users" for `is_admin`, `is_active`, `vocab_delta`, `propose_word`, `vocab_require_admin` and the `admin_vocab_*` RPCs: by design (each admin RPC checks `is_admin()` and raises 42501, proven by the RLS test). 1 is "Leaked password protection disabled" (paid-plan Auth setting).
+
 **Open issues**
 - `#words` (legacy, with Leitner status filters) and `#vocab` coexist until session 4.
 - 6,362 proposals have no translation and many are proper nouns or regional/sports terms (DeReWo is a newspaper/Wikipedia corpus): they need admin triage (bulk reject works on a page of 50 at a time).
@@ -112,7 +116,7 @@
 
 **Needs Taras**
 1. (done 2026-12-18) Apply the migrations: `supabase db push --linked --dry-run`, then `supabase db push --linked` (the list must show the two `20261218170…` files).
-2. Run the RLS test: SQL Editor → paste `supabase/tests/rls_vocabulary.sql` → Run → confirm "Run query". Expected last row `rls_vocabulary: PASS`; a `FAIL n: …` error names the check (nothing is kept either way).
+2. (done 2026-12-18, PASS) Run the RLS test: SQL Editor → paste `supabase/tests/rls_vocabulary.sql` → Run → confirm "Run query". Expected last row `rls_vocabulary: PASS`; a `FAIL n: …` error names the check (nothing is kept either way).
 3. (done 2026-12-18) Import the words: `python tools/import_vocab.py --apply --proposals` in the project folder; enter your admin email and password **in the terminal only**. Expected: base import inserted 12223, proposals new 6543, then "database active words: 12223; … missing ids: 0". Re-running is safe (nothing is inserted twice, nothing is overwritten).
 4. Check on the site (deployed 2026-12-18): `#vocab` shows 12,223 words; `#admin/vocab` → edit a word → the "Change history" of that word shows your edit.
 5. Push when ready (commit is local only).
