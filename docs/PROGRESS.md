@@ -268,13 +268,17 @@ Started in one session (stopped on a usage limit after commit `e98f601`), finish
 - Read-only query on the live DB: 0 leftover test users (`admtest-%`), 0 audit rows, 1 active admin.
 - `supabase/tests/admin_rpc.sql` (11 groups: anon and regular user get 42501 on every admin RPC and cannot touch the audit log; list filters/sort/paging/no secret columns; detail; self-action refused; status change + audit + deactivated user cannot review and leaves the board; grant/revoke admin; last admin cannot be demoted or deactivated; audit log append-only and kept on deletion; corpus stats; all rolled back): **PASS** on the live DB (2026-12-19, run by Claude via `supabase db query --remote --yes` after Taras's go-ahead). Afterwards: 0 test users, 0 audit rows, 1 active admin, so the rollback left nothing behind.
 - Local (python http.server, anonymous): `#admin/audit` → `#login/admin/audit`, no console errors.
+- Live, signed in as Taras (2026-12-19, built-in browser of the Claude app): «Користувачі» (1 user, all columns, positions #1·#1·#1), user detail (account, stats, ranking, daily chart, word lists, rating history; «Деактивувати» / «Забрати права адміністратора» disabled on own account with the explanation), «Журнал дій» (0 rows, append-only note), «Аналітика» (tiles, per-corpus table, 30-day chart, hardest words). No «Немає доступу» on any page, also on direct hash navigation.
 
 **Open issues**
-- Admin pages were not clicked through live as Taras in the second session (no access to his signed-in browser while he was away).
+- No status/role change was clicked live: there is only one account, and actions on oneself are refused (covered by `admin_rpc.sql`).
+- Vocabulary id 77 has `article = 'der'` while its `lemma` is already `der, die, das Erste`, so lists show «der der, die, das Erste». Data, not code: for review in Admin → Словник (not changed here).
+- In the Claude app's built-in browser the service worker does not register («An unknown error occurred when fetching the script», although `sw.js` itself loads with 200). Most likely a limit of that embedded browser; worth one look in Chrome DevTools → Application → Service workers (should show `wortschatz-v15`, activated).
 - Desktop nav crowding with «Адмін» (from session 6) — session 9.
 
 **Needs Taras**
 1. (done 2026-12-19, PASS, run by Claude) SQL-тест адмін-функцій.
 2. (done 2026-12-19, by Claude) Push.
-3. Після пушу (через 1–2 хв) відкрийте сайт, увійдіть, натисніть «Адмін» → «Користувачі», «Журнал», «Аналітика» — кожна сторінка має відкритися без «Немає доступу». Якщо щось не так — напишіть, що саме бачите.
+3. (done 2026-12-19, by Claude, signed in as Taras) Live check of the admin pages.
+4. Optional: у Chrome відкрийте сайт → F12 → вкладка **Application** → **Service workers**: має бути `sw.js` зі статусом «activated and is running»; у **Cache storage** — `wortschatz-v15`.
 
