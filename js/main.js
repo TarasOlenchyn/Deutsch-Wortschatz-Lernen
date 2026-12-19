@@ -46,6 +46,7 @@ const ADMIN_PAGES = {
   user: () => import('./admin/user.js'),
   audit: () => import('./admin/audit.js'),
   analytics: () => import('./admin/analytics.js'),
+  tags: () => import('./admin/tags.js'),
 };
 route('admin',    { load: arg => (ADMIN_PAGES[arg.split('/')[0]] || (() => import('./admin/users.js')))(), auth: true, admin: true });
 

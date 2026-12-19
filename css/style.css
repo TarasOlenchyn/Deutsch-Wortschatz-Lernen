@@ -633,3 +633,36 @@ tr.imp-invalid td { color: var(--bad); }
   .au-toolbar input[type="search"] { grid-column: 1 / -1; }
   .ud-rank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---- Tags (session 8) ---------------------------------------------------------------- */
+.tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+button.chip { cursor: pointer; font-family: inherit; color: inherit; }
+.chip.tag-pos { background: var(--surface); }
+.chip.tag-gender { border-color: var(--primary); }
+.chip.tag-topic, .chip.tag-subtopic { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.chip.tag-grammar { font-style: italic; }
+.chip .chip-x { border: none; background: transparent; cursor: pointer; padding: 0 2px; margin-left: 2px; color: var(--muted); font: inherit; }
+.chip .chip-x:hover, .chip .chip-x:focus-visible { color: var(--text); }
+.chip .chip-x.ok { color: var(--primary); }
+.tag-active { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.tag-active[hidden], .tag-panel[hidden] { display: none; }
+.tag-panel { display: grid; gap: 10px; max-height: 60vh; overflow: auto; }
+.tag-panel .row { gap: 10px; flex-wrap: wrap; align-items: center; }
+.tag-group { border: 1px solid var(--border); border-radius: 9px; padding: 6px 10px 10px; margin: 0; }
+.tag-group legend { font-weight: 600; padding: 0 4px; }
+.tag-tree { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
+.tag-tree legend { grid-column: 1 / -1; }
+.tag-node[hidden], .tag-opt[hidden] { display: none; }
+.tag-panel .tag-opt { display: flex; gap: 6px; align-items: center; padding: 2px 0; }
+.tag-panel .tag-opt.sub { padding-left: 22px; font-size: .94em; }
+.topic-banner { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ac-table td.ac-tags { min-width: 220px; }
+.ac-table .chip { margin: 2px 0; }
+.ac-table .chip small { color: var(--muted); }
+.chip.ac-st-needs_review { border-style: dashed; }
+.chip.ac-st-verified { font-weight: 600; }
+.ac-table tr.focus { outline: 2px solid var(--primary); outline-offset: -2px; }
+.ac-bulk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+#ac-tabs { margin: 12px 0; }
+.check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 2px 12px; }
+.nowrap { white-space: nowrap; }

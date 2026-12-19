@@ -20,6 +20,8 @@ export function errorText(err) {
   if (err.code === 'PGRST116' || err.code === 'P0002') return t('err.db.notFound');
   if (err.code === 'DW001') return t('err.db.selfAction');
   if (err.code === 'DW002') return t('err.db.lastAdmin');
+  if (err.code === 'DW003') return t('err.db.tagUsed');
+  if (err.code === 'DW004') return t('err.db.tagHasChildren');
   if (err.code === '42P01' || err.code === 'PGRST205') return t('err.db.missingTable');
 
   let code = err.code || err.error_code || '';

@@ -10,6 +10,7 @@ import * as db from '../core/db.js';
 import { supabase } from '../core/supabase.js';
 import { getState, onAuthChange } from '../core/auth.js';
 import * as vocab from './vocab.js';
+import * as tags from './tags.js';
 import { buildQueue, queueCounts } from '../learn/queue.js';
 import { dayRange, localDate } from '../../supabase/functions/_shared/cards.js';
 import { readSettings } from '../core/settings.js';
@@ -207,18 +208,29 @@ async function loadTodayRemote() {
  * Today's queue as [{ vocab_id, kind }]. Signed in and online with nothing pending:
  * the get_daily_queue RPC; otherwise the same ordering computed locally.
  */
-export async function dailyQueue({ limit = 100 } = {}) {
+export async function dailyQueue({ limit = 100, tagIds = null } = {}) {
   await ensure();
+  const ids = tagIds && tagIds.length ? tagIds.map(Number).filter(Number.isInteger) : null;
   if (mode === 'remote' && navigator.onLine !== false) {
     await flush().catch(() => {});
     if (!pending.length) {
-      const { data, error } = await supabase.rpc('get_daily_queue', { p_limit: limit });
+      const args = { p_limit: limit };
+      if (ids) args.p_tag_ids = ids;
+      const { data, error } = await supabase.rpc('get_daily_queue', args);
       if (!error && Array.isArray(data)) return data.filter(r => vocab.get(r.vocab_id));
       console.warn('progress: get_daily_queue failed, using the local order', error);
     }
   }
+  // Local order, same rules: a tag filter narrows the words; buildQueue then skips the cards
+  // of other words but still counts every new card of today against the daily limit.
+  let words = corpusWords();
+  if (ids) {
+    await tags.load();
+    const m = tags.matcher(ids);
+    if (m) words = words.filter(m);
+  }
   const d = today();
-  return buildQueue({ cards: cards.values(), words: corpusWords(), now: Date.now(), dayStart: d.start, dayEnd: d.end, newLimit: newLimit(), limit });
+  return buildQueue({ cards: cards.values(), words, now: Date.now(), dayStart: d.start, dayEnd: d.end, newLimit: newLimit(), limit });
 }
 
 // ---- Rating ----------------------------------------------------------------------------------

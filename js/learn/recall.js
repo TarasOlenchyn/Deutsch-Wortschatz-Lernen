@@ -5,6 +5,7 @@
 // to the review queue and on to submit-review; the next card appears immediately.
 import * as vocab from '../data/vocab.js';
 import * as progress from '../data/progress.js';
+import * as tags from '../data/tags.js';
 import { getState } from '../core/auth.js';
 import { t } from '../core/i18n.js';
 import { esc, toast } from '../core/dom.js';
@@ -260,8 +261,15 @@ function renderDone() {
 
 let renderSeq = 0;
 
-export async function render({ root }) {
+/** #learn/tags/3,17 → [3, 17] ("Learn this topic" from the Vocabulary page). */
+function tagIdsFromArg(arg) {
+  const m = /^tags\/([0-9,]+)$/.exec(arg || '');
+  return m ? m[1].split(',').map(Number).filter(n => n > 0).slice(0, 20) : null;
+}
+
+export async function render({ root, arg }) {
   const my = ++renderSeq;
+  const tagIds = tagIdsFromArg(arg);
   root.innerHTML = `<div class="loading">${esc(t('common.loading'))}</div>`;
   await vocab.load();
   await progress.ensure();
@@ -271,12 +279,19 @@ export async function render({ root }) {
     root.innerHTML = `<div class="flash-wrap"><div class="msg msg-error" role="alert">${esc(t('account.deactivated'))}</div></div>`;
     return;
   }
-  const q = await progress.dailyQueue({ limit: 200 });
+  const q = await progress.dailyQueue({ limit: 200, tagIds });
   if (my !== renderSeq) return;
+  let banner = '';
+  if (tagIds) {
+    await tags.load();
+    const names = tagIds.map(id => tags.name(tags.get(id))).filter(Boolean);
+    banner = `<div class="card topic-banner row"><span>${esc(t('tags.learning', { tags: names.join(' + ') || '—' }))}</span>
+      <span class="spacer"></span><a class="btn small" href="#learn">${esc(t('tags.learnAll'))}</a></div>`;
+  }
   st = { queue: q.map(x => ({ id: x.vocab_id, kind: x.kind })), relearn: [], done: 0, again: 0, cur: null, phase: 'ask',
     input: '', usedVoice: false, check: null, previews: null, stopVoice: null, busy: false, answerMode: 'none' };
   el = document.createElement('div');
-  root.innerHTML = '';
+  root.innerHTML = banner;
   root.appendChild(el);
   next();
 
