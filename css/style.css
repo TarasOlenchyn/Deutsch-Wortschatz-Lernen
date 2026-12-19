@@ -774,11 +774,30 @@ a.chip { text-decoration: none; color: inherit; }
 .me-level .stack { margin-top: 4px; }
 
 /* «Повторити вивчені»: must stand out (session 11b) */
-.btn.review-btn { background: var(--accent); border-color: var(--accent); color: #1b2330; font-weight: 700; gap: 8px; }
-.btn.review-btn:hover { filter: brightness(1.08); background: var(--accent); }
-.review-n { background: rgba(0, 0, 0, .14); border-radius: 999px; padding: 0 8px; font-size: 13px; }
-.learn-total { margin: 8px 0 4px; align-items: center; }
+/* UI pass 2026-12-19: a yellow outline + soft fill (no longer the brightest thing on screen); the count stays solid */
+.btn.review-btn { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); border: 1.5px solid var(--accent); color: var(--text); font-weight: 600; gap: 8px; }
+.btn.review-btn:hover { background: color-mix(in srgb, var(--accent) 26%, var(--surface)); }
+.review-n { background: var(--accent); color: #1b2330; border-radius: 999px; padding: 0 8px; font-size: 12.5px; font-weight: 700; }
+.learn-head { align-items: center; gap: 10px; flex-wrap: wrap; }
+.learn-today { font-variant-numeric: tabular-nums; }
+.learn-foot { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.learn-total { align-self: center; text-decoration: none; }
+.learn-total:hover, .learn-total:focus-visible { text-decoration: underline; color: var(--text); }
+.anon-note { align-items: center; gap: 8px; margin: 0; flex-wrap: nowrap; }
+.icon-btn.small { width: 28px; height: 28px; color: var(--muted); }
+.icon-btn.small:hover { color: var(--text); }
 .recall-rank .rank { color: inherit; }
+/* card chips: a bit more contrast (level chips keep their own colours) */
+.recall-meta .chip { border: 1px solid var(--border); }
+.recall-meta .chip:not([class*="lvl-"]) { color: var(--text); }
+.recall-meta .chip.kind-new { background: color-mix(in srgb, var(--st-neu) 38%, transparent); }
+/* microphone: visible in the dark theme */
+#r-mic { background: var(--surface-2); border-color: var(--muted); font-size: 17px; }
+#r-mic:hover { border-color: var(--text); }
+.recall-actions { align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.recall-actions .recall-voice { margin: 0; }
+.btn.dunno { background: var(--surface-2); }
+.btn.dunno:hover { border-color: var(--muted); }
 /* Phone: the answer field gets the whole row; keyboard hints are useless on touch */
 @media (max-width: 520px) {
   .recall-form { flex-wrap: wrap; }
@@ -786,3 +805,4 @@ a.chip { text-decoration: none; color: inherit; }
   .recall-form .btn.primary { flex: 1; justify-content: center; }
 }
 @media (hover: none) and (pointer: coarse) { .kbd { display: none; } }
+#r-hint:disabled { opacity: 1; cursor: default; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }

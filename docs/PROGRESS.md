@@ -633,6 +633,15 @@ Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `63349f6`. Taras: «�
   - The «Денну норму виконано» line is gone (`learn.morePortion` removed): the next portion just starts.
   - Versions: modules `?v=28`, `CACHE = 'wortschatz-v34'`, `style.css?v=16`, i18n 16 (the `sw.js` pre-cache list now has `i18n/*.json?v=16`, `vocab-snapshot.json?v=5`). Unit tests 29/29. Browser (localhost, desktop + 375 px phone, light + dark): ask, answer and review screens, no console errors.
 
+- Learn screen, UI pass 2 (Taras approved 7 suggestions with «роби»; branch `claude/happy-dubinsky-627ca5`, not merged yet):
+  1. One counter over the bar: «Сьогодні: 51 / 66» (old «Зроблено · залишилось» kept as its tooltip). «Вивчено X з N» moved under the card as a small quiet link (it links to «Прогрес»/«Я»).
+  2. «Не знаю» is a grey secondary button under «Перевірити», with the Esc key (shown like Enter; hidden on touch screens).
+  3. «🔁 Повторити вивчені» is calmer: yellow outline + soft fill, the count stays in a solid yellow badge; it sits in the title row.
+  4. Card number shown as «№59» («No. 59» in English) with the tooltip «Номер слова за частотою»; card chips have a border and brighter text.
+  5. Microphone: lighter background and border, tooltip + aria-label «Сказати вголос».
+  6. The sign-in notice has space above it and a ✕; hiding it is remembered (`localStorage dwl.anonHidden`).
+  7. «💡 Підказка» (only when the word has a translation) shows the first letter of the main translation. Grading: the rating stays the learner's 1–4 choice and FSRS/points are still computed on the server; with a hint a right answer suggests «Важко» instead of «Добре» and is stored with `was_correct = null` (not a clean correct in the typed-answer stats). No migration.
+  - Files: `js/learn/recall.js`, `js/core/i18n.js`, `css/style.css`, `i18n/uk.json`, `i18n/en.json` (9 new keys each), `index.html`, `sw.js`, `docs/PROGRESS.md`. Versions: modules `?v=30`, `wortschatz-v36`, `style.css?v=17`, i18n 17. Unit tests 29/29 (browser runner; no Node on this machine). Browser (localhost, anonymous): desktop + 375 px, dark + light, uk + en; hint, Esc, ✕ remembered, review button; no console errors.
 **Needs Taras** (покроково, українською)
 1. (зроблено 2026-12-19, Claude) Міграції 180100/180200/180300 застосовано, гілку злито в `main`.
 1b. (зроблено 2026-12-19, Claude) Міграцію 180400 («Вчити» без зупинки) застосовано, злито в `main`.

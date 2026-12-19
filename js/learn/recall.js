@@ -57,7 +57,7 @@ function pickNext() {
 function next() {
   stopVoice();
   st.cur = pickNext();
-  st.phase = 'ask'; st.input = ''; st.usedVoice = false; st.check = null; st.previews = null;
+  st.phase = 'ask'; st.input = ''; st.usedVoice = false; st.check = null; st.previews = null; st.hinted = false;
   if (!st.cur) { if (st.exhausted) renderDone(); else loadMore(); return; }
   st.seen.add(st.cur.id);
   renderAsk();
@@ -110,26 +110,30 @@ function stopVoice() { if (st && st.stopVoice) { st.stopVoice(); st.stopVoice = 
 function header() {
   const left = st.queue.length + st.relearn.length + (st.cur ? 1 : 0);
   const pct = st.done + left ? Math.round(100 * st.done / (st.done + left)) : 100;
-  return `<div class="row"><b>${esc(t('learn.title'))}</b><span class="spacer"></span>
-      <span class="muted">${esc(t('learn.progress', { done: st.done, left }))}</span></div>
-    <div class="progress"><i style="width:${pct}%"></i></div>
-    <div class="learn-total row"><a class="muted small" href="${progress.getMode() === 'remote' ? '#progress' : '#stats'}">${esc(learnedLine())}</a>
-      ${reviewBtn()}</div>`;
+  // One counter over the bar (UI pass 2026-12-19): «Сьогодні: 51 / 66».
+  return `<div class="row learn-head"><b>${esc(t('learn.title'))}</b><span class="spacer"></span>
+      <span class="muted learn-today" title="${esc(t('learn.progress', { done: st.done, left }))}">${esc(t('learn.today', { done: st.done, total: st.done + left }))}</span>
+      ${reviewBtn()}</div>
+    <div class="progress"><i style="width:${pct}%"></i></div>`;
 }
 
 /** Below the word card, so on a phone the word is the first thing seen (session 11b UI pass). */
 function footer() {
-  return `${syncLine()}
+  const anon = progress.getMode() === 'local' && !loadJson('dwl.anonHidden', false);
+  return `<div class="learn-foot">${syncLine()}
+    <a class="learn-total muted small" href="${progress.getMode() === 'remote' ? '#progress' : '#stats'}">${esc(learnedLine())}</a>
     ${helpCard()}
-    ${progress.getMode() === 'local' ? `<div class="msg msg-info small" role="status">${esc(t('learn.anon'))} <a href="#login">${esc(t('nav.login'))}</a></div>` : ''}`;
+    ${anon ? `<div class="msg msg-info small anon-note row" id="anon-note" role="status"><span>${esc(t('learn.anon'))} <a href="#login">${esc(t('nav.login'))}</a></span>
+      <span class="spacer"></span><button type="button" class="icon-btn small" data-anon-hide aria-label="${esc(t('learn.anonHide'))}" title="${esc(t('learn.anonHide'))}">✕</button></div>` : ''}</div>`;
 }
 
-/** «Повторити вивчені» — a bright button with the count (Taras 2026-12-19: «має кидатись в очі»). */
+/** «Повторити вивчені» with the count (Taras 2026-12-19: «має кидатись в очі»); an outline with a soft
+ *  yellow fill since the UI pass, so it no longer outshines «Перевірити». */
 function reviewBtn() {
   const n = st.review ? 0 : learnedCount();
   if (!n) return '';
   const loc = getLang() === 'en' ? 'en-GB' : 'uk-UA';
-  return `<span class="spacer"></span><a class="btn review-btn" href="#learn/review">🔁 ${esc(t('learn.review.btn'))}
+  return `<a class="btn small review-btn" href="#learn/review">🔁 ${esc(t('learn.review.btn'))}
       <span class="review-n">${n.toLocaleString(loc)}</span></a>`;
 }
 
@@ -137,26 +141,48 @@ function wordHead(w) {
   const kind = st.cur.kind || 'new';
   const plural = w.pos === 'Substantiv' && w.plural ? (w.plural === '-' ? t('learn.singularOnly') : 'Pl. die ' + w.plural) : '';
   return `<div class="row recall-meta"><span class="chip kind-${esc(kind)}">${esc(t('learn.kind.' + kind))}</span>
-      <span class="chip recall-rank">${rankHtml(w)}</span>
+      <span class="chip recall-rank">${rankNo(w)}</span>
       <span class="spacer"></span>${lvlChip(w.level)}<span class="chip">${esc(posLabel(w.pos))}</span></div>
     <div class="recall-word"><span lang="de">${headHtml(w)}</span>${speakBtn(speakText(w))}</div>
     ${plural ? `<div class="muted recall-sub" lang="de">${esc(plural)}</div>` : ''}`;
 }
 
+/** «№59» with a plain tooltip (the «#» read as unclear); «≈№» when the rank is derived. */
+function rankNo(w) {
+  if (!w.freq_rank) return rankHtml(w);
+  const derived = w.rank_source === 'derived';
+  const loc = getLang() === 'en' ? 'en-GB' : 'uk-UA';
+  return `<span class="rank${derived ? ' derived' : ''}" title="${esc(t(derived ? 'vocab.rankDerived' : 'learn.rankNo'))}">${derived ? '≈' : ''}${esc(t('learn.rankNum', { n: w.freq_rank.toLocaleString(loc) }))}</span>`;
+}
+
+/** First letter of the main translation in the learner's translation language, or '' if none. */
+function hintLetter(w) {
+  const tl = trLang();
+  const main = tl === 'en' ? (w.en || w.uk) : w.uk;
+  const first = splitAlternatives(main || '')[0] || '';
+  const m = /[\p{L}\p{N}]/u.exec(first);
+  return m ? m[0].toLocaleUpperCase() : '';
+}
+
 function renderAsk() {
   const w = vocab.get(st.cur.id);
   const tl = trLang();
+  const hint = hintLetter(w);
   el.innerHTML = `<div class="flash-wrap recall">${header()}
     <div class="card recall-card">
       ${wordHead(w)}
       <form id="r-form" class="test-input recall-form" autocomplete="off">
         <input id="r-ans" type="text" lang="${tl === 'en' ? 'en' : 'uk'}" autocapitalize="off" spellcheck="false" maxlength="200"
           aria-label="${esc(t('learn.answerLabel'))}" placeholder="${esc(t(tl === 'en' ? 'learn.placeholder.en' : 'learn.placeholder.uk'))}">
-        <button type="button" class="btn" id="r-mic" title="${esc(t('voice.start'))}" aria-label="${esc(t('voice.start'))}">🎤</button>
+        <button type="button" class="btn" id="r-mic" title="${esc(t('learn.mic'))}" aria-label="${esc(t('learn.mic'))}" aria-pressed="false">🎤</button>
         <button class="btn primary" type="submit">${esc(t('learn.check'))} <span class="kbd">Enter</span></button>
       </form>
-      <div id="r-voice" class="muted small recall-voice" aria-live="polite"></div>
-      <div class="row"><button type="button" class="btn ghost small" id="r-dunno">${esc(t('learn.dontKnow'))}</button></div>
+      <div class="row recall-actions">
+        <div id="r-voice" class="muted small recall-voice" aria-live="polite"></div>
+        <span class="spacer"></span>
+        ${hint ? `<button type="button" class="btn small" id="r-hint" title="${esc(t('learn.hintTitle'))}">💡 ${esc(t('learn.hint'))}</button>` : ''}
+        <button type="button" class="btn small dunno" id="r-dunno">${esc(t('learn.dontKnow'))} <span class="kbd">Esc</span></button>
+      </div>
     </div>
     ${footer()}</div>`;
   const inp = el.querySelector('#r-ans');
@@ -165,6 +191,13 @@ function renderAsk() {
   el.querySelector('#r-form').addEventListener('submit', e => { e.preventDefault(); check(inp.value, false); });
   el.querySelector('#r-dunno').addEventListener('click', () => check('', true));
   el.querySelector('#r-mic').addEventListener('click', () => toggleVoice(inp));
+  const hb = el.querySelector('#r-hint');
+  if (hb) hb.addEventListener('click', () => {
+    st.hinted = true;
+    hb.disabled = true;
+    hb.textContent = '💡 ' + t('learn.hintShown', { letter: hint });
+    inp.focus();
+  });
 }
 
 function toggleVoice(inp) {
@@ -234,7 +267,7 @@ function renderAnswer() {
     wrong: `<div class="feedback bad">✗ ${esc(t('learn.wrong'))}</div>`,
     empty: '', none: '',
   }[c.result];
-  const suggest = c.result === 'correct' ? 3 : c.result === 'wrong' || c.result === 'none' ? 1 : 0;
+  const suggest = c.result === 'correct' ? (st.hinted ? 2 : 3) : c.result === 'wrong' || c.result === 'none' ? 1 : 0;
   const now = Date.now();
   const btns = RATINGS.map(({ r, key, cls }) => {
     const due = st.previews ? st.previews[r] : null;
@@ -247,6 +280,7 @@ function renderAnswer() {
       ${wordHead(w)}
       ${st.input ? `<div class="recall-given">${esc(t(st.answerMode === 'voice' ? 'learn.yourVoice' : 'learn.yourAnswer'))}: <b>${esc(st.input)}</b></div>` : ''}
       ${fb}
+      ${st.hinted && st.input ? `<p class="muted small">💡 ${esc(t('learn.hintUsed'))}</p>` : ''}
       ${answerHtml(w)}
       <div class="rate-row" role="group" aria-label="${esc(t('learn.rateLabel'))}">${btns}</div>
       <p class="muted small">${esc(t(c.result === 'close' ? 'learn.closeHint' : 'learn.rateHint'))}</p>
@@ -273,7 +307,8 @@ async function rate(r) {
   try {
     rec = await progress.rate(id, r, {
       typed_answer: s.input || null,
-      was_correct: c.result === 'correct' ? true : c.result === 'close' ? null : false,
+      // With a hint a right answer is not a clean «correct» (null, like a near miss) — UI pass 2026-12-19.
+      was_correct: c.result === 'correct' ? (s.hinted ? null : true) : c.result === 'close' ? null : false,
       answer_mode: s.answerMode,
     });
   } catch (e) {
@@ -410,6 +445,12 @@ export async function render({ root, arg }) {
   root.innerHTML = banner;
   root.appendChild(el);
   el.addEventListener('click', e => {
+    if (e.target.closest('[data-anon-hide]')) {
+      saveJson('dwl.anonHidden', true);
+      const n = el.querySelector('#anon-note');
+      if (n) n.remove();
+      return;
+    }
     if (!e.target.closest('[data-help-ok]')) return;
     saveJson('dwl.helpSeen', true);
     const card = el.querySelector('#learn-help');
@@ -418,9 +459,14 @@ export async function render({ root, arg }) {
   next();
 
   const onKey = e => {
-    if (!st || st.phase !== 'answer' || !st.cur) return;
+    if (!st || !st.cur) return;
     const modal = document.getElementById('modal');
     if (modal && !modal.hidden) return;
+    if (st.phase === 'ask') {
+      if (e.key === 'Escape' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); check('', true); }
+      return;
+    }
+    if (st.phase !== 'answer') return;
     if (['1', '2', '3', '4'].includes(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); rate(+e.key); }
   };
   document.addEventListener('keydown', onKey);
