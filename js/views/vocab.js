@@ -136,7 +136,8 @@ export async function render({ root, arg, navigate }) {
   root.innerHTML = `<div class="loading">${esc(t('vocab.loading'))}</div>`;
   let all;
   try {
-    [all] = await Promise.all([vocab.load(), tags.load(), progress.ensure(), import('../data/words.js').then(m => m.ready())]);
+    await Promise.all([vocab.load(), tags.load(), progress.ensure(), import('../data/words.js').then(m => m.ready())]);
+    all = vocab.list(); // load() keeps its first result; words added by a later delta sync are only in list()
   } catch (e) {
     console.error(e);
     root.innerHTML = `<div class="msg msg-error" role="alert">${esc(t('vocab.loadFailed'))}</div>`;
@@ -259,7 +260,7 @@ export async function render({ root, arg, navigate }) {
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  const offChange = vocab.onChange(() => { state.all = vocab.list(); state.tagCounts = null; refilter(true); });
+  const offChange = vocab.onChange(() => { state.all = vocab.list(); state.tagCounts = null; refilter(true); syncLine(); });
   const offTags = tags.onChange(() => { if (!state) return; state.tagCounts = null; refilter(true); paintTags(); });
   const offProgress = progress.onChange(() => { if (state) refilter(true); });
   const offLists = lists.onChange(() => { if (!state) return; if (f.list != null && !lists.get(f.list)) { f.list = null; saveFilter(f); } paintListSelect(); refilter(true); paintTags(); });
