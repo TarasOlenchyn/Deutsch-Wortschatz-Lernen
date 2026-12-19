@@ -285,7 +285,7 @@ Started in one session (stopped on a usage limit after commit `e98f601`), finish
 
 ## Session 8 — Tags and classification (2026-12-19)
 
-Worked in branch `claude/session-8-tags-b20a32` (not merged, not pushed). The migrations are **not applied** to the live database: the site deploys from `main`, so they go live together with the merge (instructions below). Read-only queries were used for the word export only.
+Worked in branch `claude/session-8-tags-b20a32`. On Taras's go-ahead (2026-12-19, «роби сам»): fast-forwarded into `main` and pushed, migrations applied, test run and classification imported on the live database (see Go-live below).
 
 **Done**
 - Migration `20261219090000_tags.sql`:
@@ -314,13 +314,17 @@ Worked in branch `claude/session-8-tags-b20a32` (not merged, not pushed). The mi
 - New: `supabase/migrations/20261219090000_tags.sql`, `supabase/migrations/20261219090100_tags_rpc.sql`, `supabase/tests/tags.sql`, `js/data/tags.js`, `js/admin/tags.js`, `tools/classification/*` (see above).
 - Changed: `js/views/vocab.js`, `js/learn/recall.js`, `js/data/progress.js`, `js/main.js`, `js/admin/nav.js`, `js/core/errors.js`, `js/core/i18n.js` (`VERSION = '7'`), `i18n/uk.json`, `i18n/en.json`, `css/style.css` (`?v=9`), `index.html` (`main.js?v=12`), `sw.js` (`CACHE = 'wortschatz-v16'`, new files precached), `.gitignore` (`tools/classification/input/`), `docs/SCHEMA.md`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
 
-**Migrations**: `20261219090000_tags.sql`, `20261219090100_tags_rpc.sql` — written, **not applied** (see Needs Taras).
+**Migrations**: `20261219090000_tags.sql`, `20261219090100_tags_rpc.sql` — applied to production with `supabase db push --linked` (2026-12-19).
 
 **Tests run**
 - All SQL files (both migrations, `tags.sql`, a generated import SQL) parse with the Postgres parser (`pglast`: SQL + every PL/pgSQL body), 0 errors. `supabase/tests/tags.sql` itself has not run against a database yet (needs the migrations).
 - `import.py` dry run: all batch files consistent (no duplicate ids, ≤ 3 tags, confidence 0–1).
 - Local browser (python http.server, live publishable key, a mock tag cache in localStorage only for the test, removed afterwards): Vocabulary topic panel, counts incl. subtopics, AND/OR filter, chips, word dialog chips, «Вчити цю тему» → banner and queue (10 food words; subtopic words count for the parent; daily new limit still caps the queue); Admin «Класифікація»: all four tabs render with stubbed RPC answers, ✓ sends `admin_tag_review` with the right item; no console errors. With the real (not yet migrated) database the page degrades: «Теги ще не завантажені».
-- Not run: the admin page against the real RPCs (needs the migrations + admin sign-in).
+- **Go-live (2026-12-19, live DB and site):**
+  - `supabase/tests/tags.sql` on production → `tags: PASS`.
+  - Import via `import.py --sql` + `supabase db query --linked -f` (as postgres, no password needed): 41 batches, 12,223 words, 9,211 tags added (5,676 `auto`, 3,535 `needs_review`), 0 unknown tags, 0 words left with `needs_classification`, 9,211 rows in `classification_log`.
+  - Live site (GitHub Pages, `main.js?v=12`): «Словник» → «Теми ▾» shows real counts (e.g. Їжа 375 — learners see only auto/verified tags), the filter and the «#Їжа» chip work, «Вчити цю тему» is shown; Admin → «Класифікація» shows 12 223 / 12 223 classified / 7 009 with topic / 3 212 to review / 9 211 tags / 41 batches and the review list.
+  - The in-app test browser cannot register service workers ("unknown error when fetching the script"); `sw.js` is served (200, valid syntax) and every precached file returns 200, so this is the test browser, not the site. Not checked in real Chrome.
 
 **Classification result** (end of this session; `python -X utf8 tools/classification/build.py --report` recomputes it)
 - All 41 batches done (`batch_001` … `batch_041`, ids 1–12240): **12,223 active words** classified, nothing left (`build.py --status` → `next: none`).
@@ -336,19 +340,8 @@ Worked in branch `claude/session-8-tags-b20a32` (not merged, not pushed). The mi
 - Confidence values are Claude's judgement per word, not a calibrated score.
 
 **Needs Taras** (покроково, українською)
-1. **Злиття гілки.** Перегляньте зміни в гілці `claude/session-8-tags-b20a32` (GitHub → Pull requests → New → base `main`, compare `claude/session-8-tags-b20a32`), потім **Merge**. Або скажіть Claude: «змерджи гілку session-8 у main і запуш».
-2. **Міграції (одразу після злиття).** У Windows PowerShell:
-   - `cd "E:\ClaudeProjects CLAUDE CODE\Deutsch-Wortschatz-Lernen"`
-   - `git pull`
-   - `supabase migration list --linked` — дві нові міграції `20261219090000` і `20261219090100` мають бути лише в колонці Local.
-   - `supabase db push --linked` — на питання про застосування відповісти `Y`.
-   - Ще раз `supabase migration list --linked` — тепер обидві й у Remote.
-   Старий фронтенд з новими міграціями працює (сигнатура `get_daily_queue` та сама), тож порядок «злиття → push» безпечний.
-3. **SQL-тест.** `supabase db query --remote --yes -f supabase/tests/tags.sql` — в результаті має бути рядок `tags: PASS`. Альтернатива: Supabase Dashboard → SQL Editor → New query → вставити весь вміст `supabase/tests/tags.sql` → **Run** → у вікні попередження про «destructive operations» натиснути підтвердження. Тест усе відкочує (тестові користувачі й теги не залишаються). Якщо побачите `FAIL n: …` — надішліть Claude цей текст.
-4. **Імпорт класифікації.** У PowerShell у папці проєкту:
-   - `python -X utf8 tools/classification/import.py --apply --dry-run-db` — ввести e-mail і пароль адміністратора (пароль не показується і ніде не зберігається). Це лише підрахунок: має бути `added` ≈ кількість тегів, `unknown_tags=0`.
-   - `python -X utf8 tools/classification/import.py --apply` — справжній імпорт. Звіт збережеться в `tools/classification/reports/`. Повторний запуск нічого не змінює.
-5. **Перевірка на сайті** (Ctrl+F5): Адмін → «Класифікація» (плитки, вкладка «Перевірка» з тегами нижче 70 %); «Словник» → «Теми ▾» → вибрати, напр., «Їжа» → «Вчити цю тему».
-6. **Нові теми (рішення).** `tools/classification/proposed_tags.tsv` — пропозиції з кількістю слів. Щоб прийняти: Адмін → Класифікація → Дерево тегів → «Новий тег» з тим самим slug і назвами з файлу, потім `python -X utf8 tools/classification/import.py --apply --with-proposals` (ці теги прийдуть як «На перевірку»).
-7. **Нові слова пізніше.** Усі 41 пакет (12 223 слова) уже класифіковані. Слова, додані після цього, отримують `needs_classification = true`; щоб їх класифікувати, скажіть Claude «класифікуй нові слова (needs_classification)» — далі той самий імпорт (крок 4).
-8. **Edge Function `classify-words` (необов'язково).** Не створена: у Supabase secrets немає ключа LLM. Якщо колись захочете автоматичну класифікацію нових слів — потрібен ключ API (Dashboard → Edge Functions → Secrets); тоді це окреме завдання.
+Кроки «злиття, міграції, SQL-тест, імпорт» Claude виконав сам 2026-12-19 (див. Go-live вище). Залишилось:
+1. **Перевірка у вашому Chrome** (Ctrl+F5): «Словник» → «Теми ▾» → тема → «Вчити цю тему»; Адмін → «Класифікація» → вкладка «Перевірка» (3 212 слів із тегами нижче 70 %).
+2. **Нові теми (рішення).** `tools/classification/proposed_tags.tsv` — пропозиції з кількістю слів. Щоб прийняти: Адмін → Класифікація → Дерево тегів → «Новий тег» з тим самим slug і назвами з файлу, потім `python -X utf8 tools/classification/import.py --apply --with-proposals` (ці теги прийдуть як «На перевірку»).
+3. **Нові слова пізніше.** Усі 41 пакет (12 223 слова) уже класифіковані. Слова, додані після цього, отримують `needs_classification = true`; щоб їх класифікувати, скажіть Claude «класифікуй нові слова (needs_classification)» — далі Claude сам імпортує їх так само, як 2026-12-19.
+4. **Edge Function `classify-words` (необов'язково).** Не створена: у Supabase secrets немає ключа LLM. Якщо колись захочете автоматичну класифікацію нових слів — потрібен ключ API (Dashboard → Edge Functions → Secrets); тоді це окреме завдання.
