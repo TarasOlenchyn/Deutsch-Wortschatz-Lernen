@@ -1,0 +1,292 @@
+9001 sport gesundheit
+9002 politik
+9004 kleidung~0.6
+9005 bildung~0.6
+9006 ! no topic
+9007 reisen wohnung~0.6
+9008 +medien
+9009 reisen +kultur
+9010 +recht
+9011 bildung kommunikation~0.6
+9012 freizeit kleidung
+9013 verkehr
+9014 haustiere
+9015 +wissenschaft natur~0.6
+9016 haus~0.6
+9017 reisen verkehr
+9018 trinken haus~0.6
+9019 trinken haus~0.6
+9020 haustiere
+9021 +medien kommunikation~0.6
+9022 familie
+9023 reisen
+9024 +einkaufen
+9025 bildung kommunikation~0.6 ! grammar term
+9026 emotionen
+9027 zeit~0.6
+9028 beruf haus~0.6
+9029 emotionen~0.6
+9030 essen
+9031 buero
+9032 internet familie~0.6
+9033 emotionen
+9034 haus~0.6
+9035 finanzen
+9036 verwaltung politik~0.6
+9037 +einkaufen
+9038 essen +einkaufen~0.6
+9039 bildung
+9040 emotionen~0.6
+9041 +farben~0.6
+9042 +einkaufen finanzen~0.6
+9043 kommunikation +einkaufen~0.6
+9044 finanzen politik~0.6
+9045 bildung
+9046 arbeitsmarkt
+9047 essen
+9048 essen
+9049 computer software
+9050 essen
+9051 +medien
+9052 ! no topic
+9053 bildung
+9054 bildung ! grammar term
+9055 essen
+9057 beruf
+9058 essen +pflanzen~0.6
+9059 +medien
+9060 finanzen
+9061 reisen
+9062 bildung
+9063 +recht
+9064 freizeit
+9065 beruf bewerbung~0.6
+9066 internet +einkaufen
+9067 familie gesundheit~0.6
+9068 essen
+9069 essen emotionen~0.6
+9070 bildung beruf~0.6
+9071 kleidung +kultur~0.6
+9072 freizeit
+9073 reisen +wissenschaft~0.6
+9074 technologie~0.6
+9075 tiere beruf +wissenschaft~0.6
+9076 bildung ! grammar term
+9077 kommunikation beruf
+9078 kommunikation
+9079 sport freizeit natur~0.6
+9080 beruf technologie~0.6
+9081 bildung beruf
+9082 umwelt
+9083 essen
+9084 gesundheit beruf
+9085 kommunikation finanzen~0.6
+9086 internet
+9087 essen
+9088 kommunikation beruf
+9089 verwaltung familie
+9090 kleidung~0.6
+9091 familie~0.6
+9092 gesundheit
+9093 wirtschaft freizeit~0.6
+9094 +medien
+9095 reisen verkehr
+9096 kommunikation
+9097 reisen
+9098 haus
+9099 kommunikation emotionen~0.6
+9100 zeit technologie~0.6
+9101 sport
+9102 emotionen~0.6
+9103 trinken haus~0.6
+9104 bildung
+9105 bildung kommunikation~0.6 ! grammar term
+9106 arbeitsvertrag~0.6
+9107 kommunikation
+9108 sport~0.6
+9109 ! no topic
+9110 sport natur~0.6
+9111 ! no topic
+9112 +einkaufen haus
+9113 bildung
+9114 +recht +medien
+9115 essen
+9116 ! no topic
+9117 kommunikation
+9118 finanzen buero~0.6
+9119 freizeit +kultur~0.6
+9120 essen +einkaufen~0.6
+9121 +einkaufen
+9122 +einkaufen
+9123 natur
+9124 kommunikation
+9125 haus essen~0.6
+9126 finanzen buero
+9127 essen gesundheit~0.6
+9128 kommunikation
+9129 freizeit
+9130 essen
+9131 +einkaufen finanzen
+9132 essen
+9133 trinken
+9134 bildung
+9135 emotionen~0.6
+9136 wirtschaft
+9137 natur~0.6
+9138 essen
+9139 ! no topic
+9140 verkehr
+9141 arbeitsvertrag~0.6
+9142 +medien +kultur~0.6
+9143 kommunikation technologie~0.6
+9144 freizeit trinken~0.6
+9145 kommunikation wirtschaft bildung~0.6
+9146 ! no topic
+9147 essen
+9148 arbeit~0.6
+9150 +charakter
+9151 umwelt natur~0.6
+9152 verkehr finanzen
+9153 bildung kommunikation~0.6 ! grammar term
+9154 arbeitsmarkt
+9155 haus~0.6
+9156 ! no topic
+9157 +medien wirtschaft beruf~0.6
+9158 sport freizeit
+9159 freizeit
+9160 reisen verkehr
+9161 kommunikation +wissenschaft
+9162 reisen
+9163 +medien wirtschaft~0.6
+9164 bildung ! grammar term
+9165 wirtschaft
+9166 bildung
+9167 haus~0.6 +materialien~0.6
+9168 bewerbung
+9169 emotionen~0.6
+9170 politik~0.6 +gesellschaft
+9171 internet +medien
+9172 internet +medien
+9173 internet +medien
+9174 internet +medien
+9175 +einkaufen +gesellschaft~0.6
+9176 +medien internet
+9177 +religion
+9179 wirtschaft
+9180 familie arbeit
+9181 +medien~0.6 technologie~0.6
+9182 kommunikation +charakter~0.6
+9183 internet +einkaufen
+9184 reisen verkehr
+9185 reisen
+9186 +einkaufen kommunikation
+9187 +einkaufen
+9188 +einkaufen
+9189 +einkaufen finanzen
+9190 essen
+9191 sport
+9192 bildung bewerbung~0.6
+9193 beruf bewerbung~0.6
+9194 buero beruf
+9195 arbeitsvertrag haus~0.6
+9196 +recht~0.6
+9197 essen umwelt~0.6
+9198 essen
+9199 politik
+9200 finanzen
+9201 ! function word
+9202 ! function word
+9203 natur~0.6
+9204 familie gesundheit~0.6
+9205 beruf natur~0.6
+9206 sport beruf~0.6
+9207 haus wohnung~0.6
+9208 ! function word
+9209 zeit~0.6
+9210 ! function word
+9211 sport~0.6
+9212 politik~0.6 verwaltung~0.6
+9213 politik verwaltung~0.6
+9214 haus wohnung~0.6
+9215 sport~0.6
+9216 internet~0.6
+9217 politik~0.6 verwaltung~0.6
+9218 ! no topic
+9219 wirtschaft sport~0.6
+9220 buero bildung~0.6
+9221 ! no topic
+9222 sport
+9223 ! no topic
+9224 +recht
+9225 +medien~0.6
+9226 ! no topic
+9227 +kultur
+9228 kommunikation~0.6
+9229 ! no topic
+9230 +kultur~0.6
+9231 +recht beruf
+9232 politik +medien~0.6
+9233 beruf +wissenschaft bildung~0.6
+9234 ! no topic
+9235 ! no topic
+9236 ! no topic
+9237 ! no topic
+9238 +stadt
+9239 verwaltung +stadt
+9240 ! no topic
+9241 +militaer~0.6
+9242 gesundheit~0.6
+9243 sport
+9244 ! function word
+9245 ! function word
+9246 +recht beruf
+9247 ! no topic
+9248 ! no topic
+9249 politik
+9250 +kultur
+9251 ! no topic
+9252 gesundheit beruf
+9253 +kultur~0.6
+9254 ! no topic
+9255 +kultur~0.6
+9256 ! no topic
+9257 politik
+9258 +medien
+9260 ! function word
+9261 ! no topic
+9262 finanzen~0.6
+9263 politik
+9264 zeit~0.6 +kultur~0.6
+9265 ! no topic
+9266 +militaer~0.6 +religion~0.6
+9268 politik~0.6
+9269 kommunikation
+9270 ! no topic
+9271 politik~0.6
+9272 ! no topic
+9273 +militaer~0.6
+9274 kommunikation~0.6
+9276 +stadt natur~0.6
+9277 ! function word
+9278 ! no topic
+9279 ! no topic
+9280 +medien kommunikation
+9281 kommunikation
+9282 sport
+9283 +kultur beruf~0.6
+9285 ! function word
+9286 tiere~0.6
+9287 sport~0.6 +militaer~0.6
+9288 haus~0.6
+9289 wirtschaft
+9290 ! no topic
+9291 +recht
+9292 ! no topic
+9293 wirtschaft
+9294 ! function word
+9295 ! no topic
+9296 ! no topic
+9297 ! no topic
+9298 +medien +kultur~0.6
+9299 +militaer~0.6 sport~0.6
+9300 freizeit +kultur

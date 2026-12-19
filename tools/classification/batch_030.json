@@ -1,0 +1,3514 @@
+{
+"batch": "batch_030",
+"model": "claude-opus-5-5 (offline, Claude Code session 8)",
+"id_range": [
+8701,
+9000
+],
+"words": 300,
+"created": "2026-12-19",
+"items": [
+{
+"vocab_id": 8701,
+"lemma": "der Zuckergehalt",
+"pos": "Substantiv",
+"tags": [
+"essen",
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8702,
+"lemma": "das Rücklicht",
+"pos": "Substantiv",
+"tags": [
+"verkehr"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8703,
+"lemma": "das Schlagobers",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8704,
+"lemma": "die Kontaktbörse",
+"pos": "Substantiv",
+"tags": [
+"internet",
+"familie"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8705,
+"lemma": "die Süßspeise",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8706,
+"lemma": "der Einbürgerungstest",
+"pos": "Substantiv",
+"tags": [
+"verwaltung",
+"politik"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"politik": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8707,
+"lemma": "das Vertragsende",
+"pos": "Substantiv",
+"tags": [
+"arbeitsvertrag"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeitsvertrag": 0.6
+},
+"proposed_tags": [
+"recht"
+],
+"note": ""
+},
+{
+"vocab_id": 8708,
+"lemma": "die Fotokopie",
+"pos": "Substantiv",
+"tags": [
+"buero"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8709,
+"lemma": "die Wasserknappheit",
+"pos": "Substantiv",
+"tags": [
+"umwelt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8710,
+"lemma": "die Frauenrolle",
+"pos": "Substantiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6
+},
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 8711,
+"lemma": "geblümt",
+"pos": "Adjektiv",
+"tags": [
+"kleidung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kleidung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8712,
+"lemma": "die Kauflaune",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"einkaufen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8713,
+"lemma": "der Perron",
+"pos": "Substantiv",
+"tags": [
+"verkehr"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8714,
+"lemma": "bildschön",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8715,
+"lemma": "der Bauernstand",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"essen": 0.6
+},
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 8716,
+"lemma": "die Quizshow",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 8717,
+"lemma": "der Foxtrott",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8718,
+"lemma": "zurücksenden",
+"pos": "Verb",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8719,
+"lemma": "durchstreichen",
+"pos": "Verb",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8720,
+"lemma": "der Überzug",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8721,
+"lemma": "der Unterhalter",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 8722,
+"lemma": "die Beglaubigung",
+"pos": "Substantiv",
+"tags": [
+"verwaltung"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"recht"
+],
+"note": ""
+},
+{
+"vocab_id": 8723,
+"lemma": "die Autoversicherung",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8724,
+"lemma": "der Fleischhauer",
+"pos": "Substantiv",
+"tags": [
+"beruf",
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8725,
+"lemma": "die Sozialwirtschaft",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 8726,
+"lemma": "die Papaya",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8727,
+"lemma": "hinbringen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8728,
+"lemma": "der Fitnesstrainer",
+"pos": "Substantiv",
+"tags": [
+"sport",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8729,
+"lemma": "die Wohnungseinrichtung",
+"pos": "Substantiv",
+"tags": [
+"wohnung",
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8730,
+"lemma": "der Satzteil",
+"pos": "Substantiv",
+"tags": [
+"bildung",
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": "grammar term"
+},
+{
+"vocab_id": 8731,
+"lemma": "das Literaturforum",
+"pos": "Substantiv",
+"tags": [
+"internet"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"internet": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 8732,
+"lemma": "der Weihnachtsgruß",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"zeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"zeit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8733,
+"lemma": "das Industriezeitalter",
+"pos": "Substantiv",
+"tags": [
+"zeit",
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"zeit": 0.6,
+"wirtschaft": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8734,
+"lemma": "das Widerrufsrecht",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"recht",
+"einkaufen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8735,
+"lemma": "die Verbraucherin",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"einkaufen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8736,
+"lemma": "die Arbeitssituation",
+"pos": "Substantiv",
+"tags": [
+"arbeit",
+"arbeitsplatz"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeitsplatz": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8737,
+"lemma": "die Atemübung",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"sport"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"sport": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8738,
+"lemma": "das Computernetzwerk",
+"pos": "Substantiv",
+"tags": [
+"computer",
+"internet"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8739,
+"lemma": "die Kommunikationsform",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8740,
+"lemma": "der Forschungsreisende",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"wissenschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 8741,
+"lemma": "der Hauptmieter",
+"pos": "Substantiv",
+"tags": [
+"wohnung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8742,
+"lemma": "fleischlos",
+"pos": "Adjektiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8743,
+"lemma": "der Forschungsaufenthalt",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"reisen": 0.6
+},
+"proposed_tags": [
+"wissenschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 8744,
+"lemma": "das Besprechungszimmer",
+"pos": "Substantiv",
+"tags": [
+"buero",
+"arbeitsplatz"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeitsplatz": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8745,
+"lemma": "die Gruppenreise",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8746,
+"lemma": "zusammenpacken",
+"pos": "Verb",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"reisen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8747,
+"lemma": "das Schwarzbrot",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8748,
+"lemma": "die Eierschale",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8749,
+"lemma": "die Händlerin",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 8750,
+"lemma": "der Stichpunkt",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8751,
+"lemma": "seifen",
+"pos": "Verb",
+"tags": [
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8752,
+"lemma": "die Schichtarbeit",
+"pos": "Substantiv",
+"tags": [
+"arbeit",
+"arbeitsvertrag"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeitsvertrag": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8753,
+"lemma": "der Konzertbesuch",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 8754,
+"lemma": "der Tierbesitzer",
+"pos": "Substantiv",
+"tags": [
+"haustiere"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8755,
+"lemma": "der Gesellschaftstanz",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8756,
+"lemma": "das Beisl",
+"pos": "Substantiv",
+"tags": [
+"essen",
+"trinken"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"trinken": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8757,
+"lemma": "der Paradeiser",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8758,
+"lemma": "wiedervereinigen",
+"pos": "Verb",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8759,
+"lemma": "die Altersangabe",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8760,
+"lemma": "selbstgeschrieben",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8761,
+"lemma": "die Betriebsrätin",
+"pos": "Substantiv",
+"tags": [
+"arbeitsplatz",
+"arbeitsvertrag"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeitsvertrag": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8762,
+"lemma": "die Friedensarbeit",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 8763,
+"lemma": "die Filmbesprechung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"medien"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8764,
+"lemma": "die Werbestrategie",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 8765,
+"lemma": "wegrationalisieren",
+"pos": "Verb",
+"tags": [
+"arbeitsmarkt",
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8766,
+"lemma": "weiterschreiben",
+"pos": "Verb",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8767,
+"lemma": "der Taxistand",
+"pos": "Substantiv",
+"tags": [
+"verkehr"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8768,
+"lemma": "das Kraftfutter",
+"pos": "Substantiv",
+"tags": [
+"tiere"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8769,
+"lemma": "die Zollkontrolle",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"verwaltung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verwaltung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8770,
+"lemma": "die Schädlichkeit",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8771,
+"lemma": "der Wunschberuf",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8772,
+"lemma": "das Kurzzeitgedächtnis",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6,
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8773,
+"lemma": "versenkbar",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8774,
+"lemma": "der Nationalsport",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8775,
+"lemma": "die Textfassung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8776,
+"lemma": "internationalisieren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8777,
+"lemma": "die Marille",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8778,
+"lemma": "die Pfandflasche",
+"pos": "Substantiv",
+"tags": [
+"trinken",
+"umwelt"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"umwelt": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8779,
+"lemma": "die Kaffeekanne",
+"pos": "Substantiv",
+"tags": [
+"trinken",
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8780,
+"lemma": "das Schmuddelwetter",
+"pos": "Substantiv",
+"tags": [
+"wetter"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8781,
+"lemma": "hochheben",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 8782,
+"lemma": "die Konservendose",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8783,
+"lemma": "der Naschmarkt",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"einkaufen",
+"stadt"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8784,
+"lemma": "die Einverständniserklärung",
+"pos": "Substantiv",
+"tags": [
+"verwaltung"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"recht"
+],
+"note": ""
+},
+{
+"vocab_id": 8785,
+"lemma": "weglegen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8786,
+"lemma": "entschädigungslos",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8787,
+"lemma": "die Lautsprecherdurchsage",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8788,
+"lemma": "die Weiterreise",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8789,
+"lemma": "die Papiertüte",
+"pos": "Substantiv",
+"tags": [
+"umwelt"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"umwelt": 0.6
+},
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 8790,
+"lemma": "aufpumpen",
+"pos": "Verb",
+"tags": [
+"verkehr"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verkehr": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8791,
+"lemma": "die Erziehungsmethode",
+"pos": "Substantiv",
+"tags": [
+"familie",
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8792,
+"lemma": "der Verpackungsmüll",
+"pos": "Substantiv",
+"tags": [
+"umwelt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8793,
+"lemma": "das Arbeitszeugnis",
+"pos": "Substantiv",
+"tags": [
+"bewerbung",
+"arbeitsvertrag"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8794,
+"lemma": "die Volksweisheit",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8795,
+"lemma": "die Hausmeisterin",
+"pos": "Substantiv",
+"tags": [
+"haus",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8796,
+"lemma": "atmungsaktiv",
+"pos": "Adjektiv",
+"tags": [
+"kleidung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8797,
+"lemma": "die Abenteuergeschichte",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 8798,
+"lemma": "die Hofreitschule",
+"pos": "Substantiv",
+"tags": [
+"sport",
+"tiere"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"tiere": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8799,
+"lemma": "die Abschlussparty",
+"pos": "Substantiv",
+"tags": [
+"freizeit",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8800,
+"lemma": "die Anprobe",
+"pos": "Substantiv",
+"tags": [
+"kleidung"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 8801,
+"lemma": "das Friseurgeschäft",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8802,
+"lemma": "der Abenteuerroman",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 8803,
+"lemma": "das Glückshormon",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"emotionen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8804,
+"lemma": "die Empfängerin",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8805,
+"lemma": "kratzig",
+"pos": "Adjektiv",
+"tags": [
+"kleidung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kleidung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8806,
+"lemma": "das Märchenschloss",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8807,
+"lemma": "die Wortspielerei",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8808,
+"lemma": "abbestellen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"einkaufen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8809,
+"lemma": "die Vollkaskoversicherung",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8810,
+"lemma": "zusammenrollen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8811,
+"lemma": "grillieren",
+"pos": "Verb",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8812,
+"lemma": "die Inklusion",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 8813,
+"lemma": "die Kochshow",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 8814,
+"lemma": "einhaken",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8815,
+"lemma": "die Mutterrolle",
+"pos": "Substantiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 8816,
+"lemma": "das Waschpulver",
+"pos": "Substantiv",
+"tags": [
+"haus"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8817,
+"lemma": "das Reiseangebot",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8818,
+"lemma": "booten",
+"pos": "Verb",
+"tags": [
+"computer"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8819,
+"lemma": "der Mokka",
+"pos": "Substantiv",
+"tags": [
+"trinken"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8820,
+"lemma": "die Fabrikanlage",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8821,
+"lemma": "die Schlagsahne",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8822,
+"lemma": "das Auslandsstudium",
+"pos": "Substantiv",
+"tags": [
+"bildung",
+"reisen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"reisen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8823,
+"lemma": "umeinander",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 8824,
+"lemma": "die Inversion",
+"pos": "Substantiv",
+"tags": [
+"bildung",
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": "grammar term"
+},
+{
+"vocab_id": 8825,
+"lemma": "die Energieverschwendung",
+"pos": "Substantiv",
+"tags": [
+"umwelt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8826,
+"lemma": "der Nebeneingang",
+"pos": "Substantiv",
+"tags": [
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8827,
+"lemma": "das Zukunftsmodell",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8828,
+"lemma": "das Langzeitgedächtnis",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6,
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8829,
+"lemma": "das Kickboxen",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8830,
+"lemma": "der Elektroherd",
+"pos": "Substantiv",
+"tags": [
+"haus",
+"essen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"essen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8831,
+"lemma": "meterdick",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8832,
+"lemma": "die Kundenbefragung",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 8833,
+"lemma": "die Scheidungsrate",
+"pos": "Substantiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8834,
+"lemma": "der Kastellan",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"beruf": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8835,
+"lemma": "der Textabschnitt",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8836,
+"lemma": "das Zündholz",
+"pos": "Substantiv",
+"tags": [
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8837,
+"lemma": "die Streichholzschachtel",
+"pos": "Substantiv",
+"tags": [
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8838,
+"lemma": "temporal",
+"pos": "Adjektiv",
+"tags": [
+"zeit"
+],
+"confidence": 0.9,
+"note": "grammar term"
+},
+{
+"vocab_id": 8839,
+"lemma": "das Lieblingsessen",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8840,
+"lemma": "mehrbändig",
+"pos": "Adjektiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8841,
+"lemma": "die Zinsen",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8842,
+"lemma": "die Gastfreundlichkeit",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"reisen": 0.6
+},
+"proposed_tags": [
+"charakter"
+],
+"note": ""
+},
+{
+"vocab_id": 8843,
+"lemma": "die Kaskoversicherung",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8844,
+"lemma": "die Kilokalorie",
+"pos": "Substantiv",
+"tags": [
+"essen",
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8845,
+"lemma": "der Rasierapparat",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8846,
+"lemma": "das Couvert",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8847,
+"lemma": "das Kühlregal",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"essen": 0.6
+},
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 8848,
+"lemma": "das Müllproblem",
+"pos": "Substantiv",
+"tags": [
+"umwelt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8849,
+"lemma": "die Kulturreise",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 8850,
+"lemma": "der Kapuzenpulli",
+"pos": "Substantiv",
+"tags": [
+"kleidung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8851,
+"lemma": "der Meerblick",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"wohnung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wohnung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8852,
+"lemma": "die Dehnübung",
+"pos": "Substantiv",
+"tags": [
+"sport",
+"gesundheit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8853,
+"lemma": "der Tauchlehrer",
+"pos": "Substantiv",
+"tags": [
+"sport",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8854,
+"lemma": "die Doktorin",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8855,
+"lemma": "die Querstraße",
+"pos": "Substantiv",
+"tags": [
+"verkehr"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"stadt"
+],
+"note": ""
+},
+{
+"vocab_id": 8856,
+"lemma": "die Bordkarte",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"verkehr"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8857,
+"lemma": "der Möbelpacker",
+"pos": "Substantiv",
+"tags": [
+"beruf",
+"wohnung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8858,
+"lemma": "der Wochenendkurs",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8859,
+"lemma": "der Notizzettel",
+"pos": "Substantiv",
+"tags": [
+"buero",
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8860,
+"lemma": "annulliert",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8861,
+"lemma": "die Passagierin",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"verkehr"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8862,
+"lemma": "der Praxisraum",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"beruf"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"beruf": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8863,
+"lemma": "die Wasserverschmutzung",
+"pos": "Substantiv",
+"tags": [
+"umwelt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8864,
+"lemma": "der Ozeanriese",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"reisen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"reisen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8865,
+"lemma": "die Reitkunst",
+"pos": "Substantiv",
+"tags": [
+"sport",
+"tiere"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"tiere": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8866,
+"lemma": "zuprosten",
+"pos": "Verb",
+"tags": [
+"trinken",
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8867,
+"lemma": "das Büromaterial",
+"pos": "Substantiv",
+"tags": [
+"buero"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8868,
+"lemma": "die Nachnahme",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 8869,
+"lemma": "umrandet",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8870,
+"lemma": "der Unterrichtstag",
+"pos": "Substantiv",
+"tags": [
+"bildung",
+"zeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8871,
+"lemma": "der Fauteuil",
+"pos": "Substantiv",
+"tags": [
+"haus"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8872,
+"lemma": "zusammenfalten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8873,
+"lemma": "tierlieb",
+"pos": "Adjektiv",
+"tags": [
+"tiere"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"charakter"
+],
+"note": ""
+},
+{
+"vocab_id": 8874,
+"lemma": "die Jobvermittlung",
+"pos": "Substantiv",
+"tags": [
+"arbeitsmarkt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8875,
+"lemma": "der Kohlkopf",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8876,
+"lemma": "der Kursort",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8877,
+"lemma": "die Hausmeisterwohnung",
+"pos": "Substantiv",
+"tags": [
+"wohnung",
+"beruf"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"beruf": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8878,
+"lemma": "das Pflegemittel",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8879,
+"lemma": "die Werbefigur",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.6
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 8880,
+"lemma": "die Strickmütze",
+"pos": "Substantiv",
+"tags": [
+"kleidung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8881,
+"lemma": "die Detektivgeschichte",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"kultur"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8882,
+"lemma": "das Poulet",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8883,
+"lemma": "der Problemmüll",
+"pos": "Substantiv",
+"tags": [
+"umwelt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8884,
+"lemma": "der Fahrradkurier",
+"pos": "Substantiv",
+"tags": [
+"beruf",
+"verkehr"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8885,
+"lemma": "die Partnervermittlung",
+"pos": "Substantiv",
+"tags": [
+"familie",
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8886,
+"lemma": "das Reisefieber",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"emotionen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8887,
+"lemma": "die Vaterrolle",
+"pos": "Substantiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 8888,
+"lemma": "der Milchzucker",
+"pos": "Substantiv",
+"tags": [
+"essen",
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8889,
+"lemma": "das Speisezimmer",
+"pos": "Substantiv",
+"tags": [
+"haus",
+"essen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"essen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8890,
+"lemma": "die Untermiete",
+"pos": "Substantiv",
+"tags": [
+"wohnung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8891,
+"lemma": "das Schulzeugnis",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8892,
+"lemma": "die Portokosten",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8893,
+"lemma": "der Tanzunterricht",
+"pos": "Substantiv",
+"tags": [
+"freizeit",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8894,
+"lemma": "die Ehegattin",
+"pos": "Substantiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8895,
+"lemma": "der Staffelstab",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8896,
+"lemma": "das Eselsohr",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8897,
+"lemma": "konsumorientiert",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"einkaufen",
+"gesellschaft"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8898,
+"lemma": "die Reiseplanung",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8899,
+"lemma": "die Papiertonne",
+"pos": "Substantiv",
+"tags": [
+"umwelt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8900,
+"lemma": "die Aussichtsterrasse",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"wohnung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wohnung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8901,
+"lemma": "vierblättrig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"pflanzen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8902,
+"lemma": "die Fernbeziehung",
+"pos": "Substantiv",
+"tags": [
+"emotionen",
+"familie"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8903,
+"lemma": "das Energiesparhaus",
+"pos": "Substantiv",
+"tags": [
+"wohnung",
+"umwelt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8904,
+"lemma": "festkleben",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8905,
+"lemma": "das Miethaus",
+"pos": "Substantiv",
+"tags": [
+"wohnung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8906,
+"lemma": "der Pilotenstreik",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"arbeitsmarkt"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeitsmarkt": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8907,
+"lemma": "die Informatikerin",
+"pos": "Substantiv",
+"tags": [
+"beruf",
+"computer"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8908,
+"lemma": "der Lieblingsort",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8909,
+"lemma": "die Zirkusnummer",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8910,
+"lemma": "die Auswahlmöglichkeit",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8911,
+"lemma": "die Tiefkühlpizza",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8912,
+"lemma": "die Prüfungsvorbereitung",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8913,
+"lemma": "der Zirkuswagen",
+"pos": "Substantiv",
+"tags": [
+"freizeit",
+"verkehr"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verkehr": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8914,
+"lemma": "der Frühstücksraum",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"essen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"essen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8915,
+"lemma": "der Berufswechsel",
+"pos": "Substantiv",
+"tags": [
+"beruf",
+"arbeitsmarkt"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeitsmarkt": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8916,
+"lemma": "die Coiffeuse",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8917,
+"lemma": "die Alpwirtschaft",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft",
+"natur"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8918,
+"lemma": "alleinlebend",
+"pos": "Adjektiv",
+"tags": [
+"wohnung",
+"familie"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8919,
+"lemma": "der Pflegehelfer",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8920,
+"lemma": "der Urlaubsplan",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8921,
+"lemma": "die Nichtraucherin",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8922,
+"lemma": "die Chancenlosigkeit",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8923,
+"lemma": "die Luxusherberge",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8924,
+"lemma": "der Tanzwettbewerb",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8925,
+"lemma": "der Ernährungstipp",
+"pos": "Substantiv",
+"tags": [
+"essen",
+"gesundheit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8926,
+"lemma": "der Hinflug",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"verkehr"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8927,
+"lemma": "das Nagelstudio",
+"pos": "Substantiv",
+"tags": [
+"beruf",
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8928,
+"lemma": "die Rückfahrkarte",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8929,
+"lemma": "der Büroalltag",
+"pos": "Substantiv",
+"tags": [
+"buero",
+"arbeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8930,
+"lemma": "der Biorhythmus",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8931,
+"lemma": "der Versicherungsberater",
+"pos": "Substantiv",
+"tags": [
+"finanzen",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8932,
+"lemma": "das Seerecht",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"recht"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8933,
+"lemma": "menschenscheu",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"charakter"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8934,
+"lemma": "die Fahrradfahrerin",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"sport"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"sport": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8935,
+"lemma": "der Zivilstand",
+"pos": "Substantiv",
+"tags": [
+"verwaltung",
+"familie"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8936,
+"lemma": "der Grundschritt",
+"pos": "Substantiv",
+"tags": [
+"freizeit",
+"sport"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"sport": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8937,
+"lemma": "der Reiseprospekt",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 8938,
+"lemma": "gärtnern",
+"pos": "Verb",
+"tags": [
+"natur",
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"pflanzen"
+],
+"note": ""
+},
+{
+"vocab_id": 8939,
+"lemma": "der Inspizient",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 8940,
+"lemma": "ummelden",
+"pos": "Verb",
+"tags": [
+"verwaltung",
+"wohnung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8941,
+"lemma": "umfragen",
+"pos": "Verb",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8942,
+"lemma": "der Bilanzbuchhalter",
+"pos": "Substantiv",
+"tags": [
+"finanzen",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8943,
+"lemma": "hinlaufen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8944,
+"lemma": "komischerweise",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8945,
+"lemma": "die Gymnastikübung",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8946,
+"lemma": "das Gewaltspiel",
+"pos": "Substantiv",
+"tags": [
+"freizeit",
+"computer"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"computer": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8947,
+"lemma": "der Geschäftsbrief",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"buero"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8948,
+"lemma": "das Endorphin",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8949,
+"lemma": "der Pöstler",
+"pos": "Substantiv",
+"tags": [
+"beruf",
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8950,
+"lemma": "das Geschirrtuch",
+"pos": "Substantiv",
+"tags": [
+"haus"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8951,
+"lemma": "der Karamell",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8952,
+"lemma": "das Gesundheitszeugnis",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"verwaltung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verwaltung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8953,
+"lemma": "das Szeneviertel",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"stadt"
+],
+"note": ""
+},
+{
+"vocab_id": 8954,
+"lemma": "der Kurztext",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8955,
+"lemma": "freinehmen",
+"pos": "Verb",
+"tags": [
+"arbeitsvertrag",
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8956,
+"lemma": "die Kundenkartei",
+"pos": "Substantiv",
+"tags": [
+"buero",
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8957,
+"lemma": "die Grußformel",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8958,
+"lemma": "der Radiobeitrag",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"medien"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8959,
+"lemma": "die Sprachprüfung",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8960,
+"lemma": "der Kommunikationsberater",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8961,
+"lemma": "der Nesthocker",
+"pos": "Substantiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8962,
+"lemma": "der Tauchkurs",
+"pos": "Substantiv",
+"tags": [
+"sport",
+"freizeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8963,
+"lemma": "gesüßt",
+"pos": "Adjektiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8964,
+"lemma": "der Posteingang",
+"pos": "Substantiv",
+"tags": [
+"internet",
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8965,
+"lemma": "das Verliebtsein",
+"pos": "Substantiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8966,
+"lemma": "die Produktbeschreibung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"einkaufen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8967,
+"lemma": "das Abenteuerspiel",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8968,
+"lemma": "die Männerrolle",
+"pos": "Substantiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6
+},
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 8969,
+"lemma": "ekelig",
+"pos": "Adjektiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8970,
+"lemma": "die Hauptaussage",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8971,
+"lemma": "die Wortgruppe",
+"pos": "Substantiv",
+"tags": [
+"bildung",
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": "grammar term"
+},
+{
+"vocab_id": 8972,
+"lemma": "unverpackt",
+"pos": "Adjektiv",
+"tags": [
+"umwelt"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"umwelt": 0.6
+},
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 8973,
+"lemma": "das Leistungstief",
+"pos": "Substantiv",
+"tags": [
+"arbeit",
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeit": 0.6,
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8974,
+"lemma": "die Textsorte",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8975,
+"lemma": "die Teilkaskoversicherung",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8976,
+"lemma": "die Reisevorbereitung",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8977,
+"lemma": "die Versicherungskarte",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"verwaltung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verwaltung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8978,
+"lemma": "die Gehaltsvorstellung",
+"pos": "Substantiv",
+"tags": [
+"bewerbung",
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8979,
+"lemma": "die Arbeitsaufgabe",
+"pos": "Substantiv",
+"tags": [
+"arbeitsplatz"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8980,
+"lemma": "sahnig",
+"pos": "Adjektiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8981,
+"lemma": "die Auftragsnummer",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.6
+},
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 8982,
+"lemma": "der Gesichtsmuskel",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"koerper"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8983,
+"lemma": "der Fortgeschrittenenkurs",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8984,
+"lemma": "das Kakaopulver",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8985,
+"lemma": "urlaubsreif",
+"pos": "Adjektiv",
+"tags": [
+"reisen",
+"arbeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8986,
+"lemma": "der Klangeffekt",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"medien"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 8987,
+"lemma": "der Berufsbereich",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8988,
+"lemma": "das Grundwort",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": "grammar term"
+},
+{
+"vocab_id": 8989,
+"lemma": "zartbitter",
+"pos": "Adjektiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8990,
+"lemma": "der Fruchtgummi",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8991,
+"lemma": "die Medienfirma",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 8992,
+"lemma": "das Balkongeländer",
+"pos": "Substantiv",
+"tags": [
+"wohnung",
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8993,
+"lemma": "glutenfrei",
+"pos": "Adjektiv",
+"tags": [
+"essen",
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 8994,
+"lemma": "das Schulpraktikum",
+"pos": "Substantiv",
+"tags": [
+"bildung",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8995,
+"lemma": "das Ganzkörpertraining",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8996,
+"lemma": "das Einzeltraining",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 8997,
+"lemma": "der Platzanweiser",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 8998,
+"lemma": "einschmieren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 8999,
+"lemma": "die Kernfamilie",
+"pos": "Substantiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 9000,
+"lemma": "die Obstschale",
+"pos": "Substantiv",
+"tags": [
+"essen",
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.6
+},
+"note": ""
+}
+]
+}

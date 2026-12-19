@@ -1,0 +1,299 @@
+8701 essen gesundheit~0.6
+8702 verkehr
+8703 essen
+8704 internet familie~0.6
+8705 essen
+8706 verwaltung politik~0.6
+8707 arbeitsvertrag~0.6 +recht~0.6
+8708 buero
+8709 umwelt
+8710 +gesellschaft familie~0.6
+8711 kleidung~0.6
+8712 +einkaufen
+8713 verkehr
+8714 ! no topic
+8715 +einkaufen essen~0.6
+8716 +medien freizeit~0.6
+8717 freizeit
+8718 kommunikation~0.6
+8719 bildung~0.6
+8720 ! no topic
+8721 freizeit~0.6 +kultur~0.6
+8722 verwaltung +recht~0.6
+8723 verkehr finanzen
+8724 beruf essen
+8725 wirtschaft +gesellschaft~0.6
+8726 essen
+8727 ! no topic
+8728 sport beruf
+8729 wohnung haus~0.6
+8730 bildung kommunikation~0.6 ! grammar term
+8731 +kultur internet~0.6
+8732 kommunikation zeit~0.6
+8733 zeit~0.6 wirtschaft~0.6
+8734 +recht +einkaufen~0.6
+8735 +einkaufen
+8736 arbeit arbeitsplatz~0.6
+8737 gesundheit sport~0.6
+8738 computer internet
+8739 kommunikation
+8740 reisen +wissenschaft~0.6
+8741 wohnung
+8742 essen
+8743 +wissenschaft reisen~0.6
+8744 buero arbeitsplatz~0.6
+8745 reisen
+8746 reisen~0.6
+8747 essen
+8748 essen
+8749 beruf +einkaufen~0.6
+8750 bildung~0.6
+8751 haus~0.6
+8752 arbeit arbeitsvertrag~0.6
+8753 freizeit +kultur~0.6
+8754 haustiere
+8755 freizeit
+8756 essen trinken~0.6
+8757 essen
+8758 politik
+8759 ! no topic
+8760 ! no topic
+8761 arbeitsplatz arbeitsvertrag~0.6
+8762 politik +gesellschaft~0.6
+8763 +medien
+8764 +medien wirtschaft
+8765 arbeitsmarkt wirtschaft~0.6
+8766 bildung~0.6
+8767 verkehr
+8768 tiere
+8769 reisen verwaltung~0.6
+8770 ! no topic
+8771 beruf
+8772 gesundheit~0.6 bildung~0.6
+8773 ! no topic
+8774 sport
+8775 ! no topic
+8776 ! no topic
+8777 essen
+8778 trinken umwelt~0.6
+8779 trinken haus~0.6
+8780 wetter
+8782 essen
+8783 +einkaufen +stadt~0.6
+8784 verwaltung +recht~0.6
+8785 ! no topic
+8786 ! no topic
+8787 verkehr kommunikation~0.6
+8788 reisen
+8789 +einkaufen umwelt~0.6
+8790 verkehr~0.6
+8791 familie bildung
+8792 umwelt
+8793 bewerbung arbeitsvertrag
+8794 kommunikation~0.6
+8795 haus beruf
+8796 kleidung
+8797 +kultur freizeit~0.6
+8798 sport tiere~0.6
+8799 freizeit bildung~0.6
+8800 kleidung +einkaufen
+8801 beruf
+8802 +kultur freizeit~0.6
+8803 gesundheit emotionen
+8804 kommunikation~0.6
+8805 kleidung~0.6
+8806 freizeit~0.6
+8807 kommunikation
+8808 +einkaufen
+8809 verkehr finanzen
+8810 ! no topic
+8811 essen
+8812 +gesellschaft bildung~0.6
+8813 +medien essen
+8814 ! no topic
+8815 familie +gesellschaft~0.6
+8816 haus
+8817 reisen
+8818 computer
+8819 trinken
+8820 wirtschaft
+8821 essen
+8822 bildung reisen~0.6
+8823 ! function word
+8824 bildung kommunikation~0.6 ! grammar term
+8825 umwelt
+8826 haus~0.6
+8827 ! no topic
+8828 gesundheit~0.6 bildung~0.6
+8829 sport
+8830 haus essen~0.6
+8831 ! no topic
+8832 wirtschaft +einkaufen~0.6
+8833 familie
+8834 beruf~0.6
+8835 bildung~0.6
+8836 haus~0.6
+8837 haus~0.6
+8838 zeit ! grammar term
+8839 essen
+8840 bildung~0.6
+8841 finanzen
+8842 +charakter reisen~0.6
+8843 verkehr finanzen
+8844 essen gesundheit~0.6
+8845 gesundheit~0.6
+8846 kommunikation
+8847 +einkaufen essen~0.6
+8848 umwelt
+8849 reisen +kultur
+8850 kleidung
+8851 reisen wohnung~0.6
+8852 sport gesundheit
+8853 sport beruf
+8854 gesundheit beruf
+8855 verkehr +stadt
+8856 reisen verkehr
+8857 beruf wohnung
+8858 bildung
+8859 buero kommunikation~0.6
+8860 ! no topic
+8861 reisen verkehr
+8862 gesundheit beruf~0.6
+8863 umwelt
+8864 verkehr reisen~0.6
+8865 sport tiere~0.6
+8866 trinken freizeit~0.6
+8867 buero
+8868 +einkaufen finanzen
+8869 ! no topic
+8870 bildung zeit
+8871 haus
+8872 ! no topic
+8873 tiere +charakter~0.6
+8874 arbeitsmarkt
+8875 essen
+8876 bildung
+8877 wohnung beruf~0.6
+8878 gesundheit~0.6
+8879 +medien wirtschaft~0.6
+8880 kleidung
+8881 +kultur
+8882 essen
+8883 umwelt
+8884 beruf verkehr
+8885 familie emotionen~0.6
+8886 reisen emotionen
+8887 familie +gesellschaft~0.6
+8888 essen gesundheit~0.6
+8889 haus essen~0.6
+8890 wohnung
+8891 bildung
+8892 kommunikation finanzen
+8893 freizeit bildung~0.6
+8894 familie
+8895 sport
+8896 bildung~0.6
+8897 +einkaufen +gesellschaft~0.6
+8898 reisen
+8899 umwelt
+8900 reisen wohnung~0.6
+8901 +pflanzen
+8902 emotionen familie~0.6
+8903 wohnung umwelt
+8904 ! no topic
+8905 wohnung
+8906 verkehr arbeitsmarkt~0.6
+8907 beruf computer
+8908 ! no topic
+8909 freizeit
+8910 ! no topic
+8911 essen
+8912 bildung
+8913 freizeit verkehr~0.6
+8914 reisen essen~0.6
+8915 beruf arbeitsmarkt~0.6
+8916 beruf
+8917 wirtschaft natur
+8918 wohnung familie~0.6
+8919 gesundheit beruf
+8920 reisen
+8921 gesundheit~0.6
+8922 ! no topic
+8923 reisen
+8924 freizeit
+8925 essen gesundheit
+8926 reisen verkehr
+8927 beruf gesundheit~0.6
+8928 verkehr reisen
+8929 buero arbeit
+8930 gesundheit
+8931 finanzen beruf
+8932 +recht
+8933 +charakter
+8934 verkehr sport~0.6
+8935 verwaltung familie
+8936 freizeit sport~0.6
+8937 reisen +medien~0.6
+8938 natur +pflanzen freizeit~0.6
+8939 beruf +kultur
+8940 verwaltung wohnung
+8941 kommunikation
+8942 finanzen beruf
+8943 ! no topic
+8944 ! no topic
+8945 sport
+8946 freizeit computer~0.6
+8947 kommunikation buero
+8948 gesundheit
+8949 beruf kommunikation
+8950 haus
+8951 essen
+8952 gesundheit verwaltung~0.6
+8953 +stadt freizeit~0.6
+8954 bildung~0.6
+8955 arbeitsvertrag freizeit~0.6
+8956 buero wirtschaft~0.6
+8957 kommunikation
+8958 +medien
+8959 bildung
+8960 kommunikation beruf
+8961 familie~0.6
+8962 sport freizeit
+8963 essen
+8964 internet kommunikation
+8965 emotionen
+8966 +einkaufen
+8967 freizeit
+8968 +gesellschaft familie~0.6
+8969 emotionen~0.6
+8970 kommunikation~0.6
+8971 bildung kommunikation~0.6 ! grammar term
+8972 +einkaufen umwelt~0.6
+8973 arbeit~0.6 gesundheit~0.6
+8974 bildung~0.6
+8975 verkehr finanzen
+8976 reisen
+8977 gesundheit verwaltung~0.6
+8978 bewerbung finanzen
+8979 arbeitsplatz
+8980 essen
+8981 +einkaufen wirtschaft~0.6
+8982 +koerper
+8983 bildung
+8984 essen
+8985 reisen arbeit~0.6
+8986 +medien~0.6
+8987 beruf
+8988 bildung ! grammar term
+8989 essen
+8990 essen
+8991 +medien wirtschaft
+8992 wohnung haus~0.6
+8993 essen gesundheit~0.6
+8994 bildung beruf
+8995 sport
+8996 sport
+8997 freizeit~0.6 +kultur~0.6
+8998 ! no topic
+8999 familie
+9000 essen haus~0.6

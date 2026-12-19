@@ -1,0 +1,297 @@
+8401 ! no topic
+8402 zeit bildung~0.6
+8403 umwelt wetter~0.6
+8404 verkehr
+8405 arbeit beruf
+8406 reisen verkehr
+8407 essen wirtschaft~0.6
+8408 technologie~0.6 +medien~0.6
+8409 ! no topic
+8410 finanzen politik~0.6
+8411 ! no topic
+8412 umwelt +wissenschaft beruf~0.6
+8413 beruf
+8414 wohnung +gesellschaft
+8415 verkehr~0.6 gesundheit~0.6
+8416 beruf natur~0.6 arbeitsmarkt~0.6
+8417 ! no topic
+8418 gesundheit familie~0.6
+8419 finanzen gesundheit~0.6
+8420 +recht~0.6
+8421 essen
+8422 wohnung
+8423 +medien freizeit
+8424 trinken natur~0.6
+8425 technologie~0.6
+8426 menschen +geografie~0.6
+8427 reisen finanzen~0.6
+8428 emotionen~0.6
+8429 bildung +kultur
+8430 bildung kommunikation~0.6 ! grammar term
+8431 computer buero~0.6
+8432 wohnung~0.6 technologie~0.6
+8433 finanzen verwaltung~0.6
+8434 natur +geografie~0.6
+8435 wohnung bildung
+8436 natur +wissenschaft~0.6
+8437 sport~0.6
+8438 wohnung haus~0.6
+8439 ! no topic
+8440 bildung kommunikation~0.6
+8441 kommunikation
+8442 familie~0.6
+8443 ! no topic
+8444 freizeit sport~0.6
+8445 umwelt
+8446 ! no topic
+8447 +geografie~0.6 +stadt~0.6
+8448 hardware buero~0.6 bildung~0.6
+8449 sport
+8450 arbeit buero~0.6
+8451 politik
+8452 +medien kommunikation~0.6
+8453 technologie~0.6
+8454 umwelt technologie
+8455 essen umwelt~0.6
+8456 +recht beruf
+8457 ! no topic
+8458 verkehr
+8459 wirtschaft kommunikation arbeitsplatz~0.6
+8460 sport
+8461 reisen emotionen
+8462 tiere umwelt~0.6
+8463 +pflanzen~0.6
+8464 +medien politik~0.6
+8465 bildung
+8466 +einkaufen~0.6
+8467 emotionen
+8468 +mengen~0.6
+8469 familie emotionen~0.6
+8470 ! no topic
+8471 familie arbeitsvertrag
+8472 +medien wirtschaft~0.6
+8473 +materialien
+8474 ! no topic
+8475 wohnung
+8476 kleidung
+8477 kommunikation
+8478 kommunikation~0.6 bildung~0.6
+8479 umwelt
+8480 ! no topic
+8481 buero kleidung~0.6
+8482 essen~0.6
+8483 essen
+8484 essen
+8485 +einkaufen essen~0.6
+8486 zeit
+8487 freizeit +kultur~0.6
+8488 verkehr
+8489 +pflanzen~0.6
+8490 reisen +einkaufen~0.6
+8491 gesundheit
+8492 politik
+8493 gesundheit +koerper~0.6
+8494 wirtschaft
+8496 essen +einkaufen~0.6
+8497 haus kleidung~0.6
+8498 essen umwelt~0.6
+8499 +medien
+8500 essen
+8501 +einkaufen wirtschaft~0.6
+8502 freizeit +kultur~0.6
+8503 +medien
+8504 ! no topic
+8505 essen~0.6
+8506 beruf reisen~0.6
+8507 ! no topic
+8508 beruf reisen verkehr~0.6
+8509 +wissenschaft gesundheit~0.6
+8510 bildung zeit
+8511 sport kleidung~0.6
+8512 gesundheit emotionen~0.6
+8513 ! no topic
+8514 trinken gesundheit~0.6
+8515 wirtschaft
+8516 verkehr +stadt
+8517 wirtschaft~0.6
+8518 essen
+8519 bildung
+8520 gesundheit beruf
+8521 zeit~0.6
+8522 verwaltung +recht~0.6
+8523 +medien bildung~0.6
+8524 finanzen
+8525 wohnung
+8526 umwelt
+8527 finanzen arbeitsvertrag
+8528 arbeit reisen
+8529 +charakter
+8530 +religion menschen~0.6
+8531 bildung~0.6 +charakter~0.6
+8532 arbeitsmarkt bewerbung
+8533 verkehr wohnung~0.6
+8534 ! no topic
+8535 sport
+8536 bildung beruf bewerbung~0.6
+8537 haus
+8538 buero bildung~0.6
+8539 umwelt beruf
+8540 ! no topic
+8541 buero wirtschaft~0.6
+8542 bildung
+8543 bildung +medien
+8544 +medien +kultur
+8545 wirtschaft wohnung~0.6
+8546 verkehr~0.6 umwelt~0.6
+8547 essen tiere~0.6
+8548 ! no topic
+8549 bildung
+8550 freizeit~0.6
+8551 essen tiere~0.6
+8552 verkehr
+8553 ! no topic
+8555 verkehr~0.6
+8556 computer software~0.6
+8557 reisen freizeit~0.6
+8558 beruf tiere freizeit~0.6
+8559 finanzen
+8560 finanzen wirtschaft
+8561 verkehr
+8562 +kultur
+8563 ! no topic
+8564 +kultur
+8565 freizeit natur~0.6
+8566 ! no topic
+8567 verkehr
+8568 sport~0.6
+8569 freizeit
+8570 reisen
+8571 kommunikation
+8572 umwelt~0.6
+8573 +geografie~0.6 menschen~0.6
+8574 haus wohnung
+8575 politik +gesellschaft
+8576 essen
+8577 freizeit sport~0.6
+8578 ! no topic
+8579 beruf
+8580 familie~0.6
+8581 reisen verkehr
+8582 zeit
+8583 bildung
+8584 +wissenschaft
+8585 finanzen wirtschaft~0.6
+8586 ! no topic
+8587 ! no topic
+8588 freizeit reisen
+8589 ! no topic
+8590 essen +pflanzen~0.6
+8591 kommunikation~0.6 ! grammar term
+8592 bildung
+8593 beruf essen +einkaufen~0.6
+8594 freizeit bildung~0.6
+8595 verwaltung wohnung
+8596 familie
+8597 +gesellschaft +einkaufen~0.6
+8598 +einkaufen internet~0.6
+8599 finanzen
+8600 verwaltung
+8602 verkehr
+8603 +kultur emotionen~0.6
+8604 sport
+8605 verkehr~0.6 +gesellschaft~0.6
+8606 +charakter
+8607 +charakter
+8608 freizeit +kultur~0.6
+8609 +medien
+8610 +wissenschaft beruf~0.6
+8611 zeit~0.6
+8612 ! no topic
+8613 +gesellschaft familie~0.6
+8614 sport beruf~0.6
+8615 sport gesundheit~0.6
+8616 +einkaufen kommunikation~0.6
+8617 wohnung
+8618 +geografie~0.6 menschen~0.6
+8619 essen
+8620 wohnung haus~0.6
+8621 bildung
+8622 sport
+8623 gesundheit
+8624 buero
+8625 zeit gesundheit~0.6
+8626 zeit
+8627 beruf verkehr~0.6
+8628 reisen +wissenschaft~0.6
+8629 menschen~0.6 +charakter~0.6
+8630 essen
+8631 reisen verkehr
+8632 freizeit +kultur~0.6 bildung~0.6
+8633 gesundheit
+8634 gesundheit
+8635 tiere~0.6
+8636 essen
+8637 verkehr
+8638 verwaltung buero~0.6
+8639 essen~0.6
+8640 beruf
+8641 ! no topic
+8642 +charakter emotionen~0.6
+8643 bildung kommunikation~0.6 ! grammar term
+8644 ! no topic
+8645 ! no topic
+8646 umwelt
+8647 reisen
+8648 beruf technologie~0.6
+8649 verwaltung +recht~0.6 bewerbung~0.6
+8650 natur~0.6
+8651 reisen
+8652 haus~0.6
+8653 finanzen wirtschaft~0.6 +stadt~0.6
+8654 +einkaufen~0.6 freizeit~0.6
+8655 +wissenschaft kommunikation~0.6
+8656 kommunikation wirtschaft~0.6
+8657 familie
+8658 +einkaufen
+8659 reisen verwaltung~0.6
+8660 +einkaufen finanzen~0.6
+8661 tiere
+8662 natur +geografie~0.6
+8663 bildung
+8664 gesundheit beruf
+8665 familie arbeitsvertrag
+8666 ! no topic
+8667 +medien essen beruf~0.6
+8668 +einkaufen
+8669 verkehr reisen~0.6
+8670 essen
+8671 politik~0.6 +kultur~0.6
+8672 wohnung
+8673 kommunikation buero~0.6
+8674 umwelt
+8675 emotionen~0.6
+8676 tiere~0.6
+8677 wohnung freizeit~0.6
+8678 politik bildung
+8679 kommunikation verkehr~0.6
+8680 ! no topic
+8681 sport gesundheit~0.6
+8682 kleidung sport~0.6
+8683 verkehr reisen
+8684 trinken
+8685 verkehr
+8686 gesundheit~0.6
+8687 +medien familie~0.6
+8688 verkehr
+8689 bildung zeit
+8690 wirtschaft~0.6
+8691 ! no topic
+8692 bildung
+8693 ! no topic
+8694 haus wirtschaft~0.6
+8695 +geografie~0.6 menschen~0.6
+8696 politik~0.6
+8697 bildung~0.6
+8698 bildung verwaltung~0.6
+8699 bildung kommunikation~0.6 ! grammar term
+8700 +medien~0.6
