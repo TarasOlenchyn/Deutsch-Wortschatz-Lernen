@@ -1,0 +1,261 @@
+7201 kommunikation~0.6 bildung~0.6
+7203 wirtschaft
+7204 +geografie~0.6
+7205 arbeit~0.6 bildung~0.6
+7207 sport kleidung~0.6
+7208 +recht
+7209 emotionen
+7210 freizeit +kultur
+7211 +militaer politik
+7212 politik
+7213 emotionen~0.6
+7215 kommunikation~0.6
+7216 +einkaufen freizeit~0.6
+7217 freizeit reisen~0.6
+7218 ! function word
+7219 ! no topic
+7221 ! no topic
+7223 essen
+7224 +gesellschaft~0.6
+7225 technologie~0.6
+7226 verkehr
+7227 reisen verkehr~0.6
+7229 ! no topic
+7230 politik +gesellschaft~0.6
+7231 sport
+7232 +charakter~0.6
+7233 ! no topic
+7234 wirtschaft +einkaufen
+7235 ! no topic
+7237 politik
+7238 verkehr
+7239 verkehr
+7240 natur umwelt~0.6
+7241 politik
+7243 natur umwelt~0.6
+7244 +gesellschaft~0.6
+7247 finanzen~0.6 wohnung~0.6
+7249 kommunikation
+7250 wetter natur
+7251 zeit
+7253 kommunikation~0.6 politik~0.6
+7256 politik
+7257 wirtschaft politik~0.6 finanzen~0.6
+7258 wirtschaft
+7259 zeit
+7260 freizeit +kultur
+7261 +einkaufen~0.6
+7262 arbeitsplatz beruf~0.6
+7263 bildung
+7264 internet
+7265 +charakter
+7266 +charakter~0.6
+7267 reisen
+7268 +geografie~0.6 menschen~0.6
+7269 verkehr
+7270 reisen
+7271 wirtschaft~0.6
+7272 +stadt~0.6 wohnung~0.6
+7273 ! no topic
+7274 arbeit
+7276 wirtschaft arbeitsplatz~0.6
+7277 ! no topic
+7278 technologie~0.6
+7279 verwaltung finanzen +gesellschaft~0.6
+7280 +charakter~0.6
+7281 beruf~0.6
+7282 politik verwaltung~0.6
+7283 verkehr~0.6 wirtschaft~0.6
+7284 ! no topic
+7285 kommunikation bildung~0.6
+7286 wohnung haus
+7287 finanzen arbeitsvertrag~0.6
+7289 wirtschaft politik~0.6
+7290 familie
+7291 ! no topic
+7292 kommunikation politik~0.6
+7293 +medien
+7294 +stadt natur~0.6
+7295 menschen politik~0.6
+7296 zeit
+7297 gesundheit
+7298 politik~0.6
+7299 wirtschaft
+7300 ! no topic
+7301 politik
+7302 emotionen +charakter~0.6
+7303 sport
+7304 beruf +kultur
+7305 emotionen
+7307 beruf bildung familie~0.6
+7308 politik verwaltung
+7309 +recht kommunikation~0.6
+7310 ! no topic
+7312 emotionen~0.6
+7313 +medien freizeit~0.6
+7314 kommunikation~0.6
+7315 freizeit~0.6 +kultur~0.6
+7316 +charakter~0.6
+7317 kommunikation~0.6
+7318 wirtschaft menschen~0.6
+7319 +religion
+7320 ! no topic
+7321 +materialien
+7322 +gesellschaft~0.6
+7323 verwaltung
+7324 +militaer~0.6 zeit~0.6
+7325 +geografie~0.6
+7326 +geografie~0.6
+7327 verwaltung familie
+7328 +religion
+7329 reisen~0.6
+7330 wohnung~0.6 reisen~0.6
+7331 ! no topic
+7332 politik +gesellschaft
+7333 sport
+7334 wohnung +stadt
+7335 umwelt
+7336 ! no topic
+7337 arbeit
+7338 haustiere
+7339 menschen freizeit~0.6
+7340 ! no topic
+7342 wirtschaft~0.6
+7343 +medien freizeit~0.6
+7344 +gesellschaft~0.6
+7345 reisen~0.6
+7346 kommunikation
+7347 ! no topic
+7348 essen~0.6
+7349 hardware technologie
+7350 finanzen
+7352 natur umwelt
+7353 freizeit
+7354 technologie~0.6
+7355 natur~0.6 reisen~0.6
+7356 wirtschaft
+7357 bildung beruf
+7358 ! no topic
+7359 freizeit reisen~0.6
+7362 ! no topic
+7363 freizeit +kultur
+7364 ! no topic
+7365 freizeit +kultur~0.6
+7366 wirtschaft
+7367 zeit
+7368 arbeitsvertrag arbeitsmarkt~0.6
+7369 ! no topic
+7370 umwelt wetter~0.6
+7371 +einkaufen finanzen~0.6
+7372 emotionen
+7373 +gesellschaft politik~0.6
+7374 politik
+7375 menschen
+7377 kommunikation~0.6
+7380 bildung~0.6 +medien~0.6
+7381 wildtiere
+7382 ! no topic
+7383 ! no topic
+7385 finanzen
+7386 +recht beruf
+7387 essen reisen~0.6
+7388 emotionen~0.6 +kultur~0.6
+7389 beruf natur
+7391 ! no topic
+7392 ! no topic
+7394 ! no topic
+7395 sport beruf~0.6
+7396 verkehr~0.6
+7397 familie bildung~0.6
+7398 kommunikation~0.6 emotionen~0.6
+7399 +mengen
+7400 kommunikation
+7401 familie bildung~0.6
+7402 ! no topic
+7403 umwelt technologie~0.6
+7404 ! no topic
+7405 trinken
+7406 natur haus~0.6
+7407 verkehr
+7408 bildung~0.6
+7410 sport~0.6 verkehr~0.6
+7411 sport verkehr~0.6
+7412 kommunikation
+7414 bildung
+7415 emotionen
+7416 umwelt
+7417 +kultur +medien~0.6
+7418 kommunikation
+7419 haus~0.6 +kultur~0.6
+7420 umwelt~0.6
+7421 ! no topic
+7422 sport~0.6
+7423 ! no topic
+7424 beruf bewerbung~0.6
+7425 kommunikation wirtschaft~0.6
+7426 ! no topic
+7427 verkehr
+7428 ! no topic
+7429 +recht~0.6
+7431 arbeit beruf
+7432 +charakter
+7433 kommunikation
+7434 wohnung~0.6
+7436 verwaltung
+7437 technologie~0.6
+7438 tiere~0.6
+7440 arbeit +gesellschaft~0.6
+7441 ! function word
+7442 finanzen verwaltung
+7443 familie wohnung
+7444 +charakter
+7445 zeit~0.6
+7446 ! no topic
+7447 wirtschaft
+7448 ! no topic
+7449 sport verkehr~0.6
+7450 ! no topic
+7451 emotionen~0.6
+7453 +kultur
+7454 +militaer~0.6 zeit~0.6
+7455 ! no topic
+7456 sport
+7457 politik +recht~0.6
+7458 bildung finanzen
+7459 verwaltung arbeitsplatz~0.6
+7460 ! no topic
+7461 gesundheit~0.6
+7462 politik menschen~0.6
+7463 gesundheit
+7465 verkehr
+7466 gesundheit
+7467 freizeit~0.6
+7468 bildung
+7469 +recht politik~0.6
+7470 essen~0.6
+7471 ! no topic
+7472 verkehr arbeit~0.6
+7473 verwaltung +gesellschaft~0.6
+7474 technologie kommunikation~0.6
+7475 sport~0.6
+7476 ! no topic
+7477 ! no topic
+7480 sport
+7481 emotionen~0.6
+7482 +charakter
+7483 kommunikation finanzen~0.6
+7484 ! no topic
+7485 gesundheit~0.6
+7486 finanzen
+7487 wirtschaft~0.6
+7489 emotionen
+7490 verwaltung~0.6 bildung~0.6
+7491 haustiere~0.6
+7492 kommunikation
+7493 emotionen~0.6
+7494 arbeit~0.6
+7495 freizeit +kultur~0.6
+7497 ! no topic
+7498 +medien beruf~0.6
+7499 technologie beruf~0.6
+7500 ! no topic

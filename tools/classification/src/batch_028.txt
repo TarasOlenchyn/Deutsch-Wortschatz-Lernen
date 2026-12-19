@@ -1,0 +1,294 @@
+8101 ! no topic
+8102 politik~0.6 reisen~0.6
+8103 +geografie~0.6 menschen~0.6
+8104 finanzen technologie~0.6
+8105 verkehr bildung
+8106 gesundheit beruf
+8107 +medien beruf
+8108 ! no topic
+8109 freizeit~0.6
+8110 politik
+8111 +gesellschaft~0.6 kommunikation~0.6
+8112 +gesellschaft~0.6
+8113 essen
+8114 buero~0.6
+8115 beruf freizeit~0.6
+8116 ! no topic
+8117 bildung
+8118 wetter
+8119 sport
+8120 haustiere
+8121 haustiere tiere~0.6
+8122 gesundheit~0.6
+8123 bildung
+8124 arbeit reisen
+8125 kleidung~0.6
+8126 wohnung +gesellschaft~0.6
+8128 wirtschaft
+8129 kommunikation
+8130 wirtschaft beruf
+8132 essen trinken~0.6
+8133 finanzen verwaltung
+8134 wohnung finanzen verwaltung~0.6
+8135 ! no topic
+8136 +kultur~0.6
+8137 natur +pflanzen haus~0.6
+8138 ! no topic
+8139 sport~0.6 politik~0.6
+8140 +medien
+8141 verkehr +stadt
+8142 bildung~0.6
+8143 +recht~0.6
+8144 verkehr
+8145 essen
+8146 zeit kleidung~0.6
+8147 haustiere
+8148 freizeit~0.6 natur~0.6
+8149 beruf
+8150 freizeit~0.6
+8151 bildung beruf~0.6
+8152 verkehr
+8153 tiere~0.6
+8154 verkehr +stadt
+8156 ! no topic
+8157 gesundheit
+8158 bildung beruf
+8159 beruf
+8160 haus
+8161 gesundheit
+8162 +recht
+8163 natur +wissenschaft~0.6
+8164 umwelt wetter
+8165 verwaltung
+8166 freizeit
+8167 reisen
+8168 verkehr
+8169 haustiere~0.6
+8170 essen
+8171 +medien technologie~0.6
+8172 ! no topic
+8173 politik~0.6 reisen~0.6
+8174 +pflanzen haus~0.6
+8175 haus wohnung~0.6
+8176 +einkaufen
+8177 essen
+8178 verkehr sport~0.6
+8179 verwaltung beruf
+8180 reisen~0.6
+8181 arbeitsmarkt arbeitsvertrag~0.6
+8182 verkehr
+8183 reisen freizeit
+8184 essen~0.6
+8185 umwelt
+8186 ! no topic
+8187 buero arbeitsplatz~0.6
+8188 haus
+8189 umwelt
+8190 beruf kommunikation
+8191 verkehr~0.6
+8192 reisen +stadt
+8193 kommunikation technologie~0.6
+8194 politik~0.6 +gesellschaft~0.6
+8195 bildung
+8196 bildung
+8197 freizeit wetter~0.6
+8198 beruf bildung~0.6
+8199 kommunikation
+8200 essen
+8201 reisen zeit
+8202 haus natur~0.6
+8203 bildung~0.6
+8204 arbeit arbeitsvertrag~0.6
+8205 bildung wirtschaft~0.6
+8206 umwelt
+8207 bildung kommunikation
+8208 verkehr
+8209 internet
+8210 kommunikation
+8211 reisen verkehr
+8212 freizeit
+8213 ! no topic
+8214 verkehr +einkaufen~0.6
+8215 tiere +recht~0.6
+8216 arbeitsvertrag reisen~0.6
+8217 +gesellschaft
+8218 +recht
+8219 gesundheit emotionen~0.6
+8220 arbeit~0.6
+8221 ! no topic
+8222 wohnung finanzen
+8223 wetter
+8224 verkehr
+8225 ! no topic
+8226 verkehr
+8227 finanzen verwaltung~0.6
+8228 natur +geografie~0.6
+8229 trinken
+8230 essen
+8231 gesundheit finanzen
+8232 sport beruf~0.6
+8233 ! no topic
+8234 reisen
+8235 ! no topic
+8236 verkehr
+8237 beruf
+8238 gesundheit
+8239 gesundheit beruf
+8240 +charakter
+8241 arbeitsmarkt
+8242 +charakter~0.6
+8243 haus~0.6
+8244 beruf
+8245 verkehr +stadt
+8246 ! no topic
+8247 +wissenschaft +kultur~0.6
+8248 +einkaufen~0.6 wirtschaft~0.6
+8249 familie
+8250 ! no topic
+8251 natur +wissenschaft~0.6
+8252 wohnung~0.6
+8253 beruf verkehr~0.6
+8254 ! no topic
+8256 freizeit
+8257 haus~0.6
+8258 +charakter emotionen~0.6
+8259 arbeit arbeitsplatz~0.6
+8260 beruf
+8261 essen
+8262 buero zeit
+8263 emotionen familie~0.6
+8264 verkehr
+8265 wohnung finanzen
+8266 ! no topic
+8267 zeit~0.6 freizeit~0.6
+8268 haus umwelt~0.6
+8269 umwelt
+8270 ! no topic
+8271 +mengen~0.6
+8272 kommunikation
+8273 verkehr reisen~0.6
+8274 finanzen
+8275 emotionen
+8276 freizeit sport~0.6
+8277 essen
+8278 umwelt haus~0.6
+8279 +stadt verkehr~0.6
+8280 emotionen~0.6
+8281 +medien
+8282 bildung +wissenschaft~0.6
+8283 essen~0.6
+8284 +medien
+8285 ! no topic
+8286 essen
+8287 +wissenschaft beruf
+8288 ! no topic
+8289 +einkaufen
+8290 umwelt wetter
+8291 gesundheit beruf
+8292 wirtschaft finanzen
+8293 buero~0.6
+8294 freizeit +kultur~0.6
+8295 bildung
+8297 essen
+8298 kommunikation
+8299 ! no topic
+8300 computer technologie~0.6
+8301 haus wohnung~0.6
+8302 arbeitsvertrag~0.6 zeit~0.6
+8303 +wissenschaft natur~0.6
+8304 haus
+8305 haus essen~0.6
+8306 zeit~0.6
+8307 ! no topic
+8308 verwaltung~0.6
+8309 kommunikation~0.6
+8310 zeit
+8312 ! no topic
+8313 verkehr freizeit~0.6
+8314 +stadt
+8315 essen
+8316 politik
+8317 ! no topic
+8318 +charakter~0.6
+8319 wirtschaft kommunikation~0.6
+8320 haus
+8321 ! no topic
+8322 ! no topic
+8323 essen
+8324 freizeit~0.6
+8325 haus
+8326 wohnung~0.6 reisen~0.6
+8327 ! no topic
+8328 ! no topic
+8329 +charakter
+8330 wirtschaft
+8331 ! no topic
+8332 gesundheit freizeit~0.6
+8333 haus
+8334 ! no topic
+8335 +charakter~0.6
+8336 +kultur~0.6 technologie~0.6
+8337 technologie freizeit~0.6
+8338 sport verkehr~0.6
+8339 kommunikation
+8340 ! no topic
+8341 finanzen~0.6 arbeitsvertrag~0.6
+8342 reisen~0.6
+8343 bildung freizeit~0.6
+8344 bildung
+8345 haus~0.6
+8346 reisen
+8347 finanzen verwaltung~0.6
+8348 +einkaufen
+8349 haus
+8350 ! no topic
+8351 bildung freizeit~0.6
+8352 kommunikation~0.6
+8353 haus essen~0.6
+8354 ! no topic
+8355 bildung beruf
+8356 +kultur
+8357 ! no topic
+8358 bildung kommunikation~0.6 ! grammar term
+8359 bewerbung arbeit~0.6
+8360 +einkaufen
+8361 ! no topic
+8362 reisen
+8363 +mengen
+8364 bildung
+8365 essen
+8366 freizeit
+8367 +religion
+8368 +charakter
+8369 +gesellschaft~0.6
+8370 umwelt
+8371 trinken
+8372 haus~0.6
+8373 +stadt +gesellschaft~0.6
+8374 wirtschaft +einkaufen~0.6
+8375 ! no topic
+8376 ! no topic
+8377 essen
+8378 verkehr verwaltung~0.6
+8379 wohnung finanzen
+8380 +einkaufen
+8381 freizeit
+8382 finanzen +einkaufen~0.6
+8383 +medien
+8384 +medien wirtschaft~0.6
+8385 sport gesundheit~0.6
+8386 +medien~0.6 technologie~0.6
+8387 emotionen
+8388 freizeit sport~0.6
+8389 wohnung finanzen
+8390 umwelt technologie
+8391 familie arbeitsvertrag
+8392 ! no topic
+8393 gesundheit
+8394 gesundheit~0.6 +recht~0.6
+8395 verwaltung
+8396 bildung gesundheit~0.6
+8397 umwelt
+8398 emotionen~0.6
+8399 politik~0.6 +geografie~0.6
+8400 ! no topic

@@ -1,0 +1,274 @@
+7801 verkehr
+7802 +wissenschaft
+7803 gesundheit politik~0.6
+7804 beruf bildung~0.6
+7805 +medien
+7806 politik
+7808 verwaltung
+7809 politik +gesellschaft
+7810 sport
+7811 wetter~0.6 natur~0.6
+7812 +medien wirtschaft~0.6
+7813 ! no topic
+7814 natur wetter~0.6
+7815 freizeit
+7816 reisen verkehr~0.6
+7817 haus
+7818 trinken
+7819 wirtschaft familie~0.6
+7820 freizeit~0.6
+7822 politik
+7823 sport
+7824 +recht +einkaufen~0.6
+7825 essen
+7826 familie freizeit
+7828 wirtschaft
+7829 bildung beruf
+7830 zeit~0.6
+7831 kommunikation bildung~0.6
+7832 bildung
+7833 gesundheit
+7834 bildung freizeit~0.6
+7835 kommunikation
+7836 bildung kommunikation~0.6 ! grammar term
+7837 ! no topic
+7838 ! no topic
+7839 beruf technologie~0.6
+7840 freizeit bildung~0.6
+7841 +recht~0.6
+7842 sport
+7843 essen
+7844 sport
+7845 arbeitsmarkt politik~0.6
+7846 essen~0.6 +pflanzen~0.6
+7847 kleidung sport
+7848 ! no topic
+7849 bildung
+7850 wohnung umwelt~0.6
+7851 verkehr
+7852 +charakter
+7853 +medien wirtschaft
+7854 natur wetter~0.6
+7855 politik finanzen~0.6
+7856 essen
+7857 ! no topic
+7858 beruf +recht~0.6
+7859 kommunikation emotionen~0.6
+7860 natur
+7861 essen~0.6
+7862 emotionen
+7863 umwelt
+7864 internet
+7865 politik~0.6 +gesellschaft
+7866 verkehr umwelt~0.6
+7867 kommunikation
+7868 +einkaufen
+7869 natur
+7870 ! no topic
+7871 kommunikation computer~0.6
+7872 emotionen~0.6
+7873 trinken essen~0.6
+7874 emotionen
+7875 bildung
+7876 buero
+7877 +geografie~0.6
+7878 beruf verkehr~0.6
+7880 ! no topic
+7881 ! no topic
+7882 arbeit~0.6
+7883 finanzen umwelt~0.6
+7884 bildung~0.6
+7885 wetter natur
+7886 technologie~0.6
+7887 emotionen~0.6
+7888 ! no topic
+7889 +gesellschaft~0.6
+7890 freizeit
+7892 kommunikation
+7893 wohnung emotionen~0.6
+7894 kommunikation emotionen~0.6
+7895 technologie
+7896 umwelt technologie
+7897 umwelt
+7898 wirtschaft~0.6 politik~0.6
+7900 finanzen
+7901 gesundheit
+7902 politik~0.6 reisen~0.6
+7903 +charakter
+7904 it technologie
+7905 ! no topic
+7906 kommunikation~0.6
+7907 verwaltung politik~0.6
+7908 freizeit bildung~0.6
+7909 wohnung
+7910 wirtschaft
+7911 wohnung~0.6
+7912 wetter umwelt~0.6
+7913 verkehr~0.6
+7914 kleidung
+7915 beruf +gesellschaft~0.6
+7916 technologie~0.6 haus~0.6
+7917 bildung familie
+7918 kommunikation
+7919 gesundheit
+7920 ! no topic
+7921 ! no topic
+7923 verkehr
+7924 ! no topic
+7925 +einkaufen~0.6 kommunikation~0.6
+7926 verkehr
+7927 zeit
+7928 it technologie
+7929 gesundheit
+7930 +gesellschaft politik~0.6
+7931 +geografie~0.6 politik~0.6
+7932 gesundheit~0.6
+7933 wirtschaft bildung~0.6
+7934 sport~0.6
+7935 wildtiere
+7936 familie
+7937 ! no topic
+7938 freizeit~0.6
+7939 ! no topic
+7941 +charakter
+7942 technologie~0.6
+7943 +farben
+7944 beruf bildung familie~0.6
+7945 reisen
+7946 politik
+7947 politik verwaltung~0.6
+7948 bewerbung~0.6 +recht~0.6
+7949 +wissenschaft bildung
+7950 ! no topic
+7951 emotionen +charakter~0.6
+7952 verkehr
+7953 +kultur beruf~0.6
+7954 +materialien
+7955 ! no topic
+7956 wirtschaft beruf~0.6
+7957 +kultur bildung~0.6
+7958 verkehr umwelt~0.6
+7959 +materialien
+7960 sport
+7961 ! no topic
+7962 politik
+7963 wohnung
+7964 kommunikation~0.6
+7966 haus~0.6
+7967 umwelt technologie
+7968 +recht
+7969 menschen kommunikation~0.6
+7970 freizeit
+7971 sport~0.6 bildung~0.6
+7973 kommunikation~0.6
+7974 arbeitsvertrag
+7975 arbeitsvertrag~0.6 finanzen~0.6
+7976 verwaltung~0.6
+7977 ! function word
+7978 verkehr umwelt~0.6
+7979 +farben~0.6
+7980 +charakter
+7981 freizeit +kultur~0.6
+7982 verkehr
+7983 kommunikation
+7984 umwelt technologie
+7985 beruf +wissenschaft
+7986 finanzen
+7987 essen
+7988 umwelt technologie
+7989 umwelt wohnung~0.6
+7991 arbeit
+7992 emotionen~0.6 +kultur~0.6
+7993 +wissenschaft~0.6
+7995 beruf politik +wissenschaft~0.6
+7996 bildung~0.6
+7997 +wissenschaft
+7998 finanzen buero
+7999 familie
+8000 sport
+8003 reisen verkehr
+8004 verkehr~0.6
+8006 technologie verkehr~0.6
+8007 beruf bewerbung~0.6
+8009 +militaer politik
+8010 kommunikation~0.6
+8011 verwaltung beruf~0.6
+8013 gesundheit beruf
+8014 emotionen~0.6 +charakter~0.6
+8015 freizeit reisen
+8016 umwelt~0.6
+8018 +religion politik~0.6
+8019 +religion menschen~0.6
+8020 +geografie~0.6 natur~0.6
+8021 ! no topic
+8022 politik verwaltung
+8023 +medien freizeit
+8024 +medien
+8026 ! no topic
+8027 +medien freizeit
+8028 haus~0.6
+8029 ! no topic
+8030 ! no topic
+8031 +recht
+8032 wirtschaft
+8033 essen~0.6
+8035 internet kommunikation
+8036 verkehr wirtschaft~0.6
+8037 zeit
+8038 gesundheit beruf
+8039 arbeit beruf~0.6
+8040 sport~0.6
+8041 +charakter
+8042 haus
+8043 menschen politik~0.6
+8044 beruf +wissenschaft natur~0.6
+8045 kommunikation verwaltung~0.6
+8046 umwelt
+8047 buero beruf~0.6
+8048 bildung
+8051 ! no topic
+8052 familie
+8054 wohnung haus~0.6
+8055 beruf
+8056 ! no topic
+8057 emotionen kommunikation~0.6
+8058 voegel
+8059 bildung
+8060 natur~0.6
+8061 kommunikation~0.6
+8062 natur essen~0.6
+8063 freizeit~0.6
+8064 kommunikation
+8065 wohnung finanzen
+8068 finanzen verwaltung~0.6
+8069 +charakter
+8070 technologie~0.6
+8071 bildung~0.6
+8072 bildung
+8073 wirtschaft~0.6
+8074 ! no topic
+8075 ! no topic
+8076 arbeit~0.6
+8077 wetter
+8078 natur~0.6
+8079 verkehr sport~0.6
+8080 gesundheit
+8082 sport
+8083 politik
+8084 essen
+8085 haus~0.6
+8086 bildung
+8087 wirtschaft beruf~0.6
+8088 kommunikation
+8089 ! no topic
+8090 gesundheit
+8091 arbeit beruf
+8092 kommunikation
+8093 tiere natur~0.6
+8094 zeit
+8095 kommunikation~0.6
+8096 +wissenschaft natur~0.6 +pflanzen
+8097 gesundheit
+8098 bildung beruf~0.6
+8099 +gesellschaft~0.6
+8100 zeit

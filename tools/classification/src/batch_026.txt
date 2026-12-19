@@ -1,0 +1,265 @@
+7501 umwelt wohnung~0.6
+7502 politik +recht~0.6
+7503 essen
+7504 kommunikation +geografie~0.6
+7506 gesundheit~0.6 +recht~0.6
+7507 kommunikation~0.6
+7508 finanzen
+7509 politik~0.6
+7510 natur +pflanzen
+7511 +militaer politik~0.6
+7512 ! no topic
+7513 sport
+7514 beruf +medien +kultur~0.6
+7515 menschen~0.6
+7516 trinken~0.6 emotionen~0.6
+7517 beruf arbeitsplatz~0.6
+7518 ! no topic
+7519 politik
+7520 beruf arbeit~0.6
+7522 +medien
+7524 essen~0.6
+7525 politik~0.6 arbeit~0.6
+7526 beruf +kultur~0.6
+7528 +stadt reisen~0.6
+7529 verkehr beruf~0.6
+7530 +medien
+7531 +religion~0.6 familie~0.6
+7532 verkehr
+7533 verkehr
+7534 +wissenschaft umwelt~0.6
+7535 familie~0.6
+7536 zeit freizeit~0.6
+7537 freizeit
+7538 +recht
+7539 +gesellschaft~0.6
+7540 wirtschaft +stadt
+7541 kleidung~0.6
+7542 beruf +wissenschaft
+7544 +religion
+7545 +recht
+7546 wetter natur
+7547 wirtschaft haus~0.6
+7549 finanzen
+7550 emotionen
+7551 technologie
+7552 wohnung
+7553 beruf +kultur
+7554 kommunikation internet~0.6
+7555 wohnung~0.6
+7556 arbeitsplatz arbeitsvertrag~0.6
+7557 arbeitsvertrag zeit~0.6
+7559 reisen verkehr computer~0.6
+7560 kommunikation
+7562 beruf bildung familie~0.6
+7563 kommunikation bildung~0.6
+7565 +stadt verkehr~0.6
+7567 wirtschaft
+7569 finanzen
+7570 wirtschaft~0.6
+7571 kommunikation~0.6
+7572 +medien sport~0.6
+7573 +materialien
+7574 kleidung
+7575 familie~0.6
+7576 wirtschaft~0.6
+7577 freizeit~0.6
+7578 ! no topic
+7579 +medien
+7580 essen
+7581 politik
+7584 ! no topic
+7585 gesundheit freizeit
+7586 ! no topic
+7587 +stadt natur~0.6
+7588 internet +recht~0.6
+7590 ! no topic
+7591 ! no topic
+7592 wohnung~0.6
+7593 sport verkehr~0.6
+7594 natur umwelt
+7595 emotionen~0.6
+7596 arbeitsvertrag~0.6
+7599 +wissenschaft~0.6
+7600 wirtschaft +geografie~0.6
+7601 bildung beruf
+7602 politik
+7603 tiere
+7604 umwelt wirtschaft~0.6
+7605 reisen wirtschaft~0.6
+7606 menschen~0.6
+7607 bildung kommunikation
+7608 beruf~0.6
+7609 bildung +kultur
+7610 arbeitsplatz
+7611 arbeitsvertrag arbeitsmarkt~0.6
+7612 politik +gesellschaft~0.6
+7614 ! no topic
+7615 computer software~0.6
+7616 ! no topic
+7617 bildung
+7618 +geografie~0.6 menschen~0.6
+7619 +medien
+7620 ! no topic
+7621 ! no topic
+7622 umwelt
+7623 +medien
+7625 natur~0.6 wirtschaft~0.6
+7626 gesundheit~0.6
+7627 trinken freizeit
+7628 ! no topic
+7629 natur~0.6
+7630 zeit
+7631 +gesellschaft~0.6
+7632 verkehr
+7633 verkehr technologie~0.6
+7634 bildung freizeit~0.6
+7635 politik~0.6
+7636 emotionen
+7637 freizeit~0.6 +charakter~0.6
+7638 freizeit sport~0.6
+7640 wirtschaft
+7641 ! no topic
+7642 ! no topic
+7643 natur~0.6
+7645 +recht~0.6
+7646 sport
+7647 bildung beruf
+7648 ! no topic
+7649 politik +gesellschaft
+7650 zeit
+7651 kommunikation
+7653 umwelt
+7654 essen
+7655 freizeit~0.6 +gesellschaft~0.6
+7656 verkehr
+7657 familie +religion~0.6
+7658 bildung
+7659 freizeit~0.6
+7660 familie
+7663 wohnung +gesellschaft
+7664 arbeit~0.6 wirtschaft~0.6
+7665 kommunikation
+7666 trinken
+7667 reisen
+7668 umwelt technologie
+7670 essen~0.6 freizeit~0.6
+7671 +charakter
+7672 freizeit~0.6
+7673 ! no topic
+7674 kommunikation~0.6
+7675 gesundheit +wissenschaft~0.6
+7676 politik +gesellschaft
+7677 ! no topic
+7678 wohnung
+7679 familie
+7681 kommunikation +medien~0.6
+7682 ! no topic
+7683 kleidung
+7684 umwelt technologie
+7685 +medien
+7686 finanzen arbeitsvertrag~0.6
+7687 ! no topic
+7688 wohnung haus~0.6
+7689 reisen~0.6
+7690 +einkaufen~0.6
+7691 finanzen verwaltung
+7693 reisen verwaltung~0.6
+7694 wildtiere
+7695 verkehr~0.6
+7696 ! no topic
+7697 +recht
+7698 zeit
+7700 ! no topic
+7701 +medien
+7702 reisen +stadt
+7703 freizeit natur~0.6
+7704 natur
+7705 umwelt technologie
+7706 ! no topic
+7708 +kultur
+7709 wohnung gesundheit~0.6
+7711 verkehr
+7712 tiere umwelt~0.6
+7713 ! no topic
+7714 +religion
+7715 arbeitsvertrag
+7717 politik
+7718 familie
+7719 +recht beruf
+7720 ! no topic
+7721 arbeit~0.6
+7722 +recht
+7723 verkehr~0.6
+7724 politik~0.6 reisen~0.6
+7725 +geografie~0.6 menschen~0.6
+7726 beruf bildung~0.6
+7727 freizeit~0.6
+7728 emotionen
+7729 politik +gesellschaft~0.6
+7730 arbeit
+7731 +kultur~0.6
+7733 +recht
+7734 +religion
+7735 beruf gesundheit~0.6
+7736 politik
+7737 tiere umwelt~0.6
+7738 essen
+7740 politik~0.6 verwaltung~0.6
+7741 wohnung
+7742 bildung
+7743 kommunikation +geografie~0.6
+7744 reisen
+7745 +einkaufen freizeit
+7746 politik wirtschaft~0.6
+7747 reisen verkehr
+7748 sport
+7749 natur wetter~0.6
+7750 +medien~0.6
+7751 freizeit
+7752 +charakter
+7753 ! no topic
+7754 ! no topic
+7755 reisen~0.6
+7756 politik +gesellschaft~0.6
+7757 natur~0.6 +pflanzen~0.6
+7758 essen
+7759 familie
+7760 politik
+7762 ! no topic
+7763 kommunikation
+7764 freizeit~0.6 +kultur~0.6
+7765 +einkaufen
+7766 freizeit~0.6 +kultur~0.6
+7767 voegel
+7768 essen~0.6
+7769 beruf finanzen
+7770 ! no topic
+7771 finanzen
+7772 ! no topic
+7773 gesundheit beruf
+7774 voegel
+7775 arbeitsvertrag~0.6
+7776 essen beruf~0.6
+7777 freizeit~0.6
+7778 essen
+7779 ! no topic
+7780 politik~0.6
+7781 gesundheit +recht~0.6
+7783 verkehr natur~0.6
+7784 freizeit zeit~0.6
+7785 +gesellschaft~0.6
+7786 umwelt wetter
+7787 +medien +kultur~0.6
+7788 ! no topic
+7789 bildung
+7790 ! no topic
+7792 kommunikation
+7793 familie
+7794 freizeit~0.6
+7795 haus wohnung~0.6
+7796 +wissenschaft
+7797 umwelt technologie
+7798 kommunikation
+7799 +kultur~0.6
+7800 sport
