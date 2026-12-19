@@ -18,12 +18,11 @@ export const POS = ['Substantiv', 'Verb', 'Adjektiv', 'Adverb', 'Präposition', 
   'Interjektion', 'Numerale', 'Artikel', 'Partikel', 'Wendung'];
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'B2+', 'C1', 'C2'];
 export const STATUSES = ['all', 'learning', 'learned', 'new', 'due'];
-const CORPORA = [1000, 5000, 7000, 10000, 15000, 20000];
 const ROW_H = 60;
 const OVERSCAN = 12;
 const LS_KEY = 'dwl.vocabFilter';
 const PRACTICE_MAX = 50;
-const DEF = { q: '', pos: '', level: '', rmin: '', rmax: '', sort: 'rank', tags: [], status: 'all', list: null };
+const DEF = { q: '', pos: '', level: '', sort: 'rank', tags: [], status: 'all', list: null };
 
 let cleanup = [];
 let state = null;
@@ -34,6 +33,7 @@ function loadFilter() {
     f.tags = Array.isArray(f.tags) ? f.tags.map(Number).filter(Number.isInteger) : [];
     if (!STATUSES.includes(f.status)) f.status = 'all';
     f.list = Number.isInteger(f.list) ? f.list : null;
+    delete f.rmin; delete f.rmax; // rank filter removed (session 11b); sort by rank stays
     return f;
   } catch (e) { return { ...DEF, tags: [] }; }
 }
@@ -94,15 +94,11 @@ function baseFilter(all, f) {
   const q = vocab.fold(f.q.trim());
   const tagOk = tags.matcher(f.tags.filter(id => tags.get(id)));
   const list = f.list != null ? lists.get(f.list) : null;
-  const rmin = f.rmin === '' ? null : +f.rmin;
-  const rmax = f.rmax === '' ? null : +f.rmax;
   return all.filter(w =>
     (!q || w._s.includes(q) || String(w.id) === q) &&
     (!list || list.items.has(w.id)) &&
     (!f.pos || w.pos === f.pos) &&
     (!f.level || w.level === f.level) &&
-    (rmin == null || (w.freq_rank && w.freq_rank >= rmin)) &&
-    (rmax == null || (w.freq_rank && w.freq_rank <= rmax)) &&
     (!tagOk || tagOk(w)));
 }
 
@@ -150,10 +146,8 @@ export async function render({ root, arg, navigate }) {
   if (f.list != null && !lists.get(f.list)) f.list = null;
   saveFilter(f);
   state = { root, all, f, rows: [], base: [], range: [-1, -1], navigate };
-  if (f.rmin || (f.rmax && !CORPORA.includes(+f.rmax))) { f.rmin = ''; f.rmax = ''; } // old custom ranges
   if (!['rank', 'alpha', 'due'].includes(f.sort)) f.sort = 'rank';
-  const corpusSel = f.rmax;
-  const more = !!(f.pos || f.level || f.rmin || f.rmax || f.sort !== 'rank');
+  const more = !!(f.pos || f.level || f.sort !== 'rank');
 
   root.innerHTML = `
   <div class="page-head"><div>
@@ -172,7 +166,6 @@ export async function render({ root, arg, navigate }) {
       <div class="wl-more-body">
         <select id="v-pos" aria-label="${esc(t('vocab.pos'))}">${opt('', t('vocab.allPos'), f.pos)}${POS.map(p => opt(p, posLabel(p), f.pos)).join('')}</select>
         <select id="v-level" aria-label="${esc(t('vocab.level'))}">${opt('', t('vocab.allLevels'), f.level)}${LEVELS.map(l => opt(l, l, f.level)).join('')}</select>
-        <select id="v-corpus" aria-label="${esc(t('vocab.corpus'))}">${opt('', t('vocab.allRanks'), corpusSel)}${CORPORA.map(n => opt(n, t('vocab.top', { n: n.toLocaleString(loc()) }), corpusSel)).join('')}</select>
         <select id="v-sort" aria-label="${esc(t('vocab.sort'))}">
           ${opt('rank', t('vocab.sortRank'), f.sort)}${opt('alpha', t('vocab.sortAlpha'), f.sort)}${opt('due', t('wl.sortDue'), f.sort)}
         </select>
@@ -194,13 +187,12 @@ export async function render({ root, arg, navigate }) {
     clearTimeout(timer);
     timer = setTimeout(() => {
       f.q = $('v-q').value; f.pos = $('v-pos').value; f.level = $('v-level').value; f.sort = $('v-sort').value;
-      f.rmin = ''; f.rmax = $('v-corpus').value;
       saveFilter(f);
       refilter();
     }, debounce ? 160 : 0);
   };
   $('v-q').addEventListener('input', () => update(true));
-  ['v-pos', 'v-level', 'v-sort', 'v-corpus'].forEach(id => $(id).addEventListener('change', () => update(false)));
+  ['v-pos', 'v-level', 'v-sort'].forEach(id => $(id).addEventListener('change', () => update(false)));
   $('v-status').addEventListener('click', e => {
     const b = e.target.closest('[data-status]');
     if (!b) return;
@@ -210,7 +202,7 @@ export async function render({ root, arg, navigate }) {
   });
   $('v-reset').addEventListener('click', () => {
     Object.assign(f, { ...DEF, tags: [] });
-    $('v-q').value = ''; $('v-pos').value = ''; $('v-level').value = ''; $('v-corpus').value = ''; $('v-sort').value = 'rank';
+    $('v-q').value = ''; $('v-pos').value = ''; $('v-level').value = ''; $('v-sort').value = 'rank';
     $('v-status').querySelectorAll('[data-status]').forEach(x => { const on = x.dataset.status === 'all'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
     saveFilter(f); refilter(); paintTags(); paintListSelect();
   });
@@ -423,7 +415,7 @@ function paintTags(panel = true) {
   const sel = f.tags.map(id => tags.get(id)).filter(Boolean);
   const list = f.list != null ? lists.get(f.list) : null;
   if (btn) btn.textContent = sel.length ? t('tags.filterN', { n: sel.length }) : t('tags.filter');
-  const canSave = lists.available() && (sel.length || f.q || f.pos || f.level || f.rmax) && !list;
+  const canSave = lists.available() && (sel.length || f.q || f.pos || f.level) && !list;
   let learn = '';
   if (list) learn = `<a class="btn small primary" href="#learn/list/${list.id}">▶ ${esc(t('lists.learn'))}</a>`;
   else if (sel.length) learn = `<a class="btn small primary" href="#learn/tags/${sel.map(tg => tg.id).join(',')}">▶ ${esc(t('tags.learn'))}</a>`;
