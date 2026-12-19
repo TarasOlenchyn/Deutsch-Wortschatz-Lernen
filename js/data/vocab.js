@@ -243,10 +243,20 @@ async function doSync() {
   return changed;
 }
 
+/**
+ * The article to show in front of a lemma: none when the lemma already starts with one
+ * (e.g. id 77 «der, die, das Erste» has article 'der' too). Display only; the stored
+ * article still drives gender tags and filters. Data fix: ROADMAP session 11.
+ */
+export function shownArticle(article, lemma) {
+  if (!article) return '';
+  return /^(der|die|das)(?![a-zäöüß])/i.test(String(lemma || '').trim()) ? '' : article;
+}
+
 /** Short-field shape used by the views ported from the old app (old words.json names). */
 export function toLegacy(w) {
   return {
-    n: w.id, w: w.lemma, a: w.article || '', p: w.plural || '', t: w.pos || '', l: w.level || '',
+    n: w.id, w: w.lemma, a: shownArticle(w.article, w.lemma), p: w.plural || '', t: w.pos || '', l: w.level || '',
     h: w.importance || 0, uk: w.uk || '', en: w.en || '', ipa: w.ipa || '',
     prt: w.praeteritum || '', prf: w.perfekt || '', stg: w.steigerung || '', rek: w.rektion || '',
     bde: w.example_de || '', buk: w.example_uk || '', th: '', no: w.notes || '',

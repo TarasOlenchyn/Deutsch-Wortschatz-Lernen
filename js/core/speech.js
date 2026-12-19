@@ -43,7 +43,10 @@ export function speak(text) {
 export function speakText(w) {
   const lemma = w.lemma != null ? w.lemma : w.w;
   const art = w.article != null ? w.article : w.a;
-  const head = String(lemma || '').split(',')[0].trim();
+  const full = String(lemma || '').trim();
+  // A lemma that starts with its article ("der, die, das Erste") is spoken as written.
+  if (/^(der|die|das)(?![a-zäöüß])/i.test(full)) return full;
+  const head = full.split(',')[0].trim();
   return art ? art + ' ' + head : head;
 }
 

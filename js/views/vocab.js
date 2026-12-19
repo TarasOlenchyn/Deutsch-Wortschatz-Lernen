@@ -52,7 +52,8 @@ export function trLang() {
 export function posLabel(pos) { return pos ? t('pos.' + pos) : '—'; }
 export function lvlChip(l) { return l ? `<span class="chip lvl-${esc(String(l).replace('+', ''))}">${esc(l)}</span>` : ''; }
 export function headHtml(w) {
-  return (w.article ? `<span class="art ${esc(w.article)}">${esc(w.article)}</span> ` : '') + esc(w.lemma);
+  const a = vocab.shownArticle(w.article, w.lemma);
+  return (a ? `<span class="art ${esc(a)}">${esc(a)}</span> ` : '') + esc(w.lemma);
 }
 export function rankHtml(w) {
   if (!w.freq_rank) return `<span class="muted" title="${esc(t('vocab.noRank'))}">—</span>`;

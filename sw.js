@@ -1,11 +1,11 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія.
    Модулі з jsDelivr мають закріплені версії, тому для них — спершу кеш.
    Запити до Supabase (API, Auth) ніколи не кешуються. */
-const CACHE = 'wortschatz-v20';
+const CACHE = 'wortschatz-v21';
 // Admin pages and the leaderboard need the network anyway: they are not pre-cached (most
 // visitors never open them); the fetch handler below caches them on first use.
 const SHELL = [
-  './', 'index.html', 'css/style.css?v=13', 'js/forms.js?v=5', 'js/main.js?v=15', 'js/config.js', 'js/core/auth.js',
+  './', 'index.html', 'css/style.css?v=13', 'js/forms.js?v=5', 'js/main.js?v=16', 'js/config.js', 'js/core/auth.js',
   'js/core/db.js', 'js/core/dom.js', 'js/core/errors.js', 'js/core/i18n.js', 'js/core/router.js',
   'js/core/settings.js', 'js/core/speech.js', 'js/core/supabase.js', 'js/data/migrate.js',
   'js/data/lists.js', 'js/data/progress.js', 'js/data/tags.js', 'js/data/vocab.js', 'js/data/words.js', 'js/learn/fsrs.js', 'js/learn/normalize.js',

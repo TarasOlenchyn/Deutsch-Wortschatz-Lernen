@@ -460,6 +460,8 @@ Worked in branch `claude/magical-satoshi-dc9a74`. On Taras's go-ahead (2026-12-1
 - `supabase/tests/user_lists.sql`: **PASS** on production (after the migration); `security.sql`, `rls_progress.sql`, `rls_vocabulary.sql`: PASS.
 - Not checked: signed-in pages (lists, history in the card, `#progress`) — no session on the test origin; Taras's account was not used. Lighthouse not re-run.
 
+**Fix after go-live (Taras, 2026-12-19)**: «der der, die, das Erste» — word id 77 has article `der` and the articles in its lemma. Display rule `shownArticle()` (`js/data/vocab.js`): no article in front of a lemma that already starts with der/die/das; used by the word list, the word card, Learn, practice and pronunciation (`speakText`). Only active word affected: id 77 (checked in the database). The data itself (article field, gender tag «Чоловічий рід», rank 1) is left for session 11. `main.js?v=16`, `CACHE = 'wortschatz-v21'`.
+
 **Open issues**
 - Unused i18n keys of the removed parts (`words.*`, `add.cand.*`, `progress.list.*`) and old CSS (`.drawer`, `.prow`, `.vocab-toolbar`) are still in the files; harmless, to clean up later.
 - `data/candidates.json` is no longer used by the app (kept for session 11).
