@@ -1210,7 +1210,7 @@
   "help.learning.title": "How learning works",
   "help.learning.p1": "In “Learn” the app shows a German word. You type or say the translation, press “Check” and see the right answer with an example.",
   "help.learning.p2": "Then you rate how easily you remembered it. The rating decides when the word comes back (FSRS spaced repetition). The buttons show the approximate time: “≈ 10 min”, “≈ 3 d” and so on.",
-  "help.learning.p3": "Order for the day: first overdue and today's reviews, then words you are learning right now, then new words — the most frequent first.",
+  "help.learning.p3": "First the words you are learning right now. Then reviews, with new words mixed in between. New words come from the most frequent ones, in a different order every day.",
   "help.learning.p4": "The new-word limit (10 a day by default) keeps the load sane: each new word comes back several times in the next weeks. The daily goal is how many ratings you want to make a day.",
   "help.learning.p5": "The corpus is the part of the dictionary new words come from: top 5,000, 7,000, 10,000, 15,000 most frequent, or all. Started words are always reviewed. Change the limit, goal and corpus in the settings.",
   "help.learning.p6": "Word status: “New” — not studied yet; “Learning” — in progress; “Learned” — you reliably remember it for 3 weeks or longer (FSRS stability ≥ 21 days). Without an account progress stays in this browser; with one it is on the server and reviews earn leaderboard points.",
