@@ -1,23 +1,23 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія.
    Модулі з jsDelivr мають закріплені версії, тому для них — спершу кеш.
    Запити до Supabase (API, Auth) ніколи не кешуються. */
-const CACHE = 'wortschatz-v33';
+const CACHE = 'wortschatz-v34';
 // Admin pages and the leaderboard need the network anyway: they are not pre-cached (most
 // visitors never open them); the fetch handler below caches them on first use.
 const SHELL = [
-  './', 'index.html', 'css/style.css?v=16', 'js/config.js?v=27', 'js/core/auth.js?v=27', 'js/core/db.js?v=27',
-  'js/core/dom.js?v=27', 'js/core/errors.js?v=27', 'js/core/i18n.js?v=27', 'js/core/router.js?v=27',
-  'js/core/settings.js?v=27', 'js/core/speech.js?v=27', 'js/core/supabase.js?v=27', 'js/data/lists.js?v=27',
-  'js/data/migrate.js?v=27', 'js/data/progress.js?v=27', 'js/data/tags.js?v=27', 'js/data/vocab.js?v=27',
-  'js/data/words.js?v=27', 'js/learn/fsrs.js?v=27', 'js/learn/normalize.js?v=27', 'js/learn/queue.js?v=27',
-  'js/learn/recall.js?v=27', 'js/learn/voice.js?v=27', 'js/main.js?v=27', 'js/views/account.js?v=27',
-  'js/views/add.js?v=27', 'js/views/auth/confirm.js?v=27', 'js/views/auth/forgot.js?v=27',
-  'js/views/auth/login.js?v=27', 'js/views/auth/register.js?v=27', 'js/views/auth/reset.js?v=27',
-  'js/views/charts.js?v=27', 'js/views/help.js?v=27', 'js/views/home.js?v=27', 'js/views/lists.js?v=27',
-  'js/views/migrate-dialog.js?v=27', 'js/views/settings.js?v=27', 'js/views/stats.js?v=27',
-  'js/views/ui.js?v=27', 'js/views/vocab.js?v=27', 'js/views/word-detail.js?v=27',
-  'supabase/functions/_shared/cards.js?v=27', 'supabase/functions/_shared/fsrs-params.js?v=27',
-  'js/forms.js?v=5', 'i18n/uk.json?v=15', 'i18n/en.json?v=15', 'data/vocab-snapshot.json?v=4',
+  './', 'index.html', 'css/style.css?v=16', 'js/config.js?v=28', 'js/core/auth.js?v=28', 'js/core/db.js?v=28',
+  'js/core/dom.js?v=28', 'js/core/errors.js?v=28', 'js/core/i18n.js?v=28', 'js/core/router.js?v=28',
+  'js/core/settings.js?v=28', 'js/core/speech.js?v=28', 'js/core/supabase.js?v=28', 'js/data/lists.js?v=28',
+  'js/data/migrate.js?v=28', 'js/data/progress.js?v=28', 'js/data/tags.js?v=28', 'js/data/vocab.js?v=28',
+  'js/data/words.js?v=28', 'js/learn/fsrs.js?v=28', 'js/learn/normalize.js?v=28', 'js/learn/queue.js?v=28',
+  'js/learn/recall.js?v=28', 'js/learn/voice.js?v=28', 'js/main.js?v=28', 'js/views/account.js?v=28',
+  'js/views/add.js?v=28', 'js/views/auth/confirm.js?v=28', 'js/views/auth/forgot.js?v=28',
+  'js/views/auth/login.js?v=28', 'js/views/auth/register.js?v=28', 'js/views/auth/reset.js?v=28',
+  'js/views/charts.js?v=28', 'js/views/help.js?v=28', 'js/views/home.js?v=28', 'js/views/lists.js?v=28',
+  'js/views/migrate-dialog.js?v=28', 'js/views/settings.js?v=28', 'js/views/stats.js?v=28',
+  'js/views/ui.js?v=28', 'js/views/vocab.js?v=28', 'js/views/word-detail.js?v=28',
+  'supabase/functions/_shared/cards.js?v=28', 'supabase/functions/_shared/fsrs-params.js?v=28',
+  'js/forms.js?v=5', 'i18n/uk.json?v=16', 'i18n/en.json?v=16', 'data/vocab-snapshot.json?v=5',
   'icons/icon.svg', 'manifest.webmanifest',
 ];
 const CDN = 'https://cdn.jsdelivr.net';

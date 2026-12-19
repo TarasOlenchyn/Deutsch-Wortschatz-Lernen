@@ -623,10 +623,19 @@ Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `63349f6`. Taras: «�
 
 - Sign-up closed temporarily (Taras: «додай змогу для нових відвідувачів вчити слова без реєстрації … тимчасово поки не налаштуємо розсилку мейлів»): without SMTP new addresses get no confirmation e-mail. `SIGNUP_OPEN = false` in `js/views/auth/register.js`: #register shows «Реєстрація тимчасово недоступна» + ▶ Вчити, the sign-up links in «Вхід» and «Я → Налаштування» are hidden. Learning without an account already worked (local progress, can be moved to an account later). Sign-in unchanged. UI only — Supabase sign-ups are not disabled. **Set `SIGNUP_OPEN = true` once SMTP works.**
 - Translations: batches 9–10 done (3,960 translated, 40 left as proposals).
+- Translations: batches 11–18 done (7,145 translated, 55 left as proposals). Batches 19–24 to do.
+- Card #1 «der, die, das» (article) split (Taras: «перше слово потрібно розділи на окремі картки»): id 1 → «der» (progress and history kept), new Artikel cards «die» (id 24135) and «das» (id 24136), source_rank 1 like the old card, translations marked «не перевірено», `article` NULL (the card is the article). Backup `backup.vocabulary_1_20261219`. Migration `20261219180500_split_articles.sql` — dry run inside `begin … rollback` (twice: idempotent), then **applied 2026-12-19** after «Так, застосувати й злити». Card #2 (pronoun) not split. Production: active 13,794, ranks der 1 / die 2 / das 3, pronoun 11; id 1 still has its progress (1) and history (2). `corpus_positions` test updated (id 77 is «der Erste» since 180100 — the old check was stale; new check for the article split) → 9/9 PASS; `rls_progress`, `tags`, `security`, `user_lists` PASS; `rls_vocabulary` 7 failed right after the run (same 1-minute `vocab_delta` window as before) → PASS a minute later. Snapshot regenerated (13,794 words), `SNAPSHOT_VERSION = 5`.
+- Learn screen (Taras: «кнопка повторити вивчені має кидатись в очі», «на карті слова … має бути також його номер в системі», another UI pass for simplicity):
+  - «🔁 Повторити вивчені» is a bright amber button with the number of learned words.
+  - The word card shows its frequency number (#N, the same number as in «Слова»).
+  - Help card, sync line and the sign-in notice are below the word card, so on a phone the word comes first.
+  - Phone: the answer field takes the whole row; key hints (Enter, 1–4) are hidden on touch screens.
+  - The «Денну норму виконано» line is gone (`learn.morePortion` removed): the next portion just starts.
+  - Versions: modules `?v=28`, `CACHE = 'wortschatz-v34'`, `style.css?v=16`, i18n 16 (the `sw.js` pre-cache list now has `i18n/*.json?v=16`, `vocab-snapshot.json?v=5`). Unit tests 29/29. Browser (localhost, desktop + 375 px phone, light + dark): ask, answer and review screens, no console errors.
 
 **Needs Taras** (покроково, українською)
 1. (зроблено 2026-12-19, Claude) Міграції 180100/180200/180300 застосовано, гілку злито в `main`.
 1b. (зроблено 2026-12-19, Claude) Міграцію 180400 («Вчити» без зупинки) застосовано, злито в `main`.
 2. Відкрийте сайт і подивіться нове меню (Вчити · Слова · Добірки · Я). Якщо щось незрозуміло — скажіть.
-3. Розділяти картки «der, die, das» (#1 артикль, #2 займенник)?
-4. Переклади (пакети 9–24) я продовжую; застосую їх окремо, коли закінчу, з вашого «так».
+3. (зроблено 2026-12-19) Картку №1 «der, die, das» розділено на der / die / das. Займенник (№2) не чіпав — скажіть, якщо треба і його.
+4. Переклади (пакети 19–24) я продовжую; застосую їх окремо, коли закінчу, з вашого «так».

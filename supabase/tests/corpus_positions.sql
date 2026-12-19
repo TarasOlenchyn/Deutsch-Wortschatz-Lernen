@@ -26,8 +26,13 @@ union all
 select 'id 77 (der, die, das Erste) is no longer ranked like the article',
        case when (select source_rank from public.vocabulary where id = 77) = 2850 then 'PASS' else 'FAIL' end, 1
 union all
-select 'id 77 has no extra article (lemma already lists der, die, das)',
-       case when (select article from public.vocabulary where id = 77) is null then 'PASS' else 'FAIL' end, 1
+select 'id 77 is «der Erste» after the split (20261219180100)',
+       case when (select lemma || '/' || article from public.vocabulary where id = 77) = 'Erste/der' then 'PASS' else 'FAIL' end, 1
+union all
+select 'card 1 split into der / die / das articles (20261219180500)',
+       case when (select count(*) from public.vocabulary where pos = 'Artikel' and article is null
+                   and status = 'active' and lemma in ('der', 'die', 'das')) = 3
+             and (select lemma from public.vocabulary where id = 1) = 'der' then 'PASS' else 'FAIL' end, 1
 union all
 select 'articles only on nouns',
        case when count(*) = 0 then 'PASS' else 'FAIL' end, count(*)
