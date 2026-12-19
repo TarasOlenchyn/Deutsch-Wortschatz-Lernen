@@ -430,7 +430,7 @@ Worked in branch `claude/session-10-security-bcb75c`. On Taras's go-ahead (2026-
 
 ## Session 12 — UX simplification (2026-12-19)
 
-Worked in branch `claude/magical-satoshi-dc9a74`; **not merged, not pushed, migration not applied**. Audit, decisions and the "where is what" table: [UX.md](UX.md).
+Worked in branch `claude/magical-satoshi-dc9a74`. On Taras's go-ahead (2026-12-19, «Merge and apply») migrations applied and the branch fast-forwarded into `main` and pushed (see Go-live). Audit, decisions and the "where is what" table: [UX.md](UX.md).
 
 **Done**
 - Audit of the six learner questions (UX.md §1): three word lists, three word cards, statistics split, no explanation of learning or of where words come from.
@@ -444,16 +444,20 @@ Worked in branch `claude/magical-satoshi-dc9a74`; **not merged, not pushed, migr
 - «Мої добірки»: `js/data/lists.js`, migration with tables, RLS, limits and `get_list_queue`, SQL test, learn a list via `#learn/list/<id>`. The client hides the feature while the tables are missing.
 
 **Files changed**
-- New: `docs/UX.md`, `js/data/lists.js`, `js/views/help.js`, `supabase/migrations/20261219150000_user_lists.sql`, `supabase/tests/user_lists.sql`.
+- New: `docs/UX.md`, `js/data/lists.js`, `js/views/help.js`, `supabase/migrations/20261219150000_user_lists.sql`, `supabase/migrations/20261219150100_user_lists_grants.sql`, `supabase/tests/user_lists.sql`; `supabase/tests/security.sql` allow-list extended.
 - Changed: `js/views/vocab.js` (rewritten), `js/views/word-detail.js`, `js/views/home.js`, `js/views/progress.js`, `js/views/add.js`, `js/views/stats.js`, `js/learn/recall.js`, `js/data/progress.js`, `js/main.js`, `js/core/i18n.js` (VERSION 9), `index.html` (`style.css?v=13`, `main.js?v=15`, help link), `sw.js` (`CACHE = 'wortschatz-v20'`), `css/style.css`, `i18n/uk.json`, `i18n/en.json` (128 keys added or changed), `docs/SCHEMA.md` (§2.12, functions, RLS), `docs/ROADMAP.md` (row 12).
 - Deleted: `js/views/words.js`.
 
-**Migrations**: `20261219150000_user_lists.sql` — written, **not applied** (waits for Taras).
+**Migrations**: `20261219150000_user_lists.sql` and the fix `20261219150100_user_lists_grants.sql` — applied to production 2026-12-19 by Claude (`supabase db push`, dry run first each time, only these files).
+
+**Go-live (2026-12-19)**
+- After `20261219150000`: `user_lists.sql` PASS, but `security.sql` FAIL 4b — Supabase's default privileges had left `authenticated` with TRUNCATE (bypasses RLS), REFERENCES, TRIGGER and table-wide UPDATE on the two new tables. Both tables were empty (0 lists, 0 items). Fixed at once by `20261219150100_user_lists_grants.sql` (revoke all, then exact grants, like every other table); `security.sql` allow-list extended with the five intended writes.
+- After the fix on production: `security` PASS, `user_lists` PASS, `rls_progress` PASS, `rls_vocabulary` PASS. Remote migration list = local (15). Production still 1 user, 14 cards, 12,223 active words.
 
 **Tests run**
 - JS unit tests `tests/index.html`: **26/26 PASS**.
 - Browser (built-in, `localhost:8002`, anonymous, fresh origin): Home, Слова (all tabs, topic filter, `#vocab/learned`, `#vocab/tag/1`), word card from the list and from `#word/5`, `#words` → `#vocab`, Вчити (explanation + practice block), Своє слово, Прогрес (anonymous), Як це працює (`#help/lists`) at 375 px and desktop, uk and en: no console errors, no horizontal overflow (375 px measured).
-- `supabase/tests/user_lists.sql`: **not run** (needs the migration on the database; no local Postgres here).
+- `supabase/tests/user_lists.sql`: **PASS** on production (after the migration); `security.sql`, `rls_progress.sql`, `rls_vocabulary.sql`: PASS.
 - Not checked: signed-in pages (lists, history in the card, `#progress`) — no session on the test origin; Taras's account was not used. Lighthouse not re-run.
 
 **Open issues**
@@ -462,7 +466,6 @@ Worked in branch `claude/magical-satoshi-dc9a74`; **not merged, not pushed, migr
 - Own words of a signed-in user stay local (they become proposals only through the first-sign-in import); session 11 decides about `propose_word`.
 
 **Needs Taras** (покроково, українською)
-1. **Перегляньте зміни локально або попросіть Claude злити гілку.** Поки гілка `claude/magical-satoshi-dc9a74` не злита в `main`, сайт не змінюється.
-2. **Дозвіл на міграцію «Мої добірки».** Напишіть Claude «застосуй міграцію добірок» — Claude виконає `supabase db push` (спершу dry run, лише файл `20261219150000_user_lists.sql`) і тест `supabase/tests/user_lists.sql`. Без міграції сайт працює, просто без «Моїх добірок».
-3. Після злиття: увійдіть у свій акаунт → «Слова» → «Теми» → позначте тему → «Зберегти як добірку» → «Вчити цю добірку». Відкрийте будь-яке слово → «Додати до добірки» і «Історія повторень».
-4. Необов'язково: Lighthouse (Chrome F12 → Lighthouse → Mobile) на живому сайті після злиття — має лишитися ≥ 90.
+1. (зроблено 2026-12-19, Claude) Міграції застосовано, тести PASS, гілку злито в `main` і відправлено.
+2. Після злиття: увійдіть у свій акаунт → «Слова» → «Теми» → позначте тему → «Зберегти як добірку» → «Вчити цю добірку». Відкрийте будь-яке слово → «Додати до добірки» і «Історія повторень».
+3. Необов'язково: Lighthouse (Chrome F12 → Lighthouse → Mobile) на живому сайті після злиття — має лишитися ≥ 90.

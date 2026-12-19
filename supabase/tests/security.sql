@@ -27,6 +27,8 @@ declare
   -- (profiles: own row, safe columns only).
   allowed_auth_writes text[] := array[
     'profiles:UPDATE',
+    'user_lists:INSERT', 'user_lists:UPDATE', 'user_lists:DELETE',   -- session 12, owner-only RLS
+    'user_list_items:INSERT', 'user_list_items:DELETE',
     'tags:INSERT', 'tags:UPDATE', 'tags:DELETE',
     'tag_parents:INSERT', 'tag_parents:UPDATE', 'tag_parents:DELETE',
     'tag_assignments:INSERT', 'tag_assignments:UPDATE', 'tag_assignments:DELETE',

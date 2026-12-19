@@ -204,7 +204,7 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 
 `user_lists`: `id bigint identity PK`, `user_id uuid not null default auth.uid()` FK `profiles on delete cascade`, `name text not null` (1–60 characters after trim), `created_at`, `updated_at` (trigger). Index `(user_id)`.
 `user_list_items`: PK `(list_id, vocab_id)`, `list_id` FK `user_lists on delete cascade`, `vocab_id int` FK `vocabulary on delete restrict`, `added_at`. Index `(vocab_id)`.
-Limits (trigger `user_lists_limit()`, errcode 54000): 50 lists per user, 2,000 words per list. Only active words can be added. Clients may update only `name`. Migration `20261219150000_user_lists.sql`.
+Limits (trigger `user_lists_limit()`, errcode 54000): 50 lists per user, 2,000 words per list. Only active words can be added. Clients may update only `name`; no TRUNCATE/REFERENCES/TRIGGER. Migrations `20261219150000_user_lists.sql`, `20261219150100_user_lists_grants.sql` (exact grants).
 
 ## 3. Functions
 
