@@ -31,7 +31,7 @@ Philosophy (Taras, 2026-12-19):
 - **Lists are made by users.** Sets by topic, level, frequency etc. come from users (today: private «Мої добірки», session 12).
 - **Lists are a public section.** Everyone can browse the lists of others and learn a list from there.
 
-Consequences to plan (not done yet): default corpus = «Усі слова» instead of TOP 5000 for new users; public, browsable lists (publish own list, browse, learn, copy) with RLS for owner-only edits and moderation; the dictionary keeps growing past 20,000 by the session-11 pipeline.
+Consequences (session 13 builds the first two, see below): default corpus = «Усі слова» instead of TOP 5000 for new users; public, browsable lists (publish own list, browse, learn, copy) with RLS for owner-only edits and moderation; the dictionary keeps growing past 20,000 by the session-11 pipeline.
 
 ## Session 2 — Supabase foundation
 

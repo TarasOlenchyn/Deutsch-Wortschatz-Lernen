@@ -541,7 +541,7 @@ Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` 
 **Files changed**
 - New: `supabase/migrations/20261219170000_public_lists.sql`, `supabase/tests/public_lists.sql`, `js/views/lists.js`.
 - Changed: `js/data/lists.js`, `js/views/vocab.js`, `js/learn/recall.js`, `js/main.js`, `js/views/help.js`, `js/admin/audit.js`, `js/admin/common.js`, `js/core/settings.js`, `js/data/progress.js`, `js/core/i18n.js` (VERSION 11), `index.html` (nav entry, `style.css?v=14`, `main.js?v=18`), `sw.js` (`wortschatz-v24`, `lists.js` pre-cached), `css/style.css`, `i18n/uk.json`, `i18n/en.json` (39 keys added, 3 changed), `supabase/tests/security.sql` (check 9), `docs/SCHEMA.md`, `docs/ROADMAP.md`.
-- Rebase on session 11: conflicts in `index.html`, `sw.js`, `js/core/i18n.js`, `js/data/progress.js`, PROGRESS resolved (versions above main's `main.js?v=17`, i18n 10, `wortschatz-v23`; snapshot `?v=3` kept; anonymous corpus list keeps 20000 with fallback «Усі слова»).
+- Rebase on session 11 (rechecked in the browser after the rebase: «Слова» 13,790, corpus select incl. TOP 20 000 with «Усі слова» default, `#lists` fallback, unit tests 26/26): conflicts in `index.html`, `sw.js`, `js/core/i18n.js`, `js/data/progress.js`, PROGRESS resolved (versions above main's `main.js?v=17`, i18n 10, `wortschatz-v23`; snapshot `?v=3` kept; anonymous corpus list keeps 20000 with fallback «Усі слова»).
 
 **Migrations**: `20261219170000_public_lists.sql` — **not applied** (needs Taras's go-ahead; production already has session 11's three).
 
