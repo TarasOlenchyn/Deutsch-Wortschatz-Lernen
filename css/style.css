@@ -772,3 +772,17 @@ a.chip { text-decoration: none; color: inherit; }
 .me-tile b { font-size: 34px; }
 .me-level { margin: 10px 0; }
 .me-level .stack { margin-top: 4px; }
+
+/* «Повторити вивчені»: must stand out (session 11b) */
+.btn.review-btn { background: var(--accent); border-color: var(--accent); color: #1b2330; font-weight: 700; gap: 8px; }
+.btn.review-btn:hover { filter: brightness(1.08); background: var(--accent); }
+.review-n { background: rgba(0, 0, 0, .14); border-radius: 999px; padding: 0 8px; font-size: 13px; }
+.learn-total { margin: 8px 0 4px; align-items: center; }
+.recall-rank .rank { color: inherit; }
+/* Phone: the answer field gets the whole row; keyboard hints are useless on touch */
+@media (max-width: 520px) {
+  .recall-form { flex-wrap: wrap; }
+  .recall-form input { flex: 1 1 100%; }
+  .recall-form .btn.primary { flex: 1; justify-content: center; }
+}
+@media (hover: none) and (pointer: coarse) { .kbd { display: none; } }

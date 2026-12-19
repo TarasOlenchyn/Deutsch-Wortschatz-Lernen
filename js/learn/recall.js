@@ -16,7 +16,7 @@ import { checkAnswer, expectedFor, splitAlternatives } from './normalize.js';
 import { LEARN_AHEAD_MS, mixQueue } from './queue.js';
 import * as voice from './voice.js';
 import { syncLine } from '../views/home.js';
-import { headHtml, lvlChip, posLabel } from '../views/vocab.js';
+import { headHtml, lvlChip, posLabel, rankHtml } from '../views/vocab.js';
 import { trLang, fmtDateTime } from '../views/ui.js';
 
 const RATINGS = [
@@ -113,18 +113,31 @@ function header() {
   return `<div class="row"><b>${esc(t('learn.title'))}</b><span class="spacer"></span>
       <span class="muted">${esc(t('learn.progress', { done: st.done, left }))}</span></div>
     <div class="progress"><i style="width:${pct}%"></i></div>
-    ${st.more ? `<div class="muted small learn-more">✓ ${esc(t('learn.morePortion'))}</div>` : ''}
-    <div class="muted small learn-total row"><a href="${progress.getMode() === 'remote' ? '#progress' : '#stats'}">${esc(learnedLine())}</a>
-      ${!st.review && learnedCount() ? `<span class="spacer"></span><a href="#learn/review">🔁 ${esc(t('learn.review.btn'))}</a>` : ''}</div>
-    ${syncLine()}
+    <div class="learn-total row"><a class="muted small" href="${progress.getMode() === 'remote' ? '#progress' : '#stats'}">${esc(learnedLine())}</a>
+      ${reviewBtn()}</div>`;
+}
+
+/** Below the word card, so on a phone the word is the first thing seen (session 11b UI pass). */
+function footer() {
+  return `${syncLine()}
     ${helpCard()}
     ${progress.getMode() === 'local' ? `<div class="msg msg-info small" role="status">${esc(t('learn.anon'))} <a href="#login">${esc(t('nav.login'))}</a></div>` : ''}`;
+}
+
+/** «Повторити вивчені» — a bright button with the count (Taras 2026-12-19: «має кидатись в очі»). */
+function reviewBtn() {
+  const n = st.review ? 0 : learnedCount();
+  if (!n) return '';
+  const loc = getLang() === 'en' ? 'en-GB' : 'uk-UA';
+  return `<span class="spacer"></span><a class="btn review-btn" href="#learn/review">🔁 ${esc(t('learn.review.btn'))}
+      <span class="review-n">${n.toLocaleString(loc)}</span></a>`;
 }
 
 function wordHead(w) {
   const kind = st.cur.kind || 'new';
   const plural = w.pos === 'Substantiv' && w.plural ? (w.plural === '-' ? t('learn.singularOnly') : 'Pl. die ' + w.plural) : '';
   return `<div class="row recall-meta"><span class="chip kind-${esc(kind)}">${esc(t('learn.kind.' + kind))}</span>
+      <span class="chip recall-rank">${rankHtml(w)}</span>
       <span class="spacer"></span>${lvlChip(w.level)}<span class="chip">${esc(posLabel(w.pos))}</span></div>
     <div class="recall-word"><span lang="de">${headHtml(w)}</span>${speakBtn(speakText(w))}</div>
     ${plural ? `<div class="muted recall-sub" lang="de">${esc(plural)}</div>` : ''}`;
@@ -145,7 +158,7 @@ function renderAsk() {
       <div id="r-voice" class="muted small recall-voice" aria-live="polite"></div>
       <div class="row"><button type="button" class="btn ghost small" id="r-dunno">${esc(t('learn.dontKnow'))}</button></div>
     </div>
-    </div>`;
+    ${footer()}</div>`;
   const inp = el.querySelector('#r-ans');
   inp.focus();
   inp.addEventListener('input', () => { inp.classList.remove('interim'); });
@@ -238,7 +251,7 @@ function renderAnswer() {
       <div class="rate-row" role="group" aria-label="${esc(t('learn.rateLabel'))}">${btns}</div>
       <p class="muted small">${esc(t(c.result === 'close' ? 'learn.closeHint' : 'learn.rateHint'))}</p>
       <div class="row"><button type="button" class="btn small ghost" id="r-info">${esc(t('learn.details'))}</button></div>
-    </div></div>`;
+    </div>${footer()}</div>`;
   el.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => rate(+b.getAttribute('data-rate'))));
   el.querySelector('#r-info').addEventListener('click', async () => {
     const [{ ready }, { openWord }] = await Promise.all([import('../data/words.js'), import('../views/word-detail.js')]);
@@ -318,7 +331,7 @@ function renderDone() {
       <h2>${esc(t(st.done ? 'learn.review.doneTitle' : 'learn.review.none'))}</h2>
       ${st.done ? `<p>${esc(t('learn.doneText', { n: st.done, again: st.again }))}</p>` : ''}
       <div class="row" style="justify-content:center"><a class="btn primary" href="#learn">▶ ${esc(t('learn.title'))}</a></div>
-    </div></div>`;
+    </div>${footer()}</div>`;
     return;
   }
   const nd = nextDue();
@@ -331,7 +344,7 @@ function renderDone() {
       <div class="row" style="justify-content:center">
         <a class="btn primary" href="#vocab/learning">${esc(t('learn.seeWords'))}</a>
       </div>
-    </div></div>`;
+    </div>${footer()}</div>`;
 }
 
 let renderSeq = 0;
