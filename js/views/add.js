@@ -1,40 +1,36 @@
-// #add and #add/:id (from js/app.js): local custom words and local edits of shared words,
-// plus DeReWo suggestions. Custom words stay on this device; on the account import they
-// are sent as proposals (ARCHITECTURE §2.6).
-import { S, prep, saveCustom, saveOver, addCustomWord, themes } from '../data/words.js';
+// #add and #add/:id: «Своє слово» — a word the learner keeps on this device only (session 12
+// simplified it: no DeReWo suggestions, no local edits of shared words; the word base is
+// platform content, ROADMAP session 11). When an anonymous learner signs in, the import
+// dialog sends their own words to the server as proposals (propose_word, ARCHITECTURE §2.6).
+import { S, prep, saveCustom, addCustomWord, themes } from '../data/words.js';
 import { t } from '../core/i18n.js';
 import { toast } from '../core/dom.js';
-import { loadJson, saveJson } from '../core/settings.js';
 import { speak, speakBtn, speakText } from '../core/speech.js';
-import { getState } from '../core/auth.js';
 import { openWord, dictLinks } from './word-detail.js';
 import { startList } from './practice/common.js';
-import { esc, opts, headHtml, lvlChip, miniList, LEVELS, TYPES, DEREWO_URL, collator } from './ui.js';
+import { esc, opts, miniList, LEVELS, TYPES, collator } from './ui.js';
 
 const FIELDS = ['w', 'a', 'p', 't', 'l', 'h', 'uk', 'en', 'ipa', 'prt', 'prf', 'stg', 'rek', 'bde', 'buk', 'th', 'no'];
 let el = null;
 let nav = null;
-let CANDS = null;
-let candHidden = [];
-const candCfg = { lvl: '', type: '', show: 30 };
 
 function renderAdd(editNr) {
-  const w = editNr ? S.byNr.get(+editNr) : null;
+  const found = editNr ? S.byNr.get(+editNr) : null;
+  const w = found && found.custom ? found : null; // shared words are platform content
   const v = w || { t: 'Substantiv', l: 'A1', h: 3 };
   const f = (id, label, cls, extra) => '<label class="field ' + (cls || '') + '">' + label + '<input type="text" id="a-' + id + '" value="' + esc(v[id] || '') + '"' + (extra || '') + '></label>';
   const mine = S.words.filter(x => x.custom);
   el.innerHTML = '' +
     '<div class="page-head"><div><h1>' + esc(w ? t('add.editTitle', { n: w.n }) : t('add.title')) + '</h1><div class="muted">' +
-      esc(w && !w.custom ? t('add.editNote') : t('add.newNote')) + '</div></div>' +
+      esc(t('add.newNote')) + ' <a href="#help/source">' + esc(t('help.link')) + '</a></div></div>' +
       (w ? '<a class="btn" href="#add">+ ' + esc(t('add.newWord')) + '</a>' : '') + '</div>' +
-    '<p class="muted small">' + esc(t(getState().session ? 'add.localNoteSignedIn' : 'add.localNote')) + '</p>' +
     '<form class="card" id="add-form" autocomplete="off"><div class="form-grid">' +
       f('w', esc(t('add.f.w')), 'span2', ' required placeholder="' + esc(t('add.ph.w')) + '"') +
       '<label class="field">' + esc(t('add.f.a')) + '<select id="a-a">' + opts([['', '—'], 'der', 'die', 'das'], v.a || '') + '</select></label>' +
       f('p', esc(t('add.f.p')), '', ' placeholder="' + esc(t('add.ph.p')) + '"') +
       '<label class="field">' + esc(t('add.f.t')) + '<select id="a-t">' + opts(TYPES, v.t) + '</select></label>' +
       '<label class="field">' + esc(t('words.level')) + '<select id="a-l">' + opts(LEVELS, v.l || 'A1') + '</select></label>' +
-      '<label class="field">' + esc(t('word.freq')) + '<select id="a-h">' + opts([1, 2, 3, 4, 5], v.h || 3) + '</select></label>' +
+
       f('ipa', esc(t('stats.fill.ipa')), '', ' placeholder="[hʊnt]"') +
       f('uk', esc(t('add.f.uk')), 'span2', ' required') +
       f('en', esc(t('add.f.en')), 'span2') +
@@ -56,7 +52,7 @@ function renderAdd(editNr) {
     '<div class="card" style="margin-top:14px"><div class="row"><h2 style="margin:0">' + esc(t('add.mine', { n: mine.length })) + '</h2><span class="spacer"></span>' +
       (mine.length ? '<button class="btn small" id="a-cards">🃏 ' + esc(t('add.learnCards')) + '</button>' : '') + '</div>' +
       (mine.length ? miniList(mine.slice().reverse(), x => '<a class="btn small" href="#add/' + x.n + '" aria-label="' + esc(t('word.edit')) + '">✎</a>') : '<div class="empty">' + esc(t('add.noMine')) + '</div>') + '</div>' +
-    (w ? '' : '<div class="card" style="margin-top:14px" id="cand-box"><div class="empty">' + esc(t('add.cand.loading')) + '</div></div>');
+''
 
   const val = id => el.querySelector('#a-' + id).value.trim();
   const dupCheck = () => {
@@ -90,27 +86,19 @@ function renderAdd(editNr) {
   });
   const cancel = el.querySelector('#a-cancel');
   if (cancel) cancel.addEventListener('click', () => history.back());
-  if (!w) renderCandidates();
   const cards = el.querySelector('#a-cards');
   if (cards) cards.addEventListener('click', () => { startList(mine.map(x => x.n), t('practice.set.mine')); nav('#practice/cards'); });
 
   el.querySelector('#add-form').addEventListener('submit', e => {
     e.preventDefault();
     const data = {};
-    FIELDS.forEach(k => { data[k] = k === 'h' ? +val(k) : val(k); });
+    FIELDS.forEach(k => { data[k] = k === 'h' ? (w && +w.h) || 3 : val(k); });
     if (!data.w || !data.uk) { toast(t('add.required')); return; }
     if (data.t !== 'Substantiv') data.a = data.a || '';
     if (w && w.custom) {
       Object.assign(w, data); prep(w);
       S.custom = S.custom.map(c => c.n === w.n ? Object.assign({}, c, data) : c);
       saveCustom();
-      toast(t('add.saved'));
-    } else if (w) {
-      const orig = S.base.get(w.n), diff = {};
-      FIELDS.forEach(k => { if (String(orig[k] == null ? '' : orig[k]) !== String(data[k])) diff[k] = data[k]; });
-      Object.assign(w, orig, diff, { edited: Object.keys(diff).length > 0 }); prep(w);
-      if (Object.keys(diff).length) S.over[w.n] = diff; else delete S.over[w.n];
-      saveOver();
       toast(t('add.saved'));
     } else {
       const obj = addCustomWord(data);
@@ -124,76 +112,10 @@ function renderAdd(editNr) {
   });
 }
 
-function candToWord(c) {
-  const d = {};
-  FIELDS.forEach(k => { d[k] = c[k] == null ? '' : c[k]; });
-  d.h = +c.h || 3; d.fr = c.fr; d.fk = c.fk;
-  d.no = t('add.cand.note');
-  return d;
-}
-
-async function renderCandidates() {
-  const box = el && el.querySelector('#cand-box');
-  if (!box) return;
-  if (!CANDS) {
-    try { CANDS = await fetch('data/candidates.json?v=3').then(r => r.json()); }
-    catch (e) { box.innerHTML = '<div class="empty">' + esc(t('add.cand.error')) + '</div>'; return; }
-  }
-  if (!el || !el.contains(box)) return;
-  const have = new Set(S.words.map(w => w._k));
-  const all = CANDS.filter(c => !have.has(window.Forms.lookupWord(c.w).toLowerCase()) && !candHidden.includes(c.w));
-  const list = all.filter(c => (!candCfg.lvl || c.l === candCfg.lvl) && (!candCfg.type || c.t === candCfg.type));
-  const part = list.slice(0, candCfg.show);
-  box.innerHTML = '' +
-    '<div class="row" style="margin-bottom:6px"><h2 style="margin:0">💡 ' + esc(t('add.cand.title', { n: all.length })) + '</h2></div>' +
-    '<p class="muted small" style="margin:0 0 10px">' + esc(t('add.cand.intro1')) + ' <a href="' + DEREWO_URL + '" target="_blank" rel="noopener">DeReWo</a> ' +
-      esc(t('add.cand.intro2', { n: S.words.filter(w => w.fr).length })) + '</p>' +
-    '<div class="row" style="margin-bottom:8px">' +
-      '<select id="cd-lvl" aria-label="' + esc(t('words.level')) + '">' + opts([['', t('words.allLevels')]].concat(LEVELS), candCfg.lvl) + '</select>' +
-      '<select id="cd-type" aria-label="' + esc(t('words.pos')) + '">' + opts([['', t('words.allPos')], 'Substantiv', 'Verb', 'Adjektiv', 'Adverb', 'Präposition', 'Konjunktion', 'Pronomen'], candCfg.type) + '</select>' +
-      '<span class="spacer"></span>' +
-      (part.length ? '<button class="btn small primary" id="cd-all">➕ ' + esc(t('add.cand.addAll', { n: part.length })) + '</button>' : '') +
-      (candHidden.length ? '<button class="btn small ghost" id="cd-unhide">' + esc(t('add.cand.unhide', { n: candHidden.length })) + '</button>' : '') +
-    '</div>' +
-    (part.length ? '<table class="res-table"><tr><th>DeReWo</th><th>' + esc(t('add.cand.word')) + '</th><th>' + esc(t('word.translation')) + '</th><th></th></tr>' + part.map(c =>
-      '<tr><td class="muted">№ ' + c.fr + '</td>' +
-      '<td><b>' + headHtml(c) + '</b>' + (c.p && c.p !== '-' ? '<div class="muted small">Pl. ' + esc(c.p) + '</div>' : '') +
-        (c.prf ? '<div class="muted small">' + esc(c.prt) + ' · ' + esc(c.prf) + '</div>' : '') +
-        '<div class="row" style="gap:4px;margin-top:2px"><span class="chip">' + esc(c.t) + '</span>' + lvlChip(c.l) + '</div></td>' +
-      '<td>' + esc(c.uk) + '<div class="muted small">' + esc(c.en) + '</div></td>' +
-      '<td style="white-space:nowrap">' + speakBtn(speakText(c)) +
-        ' <a class="btn small ghost" href="https://www.duden.de/suchen/dudenonline/' + encodeURIComponent(c.w) + '" target="_blank" rel="noopener" title="' + esc(t('add.cand.duden')) + '">Duden</a>' +
-        ' <button class="btn small" data-cadd="' + esc(c.w) + '" aria-label="' + esc(t('add.addWord')) + '">➕</button>' +
-        ' <button class="btn small ghost" data-chide="' + esc(c.w) + '" title="' + esc(t('add.cand.hide')) + '" aria-label="' + esc(t('add.cand.hide')) + '">✕</button></td></tr>').join('') + '</table>'
-      : '<div class="empty">' + esc(t('add.cand.none')) + '</div>') +
-    (list.length > part.length ? '<div class="more"><button class="btn" id="cd-more">' + esc(t('words.more', { n: list.length - part.length })) + '</button></div>' : '');
-
-  const re = () => renderCandidates();
-  box.querySelector('#cd-lvl').addEventListener('change', e => { candCfg.lvl = e.target.value; candCfg.show = 30; re(); });
-  box.querySelector('#cd-type').addEventListener('change', e => { candCfg.type = e.target.value; candCfg.show = 30; re(); });
-  const more = box.querySelector('#cd-more'); if (more) more.addEventListener('click', () => { candCfg.show += 50; re(); });
-  const un = box.querySelector('#cd-unhide'); if (un) un.addEventListener('click', () => { candHidden = []; saveJson('dwl.candHidden', candHidden); re(); });
-  const addAll = box.querySelector('#cd-all');
-  if (addAll) addAll.addEventListener('click', () => {
-    if (!confirm(t('add.cand.addAllConfirm', { n: part.length }))) return;
-    part.forEach(c => addCustomWord(candToWord(c)));
-    toast(t('add.cand.addedN', { n: part.length })); renderAdd();
-  });
-  box.querySelectorAll('[data-cadd]').forEach(b => b.addEventListener('click', () => {
-    const c = CANDS.find(x => x.w === b.getAttribute('data-cadd'));
-    const o = addCustomWord(candToWord(c));
-    toast(t('add.addedW', { n: o.n, w: o.w })); renderAdd();
-  }));
-  box.querySelectorAll('[data-chide]').forEach(b => b.addEventListener('click', () => {
-    candHidden.push(b.getAttribute('data-chide')); saveJson('dwl.candHidden', candHidden); re();
-  }));
-}
-
 export async function render({ root, arg, navigate }) {
   nav = navigate;
   root.innerHTML = `<div class="loading">${esc(t('common.loading'))}</div>`;
   await import('../data/words.js').then(m => m.ready());
-  candHidden = loadJson('dwl.candHidden', []);
   el = document.createElement('div');
   root.innerHTML = '';
   root.appendChild(el);

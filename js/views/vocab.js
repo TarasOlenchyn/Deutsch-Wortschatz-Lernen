@@ -1,32 +1,46 @@
-// Vocabulary page (#vocab): the shared word list from Supabase, read from the local cache
-// (js/data/vocab.js), so search and filters work offline and stay fast with 12k+ rows.
+// «Слова» (#vocab, session 12): the one word list of the platform. Status tabs (all /
+// learning / learned / new / due today), search, topics, own lists («Мої добірки») and more
+// filters; every row opens the same word card (word-detail.js). Read from the local
+// vocabulary cache (js/data/vocab.js), so it works offline and stays fast with 12k+ rows.
 // Long list → windowing: fixed row height, only the visible slice is in the DOM (ADR 0003).
+// Routes: #vocab, #vocab/<status>, #vocab/list/<id>, #vocab/tag/<id>, #vocab/<word id>,
+// #word/<word id> (old links), #words (old page, redirected here).
 import * as vocab from '../data/vocab.js';
 import * as tags from '../data/tags.js';
+import * as progress from '../data/progress.js';
+import * as lists from '../data/lists.js';
 import { t, getLang } from '../core/i18n.js';
-import { esc, openDialog } from '../core/dom.js';
+import { esc, openDialog, toast } from '../core/dom.js';
 import { getState } from '../core/auth.js';
+import { errorText } from '../core/errors.js';
 
 export const POS = ['Substantiv', 'Verb', 'Adjektiv', 'Adverb', 'Präposition', 'Pronomen', 'Konjunktion',
   'Interjektion', 'Numerale', 'Artikel', 'Partikel', 'Wendung'];
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'B2+', 'C1', 'C2'];
+export const STATUSES = ['all', 'learning', 'learned', 'new', 'due'];
 const CORPORA = [1000, 5000, 7000, 10000, 15000];
 const ROW_H = 60;
 const OVERSCAN = 12;
 const LS_KEY = 'dwl.vocabFilter';
+const PRACTICE_MAX = 50;
+const DEF = { q: '', pos: '', level: '', rmin: '', rmax: '', sort: 'rank', tags: [], status: 'all', list: null };
 
 let cleanup = [];
 let state = null;
 
 function loadFilter() {
-  const def = { q: '', pos: '', level: '', rmin: '', rmax: '', sort: 'rank', tags: [] };
   try {
-    const f = Object.assign(def, JSON.parse(localStorage.getItem(LS_KEY) || '{}'));
+    const f = Object.assign({}, DEF, JSON.parse(localStorage.getItem(LS_KEY) || '{}'));
     f.tags = Array.isArray(f.tags) ? f.tags.map(Number).filter(Number.isInteger) : [];
+    if (!STATUSES.includes(f.status)) f.status = 'all';
+    f.list = Number.isInteger(f.list) ? f.list : null;
     return f;
-  } catch (e) { return def; }
+  } catch (e) { return { ...DEF, tags: [] }; }
 }
 function saveFilter(f) { try { localStorage.setItem(LS_KEY, JSON.stringify(f)); } catch (e) { /* ignore */ } }
+
+const loc = () => (getLang() === 'en' ? 'en-GB' : 'uk-UA');
+const num = n => Number(n || 0).toLocaleString(loc());
 
 /** Translation language: profile setting, else the legacy setting, else Ukrainian. */
 export function trLang() {
@@ -43,7 +57,7 @@ export function headHtml(w) {
 export function rankHtml(w) {
   if (!w.freq_rank) return `<span class="muted" title="${esc(t('vocab.noRank'))}">—</span>`;
   const derived = w.rank_source === 'derived';
-  return `<span class="rank${derived ? ' derived' : ''}" title="${esc(t(derived ? 'vocab.rankDerived' : 'vocab.rankTitle'))}">${derived ? '≈' : '#'}${w.freq_rank.toLocaleString(getLang() === 'en' ? 'en-GB' : 'uk-UA')}</span>`;
+  return `<span class="rank${derived ? ' derived' : ''}" title="${esc(t(derived ? 'vocab.rankDerived' : 'vocab.rankTitle'))}">${derived ? '≈' : '#'}${w.freq_rank.toLocaleString(loc())}</span>`;
 }
 function trHtml(w, tl) {
   if (tl === 'en') return esc(w.en || w.uk);
@@ -51,67 +65,125 @@ function trHtml(w, tl) {
   return esc(w.uk);
 }
 
-function applyFilter(all, f) {
+// ---- Status (FSRS card of the word; the same rules as the word card and My Progress) -------
+
+const DOT = { new: 0, learning: 1, review: 3, learned: 5 };
+/** 'learning' tab = learning/relearning and review with stability < 21 days. */
+function inStatus(w, s) {
+  if (s === 'all') return true;
+  const st = progress.status(w.id);
+  if (s === 'learned') return st === 'learned';
+  if (s === 'learning') return st === 'learning' || st === 'review';
+  if (s === 'new') return st === 'new';
+  if (s === 'due') return isDue(w.id);
+  return true;
+}
+function isDue(id) {
+  const c = progress.card(id);
+  if (!c) return false;
+  const due = Date.parse(c.due);
+  if (c.state === 2) return due < progress.today().end.getTime();
+  return (c.state === 1 || c.state === 3) && due <= Date.now() + 20 * 60000;
+}
+
+// ---- Filtering -------------------------------------------------------------------------------
+
+/** Every filter except the status tab (so the tabs can show their counts). */
+function baseFilter(all, f) {
   const q = vocab.fold(f.q.trim());
   const tagOk = tags.matcher(f.tags.filter(id => tags.get(id)));
+  const list = f.list != null ? lists.get(f.list) : null;
   const rmin = f.rmin === '' ? null : +f.rmin;
   const rmax = f.rmax === '' ? null : +f.rmax;
-  let out = all.filter(w =>
+  return all.filter(w =>
     (!q || w._s.includes(q) || String(w.id) === q) &&
+    (!list || list.items.has(w.id)) &&
     (!f.pos || w.pos === f.pos) &&
     (!f.level || w.level === f.level) &&
     (rmin == null || (w.freq_rank && w.freq_rank >= rmin)) &&
     (rmax == null || (w.freq_rank && w.freq_rank <= rmax)) &&
     (!tagOk || tagOk(w)));
-  if (f.sort === 'rank') out.sort((a, b) => (a.freq_rank || Infinity) - (b.freq_rank || Infinity) || a.id - b.id);
-  else if (f.sort === 'alpha') {
+}
+
+function sortRows(out, sort) {
+  if (sort === 'rank') out.sort((a, b) => (a.freq_rank || Infinity) - (b.freq_rank || Infinity) || a.id - b.id);
+  else if (sort === 'alpha') {
     const coll = new Intl.Collator('de', { sensitivity: 'base' });
     out.sort((a, b) => coll.compare(a.lemma, b.lemma) || a.id - b.id);
-  } else if (f.sort === 'new') out.sort((a, b) => b.id - a.id);
-  // 'id': already in id order
+  } else if (sort === 'due') {
+    const d = w => { const c = progress.card(w.id); return c ? Date.parse(c.due) : Infinity; };
+    out.sort((a, b) => d(a) - d(b) || a.id - b.id);
+  }
   return out;
 }
 
 function opt(v, label, sel) { return `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(label)}</option>`; }
 
-export async function render({ root }) {
+/** #vocab/<arg>: a status, list/<id>, tag/<id> or a word id. Returns a word id to open. */
+function applyArg(f, arg) {
+  if (!arg) return null;
+  if (STATUSES.includes(arg)) { f.status = arg; return null; }
+  let m = /^list\/(\d+)$/.exec(arg);
+  if (m) { Object.assign(f, { ...DEF, tags: [], list: +m[1] }); return null; }
+  m = /^tag\/([0-9,]+)$/.exec(arg);
+  if (m) { Object.assign(f, { ...DEF, tags: m[1].split(',').map(Number).filter(n => n > 0) }); return null; }
+  if (/^\d+$/.test(arg)) return +arg;
+  return null;
+}
+
+export async function render({ root, arg, navigate }) {
   root.innerHTML = `<div class="loading">${esc(t('vocab.loading'))}</div>`;
   let all;
-  try { [all] = await Promise.all([vocab.load(), tags.load()]); } catch (e) {
+  try {
+    [all] = await Promise.all([vocab.load(), tags.load(), progress.ensure(), import('../data/words.js').then(m => m.ready())]);
+  } catch (e) {
     console.error(e);
     root.innerHTML = `<div class="msg msg-error" role="alert">${esc(t('vocab.loadFailed'))}</div>`;
     return;
   }
+  const signedIn = !!getState().session;
+  if (signedIn) await lists.load().catch(e => console.warn('lists', e));
   const f = loadFilter();
-  state = { root, all, f, rows: [], range: [-1, -1] };
-  const corpusSel = CORPORA.includes(+f.rmax) && !f.rmin ? f.rmax : (f.rmin || f.rmax ? 'custom' : '');
+  const openId = applyArg(f, arg);
+  if (f.list != null && !lists.get(f.list)) f.list = null;
+  saveFilter(f);
+  state = { root, all, f, rows: [], base: [], range: [-1, -1], navigate };
+  if (f.rmin || (f.rmax && !CORPORA.includes(+f.rmax))) { f.rmin = ''; f.rmax = ''; } // old custom ranges
+  if (!['rank', 'alpha', 'due'].includes(f.sort)) f.sort = 'rank';
+  const corpusSel = f.rmax;
+  const more = !!(f.pos || f.level || f.rmin || f.rmax || f.sort !== 'rank');
 
   root.innerHTML = `
   <div class="page-head"><div>
-    <h1>${esc(t('vocab.title'))}</h1>
-    <div class="muted small" id="v-sync"></div>
-  </div><div class="row">
-    <a class="btn small" href="#words">📚 ${esc(t('words.title'))}</a>
-    <a class="btn small" href="#add">➕ ${esc(t('add.title'))}</a>
+    <h1>${esc(t('wl.title'))}</h1>
+    <div class="muted small"><span id="v-sync"></span> · <a href="#help/words">${esc(t('help.link'))}</a></div>
   </div></div>
-  <div class="card toolbar vocab-toolbar" role="search">
+  <div class="status-tabs" role="group" aria-label="${esc(t('wl.statusLabel'))}" id="v-status">
+    ${STATUSES.map(s => `<button type="button" data-status="${s}" aria-pressed="${s === f.status}" class="${s === f.status ? 'on' : ''}">
+      ${s === 'all' ? '' : `<span class="dot st-${{ learning: 1, learned: 5, new: 0, due: 3 }[s]}" aria-hidden="true"></span>`}${esc(t('wl.status.' + s))} <span class="count" data-count="${s}"></span></button>`).join('')}
+  </div>
+  <div class="card toolbar wl-toolbar" role="search">
     <input type="search" id="v-q" value="${esc(f.q)}" placeholder="${esc(t('vocab.searchPh'))}" aria-label="${esc(t('vocab.search'))}" autocomplete="off">
-    <select id="v-pos" aria-label="${esc(t('vocab.pos'))}">${opt('', t('vocab.allPos'), f.pos)}${POS.map(p => opt(p, posLabel(p), f.pos)).join('')}</select>
-    <select id="v-level" aria-label="${esc(t('vocab.level'))}">${opt('', t('vocab.allLevels'), f.level)}${LEVELS.map(l => opt(l, l, f.level)).join('')}</select>
-    <select id="v-corpus" aria-label="${esc(t('vocab.corpus'))}">${opt('', t('vocab.allRanks'), corpusSel)}${CORPORA.map(n => opt(n, t('vocab.top', { n: n.toLocaleString('uk-UA') }), corpusSel)).join('')}${opt('custom', t('vocab.rankCustom'), corpusSel)}</select>
-    <span class="rank-range"${corpusSel === 'custom' ? '' : ' hidden'} id="v-range">
-      <input type="number" min="1" id="v-rmin" value="${esc(f.rmin)}" placeholder="${esc(t('vocab.rankFrom'))}" aria-label="${esc(t('vocab.rankFrom'))}">
-      <input type="number" min="1" id="v-rmax" value="${esc(f.rmax)}" placeholder="${esc(t('vocab.rankTo'))}" aria-label="${esc(t('vocab.rankTo'))}">
-    </span>
     <button class="btn" id="v-tags-btn" type="button" aria-expanded="false" aria-controls="v-tagpanel">${esc(t('tags.filter'))}</button>
-    <select id="v-sort" aria-label="${esc(t('vocab.sort'))}">
-      ${opt('rank', t('vocab.sortRank'), f.sort)}${opt('alpha', t('vocab.sortAlpha'), f.sort)}${opt('id', t('vocab.sortId'), f.sort)}${opt('new', t('vocab.sortNew'), f.sort)}
-    </select>
+    <span id="v-list-wrap"></span>
+    <details class="wl-more"${more ? ' open' : ''}><summary class="btn">${esc(t('wl.moreFilters'))}</summary>
+      <div class="wl-more-body">
+        <select id="v-pos" aria-label="${esc(t('vocab.pos'))}">${opt('', t('vocab.allPos'), f.pos)}${POS.map(p => opt(p, posLabel(p), f.pos)).join('')}</select>
+        <select id="v-level" aria-label="${esc(t('vocab.level'))}">${opt('', t('vocab.allLevels'), f.level)}${LEVELS.map(l => opt(l, l, f.level)).join('')}</select>
+        <select id="v-corpus" aria-label="${esc(t('vocab.corpus'))}">${opt('', t('vocab.allRanks'), corpusSel)}${CORPORA.map(n => opt(n, t('vocab.top', { n: n.toLocaleString(loc()) }), corpusSel)).join('')}</select>
+        <select id="v-sort" aria-label="${esc(t('vocab.sort'))}">
+          ${opt('rank', t('vocab.sortRank'), f.sort)}${opt('alpha', t('vocab.sortAlpha'), f.sort)}${opt('due', t('wl.sortDue'), f.sort)}
+        </select>
+      </div>
+    </details>
   </div>
   <div class="card tag-panel" id="v-tagpanel" hidden></div>
-  <div class="tag-active" id="v-active"></div>
+  <div class="wl-active" id="v-active"></div>
   <div class="list-meta"><span id="v-count" aria-live="polite"></span>
-    <button class="btn small ghost" id="v-reset" type="button">${esc(t('vocab.reset'))}</button></div>
+    <div class="row">
+      <button class="btn small" id="v-cards" type="button" title="${esc(t('wl.cardsHint'))}">🃏 ${esc(t('wl.cards'))}</button>
+      <button class="btn small ghost" id="v-reset" type="button">${esc(t('vocab.reset'))}</button>
+    </div></div>
   <div class="vlist" id="v-list" role="list"></div>`;
 
   const $ = id => root.querySelector('#' + id);
@@ -120,21 +192,25 @@ export async function render({ root }) {
     clearTimeout(timer);
     timer = setTimeout(() => {
       f.q = $('v-q').value; f.pos = $('v-pos').value; f.level = $('v-level').value; f.sort = $('v-sort').value;
-      const c = $('v-corpus').value;
-      $('v-range').hidden = c !== 'custom';
-      if (c === 'custom') { f.rmin = $('v-rmin').value; f.rmax = $('v-rmax').value; } else { f.rmin = ''; f.rmax = c; }
+      f.rmin = ''; f.rmax = $('v-corpus').value;
       saveFilter(f);
       refilter();
     }, debounce ? 160 : 0);
   };
   $('v-q').addEventListener('input', () => update(true));
   ['v-pos', 'v-level', 'v-sort', 'v-corpus'].forEach(id => $(id).addEventListener('change', () => update(false)));
-  ['v-rmin', 'v-rmax'].forEach(id => $(id).addEventListener('input', () => update(true)));
+  $('v-status').addEventListener('click', e => {
+    const b = e.target.closest('[data-status]');
+    if (!b) return;
+    f.status = b.dataset.status;
+    $('v-status').querySelectorAll('[data-status]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    saveFilter(f); refilter();
+  });
   $('v-reset').addEventListener('click', () => {
-    Object.assign(f, { q: '', pos: '', level: '', rmin: '', rmax: '', sort: 'rank', tags: [] });
+    Object.assign(f, { ...DEF, tags: [] });
     $('v-q').value = ''; $('v-pos').value = ''; $('v-level').value = ''; $('v-corpus').value = ''; $('v-sort').value = 'rank';
-    $('v-rmin').value = ''; $('v-rmax').value = ''; $('v-range').hidden = true;
-    saveFilter(f); refilter(); paintTags();
+    $('v-status').querySelectorAll('[data-status]').forEach(x => { const on = x.dataset.status === 'all'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    saveFilter(f); refilter(); paintTags(); paintListSelect();
   });
   $('v-tags-btn').addEventListener('click', () => {
     const open = $('v-tagpanel').hidden;
@@ -147,18 +223,35 @@ export async function render({ root }) {
     if (cb) setTag(+cb.dataset.tag, cb.checked, true);
   });
   $('v-tagpanel').addEventListener('input', e => { if (e.target.id === 'v-tagq') filterTagPanel(e.target.value); });
+  $('v-list-wrap').addEventListener('change', e => {
+    if (e.target.id !== 'v-listsel') return;
+    const v = e.target.value;
+    if (v === 'new') { e.target.value = f.list == null ? '' : String(f.list); createListDialog([]); return; }
+    f.list = v ? +v : null;
+    saveFilter(f); refilter(); paintTags();
+  });
   $('v-active').addEventListener('click', e => {
     const x = e.target.closest('[data-untag]');
     if (x) setTag(+x.dataset.untag, false);
+    if (e.target.closest('[data-unlist]')) { f.list = null; saveFilter(f); refilter(); paintTags(); paintListSelect(); }
     if (e.target.closest('#v-tags-clear')) { f.tags = []; saveFilter(f); refilter(); paintTags(); }
+    if (e.target.closest('#v-save-list')) saveAsList();
+    if (e.target.closest('#v-manage-list')) manageList(f.list);
+  });
+  $('v-cards').addEventListener('click', async () => {
+    const ids = state.rows.map(w => w.id).slice(0, PRACTICE_MAX);
+    if (!ids.length) { toast(t('words.empty')); return; }
+    const { startList } = await import('./practice/common.js');
+    startList(ids, t('words.currentList', { n: ids.length }));
+    navigate('#practice/cards');
   });
   $('v-list').addEventListener('click', e => {
     const row = e.target.closest('[data-id]');
-    if (row) openWord(+row.dataset.id);
+    if (row) openCard(+row.dataset.id);
   });
   $('v-list').addEventListener('keydown', e => {
     const row = e.target.closest('[data-id]');
-    if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openWord(+row.dataset.id); }
+    if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCard(+row.dataset.id); }
   });
 
   let raf = 0;
@@ -167,30 +260,41 @@ export async function render({ root }) {
   window.addEventListener('resize', onScroll);
   const offChange = vocab.onChange(() => { state.all = vocab.list(); state.tagCounts = null; refilter(true); });
   const offTags = tags.onChange(() => { if (!state) return; state.tagCounts = null; refilter(true); paintTags(); });
-  cleanup = [() => window.removeEventListener('scroll', onScroll), () => window.removeEventListener('resize', onScroll), offChange, offTags];
+  const offProgress = progress.onChange(() => { if (state) refilter(true); });
+  const offLists = lists.onChange(() => { if (!state) return; if (f.list != null && !lists.get(f.list)) { f.list = null; saveFilter(f); } paintListSelect(); refilter(true); paintTags(); });
+  cleanup = [() => window.removeEventListener('scroll', onScroll), () => window.removeEventListener('resize', onScroll), offChange, offTags, offProgress, offLists];
 
+  paintListSelect();
   refilter();
   paintTags();
   vocab.sync().then(() => { if (state) syncLine(); }).catch(() => {});
+  if (openId) openCard(openId);
+}
+
+async function openCard(id) {
+  const { openWord } = await import('./word-detail.js');
+  openWord(id, state ? state.rows.map(w => w.id) : [id]);
 }
 
 function syncLine() {
   const el = state.root.querySelector('#v-sync');
   if (!el) return;
-  const last = vocab.lastSync();
-  el.textContent = t('vocab.total', { n: state.all.length.toLocaleString(getLang() === 'en' ? 'en-GB' : 'uk-UA') }) +
-    (last ? ' · ' + t('vocab.synced', { time: new Date(last).toLocaleString(getLang() === 'en' ? 'en-GB' : 'uk-UA') }) : '');
+  el.textContent = t('wl.total', { n: num(state.all.length) });
 }
 
 function refilter(keepScroll) {
-  state.rows = applyFilter(state.all, state.f);
+  const f = state.f;
+  state.base = baseFilter(state.all, f);
+  state.rows = sortRows(state.base.filter(w => inStatus(w, f.status)), f.sort);
   const list = state.root.querySelector('#v-list');
-  const loc = getLang() === 'en' ? 'en-GB' : 'uk-UA';
-  state.root.querySelector('#v-count').textContent = t('vocab.count', {
-    n: state.rows.length.toLocaleString(loc), total: state.all.length.toLocaleString(loc) });
+  state.root.querySelector('#v-count').textContent = t('vocab.count', { n: num(state.rows.length), total: num(state.all.length) });
+  for (const x of state.root.querySelectorAll('[data-count]')) {
+    const s = x.dataset.count;
+    x.textContent = num(s === f.status ? state.rows.length : state.base.reduce((n, w) => n + (inStatus(w, s) ? 1 : 0), 0));
+  }
   list.style.height = (state.rows.length * ROW_H) + 'px';
   list.classList.toggle('is-empty', !state.rows.length);
-  if (!state.rows.length) list.innerHTML = `<div class="empty">${esc(t('vocab.empty'))}</div>`;
+  if (!state.rows.length) list.innerHTML = emptyHtml();
   state.range = [-1, -1];
   if (!keepScroll) {
     const top = list.getBoundingClientRect().top + window.scrollY;
@@ -198,6 +302,14 @@ function refilter(keepScroll) {
   }
   syncLine();
   paint();
+}
+
+function emptyHtml() {
+  const f = state.f;
+  if (f.status !== 'all' && !f.q && !f.tags.length && f.list == null) {
+    return `<div class="empty">${esc(t('wl.empty.' + f.status))} <a href="#learn">${esc(t('wl.startLearning'))}</a></div>`;
+  }
+  return `<div class="empty">${esc(t('vocab.empty'))}${f.q ? ` <a href="#add">${esc(t('wl.notFound'))}</a>` : ''}</div>`;
 }
 
 function paint() {
@@ -213,9 +325,10 @@ function paint() {
   let html = '';
   for (let i = from; i < to; i++) {
     const w = state.rows[i];
+    const st = progress.status(w.id);
     html += `<div class="vrow" role="listitem" tabindex="0" data-id="${w.id}" style="top:${i * ROW_H}px">
-      <div class="v-rank">${rankHtml(w)}</div>
-      <div class="v-w"><b>${headHtml(w)}</b><span class="v-sub">${esc(posLabel(w.pos))}${w.plural && w.pos === 'Substantiv' ? ' · ' + esc(t('vocab.pl')) + ' ' + esc(w.plural) : ''}${topicLine(w)}</span></div>
+      <div class="v-rank"><span class="dot st-${DOT[st]}" title="${esc(t('status.' + st))}"></span><span class="sr-only">${esc(t('status.' + st))}</span> ${rankHtml(w)}</div>
+      <div class="v-w"><b lang="de">${headHtml(w)}</b><span class="v-sub">${esc(posLabel(w.pos))}${w.plural && w.pos === 'Substantiv' ? ' · ' + esc(t('vocab.pl')) + ' ' + esc(w.plural) : ''}${topicLine(w)}</span></div>
       <div class="v-tr">${trHtml(w, tl)}</div>
       <div class="v-lvl">${lvlChip(w.level)}</div>
     </div>`;
@@ -223,59 +336,14 @@ function paint() {
   list.innerHTML = html;
 }
 
-function field(label, value, flag) {
-  if (!value) return '';
-  return `<dt>${esc(label)}</dt><dd>${value}${flag ? ` <span class="chip unverified" title="${esc(t('vocab.unverifiedHint'))}">${esc(t('vocab.unverified'))}</span>` : ''}</dd>`;
-}
-
-export function wordDetailsHtml(w) {
-  const u = new Set(w.unverified_fields || []);
-  return `<dl class="kv vocab-kv">
-    ${field(t('vocab.f.uk'), esc(w.uk), u.has('uk'))}
-    ${field(t('vocab.f.en'), esc(w.en), u.has('en'))}
-    ${field(t('vocab.f.altUk'), esc(w.alt_uk.join('; ')))}
-    ${field(t('vocab.f.altEn'), esc(w.alt_en.join('; ')))}
-    ${field(t('vocab.f.plural'), esc(w.plural), u.has('plural'))}
-    ${field(t('vocab.f.ipa'), esc(w.ipa), u.has('ipa'))}
-    ${field(t('vocab.f.praeteritum'), esc(w.praeteritum), u.has('forms'))}
-    ${field(t('vocab.f.perfekt'), esc(w.perfekt), u.has('forms'))}
-    ${field(t('vocab.f.steigerung'), esc(w.steigerung))}
-    ${field(t('vocab.f.rektion'), esc(w.rektion))}
-    ${field(t('vocab.f.example'), w.example_de ? `<span lang="de">${esc(w.example_de)}</span>${w.example_uk ? `<br><span class="muted">${esc(w.example_uk)}</span>` : ''}` : '', u.has('example'))}
-    ${field(t('vocab.f.rank'), w.freq_rank ? rankHtml(w) + (w.freq_class != null ? ` <span class="muted">${esc(t('vocab.freqClass', { n: w.freq_class }))}</span>` : '') : '', u.has('rank'))}
-    ${field(t('vocab.f.notes'), esc(w.notes))}
-  </dl>`;
-}
-
-function openWord(id) {
-  const w = vocab.get(id);
-  if (!w) return;
-  openDialog(`
-    <div class="wd-head"><div>
-      <h2 class="wd-title" lang="de">${headHtml(w)}</h2>
-      <div class="wd-sub">${lvlChip(w.level)}<span class="muted">№ ${w.id}</span></div>
-    </div><button class="icon-btn wd-close" type="button" data-dlg-close aria-label="${esc(t('common.close'))}">✕</button></div>
-    ${tagChipsHtml(w, true)}
-    ${wordDetailsHtml(w)}
-    <div class="row dlg-actions"><a class="btn" href="#word/${w.id}" data-dlg-link>${esc(t('vocab.openLegacy'))}</a></div>`,
-  { label: w.lemma });
-  const dlg = document.querySelector('dialog.shell-dialog:last-of-type');
-  if (!dlg) return;
-  dlg.querySelector('[data-dlg-link]').addEventListener('click', () => dlg.close());
-  dlg.querySelectorAll('[data-filter-tag]').forEach(b => b.addEventListener('click', () => {
-    dlg.close();
-    if (state) { state.f.tags = [+b.dataset.filterTag]; saveFilter(state.f); refilter(); paintTags(); }
-  }));
-}
-
 // ---- Tags -------------------------------------------------------------------------------
 
-/** "#Іменник #Чоловічий рід #Їжа": derived POS/gender first, then topics. clickable → filter. */
+/** "#Іменник #Чоловічий рід #Їжа": derived POS/gender first, then topics. clickable → link to the filtered list. */
 export function tagChipsHtml(w, clickable = false) {
   const list = tags.forWord(w);
   if (!list.length) return w.pos ? `<div class="tag-chips"><span class="chip tag-pos">${esc('#' + posLabel(w.pos))}</span></div>` : '';
   return `<div class="tag-chips" aria-label="${esc(t('tags.title'))}">${list.map(tg => clickable && tg.type !== 'pos'
-    ? `<button type="button" class="chip tag-${esc(tg.type)}" data-filter-tag="${tg.id}" title="${esc(t('tags.showAll', { tag: tags.name(tg) }))}">#${esc(tags.name(tg))}</button>`
+    ? `<a class="chip tag-${esc(tg.type)}" href="#vocab/tag/${tg.id}" data-close title="${esc(t('tags.showAll', { tag: tags.name(tg) }))}">#${esc(tags.name(tg))}</a>`
     : `<span class="chip tag-${esc(tg.type)}">#${esc(tags.name(tg))}</span>`).join('')}</div>`;
 }
 
@@ -302,7 +370,7 @@ function checkRow(tg, n, sub) {
   const on = state.f.tags.includes(tg.id);
   const label = tags.name(tg);
   return `<label class="check tag-opt${sub ? ' sub' : ''}" data-name="${esc(vocab.fold(label + ' ' + tg.name_de + ' ' + tg.slug))}">
-    <input type="checkbox" data-tag="${tg.id}"${on ? ' checked' : ''}> <span>${esc(label)}</span>${n != null ? ` <span class="muted small">${esc(n.toLocaleString(getLang() === 'en' ? 'en-GB' : 'uk-UA'))}</span>` : ''}</label>`;
+    <input type="checkbox" data-tag="${tg.id}"${on ? ' checked' : ''}> <span>${esc(label)}</span>${n != null ? ` <span class="muted small">${esc(num(n))}</span>` : ''}</label>`;
 }
 
 function paintTagPanel() {
@@ -311,7 +379,6 @@ function paintTagPanel() {
   const tree = tags.tree();
   if (!tags.all().length) { panel.innerHTML = `<div class="empty">${esc(t('tags.none'))}</div>`; return; }
   const cnt = tagCounts();
-  const loc = getLang() === 'en' ? 'en-GB' : 'uk-UA';
   const genders = tags.all().filter(tg => tg.type === 'gender');
   const gCount = a => state.all.filter(w => w.article === a).length;
   const grammar = tags.all().filter(tg => tg.type === 'grammar');
@@ -319,13 +386,13 @@ function paintTagPanel() {
   panel.innerHTML = `
     <div class="row"><input type="search" id="v-tagq" value="${esc(q)}" placeholder="${esc(t('tags.searchPh'))}" aria-label="${esc(t('tags.search'))}" autocomplete="off">
       <span class="muted small">${esc(t('tags.rule'))}</span></div>
-    <fieldset class="tag-group"><legend>${esc(t('tags.group.gender'))}</legend>
-      ${genders.map(g => checkRow(g, gCount(g.rule_value))).join('')}</fieldset>
     <fieldset class="tag-group tag-tree"><legend>${esc(t('tags.group.topic'))}</legend>
       ${tree.map(n => `<div class="tag-node">${checkRow(n.tag, cnt.get(n.tag.id) || 0)}${n.children.map(c => checkRow(c, cnt.get(c.id) || 0, true)).join('')}</div>`).join('')}
     </fieldset>
+    <fieldset class="tag-group"><legend>${esc(t('tags.group.gender'))}</legend>
+      ${genders.map(g => checkRow(g, gCount(g.rule_value))).join('')}</fieldset>
     ${grammar.length ? `<fieldset class="tag-group"><legend>${esc(t('tags.group.grammar'))}</legend>${grammar.map(g => checkRow(g, cnt.get(g.id) || 0)).join('')}</fieldset>` : ''}
-    <p class="muted small">${esc(t('tags.coverage', { n: countTagged().toLocaleString(loc), total: state.all.length.toLocaleString(loc) }))}</p>`;
+    <p class="muted small">${esc(t('tags.coverage', { n: num(countTagged()), total: num(state.all.length) }))}</p>`;
   filterTagPanel(q);
 }
 
@@ -345,20 +412,116 @@ function filterTagPanel(q) {
   });
 }
 
-/** Active-filter chips with ✕, "clear", and "Learn this topic". */
+/** Active topic/list chips with ✕ and the actions for the selection: learn, save as list. */
 function paintTags(panel = true) {
   if (!state) return;
+  const f = state.f;
   const box = state.root.querySelector('#v-active');
   const btn = state.root.querySelector('#v-tags-btn');
-  const sel = state.f.tags.map(id => tags.get(id)).filter(Boolean);
+  const sel = f.tags.map(id => tags.get(id)).filter(Boolean);
+  const list = f.list != null ? lists.get(f.list) : null;
   if (btn) btn.textContent = sel.length ? t('tags.filterN', { n: sel.length }) : t('tags.filter');
-  box.innerHTML = sel.length ? `${sel.map(tg => `<span class="chip tag-${esc(tg.type)} tag-on">#${esc(tags.name(tg))}
+  const canSave = lists.available() && (sel.length || f.q || f.pos || f.level || f.rmax) && !list;
+  let learn = '';
+  if (list) learn = `<a class="btn small primary" href="#learn/list/${list.id}">▶ ${esc(t('lists.learn'))}</a>`;
+  else if (sel.length) learn = `<a class="btn small primary" href="#learn/tags/${sel.map(tg => tg.id).join(',')}">▶ ${esc(t('tags.learn'))}</a>`;
+  box.innerHTML = (sel.length || list) ? `
+    ${list ? `<span class="chip tag-list tag-on">📁 ${esc(list.name)}
+      <button type="button" class="chip-x" data-unlist aria-label="${esc(t('lists.unfilter', { name: list.name }))}">✕</button></span>` : ''}
+    ${sel.map(tg => `<span class="chip tag-${esc(tg.type)} tag-on">#${esc(tags.name(tg))}
       <button type="button" class="chip-x" data-untag="${tg.id}" aria-label="${esc(t('tags.remove', { tag: tags.name(tg) }))}">✕</button></span>`).join('')}
-    <button type="button" class="btn small ghost" id="v-tags-clear">${esc(t('tags.clear'))}</button>
+    ${sel.length ? `<button type="button" class="btn small ghost" id="v-tags-clear">${esc(t('tags.clear'))}</button>` : ''}
     <span class="spacer"></span>
-    <a class="btn small primary" href="#learn/tags/${sel.map(tg => tg.id).join(',')}">${esc(t('tags.learn'))}</a>` : '';
-  box.hidden = !sel.length;
+    ${list ? `<button type="button" class="btn small" id="v-manage-list">${esc(t('lists.manage'))}</button>` : ''}
+    ${canSave ? `<button type="button" class="btn small" id="v-save-list">＋ ${esc(t('lists.saveAs'))}</button>` : ''}
+    ${learn}` : '';
+  box.hidden = !(sel.length || list);
   if (panel) paintTagPanel();
+}
+
+// ---- Own lists («Мої добірки») ------------------------------------------------------------------
+
+function paintListSelect() {
+  const wrap = state && state.root.querySelector('#v-list-wrap');
+  if (!wrap) return;
+  if (!getState().session) {
+    wrap.innerHTML = `<a class="btn ghost" href="#help/lists" title="${esc(t('lists.anonHint'))}">📁 ${esc(t('lists.title'))}</a>`;
+    return;
+  }
+  if (!lists.available()) { wrap.innerHTML = ''; return; }
+  const f = state.f;
+  wrap.innerHTML = `<select id="v-listsel" aria-label="${esc(t('lists.title'))}">
+    ${opt('', t('lists.none'), f.list == null ? '' : f.list)}
+    ${lists.all().map(l => opt(l.id, `📁 ${l.name} (${num(l.items.size)})`, f.list == null ? '' : f.list)).join('')}
+    ${opt('new', '＋ ' + t('lists.create'), '')}
+  </select>`;
+}
+
+/** Ask for a name and create a list with the given words. */
+export function createListDialog(ids, { onDone, suggest = '' } = {}) {
+  if (lists.all().length >= lists.MAX_LISTS) { toast(t('lists.limitLists', { n: lists.MAX_LISTS })); return; }
+  const dlg = openDialog(`
+    <form method="dialog" id="ld-form">
+      <h2>${esc(t('lists.createTitle'))}</h2>
+      <p class="muted small">${esc(ids.length ? t('lists.createWith', { n: num(Math.min(ids.length, lists.MAX_ITEMS)) }) : t('lists.createEmpty'))}</p>
+      <label class="field">${esc(t('lists.name'))}<input type="text" id="ld-name" maxlength="60" required value="${esc(suggest)}" autocomplete="off"></label>
+      ${ids.length > lists.MAX_ITEMS ? `<p class="msg msg-info small">${esc(t('lists.capped', { n: num(lists.MAX_ITEMS) }))}</p>` : ''}
+      <div class="row dlg-actions"><span class="spacer"></span>
+        <button type="button" class="btn" data-dlg-close>${esc(t('common.cancel'))}</button>
+        <button type="submit" class="btn primary">${esc(t('lists.createBtn'))}</button></div>
+    </form>`, { label: t('lists.createTitle') });
+  const inp = dlg.querySelector('#ld-name');
+  inp.focus(); inp.select();
+  dlg.querySelector('#ld-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = inp.value.trim();
+    if (!name) return;
+    const btn = dlg.querySelector('[type="submit"]');
+    btn.disabled = true;
+    try {
+      const l = await lists.create(name, ids.slice(0, lists.MAX_ITEMS));
+      dlg.close();
+      toast(t('lists.created', { name: l.name, n: num(l.items.size) }));
+      if (onDone) onDone(l);
+      else if (state) { state.f.list = l.id; saveFilter(state.f); paintListSelect(); refilter(); paintTags(); }
+    } catch (err) {
+      btn.disabled = false;
+      toast(err && err.code === '54000' ? t('lists.limitLists', { n: lists.MAX_LISTS }) : errorText(err));
+    }
+  });
+}
+
+function saveAsList() {
+  const f = state.f;
+  const names = f.tags.map(id => tags.get(id)).filter(Boolean).map(tags.name);
+  createListDialog(state.rows.map(w => w.id), { suggest: names.join(' + ') || f.q });
+}
+
+function manageList(id) {
+  const l = lists.get(id);
+  if (!l) return;
+  const dlg = openDialog(`
+    <form method="dialog" id="lm-form">
+      <h2>📁 ${esc(l.name)}</h2>
+      <p class="muted small">${esc(t('lists.size', { n: num(l.items.size) }))}</p>
+      <label class="field">${esc(t('lists.name'))}<input type="text" id="lm-name" maxlength="60" required value="${esc(l.name)}" autocomplete="off"></label>
+      <div class="row dlg-actions">
+        <button type="button" class="btn ghost danger" id="lm-del">🗑 ${esc(t('lists.delete'))}</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-dlg-close>${esc(t('common.cancel'))}</button>
+        <button type="submit" class="btn primary">${esc(t('lists.rename'))}</button></div>
+      <p class="muted small">${esc(t('lists.deleteNote'))}</p>
+    </form>`, { label: l.name });
+  dlg.querySelector('#lm-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = dlg.querySelector('#lm-name').value.trim();
+    if (!name || name === l.name) { dlg.close(); return; }
+    try { await lists.rename(l.id, name); dlg.close(); toast(t('lists.renamed')); } catch (err) { toast(errorText(err)); }
+  });
+  dlg.querySelector('#lm-del').addEventListener('click', async () => {
+    if (!confirm(t('lists.deleteConfirm', { name: l.name }))) return;
+    try { await lists.remove(l.id); dlg.close(); toast(t('lists.deleted')); } catch (err) { toast(errorText(err)); }
+  });
 }
 
 export function destroy() {

@@ -55,11 +55,6 @@ export async function render({ root }) {
   const hard = S.words.filter(w => lapses(w.n) > 0).sort((a, b) => lapses(b.n) - lapses(a.n)).slice(0, 10);
   let lapseTotal = 0;
   for (const c of progress.allCards().values()) lapseTotal += c.lapses || 0;
-  const fill = (f, filter) => { const ws = S.words.filter(filter || (() => true)); return [ws.filter(w => w[f]).length, ws.length]; };
-  const comp = [
-    [t('stats.fill.ipa'), fill('ipa')], [t('stats.fill.examples'), fill('bde')], [t('stats.fill.en'), fill('en')],
-    ['Präteritum / Perfekt', fill('prf', w => w.t === 'Verb')], ['Steigerung', fill('stg', w => w.t === 'Adjektiv')], ['Rektion', fill('rek')],
-  ];
   const wd = d => new Date(d + 'T12:00').toLocaleDateString(locale(), { weekday: 'short' });
   const el = document.createElement('div');
   el.innerHTML = '' +
@@ -82,8 +77,6 @@ export async function render({ root }) {
         '<div class="b" title="' + fmtDate(d) + ': ' + c + '"><em>' + (c || '') + '</em><i style="height:' + (100 * c / maxD) + '%"></i><span>' +
         esc(wd(d)) + ' ' + d.slice(8) + '</span></div>').join('') + '</div></div>' +
       '<div class="card"><h3>' + esc(t('stats.hardest')) + '</h3>' + (hard.length ? miniList(hard, w => '<span class="res-bad">' + lapses(w.n) + '</span>') : '<div class="empty">' + esc(t('stats.noLapses')) + '</div>') + '</div>' +
-      '<div class="card"><h3>' + esc(t('stats.completeness')) + '</h3><table class="stats"><tr><th></th><th>' + esc(t('stats.filled')) + '</th><th>' + esc(t('stats.of')) + '</th><th>%</th></tr>' +
-        comp.map(([l, [a, b]]) => '<tr><td>' + esc(l) + '</td><td>' + a + '</td><td>' + b + '</td><td>' + (b ? (100 * a / b).toFixed(1) : 0) + '%</td></tr>').join('') + '</table></div>' +
       '<div>' + (testHistoryHtml() || '<div class="card"><h3>' + esc(t('stats.tests')) + '</h3><div class="empty">' + esc(t('stats.noTests')) + ' <a href="#practice/test">' + esc(t('stats.takeTest')) + '</a></div></div>') + '</div>' +
     '</div>';
   el.addEventListener('click', e => {

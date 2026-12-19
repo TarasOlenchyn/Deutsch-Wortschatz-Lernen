@@ -1,9 +1,16 @@
-// Word dialog (from js/app.js): translation, example, generated forms, dictionary links and
-// the FSRS state of the word. Ratings happen only in Active Recall (#learn).
+// The word card (session 12: the only one, opened from every list): translation, example,
+// topic chips, own lists, generated forms, dictionary links, the FSRS state of the word and,
+// signed in, its review history. Ratings happen only in Active Recall (#learn).
 import { S, saveCustom, saveOver, prep } from '../data/words.js';
 import * as progress from '../data/progress.js';
 import { t, getLang } from '../core/i18n.js';
-import { toast } from '../core/dom.js';
+import { toast, openDialog } from '../core/dom.js';
+import { getState } from '../core/auth.js';
+import { supabase } from '../core/supabase.js';
+import { errorText } from '../core/errors.js';
+import * as vocab from '../data/vocab.js';
+import * as lists from '../data/lists.js';
+import { tagChipsHtml, createListDialog } from './vocab.js';
 import {
   esc, headHtml, lvlChip, stars, pluralText, speakBtn, speakText, posName, DEREWO_URL,
   statusOf, statusLabel, STATUS_DOT, fmtDateTime,
@@ -93,7 +100,7 @@ function progressHtml(w) {
   const note = w.custom ? t('word.progress.custom') : t('word.progress.note');
   if (!c) {
     return '<div class="srs-box"><div><b>' + esc(statusLabel('new')) + '</b><span>' + esc(t('word.progress.none')) + '</span></div></div>' +
-      '<p class="muted small">' + esc(note) + '</p>';
+      '<p class="muted small">' + esc(note) + ' <a href="#help/learning" data-close>' + esc(t('help.statusLink')) + '</a></p>';
   }
   return '<div class="srs-box">' +
     '<div><b><span class="dot st-' + STATUS_DOT[st] + '"></span> ' + esc(statusLabel(st)) + '</b><span>' + esc(t('word.progress.state')) + (c._pending ? ' · ' + esc(t('word.progress.pending')) : '') + '</span></div>' +
@@ -101,7 +108,74 @@ function progressHtml(w) {
     '<div><b>' + esc(fmtDateTime(c.due)) + '</b><span>' + esc(t('word.progress.due')) + '</span></div>' +
     '<div><b>' + esc(c.reps) + ' / ' + esc(c.lapses) + '</b><span>' + esc(t('word.progress.repsLapses')) + '</span></div>' +
     '<div><b>' + esc(t('word.progress.days', { n: (Math.round(c.stability * 10) / 10).toLocaleString() })) + '</b><span>' + esc(t('word.progress.stability')) + '</span></div>' +
-    '</div><p class="muted small">' + esc(note) + '</p>';
+    '</div><p class="muted small">' + esc(note) + ' <a href="#help/learning" data-close>' + esc(t('help.statusLink')) + '</a></p>' +
+    (getState().session && !w.custom ? '<details class="wd-hist" data-hist="' + w.n + '"><summary>' + esc(t('progress.drawer.history')) + '</summary><div class="wd-hist-body"><div class="loading">' + esc(t('common.loading')) + '</div></div></details>' : '');
+}
+
+function listsHtml(w) {
+  if (w.custom) return '';
+  if (!getState().session) {
+    return '<div class="wd-section"><h3>' + esc(t('lists.title')) + '</h3><p class="muted small">' + esc(t('lists.anonHint')) + ' <a href="#login" data-close>' + esc(t('nav.login')) + '</a></p></div>';
+  }
+  if (!lists.available()) return '';
+  const mine = lists.listsOf(w.n);
+  return '<div class="wd-section"><h3>' + esc(t('lists.title')) + '</h3><div class="tag-chips">' +
+    mine.map(l => '<span class="chip tag-list">📁 <a href="#vocab/list/' + l.id + '" data-close>' + esc(l.name) + '</a>' +
+      '<button type="button" class="chip-x" data-unlist="' + l.id + '" aria-label="' + esc(t('lists.removeFrom', { name: l.name })) + '">✕</button></span>').join('') +
+    '<button type="button" class="btn small" data-act="addlist">＋ ' + esc(t('lists.addTo')) + '</button></div></div>';
+}
+
+const RATING_KEYS = { 1: 'again', 2: 'hard', 3: 'good', 4: 'easy' };
+const STATE_KEYS = { 0: 'new', 1: 'learning', 2: 'review', 3: 'relearning' };
+function ivlText(ms) {
+  const d = ms / 86400000;
+  if (d < 1 / 24) return t('learn.ivl.min', { n: Math.max(1, Math.round(ms / 60000)) }).replace('≈', '');
+  if (d < 1) return t('learn.ivl.hour', { n: Math.round(ms / 3600000) }).replace('≈', '');
+  if (d < 31) return t('learn.ivl.day', { n: Math.round(d) }).replace('≈', '');
+  if (d < 365) return t('learn.ivl.month', { n: Math.round(d / 30.4) }).replace('≈', '');
+  return t('learn.ivl.year', { n: (Math.round(d / 36.5) / 10).toLocaleString() }).replace('≈', '');
+}
+
+/** Review history of the word (signed in; own rows by RLS), loaded when the section opens. */
+async function loadHistory(box, id) {
+  const c = progress.card(id);
+  const { data, error } = await supabase.from('review_history')
+    .select('reviewed_at, rating, typed_answer, was_correct, answer_mode, state_before, state_after, due_after')
+    .eq('user_id', getState().user.id).eq('vocab_id', id).order('reviewed_at', { ascending: false }).limit(500);
+  if (!box.isConnected) return;
+  if (error) { box.innerHTML = '<div class="msg msg-error" role="alert">' + esc(t('progress.loadFailed')) + '</div>'; return; }
+  if (!data.length) { box.innerHTML = '<p class="muted">' + esc(t(c && c.source === 'migration' ? 'progress.drawer.noHistoryMigrated' : 'progress.drawer.noHistory')) + '</p>'; return; }
+  const mode = r => (r.answer_mode === 'voice' ? '🎤 ' : r.answer_mode === 'typed' ? '⌨ ' : '');
+  const verdict = r => (r.was_correct === true ? '✓' : r.was_correct === false ? '✗' : r.typed_answer ? '≈' : '');
+  box.innerHTML = '<div class="table-wrap"><table class="stats hist-table"><thead><tr><th>' + esc(t('progress.col.date')) + '</th><th>' + esc(t('progress.drawer.rating')) +
+    '</th><th>' + esc(t('progress.drawer.answer')) + '</th><th>' + esc(t('progress.drawer.interval')) + '</th><th>' + esc(t('progress.drawer.change')) + '</th></tr></thead><tbody>' +
+    data.map(r => '<tr><td>' + esc(fmtDateTime(r.reviewed_at)) + '</td><td><span class="rate-tag rate-' + RATING_KEYS[r.rating] + '">' + esc(t('learn.rate.' + RATING_KEYS[r.rating])) + '</span></td><td>' +
+      (r.typed_answer ? mode(r) + esc(r.typed_answer) + ' <b>' + verdict(r) + '</b>' : '<span class="muted">' + esc(t('progress.drawer.noAnswer')) + '</span>') + '</td><td>' +
+      esc(ivlText(Date.parse(r.due_after) - Date.parse(r.reviewed_at))) + '</td><td class="muted small">' + esc(t('progress.fsrsState.' + STATE_KEYS[r.state_before])) + ' → ' +
+      esc(t('progress.fsrsState.' + STATE_KEYS[r.state_after])) + '</td></tr>').join('') + '</tbody></table></div><p class="muted small">' + esc(t('progress.drawer.count', { n: data.length })) + '</p>';
+}
+
+/** "Add to a list": tick the lists the word belongs to, or create a new one with it. */
+function addToListDialog(id) {
+  const html = '<form method="dialog" id="al-form"><h2>' + esc(t('lists.addTo')) + '</h2>' +
+    (lists.all().length ? '<div class="al-lists">' + lists.all().map(l => '<label class="check"><input type="checkbox" data-l="' + l.id + '"' + (l.items.has(id) ? ' checked' : '') + '> 📁 ' +
+      esc(l.name) + ' <span class="muted small">' + l.items.size + '</span></label>').join('') + '</div>' : '<p class="muted">' + esc(t('lists.noneYet')) + '</p>') +
+    '<div class="row dlg-actions"><button type="button" class="btn" id="al-new">＋ ' + esc(t('lists.create')) + '</button><span class="spacer"></span>' +
+    '<button type="button" class="btn primary" data-dlg-close>' + esc(t('common.close')) + '</button></div></form>';
+  const dlg = openDialog(html, { label: t('lists.addTo') });
+  dlg.addEventListener('change', async e => {
+    const cb = e.target.closest('[data-l]');
+    if (!cb) return;
+    cb.disabled = true;
+    try {
+      if (cb.checked) await lists.add(+cb.dataset.l, [id]); else await lists.removeItem(+cb.dataset.l, id);
+    } catch (err) { cb.checked = !cb.checked; toast(err && err.code === '54000' ? t('lists.limitItems', { n: lists.MAX_ITEMS }) : errorText(err)); }
+    cb.disabled = false;
+  });
+  dlg.querySelector('#al-new').addEventListener('click', () => {
+    dlg.close();
+    createListDialog([id], { onDone: l => toast(t('lists.added', { name: l.name })) });
+  });
 }
 
 function wordDetail(w) {
@@ -127,6 +201,7 @@ function wordDetail(w) {
       '</div>' +
       '<div class="row wd-close">' + nav + '<button class="btn small" data-close title="' + esc(t('word.close')) + '" aria-label="' + esc(t('word.close')) + '">✕</button></div>' +
     '</div>' +
+    (w.custom ? '' : tagChipsHtml(vocab.get(n) || { pos: '' }, true)) +
     '<div class="wd-section"><h3>' + esc(t('word.translation')) + '</h3><div class="tr-grid">' +
       '<b>UK</b><div>' + esc(w.uk || '—') + '</div><b>EN</b><div>' + esc(w.en || '—') + '</div></div></div>' +
     (w.bde ? '<div class="wd-section"><h3>' + esc(t('word.example')) + '</h3><div class="example">' + speakBtn(w.bde) +
@@ -135,12 +210,13 @@ function wordDetail(w) {
       (w.rek ? '<dt>' + esc(t('word.rektion')) + '</dt><dd>' + esc(w.rek) + '</dd>' : '') +
       (w.th ? '<dt>' + esc(t('words.theme')) + '</dt><dd>' + esc(w.th) + '</dd>' : '') +
       (w.no ? '<dt>' + esc(t('word.note')) + '</dt><dd>' + esc(w.no) + '</dd>' : '') + '</dl></div>' : '') +
+    listsHtml(w) +
     (forms ? '<div class="wd-section"><h3>' + esc(t('word.forms')) + '</h3>' + forms + '</div>' : '') +
     '<div class="wd-section"><h3>' + esc(t('word.links')) + '</h3>' + dictLinks(w) + '</div>' +
     '<div class="wd-section"><h3>' + esc(t('word.progress.title')) + '</h3>' + progressHtml(w) +
       '<div class="row">' +
         '<span class="spacer"></span>' +
-        '<a class="btn small" href="#add/' + n + '">✎ ' + esc(t('word.edit')) + '</a>' +
+        (w.custom ? '<a class="btn small" href="#add/' + n + '">✎ ' + esc(t('word.edit')) + '</a>' : '') +
         (w.custom ? '<button class="btn small" data-act="delete">🗑 ' + esc(t('word.delete')) + '</button>' : '') +
         (w.edited ? '<button class="btn small" data-act="revert">↺ ' + esc(t('word.revert')) + '</button>' : '') +
       '</div>' +
@@ -151,6 +227,7 @@ export function openWord(n, list) {
   const w = S.byNr.get(+n);
   if (!w) return;
   if (list) modalList = list;
+  if (modalNr !== w.n && getState().session) lists.load().catch(e => console.warn('lists', e));
   modalNr = w.n;
   $mbox.innerHTML = wordDetail(w);
   $modal.hidden = false;
@@ -186,6 +263,8 @@ function revertWord(n) {
 
 $modal.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) { closeModal(); return; }
+  const un = e.target.closest('[data-unlist]');
+  if (un) { lists.removeItem(+un.dataset.unlist, modalNr).catch(err => toast(errorText(err))); return; }
   if (e.target.closest('a[href^="#add/"]')) { closeModal(); return; }
   const a = e.target.closest('[data-act]');
   if (!a) return;
@@ -194,6 +273,7 @@ $modal.addEventListener('click', e => {
   if (act === 'next') stepModal(1);
   if (act === 'delete') deleteCustom(modalNr);
   if (act === 'revert') revertWord(modalNr);
+  if (act === 'addlist') addToListDialog(modalNr);
 });
 
 // Tabs inside the forms tables.
@@ -217,5 +297,11 @@ document.addEventListener('keydown', e => {
 }, true);
 
 // Close when the route changes; refresh when progress changes while open.
-window.addEventListener('hashchange', () => { if (!/^#word\//.test(location.hash)) closeModal(); });
+window.addEventListener('hashchange', () => { if (!/^#(word|vocab)\/\d+$/.test(location.hash)) closeModal(); });
+// The history loads when its section is opened.
+$modal.addEventListener('toggle', e => {
+  const d = e.target.closest && e.target.closest('[data-hist]');
+  if (d && d.open && !d.dataset.loaded) { d.dataset.loaded = '1'; loadHistory(d.querySelector('.wd-hist-body'), +d.dataset.hist); }
+}, true);
+lists.onChange(() => { if (modalNr != null && !$modal.hidden) { const y = $modal.scrollTop; openWord(modalNr); $modal.scrollTop = y; } });
 progress.onChange(() => { if (modalNr != null && !$modal.hidden) { const y = $modal.scrollTop; openWord(modalNr); $modal.scrollTop = y; } });

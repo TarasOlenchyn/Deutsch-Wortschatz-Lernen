@@ -1,22 +1,22 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія.
    Модулі з jsDelivr мають закріплені версії, тому для них — спершу кеш.
    Запити до Supabase (API, Auth) ніколи не кешуються. */
-const CACHE = 'wortschatz-v19';
+const CACHE = 'wortschatz-v20';
 // Admin pages and the leaderboard need the network anyway: they are not pre-cached (most
 // visitors never open them); the fetch handler below caches them on first use.
 const SHELL = [
-  './', 'index.html', 'css/style.css?v=12', 'js/forms.js?v=5', 'js/main.js?v=14', 'js/config.js', 'js/core/auth.js',
+  './', 'index.html', 'css/style.css?v=13', 'js/forms.js?v=5', 'js/main.js?v=15', 'js/config.js', 'js/core/auth.js',
   'js/core/db.js', 'js/core/dom.js', 'js/core/errors.js', 'js/core/i18n.js', 'js/core/router.js',
   'js/core/settings.js', 'js/core/speech.js', 'js/core/supabase.js', 'js/data/migrate.js',
-  'js/data/progress.js', 'js/data/tags.js', 'js/data/vocab.js', 'js/data/words.js', 'js/learn/fsrs.js', 'js/learn/normalize.js',
+  'js/data/lists.js', 'js/data/progress.js', 'js/data/tags.js', 'js/data/vocab.js', 'js/data/words.js', 'js/learn/fsrs.js', 'js/learn/normalize.js',
   'js/learn/queue.js', 'js/learn/recall.js', 'js/learn/voice.js', 'js/views/account.js', 'js/views/add.js',
   'js/views/auth/confirm.js', 'js/views/auth/forgot.js', 'js/views/auth/login.js',
   'js/views/auth/register.js', 'js/views/auth/reset.js', 'js/views/home.js', 'js/views/migrate-dialog.js',
   'js/views/progress.js', 'js/views/charts.js', 'js/views/practice/cards.js', 'js/views/practice/common.js', 'js/views/practice/quiz.js',
   'js/views/practice/test.js', 'js/views/settings.js', 'js/views/stats.js', 'js/views/ui.js',
-  'js/views/vocab.js', 'js/views/word-detail.js', 'js/views/words.js', 'supabase/functions/_shared/cards.js',
-  'supabase/functions/_shared/fsrs-params.js', 'i18n/uk.json?v=8', 'i18n/en.json?v=8',
-  'data/vocab-snapshot.json?v=2', 'data/candidates.json?v=3', 'icons/icon.svg', 'manifest.webmanifest',
+  'js/views/help.js', 'js/views/vocab.js', 'js/views/word-detail.js', 'supabase/functions/_shared/cards.js',
+  'supabase/functions/_shared/fsrs-params.js', 'i18n/uk.json?v=9', 'i18n/en.json?v=9',
+  'data/vocab-snapshot.json?v=2', 'icons/icon.svg', 'manifest.webmanifest',
 ];
 const CDN = 'https://cdn.jsdelivr.net';
 // Pinned CDN modules for offline learning; best effort (install must not fail on them).

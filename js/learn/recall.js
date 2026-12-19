@@ -6,6 +6,7 @@
 import * as vocab from '../data/vocab.js';
 import * as progress from '../data/progress.js';
 import * as tags from '../data/tags.js';
+import * as lists from '../data/lists.js';
 import { getState } from '../core/auth.js';
 import { t } from '../core/i18n.js';
 import { esc, toast } from '../core/dom.js';
@@ -97,7 +98,9 @@ function renderAsk() {
       <div id="r-voice" class="muted small recall-voice" aria-live="polite"></div>
       <div class="row"><button type="button" class="btn ghost small" id="r-dunno">${esc(t('learn.dontKnow'))}</button></div>
     </div>
-    <p class="muted small" style="text-align:center">${esc(t('learn.keysAsk'))}</p></div>`;
+    <p class="muted small" style="text-align:center">${esc(t('learn.keysAsk'))}</p>
+    ${st.done ? '' : `<p class="muted small learn-how">${esc(t('learn.how'))} <a href="#help/learning">${esc(t('help.link'))}</a></p>`}
+    ${st.done ? '' : practiceHtml()}</div>`;
   const inp = el.querySelector('#r-ans');
   inp.focus();
   inp.addEventListener('input', () => { inp.classList.remove('interim'); });
@@ -244,6 +247,15 @@ function nextDue() {
   return Number.isFinite(min) ? new Date(min).toISOString() : null;
 }
 
+/** Free practice (Cards / Test / Quiz): never changes the FSRS schedule or points. */
+function practiceHtml() {
+  return `<div class="card practice-box"><h2 class="h3">${esc(t('learn.practice.title'))}</h2>
+    <p class="muted small">${esc(t('learn.practice.hint'))}</p>
+    <div class="row"><a class="btn small" href="#practice/cards">🃏 ${esc(t('nav.cards'))}</a>
+      <a class="btn small" href="#practice/test">✍️ ${esc(t('nav.test'))}</a>
+      <a class="btn small" href="#practice/quiz">🎯 ${esc(t('nav.quiz'))}</a></div></div>`;
+}
+
 function renderDone() {
   const nd = nextDue();
   el.innerHTML = `<div class="flash-wrap recall">${header()}
@@ -254,14 +266,19 @@ function renderDone() {
       ${nd ? `<p class="muted">${esc(t('learn.nextDue', { at: fmtDateTime(nd) }))}</p>` : ''}
       <div class="row" style="justify-content:center">
         <a class="btn primary" href="#home">${esc(t('learn.toHome'))}</a>
-        <a class="btn" href="#practice/cards">${esc(t('nav.cards'))}</a>
+        <a class="btn" href="#vocab/learning">${esc(t('learn.seeWords'))}</a>
       </div>
-    </div></div>`;
+    </div>
+    ${practiceHtml()}</div>`;
 }
 
 let renderSeq = 0;
 
 /** #learn/tags/3,17 → [3, 17] ("Learn this topic" from the Vocabulary page). */
+function listIdFromArg(arg) {
+  const m = /^list\/(\d+)$/.exec(arg || '');
+  return m ? +m[1] : null;
+}
 function tagIdsFromArg(arg) {
   const m = /^tags\/([0-9,]+)$/.exec(arg || '');
   return m ? m[1].split(',').map(Number).filter(n => n > 0).slice(0, 20) : null;
@@ -279,9 +296,21 @@ export async function render({ root, arg }) {
     root.innerHTML = `<div class="flash-wrap"><div class="msg msg-error" role="alert">${esc(t('account.deactivated'))}</div></div>`;
     return;
   }
-  const q = await progress.dailyQueue({ limit: 200, tagIds });
+  const listId = listIdFromArg(arg);
+  let list = null;
+  if (listId != null) {
+    if (getState().session) await lists.load().catch(e => console.warn('lists', e));
+    list = lists.get(listId);
+    if (!list) { root.innerHTML = `<div class="flash-wrap"><div class="msg msg-error" role="alert">${esc(t('lists.notFound'))}</div><a class="btn" href="#vocab">${esc(t('wl.title'))}</a></div>`; return; }
+  }
+  if (my !== renderSeq) return;
+  const q = await progress.dailyQueue({ limit: 200, tagIds, list });
   if (my !== renderSeq) return;
   let banner = '';
+  if (list) {
+    banner = `<div class="card topic-banner row"><span>${esc(t('lists.learning', { name: list.name }))}</span>
+      <span class="spacer"></span><a class="btn small" href="#learn">${esc(t('tags.learnAll'))}</a></div>`;
+  }
   if (tagIds) {
     await tags.load();
     const names = tagIds.map(id => tags.name(tags.get(id))).filter(Boolean);

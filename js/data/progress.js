@@ -207,8 +207,9 @@ async function loadTodayRemote() {
 /**
  * Today's queue as [{ vocab_id, kind }]. Signed in and online with nothing pending:
  * the get_daily_queue RPC; otherwise the same ordering computed locally.
+ * list: a user list from js/data/lists.js ({ id, items }) → get_list_queue.
  */
-export async function dailyQueue({ limit = 100, tagIds = null } = {}) {
+export async function dailyQueue({ limit = 100, tagIds = null, list = null } = {}) {
   await ensure();
   const ids = tagIds && tagIds.length ? tagIds.map(Number).filter(Number.isInteger) : null;
   if (mode === 'remote' && navigator.onLine !== false) {
@@ -216,14 +217,16 @@ export async function dailyQueue({ limit = 100, tagIds = null } = {}) {
     if (!pending.length) {
       const args = { p_limit: limit };
       if (ids) args.p_tag_ids = ids;
-      const { data, error } = await supabase.rpc('get_daily_queue', args);
+      if (list) args.p_list_id = list.id;
+      const { data, error } = await supabase.rpc(list ? 'get_list_queue' : 'get_daily_queue', args);
       if (!error && Array.isArray(data)) return data.filter(r => vocab.get(r.vocab_id));
       console.warn('progress: get_daily_queue failed, using the local order', error);
     }
   }
   // Local order, same rules: a tag filter narrows the words; buildQueue then skips the cards
   // of other words but still counts every new card of today against the daily limit.
-  let words = corpusWords();
+  // A user list (session 12): its own words, whatever the corpus setting.
+  let words = list ? [...list.items].map(id => vocab.get(id)).filter(Boolean) : corpusWords();
   if (ids) {
     await tags.load();
     const m = tags.matcher(ids);

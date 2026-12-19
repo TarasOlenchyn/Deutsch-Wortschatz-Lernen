@@ -15,7 +15,8 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 8b | Data enrichment (IPA, examples) | — |
 | 9 | Full i18n, navigation, branding, performance | done, live (merged 2026-12-19; Lighthouse mobile 100/100/100/100) |
 | 10 | Security pass and release | done, live (merged 2026-12-19; all SQL tests PASS, migration applied; two-user check waits for a second account) |
-| 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | — |
+| 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | in progress (own session/branch) |
+| 12 | UX simplification: one word list, one word card, «Як це працює», «Мої добірки» (Taras, 2026-12-19) | done in branch `claude/magical-satoshi-dc9a74` (migration not applied, not merged) |
 
 ## Session 2 — Supabase foundation
 
@@ -106,6 +107,14 @@ Taras's architecture remark, to be done after sessions 7–10:
 Constraints that stay (CLAUDE.md): vocabulary IDs are never deleted or renumbered and learning progress is never dropped. A wrong "numbering" is therefore fixed in `freq_rank` (and the display order), never by changing `id`. Translations, ranks and grammar are not invented: uncertain data is marked for review. Destructive data operations need a backup first.
 
 To decide in this session (they touch earlier work): what happens to the admin vocabulary editor and CSV import (session 3), user word proposals (`propose_word`, custom words → proposals), the corpus choices 5k/7k/10k/15k/all (add 20k?), and the classification manager (session 8). Until then sessions 7–10 should not add new admin word-entry features.
+
+## Session 12 — UX simplification (Taras, 2026-12-19)
+
+Goal: a learner understands without help how learning works, where the word list is, where the learned words are, how to open a word card, how to build own lists by topic and where the words come from. Audit, decisions and the "where is what" table: [UX.md](UX.md).
+- One list «Слова» (`#vocab`) with status tabs; `#words` redirects; one word card everywhere; «Прогрес» = numbers and charts only; practice inside «Вчити».
+- Help page `#help` («Як це працює») + first-visit card on Home.
+- «Мої добірки»: migration `20261219150000_user_lists.sql`, `get_list_queue`, test `user_lists.sql`.
+- Removed duplicates and low-value functions (UX.md §4.2). No new admin word-entry features (session 11).
 
 ## Risks
 

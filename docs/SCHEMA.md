@@ -200,6 +200,12 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 
 `id bigint identity PK`, `vocab_id int not null` FK `vocabulary`, `tag_id int null` FK `tags on delete set null`, `action text not null` (`add`, `remove`, `update`, `accept`, `reject`), `source tag_source not null`, `old jsonb`, `new jsonb`, `confidence numeric(3,2)`, `batch_id text`, `model text null`, `actor_id uuid null` FK `profiles on delete set null`, `at timestamptz default now()`. Indexes: `(vocab_id, at desc)`, `(batch_id)`, `(at desc)`.
 
+### 2.12 `user_lists`, `user_list_items` (session 12, «Мої добірки»)
+
+`user_lists`: `id bigint identity PK`, `user_id uuid not null default auth.uid()` FK `profiles on delete cascade`, `name text not null` (1–60 characters after trim), `created_at`, `updated_at` (trigger). Index `(user_id)`.
+`user_list_items`: PK `(list_id, vocab_id)`, `list_id` FK `user_lists on delete cascade`, `vocab_id int` FK `vocabulary on delete restrict`, `added_at`. Index `(vocab_id)`.
+Limits (trigger `user_lists_limit()`, errcode 54000): 50 lists per user, 2,000 words per list. Only active words can be added. Clients may update only `name`. Migration `20261219150000_user_lists.sql`.
+
 ## 3. Functions
 
 | Function | Kind | EXECUTE granted to | Purpose |
@@ -210,6 +216,7 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 | `apply_review(…)` | SECURITY DEFINER | service_role | progress + history + stats + points in one transaction (ADR 0005) |
 | `apply_migration(…)` | SECURITY DEFINER | service_role | writes imported cards (`source = 'migration'`), sets `local_migrated_at` |
 | `get_daily_queue(p_tag_ids int[] default null, p_limit int default 100)` | SECURITY INVOKER | authenticated | queue order per ARCHITECTURE §2.4, scoped by `auth.uid()` |
+| `get_list_queue(p_list_id bigint, p_limit int default 100)` | SECURITY INVOKER, stable | authenticated | same order and daily new-word limit as `get_daily_queue`, but over the active words of one own list, ignoring the corpus; another user's list → 42501 (session 12) |
 | `get_corpus_counts()` | SECURITY INVOKER | anon, authenticated | per corpus (5000/7000/10000/15000/all): total; for a signed-in caller also studied/learning/learned/unstudied (anon: 0 / total) |
 | `get_my_stats(p_days int default 30)` | SECURITY INVOKER, stable | authenticated | "My Progress" (session 5): corpus and overall counts, due/overdue, today vs goal, totals with the live streak, accuracy, daily series of `p_days` (clamped 1–400) in the user's time zone; scoped by `auth.uid()`, raises 42501 without a profile. Definitions: §6 |
 | `propose_word(p jsonb)` | SECURITY DEFINER | authenticated | inserts `status = 'proposed'`, `created_by = auth.uid()`; max 50/day/user |
@@ -252,6 +259,8 @@ S = select, I = insert, U = update, D = delete. "own" = `user_id = auth.uid()` (
 | `tag_parents` | S | S | S · I · U · D |
 | `tag_assignments` | S (for active words) | S (for active words) | S · I · U · D |
 | `classification_log` | — | — | S · I/U/D — (import/Edge Function, trigger) |
+| `user_lists` | — | S own · I/U/D own, active account (U: `name` only) | same as USER (lists are private; no admin read) |
+| `user_list_items` | — | S for own lists · I/D for own lists, active account (I: active words only) · U — | same as USER |
 
 Deactivated users: every USER write path requires `is_active()`, the Edge Functions reject them, and `leaderboard()` excludes them. They can still sign in and read their own data.
 
@@ -259,6 +268,7 @@ Deactivated users: every USER write path requires `is_active()`, the Edge Functi
 
 - `supabase/tests/rls_profiles.sql`: user A cannot read/update user B; cannot set own `role`/`status`.
 - `supabase/tests/rls_vocabulary.sql`: user insert/update/delete via REST rejected; anon sees only active words.
+- `supabase/tests/user_lists.sql` (session 12): anon has no access; owner creates, renames, fills and deletes; another user sees and changes nothing; `get_list_queue` includes out-of-corpus words and shares the daily new-word limit; 50-list limit.
 - `supabase/tests/rls_progress.sql`: user cannot insert/update progress, history, points directly; sees only own rows.
 - `supabase/tests/points_idempotency.sql`: same `client_review_id` / event twice → one ledger row; every award rule and every no-points case (session 6).
 - `supabase/tests/rls_leaderboard.sql`: hidden, deactivated and zero-point users not on the board; only public columns; own row for a hidden user; anon denied own position and ledger (session 6).

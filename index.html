@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://pmjyxoerszutonbfvzdf.supabase.co" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
   <a class="skip-link" href="#app" data-i18n="nav.skip">Перейти до змісту</a>
@@ -44,6 +44,7 @@
       <a href="#admin/users" id="nav-admin" data-shell-view="admin" hidden><span class="ico" aria-hidden="true">🛠️</span><span class="lbl" data-i18n="nav.admin"></span><span class="lbl-s" data-i18n="nav.short.admin"></span></a>
     </nav>
     <div class="toolbar-top">
+      <a class="icon-btn help-btn" href="#help" data-shell-view="help" data-i18n-title="nav.help" data-i18n-aria="nav.help"><span aria-hidden="true">?</span></a>
       <button class="icon-btn lang-btn" id="lang-toggle" type="button" data-i18n-title="nav.language" data-i18n-aria="nav.language">EN</button>
       <button class="icon-btn" id="theme-toggle" type="button" data-i18n-title="nav.theme" data-i18n-aria="nav.theme"><span aria-hidden="true">◐</span></button>
     </div>
@@ -54,6 +55,7 @@
   </main>
 
   <footer class="footer">
+    <div class="small"><a href="#help" data-i18n="footer.help">Як це працює</a></div>
     <div class="muted small" data-i18n="footer.storage"></div>
     <div class="muted small"><span data-i18n="footer.ranks">Частотні ранги:</span> <a href="https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/" target="_blank" rel="noopener">DeReWo</a> © Institut für Deutsche Sprache, Mannheim (CC BY-NC 3.0)</div>
     <div class="small"><span data-i18n="footer.copyright">© 2026 Тарас Оленчин</span> · <span data-i18n="footer.impl">Реалізація — Claude Code</span></div>
@@ -74,6 +76,6 @@
   }
   </script>
   <script src="js/forms.js?v=5" defer></script>
-  <script type="module" src="js/main.js?v=14"></script>
+  <script type="module" src="js/main.js?v=15"></script>
 </body>
 </html>

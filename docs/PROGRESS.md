@@ -427,3 +427,42 @@ Worked in branch `claude/session-10-security-bcb75c`. On Taras's go-ahead (2026-
 3. **Перевірки з паролем (тим самим другим акаунтом, в інкогніто):** вийти → увійти знову → «Забули пароль?» (лист прийде лише якщо e-mail — член вашої команди Supabase або після SMTP) → відкрийте `#admin/users`: має з'явитися «Немає доступу» (не адмін). На телефоні: «Вчити далі» → кнопка 🎤 → скажіть переклад українською.
 4. **Налаштування Auth у Dashboard:** Authentication → Providers → Email → мінімальна довжина пароля **8**; Authentication → Emails → SMTP Settings → власний SMTP (Brevo, Resend, Gmail app password…), потім шаблони з `docs/EMAIL_TEMPLATES.md`. «Leaked password protection» доступний лише на платному плані Pro — на безкоштовному залишається вимкненим.
 5. Необов'язково: у Chrome F12 → Application → Service workers — має бути `sw.js` «activated», у Cache storage `wortschatz-v19` .
+
+## Session 12 — UX simplification (2026-12-19)
+
+Worked in branch `claude/magical-satoshi-dc9a74`; **not merged, not pushed, migration not applied**. Audit, decisions and the "where is what" table: [UX.md](UX.md).
+
+**Done**
+- Audit of the six learner questions (UX.md §1): three word lists, three word cards, statistics split, no explanation of learning or of where words come from.
+- Taras's decisions (AskUserQuestion): IA approved; new feature «Мої добірки»; `#add` kept as «Своє слово» with an honest explanation; later: remove duplicate and low-value functions.
+- Navigation: «Головна · Вчити · Слова · Прогрес · Рейтинг · Акаунт» + «?» (`#help`) in the top bar and «Як це працює» in the footer.
+- «Слова» (`#vocab`) is the one list: status tabs Усі / Вивчаю / Вивчені / Нові / На сьогодні with counts, search, «Теми», «Мої добірки», «Фільтри»; «Вчити цю тему», «Вчити цю добірку», «Зберегти як добірку», «Картки з цих слів»; deep links `#vocab/learned`, `#vocab/list/<id>`, `#vocab/tag/<id>`, `#vocab/<id>`. `#words` redirects here, `#word/<id>` opens the card on it.
+- One word card (`word-detail.js`) everywhere: topic chips (→ filtered list), «Мої добірки» (add/remove), forms, dictionaries, progress with "what does the status mean", review history on demand (moved from the `#progress` drawer).
+- «Як це працює» page: where is what, learning and the four ratings, daily limit, goal, corpus, statuses, word list, word card, topics and lists, where words come from (project-built corpus from DeReWo, admins curate, own words stay local and become proposals on the first sign-in import), free practice. First-visit card with 4 steps on Home.
+- Home: «План на сьогодні» + goal in one card, «Мої слова» links; practice moved to «Вчити»; «Прогрес»: numbers and charts only, state legend links into «Слова».
+- Removed (UX.md §4.2): `#words` page, progress word lists and drawer, short vocab dialog, Home stat tiles and practice tiles, DeReWo candidates on `#add`, local editing of shared words (revert of earlier edits stays), data-completeness table on `#stats`, custom rank range, three sort options, frequency-stars field.
+- «Мої добірки»: `js/data/lists.js`, migration with tables, RLS, limits and `get_list_queue`, SQL test, learn a list via `#learn/list/<id>`. The client hides the feature while the tables are missing.
+
+**Files changed**
+- New: `docs/UX.md`, `js/data/lists.js`, `js/views/help.js`, `supabase/migrations/20261219150000_user_lists.sql`, `supabase/tests/user_lists.sql`.
+- Changed: `js/views/vocab.js` (rewritten), `js/views/word-detail.js`, `js/views/home.js`, `js/views/progress.js`, `js/views/add.js`, `js/views/stats.js`, `js/learn/recall.js`, `js/data/progress.js`, `js/main.js`, `js/core/i18n.js` (VERSION 9), `index.html` (`style.css?v=13`, `main.js?v=15`, help link), `sw.js` (`CACHE = 'wortschatz-v20'`), `css/style.css`, `i18n/uk.json`, `i18n/en.json` (128 keys added or changed), `docs/SCHEMA.md` (§2.12, functions, RLS), `docs/ROADMAP.md` (row 12).
+- Deleted: `js/views/words.js`.
+
+**Migrations**: `20261219150000_user_lists.sql` — written, **not applied** (waits for Taras).
+
+**Tests run**
+- JS unit tests `tests/index.html`: **26/26 PASS**.
+- Browser (built-in, `localhost:8002`, anonymous, fresh origin): Home, Слова (all tabs, topic filter, `#vocab/learned`, `#vocab/tag/1`), word card from the list and from `#word/5`, `#words` → `#vocab`, Вчити (explanation + practice block), Своє слово, Прогрес (anonymous), Як це працює (`#help/lists`) at 375 px and desktop, uk and en: no console errors, no horizontal overflow (375 px measured).
+- `supabase/tests/user_lists.sql`: **not run** (needs the migration on the database; no local Postgres here).
+- Not checked: signed-in pages (lists, history in the card, `#progress`) — no session on the test origin; Taras's account was not used. Lighthouse not re-run.
+
+**Open issues**
+- Unused i18n keys of the removed parts (`words.*`, `add.cand.*`, `progress.list.*`) and old CSS (`.drawer`, `.prow`, `.vocab-toolbar`) are still in the files; harmless, to clean up later.
+- `data/candidates.json` is no longer used by the app (kept for session 11).
+- Own words of a signed-in user stay local (they become proposals only through the first-sign-in import); session 11 decides about `propose_word`.
+
+**Needs Taras** (покроково, українською)
+1. **Перегляньте зміни локально або попросіть Claude злити гілку.** Поки гілка `claude/magical-satoshi-dc9a74` не злита в `main`, сайт не змінюється.
+2. **Дозвіл на міграцію «Мої добірки».** Напишіть Claude «застосуй міграцію добірок» — Claude виконає `supabase db push` (спершу dry run, лише файл `20261219150000_user_lists.sql`) і тест `supabase/tests/user_lists.sql`. Без міграції сайт працює, просто без «Моїх добірок».
+3. Після злиття: увійдіть у свій акаунт → «Слова» → «Теми» → позначте тему → «Зберегти як добірку» → «Вчити цю добірку». Відкрийте будь-яке слово → «Додати до добірки» і «Історія повторень».
+4. Необов'язково: Lighthouse (Chrome F12 → Lighthouse → Mobile) на живому сайті після злиття — має лишитися ≥ 90.

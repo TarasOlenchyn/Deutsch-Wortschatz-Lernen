@@ -22,8 +22,11 @@ route('account',  { load: () => import('./views/account.js'), auth: true });
 route('vocab',    { load: () => import('./views/vocab.js') });
 route('home',     { load: () => import('./views/home.js') });
 route('learn',    { load: () => import('./learn/recall.js') });
-route('words',    { load: () => import('./views/words.js') });
-route('word',     { load: () => import('./views/words.js') });
+route('help',     { load: () => import('./views/help.js') });
+// Session 12: one word list. The old «Мої слова й прогрес» (#words) redirects to it;
+// #word/<id> opens the word card on top of the list.
+route('words',    { redirect: () => '#vocab' });
+route('word',     { load: () => import('./views/vocab.js') });
 route('practice', { load: arg => {
   const kind = arg.split('/')[0];
   if (kind === 'test') return import('./views/practice/test.js');
@@ -51,7 +54,7 @@ const ADMIN_PAGES = {
 };
 route('admin',    { load: arg => (ADMIN_PAGES[arg.split('/')[0]] || (() => import('./admin/users.js')))(), auth: true, admin: true });
 
-// Main navigation (index.html #mainnav): Home, Continue learning, Vocabulary, My progress,
+// Main navigation (index.html #mainnav): Home, Learn, Words, Progress,
 // Leaderboard, My account and — only when the database says is_admin() — Administration.
 let adminFor = null;   // user id the admin check ran for
 let adminOk = false;
