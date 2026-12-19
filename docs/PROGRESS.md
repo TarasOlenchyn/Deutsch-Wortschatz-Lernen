@@ -348,7 +348,7 @@ Worked in branch `claude/session-8-tags-b20a32`. On Taras's go-ahead (2026-12-19
 
 ## Session 9 — English UI, navigation, branding, performance (2026-12-19)
 
-Worked in branch `claude/session-9-i18n-nav-0dbcbe`. Not merged, not pushed.
+Worked in branch `claude/session-9-i18n-nav-0dbcbe`. On Taras's go-ahead (2026-12-19, «роби це все … сам») fast-forwarded into `main` and pushed (`c5a6a2c`, then the Lighthouse fixes `85f8693`); live on GitHub Pages.
 
 **Done**
 - i18n: every remaining hard-coded string of the views ported from the old app moved to `i18n/uk.json` + `i18n/en.json` (word list `#words`, word dialog, add word + DeReWo suggestions, cards, test, quiz, local statistics, practice hints, word-form tables incl. the adjective table names and "also with sein" note from `js/forms.js`, part-of-speech names via `pos.*`). Admin pages, auth errors (`js/core/errors.js`) and the e-mail redirect pages (`#confirm`, `#reset`, `#forgot`) already used `t()`; a script check finds no literal `t('…')` / `data-i18n` key missing in either dictionary (1,152 keys each, 261 new). The browser check in English found Ukrainian text only in word translations (translation language ≠ interface language).
@@ -356,10 +356,10 @@ Worked in branch `claude/session-9-i18n-nav-0dbcbe`. Not merged, not pushed.
 - Navigation (`index.html`, `js/main.js`, `css/style.css`): Home, Continue learning, Vocabulary, My progress, Leaderboard, My account, and Administration only after `is_admin()` returns true (the profile role is only a pre-check). Desktop: top nav (site name hidden ≤ 1180 px, short labels ≤ 960 px); phone (≤ 760 px): fixed bottom bar with icon + short label. `aria-current="page"`, `aria-label` on the nav and icon buttons, skip link («Перейти до змісту»), visible 3 px focus ring (`--focus`, light/dark). Pages that left the top nav are linked: Vocabulary → «Мої слова й прогрес» (`#words`) and «Додати нове слово»; My account → «Налаштування пристрою»; anonymous «Мій акаунт» → `#settings` with a sign-in/register card; cards/test/quiz from Home.
 - Branding: thin bordeaux `#7b1e2e` banner at the top, in English: "Created by Taras Olenchyn · LinkedIn" (URL `https://www.linkedin.com/in/tarasolenchyn/`, taken from the existing footer). Footer: storage note, DeReWo attribution, «© 2026 Тарас Оленчин · Реалізація — Claude Code» (translated).
 - Performance: admin pages and the leaderboard were already lazy-loaded via `import()`; now they are also removed from the service-worker pre-cache (cached on first use). Vocabulary cache in IndexedDB with snapshot version + field signature + delta cursor exists since session 3 (`js/data/vocab.js`), unchanged.
-- Versions: `css/style.css?v=10`, `js/main.js?v=13`, `js/forms.js?v=4`, i18n `VERSION = '8'`, `CACHE = 'wortschatz-v17'`.
+- Versions: `css/style.css?v=11`, `js/main.js?v=14`, `js/forms.js?v=5`, i18n `VERSION = '8'`, `CACHE = 'wortschatz-v18'`.
 
 **Files changed**
-- `index.html`, `sw.js`, `css/style.css`, `js/main.js`, `js/core/i18n.js`, `js/core/router.js`, `js/forms.js`, `js/views/{ui,words,stats,word-detail,add,settings,account,vocab}.js`, `js/views/practice/{common,cards,test,quiz}.js`, `i18n/uk.json`, `i18n/en.json`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
+- `index.html`, `sw.js`, `css/style.css`, `js/main.js`, `js/data/vocab.js`, `js/views/home.js`, `js/core/i18n.js`, `js/core/router.js`, `js/forms.js`, `js/views/{ui,words,stats,word-detail,add,settings,account,vocab}.js`, `js/views/practice/{common,cards,test,quiz}.js`, `i18n/uk.json`, `i18n/en.json`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
 
 **Migrations**: none (`profiles.ui_language` exists since session 2).
 
@@ -368,16 +368,21 @@ Worked in branch `claude/session-9-i18n-nav-0dbcbe`. Not merged, not pushed.
 - Local browser (python http.server, port 8000, anonymous): all routes in EN and UK, no missing-key warnings, no console errors; desktop (1211 px) and mobile (375 px) layouts; Tab/Enter keyboard navigation with visible focus; admin link hidden for anonymous visitors; language toggle stored in localStorage.
 - Contrast (computed in the page, WCAG formula): nav links 4.97 (light) / 6.51 (dark), active nav 10.16 / 7.29, muted text 4.59 / 7.18, banner 10.16 — all ≥ 4.5.
 - Load (local, warm cache, no throttling): FCP = LCP ≈ 0.45 s, 35 requests, 358 KB; no admin/leaderboard module requested on Home.
-- **Lighthouse not run**: no Node.js / Lighthouse CLI on this machine and the built-in browser has no Lighthouse. The ≥ 90 target is therefore not verified.
+- **Lighthouse (PageSpeed Insights, Lighthouse 13.8.0, mobile, Moto G Power, slow 4G, live site):**
+  - first run after the merge: Performance 84, Accessibility 98, Best practices 100, SEO 100 (CLS 0.136 — the footer moved when the page replaced «Завантаження…»; TBT 360 ms — one 411 ms task on the cold start; heading order h1 → h3 on Home);
+  - fixes (`85f8693`): `main` min-height 100vh; `js/data/vocab.js` builds the search text lazily, processes the snapshot in chunks of 2,000 rows and fills IndexedDB in chunks after the first render (delta writes wait for the fill; meta written last); Home practice cards use h2; `forms.js` deferred; preconnect to jsDelivr and Supabase;
+  - second run: **Performance 100, Accessibility 100, Best practices 100, SEO 100** (FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0, SI 0.9 s).
+- Cold/warm cache check on a fresh origin (`127.0.0.1:8000`): cold load CLS 0, one 50 ms task, 12,223 rows + meta in IndexedDB afterwards; warm reload loads no snapshot; search works with the lazy search text.
+- IndexedDB hardening found while testing: a pending `deleteDatabase` (from another tab) kept the app on «Завантаження…». Now the vocabulary DB closes itself on `versionchange`, and if IndexedDB does not answer within 3 s the app falls back to the snapshot.
 
 **Open issues**
 - Signed-in and admin views (account, My progress, admin pages, admin link visible) not checked in the browser this session (no test login); their strings were already in i18n since sessions 2–8.
-- First visit still downloads the 2.2 MB vocabulary snapshot (once, then IndexedDB); a smaller first-load set would help a cold Lighthouse run.
+- First visit still downloads the 2.2 MB vocabulary snapshot once (then IndexedDB); it no longer blocks the page (Lighthouse 100).
+- The LinkedIn URL could not be verified: LinkedIn shows only a sign-in wall to scripts and anonymous browsers.
 - `#words` and `#vocab` still overlap (merge carried over since session 4).
 - `manifest.webmanifest` description stays Ukrainian (a manifest has one language).
 
 **Needs Taras** (покроково, українською)
-1. **Перевірте гілку локально або після злиття.** Скажіть Claude «злий сесію 9 у main» — сайт оновиться з `main`. Після цього в Chrome натисніть Ctrl+F5.
-2. **Lighthouse (бо Claude не зміг його запустити).** У Chrome: F12 → вкладка «Lighthouse» → Mode «Navigation», Device «Mobile», категорії «Performance» і «Accessibility» → «Analyze page load». Надішліть Claude обидві цифри (ціль ≥ 90) і, якщо нижче, перелік із розділу «Opportunities/Diagnostics».
-3. **Перевірка з вашим адмін-акаунтом:** увійдіть → у меню має з'явитися «Адміністрування»; перемкніть мову EN/UK → після перезавантаження та на іншому пристрої мова має збігатися (вона зберігається в профілі).
-4. **LinkedIn:** у банері використано https://www.linkedin.com/in/tarasolenchyn/ (з футера сайту). Якщо адреса інша — скажіть Claude.
+Злиття, деплой і Lighthouse Claude зробив сам 2026-12-19 (див. вище: 100 / 100 / 100 / 100 на мобільному). Залишилось те, що потребує вашого входу:
+1. **Ваш адмін-акаунт** (Claude не вводить паролі, а Chrome-розширення не було підключене): у Chrome Ctrl+F5 → увійдіть → у меню має з'явитися «Адміністрування» (🛠️). Перемкніть мову EN/UK, перезавантажте сторінку й відкрийте сайт на телефоні — мова має бути та сама (зберігається в профілі).
+2. **LinkedIn:** клацніть «LinkedIn» у бордовому банері вгорі — має відкритися ваш профіль. Якщо ні — надішліть Claude правильну адресу.

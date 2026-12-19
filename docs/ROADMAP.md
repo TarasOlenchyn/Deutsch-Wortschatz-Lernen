@@ -13,7 +13,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 7 | Admin users | done (live; migration applied; anon → 42501 checked; `admin_rpc.sql` PASS) |
 | 8 | Tags and classification | done, live (merged 2026-12-19; migrations applied, tags.sql PASS, 12,223 words classified and imported) |
 | 8b | Data enrichment (IPA, examples) | — |
-| 9 | Full i18n, navigation, branding, performance | done in branch `claude/session-9-i18n-nav-0dbcbe` (not merged; Lighthouse not run — no Node/Lighthouse on the dev machine) |
+| 9 | Full i18n, navigation, branding, performance | done, live (merged 2026-12-19; Lighthouse mobile 100/100/100/100) |
 | 10 | Security pass and release | — |
 | 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | — |
 
