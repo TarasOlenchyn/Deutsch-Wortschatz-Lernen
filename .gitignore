@@ -5,3 +5,8 @@ Thumbs.db
 tools/derewo/
 tools/reports/
 tools/classification/input/
+
+# Secrets: never commit (CLAUDE.md)
+.env
+.env.*
+!.env.example

@@ -386,3 +386,43 @@ Worked in branch `claude/session-9-i18n-nav-0dbcbe`. On Taras's go-ahead (2026-1
 Злиття, деплой і Lighthouse Claude зробив сам 2026-12-19 (див. вище: 100 / 100 / 100 / 100 на мобільному). Залишилось те, що потребує вашого входу:
 1. **Ваш адмін-акаунт** (Claude не вводить паролі, а Chrome-розширення не було підключене): у Chrome Ctrl+F5 → увійдіть → у меню має з'явитися «Адміністрування» (🛠️). Перемкніть мову EN/UK, перезавантажте сторінку й відкрийте сайт на телефоні — мова має бути та сама (зберігається в профілі).
 2. **LinkedIn:** клацніть «LinkedIn» у бордовому банері вгорі — має відкритися ваш профіль. Якщо ні — надішліть Claude правильну адресу.
+
+## Session 10 — Security pass and release (2026-12-19)
+
+Worked in branch `claude/session-10-security-bcb75c` (not merged, not pushed). Full results: [TEST_REPORT.md](TEST_REPORT.md); release report: [RELEASE.md](RELEASE.md).
+
+**Done**
+- All 8 SQL tests run on production: **PASS** (rls_profiles, rls_vocabulary, rls_progress, rls_my_stats, points_idempotency, rls_leaderboard, admin_rpc, tags); row counts identical before and after. JS unit tests **26/26 PASS**.
+- Secret scan of tracked files, full git history (50 commits) and 67 files served by the live site: only the publishable key, in `js/config.js`. `.env`/`.git`/`supabase/.temp` not served. `.gitignore` now ignores `.env`, `.env.*`.
+- Supabase advisors (CLI `db advisors`): 0 errors; 33 warnings (32 "SECURITY DEFINER callable" — by design, each admin RPC checks `is_admin()`; 1 leaked-password protection), 10 info (3 unindexed FKs, 7 unused indexes). Own catalog checks: RLS on all 13 tables, fixed `search_path` on all 63 functions, no unexpected client grants.
+- Migration `20261219120000_security_hardening.sql`: covering indexes for the 3 FKs, `vocab_require_admin()` no longer a REST endpoint. New regression test `supabase/tests/security.sql` (8 checks for the whole schema). Proven by running migration + test in a rolled-back transaction on production (PASS); **not applied**.
+- Live check (built-in browser; Claude in Chrome not connected): anonymous learning, corpus switch 5k→10k→5k keeps the FSRS cards byte-identical, topic session, leaderboard, admin/progress routes redirect to login, anonymous API probes all 42501; signed-in pages and all admin pages read-only (no rating, no setting change). One bug: at 375 px Admin → Users was 505 px wide (admin tab row) → fixed in CSS.
+- `supabase/tests/two_users_live.sql`: read-only proof of independent progress and no leakage between two real accounts (currently NOT READY: one account; PASS in a rolled-back simulation).
+- `docs/RELEASE.md`: features, files, migrations, pinned dependencies, Supabase and admin setup, security model, results, known limitations.
+
+**Files changed**
+- New: `supabase/migrations/20261219120000_security_hardening.sql`, `supabase/tests/security.sql`, `supabase/tests/two_users_live.sql`, `docs/TEST_REPORT.md`, `docs/RELEASE.md`.
+- Changed: `css/style.css` (admin tab row on phones), `index.html` (`style.css?v=12`), `sw.js` (`CACHE = 'wortschatz-v19'`, `style.css?v=12`), `.gitignore`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
+
+**Migrations**: `20261219120000_security_hardening.sql` — written and tested in a rolled-back transaction, **not applied** (Needs Taras 1).
+
+**Tests run**: see above and TEST_REPORT.md (8 SQL tests PASS, `security.sql` FAIL 5 before / PASS with the migration, 26/26 JS, advisors, secret scan, live browser desktop + 375 px, API probes with the publishable key).
+
+**Open issues**
+- Not checked by Claude (need a password, a microphone or a second account): register, e-mail confirmation, login, logout, reset, voice input, a regular user opening admin pages in the UI, two real accounts.
+- No custom SMTP yet: new people on other e-mail addresses get no confirmation e-mail.
+- `README.md` feature list still describes the old Leitner/localStorage app in parts.
+- Unused-index advisor notes kept on purpose (one real user so far).
+
+**Needs Taras** (покроково, українською)
+1. **Злиття гілки й міграція.** Скажіть Claude «зливай і застосовуй» — Claude сам зробить fast-forward `claude/session-10-security-bcb75c` у `main`, push (виправлення меню адмінки на телефоні), `supabase db push --linked` і тест `security.sql`. Або самі в PowerShell у папці проєкту (після злиття в `main`):
+   - `supabase db push --linked --dry-run` — у списку має бути лише `20261219120000_security_hardening.sql`;
+   - `supabase db push --linked`;
+   - `supabase db query --linked -f supabase/tests/security.sql` — останній рядок `security: PASS`.
+2. **Другий акаунт (зараз, коли зручно).** Без власного SMTP лист-підтвердження на іншу адресу не прийде, тому створіть користувача в панелі: Supabase Dashboard → Authentication → Users → **Add user → Create new user** → e-mail (наприклад, ваша друга адреса) і пароль → увімкніть **Auto Confirm User** → Create. Пароль Claude не надсилайте.
+   - Відкрийте сайт у вікні інкогніто (Ctrl+Shift+N), увійдіть другим акаунтом, «Вчити далі» → оцініть 5–10 слів (різними оцінками).
+   - У звичайному вікні (ваш адмін-акаунт) оцініть кілька слів теж (перші слова Топ 5000 однакові для обох — так буде спільне слово з різним розкладом).
+   - Напишіть Claude «другий акаунт готовий» — Claude запустить `supabase/tests/two_users_live.sql` (лише читання) і запише результат.
+3. **Перевірки з паролем (тим самим другим акаунтом, в інкогніто):** вийти → увійти знову → «Забули пароль?» (лист прийде лише якщо e-mail — член вашої команди Supabase або після SMTP) → відкрийте `#admin/users`: має з'явитися «Немає доступу» (не адмін). На телефоні: «Вчити далі» → кнопка 🎤 → скажіть переклад українською.
+4. **Налаштування Auth у Dashboard:** Authentication → Providers → Email → мінімальна довжина пароля **8**; Authentication → Emails → SMTP Settings → власний SMTP (Brevo, Resend, Gmail app password…), потім шаблони з `docs/EMAIL_TEMPLATES.md`. «Leaked password protection» доступний лише на платному плані Pro — на безкоштовному залишається вимкненим.
+5. Необов'язково: у Chrome F12 → Application → Service workers — має бути `sw.js` «activated», у Cache storage `wortschatz-v19` (після злиття).

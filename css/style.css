@@ -452,7 +452,8 @@ form[aria-busy="true"] { cursor: progress; }
 .rank.derived { color: var(--accent); }
 .chip.unverified { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--text); font-weight: 500; }
 
-.admin-nav { margin-bottom: 12px; }
+.admin-nav { margin-bottom: 12px; display: flex; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+.admin-nav a { white-space: nowrap; flex: none; }
 .seg a { padding: 6px 12px; color: var(--muted); font-weight: 500; text-decoration: none; }
 .seg a.on { background: var(--primary); color: #fff; }
 [data-theme="dark"] .seg a.on { color: #0f141b; }
