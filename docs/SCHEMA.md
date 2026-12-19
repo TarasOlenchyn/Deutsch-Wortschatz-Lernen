@@ -170,12 +170,16 @@ Indexes: `(vocab_id, at desc)`, `(actor_id, at desc)`, `(at desc)`.
 
 ### 2.9 `tags`, `tag_parents`
 
-`tags`: `id int identity PK`, `slug text not null unique` (`check (slug ~ '^[a-z0-9-]+$')`), `type tag_type not null`, `name_de`, `name_uk`, `name_en text not null`, `description text`, `parent_id int null` FK `tags(id) on delete restrict` (primary parent, for the tree), `sort_order int default 0`, `created_at`, `updated_at`.
+`tags`: `id int identity PK`, `slug text not null unique` (`check (slug ~ '^[a-z0-9-]+$')`), `type tag_type not null`, `name_de`, `name_uk`, `name_en text not null`, `description text`, `parent_id int null` FK `tags(id) on delete restrict` (primary parent, for the tree), `rule_value text null` (session 8: non-null exactly for `pos`/`gender` tags, the `vocabulary.pos` / `vocabulary.article` value the tag stands for, unique per type; not insertable by clients), `sort_order int default 0`, `created_at`, `updated_at`.
 Indexes: `(type)`, `(parent_id)`.
+Trigger `tags_check_tree`: a subtopic needs a parent, only subtopics have parents, a parent is a topic/subtopic, no cycles; slug, type and rule of `pos`/`gender` tags are immutable. `tag_parents_check` applies the same rules to extra parents.
+Seed (migration `20261219090000_tags.sql`, `on conflict do nothing`): 12 POS tags, 3 gender tags, 28 topics, 15 subtopics (Tiere → Haustiere/Wildtiere/Vögel/Insekten/Meerestiere; Technologie → Computer/Software/Hardware/Internet/KI, also under IT; Arbeit → Büro/Bewerbung/Arbeitsvertrag/Arbeitsplatz/Arbeitsmarkt).
 
 `tag_parents` (extra parents for multi-parent subtopics): PK `(tag_id, parent_id)`, both FK `tags(id) on delete cascade`, `check (tag_id <> parent_id)`. Index `(parent_id)`.
 
-POS and gender tags exist as rows (`type in ('pos','gender')`, slugs like `pos-substantiv`, `gender-m`) for names and filtering, but are **derived**: view `vocab_tags` = `tag_assignments` ∪ rows computed from `vocabulary.pos` / `vocabulary.article`. A trigger rejects manual assignments of `pos`/`gender` tags.
+POS and gender tags exist as rows (`type in ('pos','gender')`, slugs like `pos-substantiv`, `gender-m`) for names and filtering, but are **derived**: view `vocab_tags` (security_invoker) = `tag_assignments` ∪ rows computed from `vocabulary.pos` / `vocabulary.article` through `rule_value`. A trigger rejects assignments of `pos`/`gender` tags (22023).
+
+`vocabulary.needs_classification` (session 8 trigger): `true` on insert and whenever `lemma`, `uk` or `pos` change; an update that only changes `needs_classification` keeps `updated_at` (no client cache churn). The import sets it to `false`.
 
 ### 2.10 `tag_assignments`
 
@@ -190,7 +194,7 @@ POS and gender tags exist as rows (`type in ('pos','gender')`, slugs like `pos-s
 | `batch_id` | text null | e.g. `batch_012` |
 | `created_at`, `updated_at` | timestamptz | |
 
-PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verified'`. Imports never overwrite `status = 'verified'`.
+PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verified'`. Imports never overwrite `status = 'verified'` or `source = 'admin'` rows and never re-add a tag an admin rejected (`classification_log` action `reject`). Trigger `tag_assignments_before_write`: `ai` + `auto` with confidence < 0.7 → `needs_review`. Trigger `tag_assignments_log` writes every insert/update/delete to `classification_log` (action from `dwl.class_action`: accept/reject, else add/update/remove). Learners see only `auto` and `verified` (`vocab_tag_map()`).
 
 ### 2.11 `classification_log` (append-only)
 
@@ -221,6 +225,13 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 | `admin_vocab_search(…)`, `admin_vocab_stats()`, `admin_vocab_history(id)` | SECURITY DEFINER | authenticated (checks `is_admin()`, raises 42501) | admin list views (all / proposed / incomplete / duplicates), counts, audit history |
 | `admin_vocab_save(p jsonb)`, `admin_vocab_set_status(int[], vocab_status)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | create/edit; approve / reject / archive / restore with audit rows |
 | `admin_vocab_import(rows, status, dry_run)`, `admin_vocab_import_base(rows, overwrite)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | CSV/TSV and proposal import with duplicate check; one-time base import keeping ids 1–12240 |
+| `tag_descendants(int[])` | stable | all | ids plus all subtopics (parent_id ∪ tag_parents, recursive) |
+| `vocab_tag_map()` | SECURITY DEFINER, stable | anon, authenticated | (tag_id, vocab_ids[]) of `auto`/`verified` assignments on active words: the client tag cache |
+| `tag_filter_groups(int[])` | stable | anon, authenticated | splits tag ids into pos values, gender values, topic ids (with descendants), grammar ids; unknown id → 22023. Used by `get_daily_queue`: AND across groups, OR within a group |
+| `classification_import(rows, batch, model, dry_run)` | SECURITY DEFINER | — (SQL editor / `db query` only) | idempotent per-word import of the offline classification (see §2.10 rules); returns counts |
+| `admin_classification_import(…)`, `admin_tag_stats()`, `admin_tag_save(jsonb)`, `admin_tag_delete(id, reassign_to)`, `admin_tag_assign(vocab_ids, tag_ids, remove)`, `admin_tag_review(items)`, `admin_tag_words(view, tag_id, q, limit, offset)`, `admin_tag_mark_pending(ids)`, `admin_classification_log_list(vocab_id, batch, limit, offset)` | SECURITY DEFINER | authenticated (checks `is_admin()`, raises 42501) | Classification Manager (session 8). Delete of a used tag without reassignment → `DW003`, of a tag with subtopics → `DW004`; pos/gender tags cannot be created/deleted (22023) |
+
+Own error codes: `DW001` self-action, `DW002` last admin (session 7), `DW003` tag still used, `DW004` tag has subtopics (session 8).
 
 ## 4. RLS policy matrix
 
@@ -253,6 +264,7 @@ Deactivated users: every USER write path requires `is_active()`, the Edge Functi
 - `supabase/tests/rls_leaderboard.sql`: hidden, deactivated and zero-point users not on the board; only public columns; own row for a hidden user; anon denied own position and ledger (session 6).
 - `supabase/tests/rls_my_stats.sql`: `get_my_stats` counts only the caller's rows (A sees own numbers, B zeros), `p_days` clamped, anon denied.
 - `supabase/tests/admin_rpc.sql`: every `admin_*` RPC raises 42501 for a regular user; last admin cannot be demoted.
+- `supabase/tests/tags.sql` (session 8): seed; anon/regular user 42501 on every tag admin RPC and on `classification_import`, no direct writes; derived POS/gender; import rules (needs_review < 0.7, idempotent, dry run, verified/admin kept, rejected not re-added); queue tag filter (descendants, AND/OR, unknown → 22023); taxonomy CRUD (cycle, DW003, DW004, reassign); log append-only; `needs_classification` trigger.
 
 ## 6. Progress definitions (session 5, `get_my_stats`)
 

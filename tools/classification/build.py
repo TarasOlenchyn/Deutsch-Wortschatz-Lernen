@@ -150,7 +150,31 @@ def all_inputs():
                   for p in glob.glob(os.path.join(HERE, 'input', 'batch_*.tsv')))
 
 
+def report():
+    """Totals over all batch_NNN.json: words, tagged, needs_review, top tags, proposals."""
+    import collections, glob as _g
+    words = tagged = review = 0
+    tags, props = collections.Counter(), collections.Counter()
+    files = sorted(_g.glob(os.path.join(HERE, 'batch_[0-9][0-9][0-9].json')))
+    for f in files:
+        for it in json.load(open(f, encoding='utf-8'))['items']:
+            words += 1
+            if it['tags']:
+                tagged += 1
+            tc = it.get('tag_confidence') or {}
+            if any(tc.get(t, it['confidence']) < 0.7 for t in it['tags']):
+                review += 1
+            tags.update(it['tags'])
+            props.update(it.get('proposed_tags') or [])
+    print(f'batches {len(files)}, words {words}, with topic {tagged}, without topic {words - tagged}, '
+          f'words with a needs_review tag {review}, assignments {sum(tags.values())}')
+    print('top tags: ' + ', '.join(f'{t} {n}' for t, n in tags.most_common(20)))
+    print('proposals: ' + ', '.join(f'{t} {n}' for t, n in props.most_common()))
+
+
 def main():
+    if '--report' in sys.argv:
+        return report()
     if '--status' in sys.argv:
         done, inputs = done_batches(), all_inputs()
         todo = [n for n in inputs if n not in done]
