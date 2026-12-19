@@ -1,0 +1,281 @@
+6601 bildung kommunikation~0.6
+6602 essen
+6603 gesundheit beruf
+6604 essen
+6605 bildung kommunikation~0.6 ! grammar term
+6606 wohnung
+6607 verkehr
+6608 bildung kommunikation~0.6 ! grammar term
+6609 reisen
+6610 wohnung +medien~0.6
+6611 gesundheit
+6612 bildung
+6613 beruf verkehr
+6614 bildung kommunikation~0.6 ! grammar term
+6615 bildung buero~0.6
+6616 software internet~0.6
+6617 bildung
+6618 bildung
+6619 reisen
+6620 reisen
+6621 hardware kommunikation~0.6
+6622 gesundheit
+6623 beruf essen~0.6
+6624 gesundheit
+6625 kommunikation
+6626 gesundheit beruf
+6627 beruf bildung~0.6
+6628 kleidung
+6629 +geografie
+6630 essen
+6632 gesundheit
+6633 +einkaufen kleidung~0.6
+6634 wohnung
+6635 +geografie
+6636 +geografie
+6637 +geografie
+6638 bildung~0.6 kommunikation~0.6
+6639 +medien +kultur
+6640 +geografie~0.6 menschen~0.6
+6641 finanzen
+6642 technologie~0.6 haus~0.6
+6643 bildung
+6644 arbeitsplatz beruf~0.6
+6645 familie
+6646 +geografie~0.6
+6647 +kultur freizeit~0.6
+6648 wohnung
+6649 ! no topic
+6650 kommunikation arbeit~0.6
+6651 +geografie~0.6
+6653 zeit
+6655 zeit
+6657 +geografie~0.6
+6659 internet
+6662 +recht
+6663 +medien beruf~0.6
+6664 sport freizeit
+6665 emotionen gesundheit~0.6
+6666 beruf arbeit~0.6
+6667 familie bildung
+6668 bildung beruf
+6670 +geografie~0.6
+6671 finanzen
+6672 essen wirtschaft~0.6
+6673 finanzen
+6674 freizeit +kultur~0.6
+6675 sport~0.6 technologie~0.6
+6676 emotionen
+6677 finanzen verwaltung
+6678 freizeit +kultur~0.6
+6679 politik menschen~0.6
+6680 freizeit
+6681 wirtschaft beruf~0.6
+6682 sport gesundheit
+6683 arbeitsmarkt finanzen verwaltung~0.6
+6684 freizeit~0.6
+6685 kommunikation
+6686 wirtschaft sport~0.6
+6687 bildung~0.6
+6688 haus~0.6
+6689 beruf
+6690 bildung
+6691 beruf +medien
+6692 +recht~0.6
+6693 menschen~0.6
+6694 ! no topic
+6695 freizeit~0.6
+6696 sport
+6697 kommunikation~0.6
+6698 arbeit finanzen~0.6
+6699 menschen
+6700 technologie~0.6
+6701 essen
+6702 technologie hardware~0.6
+6703 menschen familie~0.6
+6704 emotionen
+6705 kommunikation
+6706 technologie~0.6 wohnung~0.6
+6708 bildung beruf
+6709 buero kommunikation
+6710 bildung zeit~0.6
+6711 freizeit
+6712 kommunikation
+6713 freizeit wetter~0.6
+6714 umwelt +wissenschaft
+6715 finanzen
+6717 verkehr reisen~0.6
+6718 verwaltung finanzen gesundheit~0.6
+6719 sport freizeit~0.6
+6720 finanzen
+6721 emotionen~0.6
+6722 wohnung +recht~0.6
+6723 essen~0.6
+6724 arbeit~0.6 emotionen~0.6
+6725 reisen freizeit
+6726 familie
+6727 politik
+6728 bildung
+6729 zeit verkehr~0.6
+6730 gesundheit
+6731 natur +wissenschaft~0.6
+6732 essen
+6733 +koerper gesundheit
+6734 beruf freizeit~0.6
+6735 haus~0.6
+6736 finanzen
+6737 +stadt natur~0.6
+6739 verkehr
+6740 beruf freizeit~0.6
+6741 beruf
+6742 +koerper
+6743 kommunikation verwaltung~0.6
+6744 arbeitsmarkt verwaltung
+6745 bildung~0.6
+6746 familie finanzen verwaltung~0.6
+6747 +recht
+6748 freizeit sport reisen~0.6
+6749 ! no topic
+6751 ! no topic
+6752 essen
+6753 verkehr wohnung~0.6
+6754 +medien~0.6 freizeit~0.6
+6755 verwaltung~0.6
+6756 wohnung haus~0.6
+6757 bildung
+6759 familie
+6762 verkehr
+6763 computer
+6764 bildung
+6765 wohnung beruf
+6766 kleidung
+6767 menschen~0.6
+6768 freizeit +stadt~0.6
+6769 kommunikation
+6770 kommunikation~0.6
+6771 finanzen
+6774 verwaltung politik~0.6
+6775 +einkaufen
+6776 +geografie~0.6 menschen~0.6
+6777 computer
+6778 gesundheit verkehr
+6779 essen tiere~0.6
+6780 beruf haus~0.6
+6781 essen +einkaufen
+6782 +geografie~0.6 menschen~0.6
+6783 verwaltung
+6784 wirtschaft +medien~0.6
+6785 haus~0.6 verwaltung~0.6
+6786 verwaltung
+6787 ! no topic
+6788 kommunikation
+6789 beruf arbeitsmarkt~0.6
+6790 verwaltung politik~0.6
+6791 zeit verkehr~0.6
+6792 bildung
+6793 bildung kommunikation
+6794 reisen verwaltung
+6795 essen~0.6
+6796 bildung
+6797 freizeit
+6798 essen
+6799 sport
+6800 +medien
+6801 beruf it
+6802 +koerper
+6803 trinken
+6804 bildung
+6805 computer internet~0.6
+6806 verkehr
+6807 wetter kleidung~0.6
+6808 freizeit natur~0.6
+6809 +geografie~0.6
+6810 sport
+6811 beruf +gesellschaft~0.6
+6812 gesundheit beruf
+6813 internet wirtschaft~0.6
+6814 arbeit zeit~0.6
+6815 verkehr~0.6 kleidung~0.6
+6816 wohnung umwelt~0.6
+6817 technologie~0.6 arbeit~0.6
+6818 kommunikation
+6819 verkehr
+6820 wohnung
+6821 ! function word
+6822 finanzen buero
+6823 finanzen verkehr~0.6
+6824 wohnung
+6825 essen
+6826 beruf arbeitsplatz~0.6
+6827 arbeitsplatz~0.6
+6828 gesundheit
+6829 sport
+6830 natur +pflanzen
+6831 haus~0.6
+6832 essen
+6833 technologie +recht~0.6
+6834 haus~0.6
+6835 emotionen kommunikation~0.6
+6836 kommunikation
+6837 bildung
+6838 freizeit +stadt~0.6
+6839 bildung familie~0.6
+6841 essen
+6842 familie
+6843 verwaltung
+6844 bildung beruf arbeitsmarkt~0.6
+6845 kleidung~0.6
+6846 computer~0.6
+6847 familie
+6848 gesundheit
+6849 essen
+6850 internet
+6851 finanzen
+6852 umwelt haus~0.6
+6853 freizeit emotionen~0.6
+6854 bildung
+6855 wohnung~0.6 reisen~0.6
+6856 bildung familie
+6858 finanzen arbeitsvertrag~0.6
+6859 arbeit
+6860 verkehr technologie
+6861 beruf
+6862 wohnung menschen~0.6
+6863 verwaltung
+6864 gesundheit
+6865 bildung freizeit~0.6
+6866 bewerbung arbeitsmarkt
+6867 bildung finanzen
+6868 beruf
+6869 +koerper~0.6
+6870 beruf haus~0.6
+6871 bildung sport
+6872 +koerper~0.6
+6873 arbeitsmarkt
+6874 wohnung zeit~0.6
+6875 beruf~0.6
+6876 freizeit
+6877 bildung
+6878 +einkaufen~0.6
+6879 kommunikation computer~0.6
+6880 freizeit reisen
+6881 haus
+6882 essen
+6883 computer internet~0.6
+6884 arbeit beruf~0.6
+6885 umwelt haus~0.6
+6886 freizeit essen~0.6
+6887 beruf bewerbung~0.6
+6888 arbeitsplatz gesundheit~0.6
+6889 gesundheit
+6890 bildung
+6891 kleidung~0.6
+6892 finanzen
+6893 haus
+6894 beruf arbeitsmarkt bildung~0.6
+6895 internet
+6896 arbeitsvertrag arbeitsmarkt~0.6
+6897 essen
+6898 verwaltung familie~0.6
+6899 beruf~0.6
+6900 verkehr verwaltung

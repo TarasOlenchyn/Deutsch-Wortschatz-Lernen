@@ -1,0 +1,279 @@
+6901 bildung kommunikation~0.6
+6902 verwaltung wohnung~0.6
+6904 freizeit reisen~0.6
+6905 finanzen
+6906 emotionen~0.6 arbeit~0.6
+6907 gesundheit
+6908 beruf tiere
+6909 gesundheit
+6910 ! no topic
+6911 kleidung
+6912 buero technologie~0.6
+6913 bildung
+6914 +charakter~0.6
+6915 bewerbung
+6916 +einkaufen
+6917 buero arbeitsplatz~0.6
+6918 umwelt
+6919 finanzen verwaltung~0.6
+6920 freizeit sport~0.6
+6921 tiere~0.6
+6922 haus essen~0.6
+6923 wohnung
+6924 essen
+6925 haus technologie~0.6
+6926 gesundheit
+6927 gesundheit beruf
+6928 finanzen
+6929 wohnung verwaltung~0.6
+6930 hardware internet
+6931 arbeitsplatz beruf~0.6
+6932 familie verwaltung~0.6
+6933 +koerper
+6934 internet
+6935 essen
+6936 finanzen verwaltung~0.6
+6937 essen
+6938 kleidung~0.6
+6939 +farben~0.6
+6940 kommunikation internet buero~0.6
+6941 beruf kleidung
+6942 gesundheit
+6943 kleidung +einkaufen
+6944 verkehr
+6945 verwaltung wohnung~0.6
+6946 bildung kommunikation~0.6
+6947 gesundheit
+6948 bildung~0.6
+6949 beruf
+6950 finanzen
+6951 arbeitsvertrag arbeitsmarkt~0.6
+6952 bildung
+6953 kleidung freizeit~0.6
+6954 gesundheit
+6955 haus~0.6
+6956 haus essen~0.6
+6957 buero zeit
+6958 wirtschaft arbeit~0.6
+6959 bildung
+6960 haus essen~0.6
+6961 gesundheit
+6962 freizeit
+6963 kommunikation +medien~0.6
+6964 finanzen
+6965 essen
+6966 arbeitsmarkt bewerbung
+6967 haus essen~0.6
+6968 freizeit
+6969 verwaltung~0.6
+6970 buero beruf~0.6
+6971 trinken~0.6
+6972 kommunikation
+6973 verkehr
+6974 freizeit
+6975 finanzen
+6976 zeit arbeit~0.6
+6977 kleidung
+6978 essen
+6979 ! no topic
+6980 haus~0.6
+6981 gesundheit beruf
+6982 ! no topic
+6983 bildung beruf
+6984 reisen verkehr
+6985 kommunikation~0.6
+6986 arbeitsplatz
+6987 arbeit zeit
+6988 haus wohnung
+6989 umwelt
+6990 finanzen
+6991 beruf finanzen
+6992 wohnung
+6993 familie finanzen verwaltung~0.6
+6994 umwelt
+6995 verkehr sport~0.6
+6996 haus
+6997 finanzen
+6998 bildung beruf
+6999 essen
+7000 bildung
+7001 haus freizeit~0.6
+7002 +koerper~0.6
+7003 kleidung
+7004 internet +einkaufen
+7005 essen
+7006 gesundheit arbeitsvertrag~0.6
+7007 +farben
+7008 essen
+7009 haus
+7010 essen
+7011 kommunikation
+7012 umwelt
+7013 gesundheit~0.6 umwelt~0.6
+7014 finanzen
+7015 finanzen
+7016 bildung familie
+7017 bildung
+7018 verkehr reisen~0.6
+7019 verwaltung kommunikation
+7020 beruf +medien~0.6
+7021 wohnung
+7022 verkehr reisen
+7023 verkehr reisen~0.6
+7024 bildung beruf
+7025 gesundheit beruf
+7026 freizeit
+7027 +koerper gesundheit~0.6
+7028 finanzen
+7029 essen
+7030 verwaltung
+7031 beruf technologie~0.6
+7032 familie verwaltung
+7033 bildung
+7034 sport
+7035 trinken
+7036 arbeitsplatz beruf~0.6
+7037 gesundheit
+7038 essen
+7039 gesundheit~0.6
+7040 +einkaufen~0.6
+7041 kleidung sport~0.6
+7042 gesundheit
+7043 gesundheit haus~0.6
+7044 reisen
+7045 gesundheit beruf
+7046 computer~0.6 hardware~0.6
+7047 beruf essen
+7048 wohnung~0.6
+7049 haus wohnung~0.6
+7050 ! no topic
+7051 arbeitsmarkt arbeit~0.6
+7052 kommunikation technologie~0.6
+7053 buero arbeitsplatz~0.6
+7054 sport freizeit
+7055 reisen verkehr
+7056 haus
+7057 sport
+7058 +einkaufen
+7059 wohnung~0.6
+7060 familie +einkaufen~0.6
+7061 beruf
+7062 gesundheit
+7063 gesundheit
+7064 buero
+7065 bildung
+7066 finanzen
+7067 wohnung freizeit
+7068 finanzen
+7069 finanzen internet
+7070 finanzen
+7071 wohnung
+7072 gesundheit arbeitsvertrag~0.6
+7073 bildung verwaltung~0.6
+7074 bildung
+7075 freizeit essen~0.6
+7076 wohnung
+7077 verkehr reisen
+7078 haus wohnung
+7079 finanzen
+7080 essen freizeit~0.6
+7081 essen
+7082 gesundheit beruf
+7083 gesundheit~0.6 reisen~0.6
+7084 finanzen
+7085 zeit~0.6
+7086 kommunikation
+7087 arbeitsplatz internet~0.6
+7088 wohnung bildung
+7089 umwelt verkehr
+7090 gesundheit
+7091 +kultur freizeit~0.6
+7092 freizeit +kultur~0.6
+7093 verwaltung~0.6
+7094 kommunikation zeit~0.6
+7095 haus
+7096 ! no topic
+7097 wohnung technologie~0.6
+7098 bildung
+7099 bildung
+7100 bildung
+7101 beruf essen
+7102 haus wohnung~0.6
+7103 kleidung
+7104 kleidung
+7105 essen
+7106 freizeit +einkaufen~0.6
+7107 haus technologie~0.6
+7108 +medien wirtschaft~0.6
+7109 politik~0.6 +gesellschaft
+7110 bildung
+7111 sport gesundheit~0.6
+7112 finanzen
+7113 wirtschaft~0.6
+7114 essen
+7116 ! function word
+7117 ! function word
+7118 menschen~0.6
+7119 politik verwaltung~0.6
+7120 +medien
+7121 politik verwaltung~0.6
+7123 sport
+7126 politik
+7127 ! function word
+7130 politik
+7131 verwaltung~0.6 politik~0.6
+7132 freizeit +kultur
+7133 beruf kleidung
+7134 +medien~0.6
+7136 +stadt
+7139 zeit
+7140 freizeit beruf~0.6 +kultur~0.6
+7141 +medien~0.6
+7142 bildung +kultur~0.6
+7145 freizeit +kultur~0.6
+7146 sport~0.6 +kultur~0.6
+7148 +mengen
+7149 politik
+7150 sport
+7151 politik~0.6
+7152 zeit
+7153 +recht
+7154 wirtschaft~0.6
+7155 +kultur bildung~0.6
+7156 politik
+7157 sport~0.6 zeit~0.6
+7158 sport
+7159 sport
+7160 +kultur~0.6
+7161 +recht beruf
+7163 politik~0.6 sport~0.6
+7164 kommunikation~0.6 internet~0.6
+7165 sport
+7166 wirtschaft +medien~0.6
+7167 +geografie~0.6 menschen~0.6
+7168 politik beruf~0.6
+7170 verwaltung politik~0.6
+7172 verwaltung~0.6
+7173 arbeit
+7175 ! no topic
+7176 sport
+7177 politik
+7178 +medien
+7179 sport
+7180 +religion
+7181 sport bildung~0.6
+7182 ! no topic
+7185 kommunikation
+7186 ! no topic
+7188 +medien bildung~0.6
+7189 bildung
+7190 +recht~0.6 finanzen~0.6
+7191 haus~0.6
+7192 +stadt~0.6
+7194 wirtschaft
+7195 sport
+7196 +recht
+7197 politik
+7198 sport freizeit~0.6
+7199 haus wohnung~0.6
+7200 wirtschaft

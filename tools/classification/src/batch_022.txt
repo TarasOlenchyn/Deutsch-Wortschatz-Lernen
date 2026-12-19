@@ -1,0 +1,266 @@
+6301 gesundheit familie~0.6
+6302 bildung
+6308 kommunikation
+6309 bildung
+6310 kommunikation
+6311 reisen
+6314 emotionen~0.6
+6315 kommunikation bildung
+6316 bildung kommunikation~0.6
+6321 bildung~0.6
+6322 gesundheit verwaltung
+6324 gesundheit
+6325 gesundheit~0.6
+6327 haus
+6328 sport~0.6
+6332 natur +pflanzen~0.6
+6334 essen~0.6
+6338 bildung
+6339 trinken haus~0.6
+6340 bildung kommunikation~0.6 ! grammar term
+6341 familie~0.6
+6345 essen~0.6
+6349 verkehr
+6350 haus
+6351 freizeit
+6352 haus~0.6
+6353 zeit +einkaufen~0.6
+6354 internet kommunikation
+6355 +stadt reisen~0.6
+6356 arbeitsplatz
+6357 freizeit~0.6 +kultur~0.6
+6358 +stadt +einkaufen
+6359 +mengen
+6360 bildung
+6361 sport beruf~0.6
+6362 kommunikation politik~0.6
+6364 +geografie~0.6 menschen~0.6
+6365 essen
+6366 arbeitsplatz beruf~0.6
+6367 +religion
+6368 +religion
+6369 zeit freizeit
+6370 internet
+6371 bildung
+6372 ! no topic
+6373 +charakter
+6374 politik~0.6 +geografie~0.6
+6375 gesundheit beruf
+6376 haus wohnung
+6377 haus
+6378 beruf buero
+6379 beruf +einkaufen~0.6
+6380 verkehr
+6381 +wissenschaft~0.6 bildung~0.6
+6382 ! no topic
+6383 gesundheit
+6384 gesundheit beruf
+6386 kommunikation
+6387 +stadt
+6388 verkehr beruf
+6389 verwaltung politik~0.6
+6390 kommunikation
+6391 zeit freizeit~0.6
+6392 finanzen
+6393 freizeit trinken~0.6
+6394 gesundheit beruf~0.6
+6395 ! no topic
+6396 trinken
+6397 gesundheit beruf
+6398 kleidung +religion~0.6
+6399 +einkaufen essen~0.6
+6400 politik bildung
+6401 essen
+6402 kommunikation~0.6
+6403 verkehr
+6404 zeit~0.6
+6405 verwaltung familie~0.6
+6406 beruf +einkaufen~0.6
+6407 haus wohnung~0.6
+6408 bildung
+6409 arbeit beruf~0.6
+6410 verwaltung
+6411 zeit
+6412 zeit freizeit~0.6
+6413 kommunikation +medien~0.6
+6414 verwaltung beruf~0.6
+6415 ! no topic
+6416 bildung bewerbung~0.6
+6417 familie beruf
+6418 essen
+6419 arbeitsvertrag
+6420 arbeitsplatz zeit~0.6 essen~0.6
+6421 wohnung finanzen
+6422 gesundheit
+6423 haus wohnung
+6424 wohnung familie~0.6
+6425 beruf~0.6 natur~0.6
+6426 gesundheit beruf
+6427 haus wohnung~0.6
+6428 zeit~0.6 +religion~0.6
+6429 emotionen
+6430 haus wohnung
+6431 essen
+6432 bildung
+6433 wohnung
+6434 bildung kommunikation~0.6 ! grammar term
+6435 natur +stadt~0.6
+6436 zeit~0.6 +religion~0.6
+6437 kommunikation bildung bewerbung~0.6
+6438 gesundheit zeit~0.6
+6439 verwaltung zeit~0.6
+6440 familie finanzen verwaltung~0.6
+6441 verkehr reisen~0.6
+6442 software computer
+6443 beruf bildung
+6444 beruf bewerbung
+6445 reisen haus~0.6
+6446 wohnung kommunikation~0.6
+6447 +koerper gesundheit~0.6
+6448 bildung
+6449 wohnung finanzen
+6450 +charakter
+6451 haus technologie
+6452 gesundheit
+6453 essen
+6454 familie bildung~0.6
+6455 wohnung
+6456 arbeitsmarkt verwaltung
+6457 kleidung
+6458 essen
+6459 bildung beruf~0.6
+6460 reisen +stadt
+6461 essen
+6462 kommunikation buero~0.6
+6463 verkehr
+6464 finanzen arbeitsvertrag~0.6
+6465 buero
+6466 arbeit~0.6 +charakter~0.6
+6467 gesundheit
+6468 +charakter~0.6
+6469 bildung kommunikation~0.6 ! grammar term
+6470 verkehr finanzen~0.6
+6471 zeit +charakter~0.6
+6472 computer software~0.6
+6473 zeit +religion
+6474 beruf bildung arbeitsmarkt~0.6
+6475 wetter freizeit~0.6
+6476 beruf
+6477 beruf essen
+6478 verkehr
+6479 gesundheit beruf
+6480 +einkaufen freizeit
+6481 trinken
+6482 haus kleidung~0.6
+6483 zeit~0.6
+6485 kleidung sport~0.6
+6486 +medien
+6487 arbeitsplatz
+6488 arbeit zeit~0.6
+6489 gesundheit beruf
+6490 bildung finanzen
+6491 bildung
+6492 buero kommunikation
+6493 bildung +recht~0.6
+6494 haus trinken~0.6
+6495 reisen
+6496 kleidung
+6497 meerestiere wildtiere~0.6
+6498 bildung kommunikation~0.6 ! grammar term
+6499 bildung kommunikation~0.6 ! grammar term
+6500 bildung kommunikation~0.6 ! grammar term
+6501 haus wohnung
+6502 beruf finanzen
+6503 bildung kommunikation
+6504 kommunikation
+6505 kleidung
+6507 bildung~0.6 kommunikation~0.6 ! grammar term
+6508 gesundheit
+6509 gesundheit wohnung~0.6
+6510 gesundheit arbeitsvertrag~0.6
+6511 verkehr
+6512 beruf essen
+6513 familie freizeit
+6514 internet kommunikation
+6515 essen
+6516 haus wohnung
+6517 essen
+6518 kleidung sport
+6519 essen
+6520 essen
+6521 gesundheit~0.6 haus~0.6
+6522 reisen essen~0.6
+6523 zeit~0.6
+6524 arbeitsplatz zeit~0.6
+6525 verwaltung politik~0.6
+6526 wohnung
+6527 beruf buero
+6528 bildung +geografie
+6529 verkehr
+6530 bewerbung
+6531 beruf verkehr
+6532 beruf bildung
+6533 bildung buero~0.6
+6534 reisen~0.6 wohnung~0.6
+6535 beruf buero
+6536 bildung kleidung
+6537 bildung beruf bewerbung~0.6
+6538 haus
+6539 arbeitsvertrag arbeitsmarkt~0.6
+6540 beruf~0.6 +medien~0.6
+6541 ! no topic
+6542 familie verwaltung~0.6
+6543 finanzen +einkaufen~0.6
+6544 haus wohnung~0.6
+6545 kleidung
+6546 bildung kommunikation~0.6
+6547 gesundheit verwaltung
+6548 haus wohnung
+6549 bewerbung
+6550 wohnung finanzen
+6551 bildung kommunikation~0.6 ! grammar term
+6552 verkehr beruf
+6553 essen
+6554 gesundheit essen~0.6
+6555 kleidung
+6556 bildung kommunikation~0.6 ! grammar term
+6557 essen freizeit~0.6
+6558 wohnung finanzen
+6559 haus
+6560 bildung
+6561 gesundheit arbeitsvertrag~0.6
+6562 verkehr
+6564 gesundheit beruf
+6565 beruf essen
+6566 bildung kommunikation~0.6 ! grammar term
+6567 bildung kommunikation~0.6 ! grammar term
+6568 kleidung sport
+6569 reisen zeit~0.6
+6570 zeit~0.6
+6571 gesundheit~0.6 haus~0.6
+6572 +einkaufen
+6574 beruf essen
+6575 freizeit
+6576 bildung kommunikation~0.6 ! grammar term
+6577 kommunikation buero~0.6
+6578 bildung kommunikation~0.6 ! grammar term
+6579 zeit~0.6
+6580 gesundheit beruf
+6581 gesundheit arbeitsvertrag~0.6
+6582 +geografie
+6583 bildung
+6584 +einkaufen finanzen
+6586 gesundheit
+6587 gesundheit
+6588 wetter
+6589 gesundheit
+6590 freizeit~0.6 familie~0.6
+6591 wohnung finanzen
+6593 reisen~0.6 verkehr~0.6
+6594 gesundheit beruf~0.6
+6595 verwaltung
+6596 kleidung~0.6 +koerper~0.6
+6597 sport
+6598 bildung
+6599 gesundheit
+6600 kommunikation

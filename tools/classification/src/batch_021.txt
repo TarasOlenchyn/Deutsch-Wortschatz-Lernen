@@ -1,0 +1,260 @@
+6001 haus
+6002 wildtiere
+6003 reisen~0.6 finanzen~0.6
+6005 verwaltung~0.6 bildung~0.6
+6006 +recht
+6007 bildung kommunikation~0.6
+6008 kommunikation bildung~0.6
+6009 verkehr
+6010 haus~0.6
+6011 +koerper
+6012 haus~0.6
+6013 +koerper
+6014 essen~0.6
+6015 familie
+6016 gesundheit~0.6
+6017 emotionen
+6018 kleidung~0.6 gesundheit~0.6
+6019 verkehr
+6020 +geografie bildung~0.6
+6021 essen
+6022 gesundheit
+6023 gesundheit
+6024 sport
+6025 essen~0.6
+6026 essen
+6027 beruf umwelt~0.6
+6028 kommunikation technologie~0.6
+6029 umwelt
+6030 finanzen
+6031 +koerper
+6032 essen
+6033 +koerper~0.6
+6034 haus~0.6
+6035 +charakter~0.6
+6036 bildung beruf~0.6
+6037 essen
+6038 freizeit finanzen~0.6
+6039 +werkzeuge~0.6
+6040 haus
+6041 haus~0.6
+6042 essen
+6043 wetter
+6044 emotionen
+6045 +koerper~0.6
+6046 essen
+6047 zeit
+6048 emotionen
+6049 emotionen
+6050 ! no topic
+6052 kleidung~0.6 +koerper~0.6
+6054 gesundheit +koerper~0.6
+6056 ! no topic
+6057 kommunikation
+6058 sport~0.6 +koerper~0.6
+6060 bildung +charakter~0.6
+6061 emotionen
+6062 gesundheit
+6063 familie
+6064 familie
+6065 beruf reisen~0.6
+6066 familie
+6067 beruf essen~0.6
+6068 beruf wirtschaft~0.6
+6069 +charakter emotionen~0.6
+6070 emotionen
+6072 emotionen~0.6
+6073 +charakter~0.6
+6074 +recht~0.6
+6075 ! no topic
+6076 familie
+6077 +geografie
+6078 haus
+6079 emotionen
+6080 essen
+6081 essen~0.6
+6082 kleidung
+6083 +koerper~0.6
+6084 familie +recht~0.6
+6085 wohnung~0.6 wetter~0.6
+6086 kommunikation
+6087 kommunikation
+6088 wohnung bildung~0.6
+6089 natur
+6090 +charakter +religion~0.6
+6091 +religion~0.6
+6092 +charakter bildung~0.6
+6093 wetter
+6094 +koerper
+6095 +koerper
+6096 gesundheit wetter~0.6
+6097 +koerper~0.6
+6098 essen
+6099 essen
+6100 essen
+6101 essen
+6102 essen
+6103 essen
+6104 freizeit
+6105 gesundheit~0.6
+6106 gesundheit~0.6
+6107 kommunikation
+6108 kommunikation +charakter
+6109 tiere~0.6
+6110 haustiere
+6111 haus wohnung~0.6
+6113 essen~0.6
+6115 +werkzeuge
+6116 +recht~0.6
+6117 emotionen
+6118 +koerper
+6119 kommunikation~0.6
+6120 familie
+6121 familie
+6122 +recht
+6123 bildung
+6124 essen
+6125 ! no topic
+6127 ! no topic
+6128 wohnung +gesellschaft~0.6
+6129 ! no topic
+6130 ! no topic
+6131 wohnung haus~0.6
+6132 freizeit
+6133 trinken
+6134 kleidung +einkaufen~0.6
+6135 haus technologie~0.6
+6136 finanzen~0.6
+6137 sport~0.6 +charakter~0.6
+6138 tiere
+6140 freizeit~0.6 +kultur~0.6
+6141 emotionen
+6142 verkehr beruf
+6144 essen
+6145 essen +religion~0.6
+6146 finanzen~0.6
+6148 computer~0.6
+6149 ! no topic
+6150 wohnung +recht~0.6
+6151 finanzen beruf~0.6
+6153 computer~0.6
+6154 haus kleidung~0.6
+6155 +geografie
+6156 kleidung +einkaufen~0.6
+6157 verkehr technologie
+6158 kommunikation
+6159 bewerbung arbeitsmarkt
+6162 emotionen
+6163 natur umwelt~0.6
+6164 kleidung
+6165 gesundheit
+6166 bildung~0.6 kommunikation~0.6
+6168 +kultur~0.6
+6169 +koerper
+6170 ! no topic
+6171 natur +pflanzen
+6172 kleidung
+6173 +wissenschaft~0.6
+6174 freizeit kleidung~0.6
+6175 beruf +wissenschaft
+6177 buero~0.6 hardware~0.6
+6178 kommunikation
+6179 +charakter
+6181 haus essen~0.6
+6182 freizeit
+6183 wildtiere
+6184 familie
+6185 haus
+6186 natur zeit~0.6
+6187 ! no topic
+6189 kommunikation bildung~0.6
+6190 bildung kommunikation~0.6
+6191 familie
+6192 wildtiere
+6193 natur
+6196 trinken~0.6
+6197 finanzen
+6199 essen~0.6
+6200 +recht
+6201 emotionen
+6202 +religion
+6203 bildung
+6204 natur
+6205 freizeit~0.6
+6206 gesundheit~0.6 familie~0.6
+6207 bildung~0.6 kommunikation~0.6
+6208 insekten~0.6 +pflanzen~0.6
+6209 kommunikation~0.6
+6210 +recht
+6211 emotionen kommunikation~0.6
+6212 bildung
+6214 kommunikation~0.6 +kultur~0.6
+6215 freizeit~0.6 +kultur~0.6
+6216 gesundheit
+6217 +gesellschaft politik~0.6
+6218 gesundheit~0.6
+6219 ! no topic
+6220 bildung kommunikation~0.6
+6221 insekten
+6222 kleidung sport~0.6
+6223 +charakter
+6224 +koerper
+6225 +koerper
+6226 essen
+6227 kommunikation
+6228 bildung
+6229 essen haus~0.6
+6230 verkehr
+6231 kommunikation~0.6
+6232 bildung~0.6
+6233 +stadt
+6234 reisen verkehr
+6235 freizeit~0.6
+6236 natur
+6239 kommunikation
+6241 gesundheit
+6242 ! no topic
+6243 freizeit
+6245 kommunikation
+6246 gesundheit
+6247 gesundheit
+6248 essen
+6250 verkehr reisen~0.6
+6251 tiere
+6252 freizeit~0.6
+6255 gesundheit
+6257 kleidung essen~0.6
+6258 technologie~0.6
+6259 technologie~0.6
+6260 bildung
+6261 ! no topic
+6262 freizeit
+6263 haus~0.6
+6264 gesundheit
+6265 +recht
+6267 kommunikation~0.6
+6269 ! no topic
+6270 +charakter
+6271 familie
+6272 ! no topic
+6273 tiere~0.6 natur~0.6
+6274 familie
+6275 politik~0.6 reisen~0.6
+6277 +charakter
+6278 haus umwelt~0.6
+6279 ! no topic
+6280 ! no topic
+6282 +wissenschaft
+6283 +recht~0.6
+6285 gesundheit~0.6
+6286 verkehr +stadt
+6287 bildung kommunikation~0.6
+6288 ! no topic
+6289 verwaltung zeit~0.6
+6291 essen
+6292 essen
+6294 zeit essen~0.6
+6295 freizeit
+6297 verkehr zeit
+6298 +recht
+6300 emotionen
