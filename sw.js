@@ -17,7 +17,7 @@ const SHELL = [
   'js/views/migrate-dialog.js?v=30', 'js/views/settings.js?v=30', 'js/views/stats.js?v=30',
   'js/views/ui.js?v=30', 'js/views/vocab.js?v=30', 'js/views/word-detail.js?v=30',
   'supabase/functions/_shared/cards.js?v=30', 'supabase/functions/_shared/fsrs-params.js?v=30',
-  'js/forms.js?v=5', 'i18n/uk.json?v=17', 'i18n/en.json?v=17', 'data/vocab-snapshot.json?v=5',
+  'js/forms.js?v=5', 'i18n/uk.json?v=17', 'i18n/en.json?v=17', 'data/vocab-snapshot.json?v=6',
   'icons/icon.svg', 'manifest.webmanifest',
 ];
 const CDN = 'https://cdn.jsdelivr.net';
