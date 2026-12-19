@@ -50,9 +50,9 @@ async function draw(root) {
     <p class="muted small">${esc(t('home.explain'))}</p>
   </div>
   <div class="grid grid-3" style="margin-top:14px">
-    <a class="card home-link" href="#practice/cards"><h3>🃏 ${esc(t('nav.cards'))}</h3><p class="muted small">${esc(t('home.practiceHint'))}</p></a>
-    <a class="card home-link" href="#practice/test"><h3>✍️ ${esc(t('nav.test'))}</h3><p class="muted small">${esc(t('home.practiceHint'))}</p></a>
-    <a class="card home-link" href="#practice/quiz"><h3>🎯 ${esc(t('nav.quiz'))}</h3><p class="muted small">${esc(t('home.practiceHint'))}</p></a>
+    <a class="card home-link" href="#practice/cards"><h2 class="h3">🃏 ${esc(t('nav.cards'))}</h2><p class="muted small">${esc(t('home.practiceHint'))}</p></a>
+    <a class="card home-link" href="#practice/test"><h2 class="h3">✍️ ${esc(t('nav.test'))}</h2><p class="muted small">${esc(t('home.practiceHint'))}</p></a>
+    <a class="card home-link" href="#practice/quiz"><h2 class="h3">🎯 ${esc(t('nav.quiz'))}</h2><p class="muted small">${esc(t('home.practiceHint'))}</p></a>
   </div>
   <p class="muted small">${esc(t('home.stats', { studied: c.studied, learned: c.learned, unstudied: c.unstudied }))}
     ${signedIn ? ` · <a href="#progress">${esc(t('progress.title'))} →</a>` : ''}</p>`;

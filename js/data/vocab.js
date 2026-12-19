@@ -36,9 +36,16 @@ function openDb() {
       if (!db.objectStoreNames.contains('vocab')) db.createObjectStore('vocab');
       if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
     };
-    req.onsuccess = () => resolve(req.result);
+    req.onsuccess = () => {
+      const db = req.result;
+      // Another tab upgrades or deletes the database: let it, and reopen next time.
+      db.onversionchange = () => { db.close(); dbp = null; };
+      resolve(db);
+    };
     req.onerror = () => { console.warn('vocab: IndexedDB unavailable', req.error); resolve(null); };
     req.onblocked = () => resolve(null);
+    // A stuck IndexedDB must never keep the app on «Завантаження…»: fall back to the snapshot.
+    setTimeout(() => resolve(null), 3000);
   });
   return dbp;
 }
@@ -61,7 +68,10 @@ async function idbReadAll() {
   return { rows: rowsReq.result || [], meta: metaReq.result || null };
 }
 
+let fillPromise = null;          // first cache fill after a snapshot download (delta writes wait for it)
+
 async function idbWrite(puts, deletes, newMeta, clear = false) {
+  if (fillPromise) await fillPromise;
   const db = await openDb();
   if (!db) return;
   const tx = db.transaction(['vocab', 'meta'], 'readwrite');
@@ -92,12 +102,42 @@ function prep(w) {
   w.alt_en = Array.isArray(w.alt_en) ? w.alt_en : [];
   w.unverified_fields = Array.isArray(w.unverified_fields) ? w.unverified_fields : [];
   w.uk = w.uk || '';
+  // Search text, built on first use (folding 12,000 words up front blocked the first render).
   Object.defineProperty(w, '_s', {
-    value: fold([w.lemma, w.article ? w.article + ' ' + w.lemma : '', w.plural, w.uk, w.en,
-      w.alt_uk.join(' '), w.alt_en.join(' ')].join(' | ')),
-    enumerable: false, writable: true,
+    get() {
+      const s = fold([w.lemma, w.article ? w.article + ' ' + w.lemma : '', w.plural, w.uk, w.en,
+        w.alt_uk.join(' '), w.alt_en.join(' ')].join(' | '));
+      Object.defineProperty(w, '_s', { value: s, enumerable: false, writable: true, configurable: true });
+      return s;
+    },
+    set(v) { Object.defineProperty(w, '_s', { value: v, enumerable: false, writable: true, configurable: true }); },
+    enumerable: false, configurable: true,
   });
   return w;
+}
+
+// Long loops give the main thread back every CHUNK rows (keeps the page responsive).
+const CHUNK = 2000;
+const yieldNow = () => new Promise(r => setTimeout(r, 0));
+
+/** First fill of the cache after a snapshot download: chunked transactions, meta last. */
+async function idbFill(all, newMeta) {
+  const db = await openDb();
+  if (!db) return;
+  let tx = db.transaction(['vocab', 'meta'], 'readwrite');
+  tx.objectStore('vocab').clear();
+  tx.objectStore('meta').delete('state'); // an interrupted fill is never mistaken for a complete cache
+  await done(tx);
+  for (let i = 0; i < all.length; i += CHUNK) {
+    await yieldNow();
+    tx = db.transaction('vocab', 'readwrite');
+    const store = tx.objectStore('vocab');
+    for (const w of all.slice(i, i + CHUNK)) store.put(toArray(w), w.id);
+    await done(tx);
+  }
+  tx = db.transaction('meta', 'readwrite');
+  tx.objectStore('meta').put(newMeta, 'state');
+  await done(tx);
 }
 
 function emit(changed) {
@@ -118,15 +158,25 @@ async function doLoad() {
   try { local = await idbReadAll(); } catch (e) { console.warn('vocab: cache read failed', e); }
   if (local && local.rows.length && local.meta && local.meta.fields === FIELDS_SIG) {
     meta = local.meta;
-    for (const a of local.rows) { const w = fromArray(a); words.set(w.id, w); }
+    for (let i = 0; i < local.rows.length; i++) {
+      const w = fromArray(local.rows[i]); words.set(w.id, w);
+      if (i % CHUNK === CHUNK - 1) await yieldNow();
+    }
   } else {
     const res = await fetch(SNAPSHOT_URL);
     if (!res.ok) throw new Error(`vocab snapshot: HTTP ${res.status}`);
     const snap = await res.json();
-    for (const a of snap.rows) { const w = fromArray(a, snap.fields); words.set(w.id, w); }
+    await yieldNow();
+    for (let i = 0; i < snap.rows.length; i++) {
+      const w = fromArray(snap.rows[i], snap.fields); words.set(w.id, w);
+      if (i % CHUNK === CHUNK - 1) await yieldNow();
+    }
     meta = { cursor: snap.snapshot_at || null, cursorId: snap.cursor_id || 0, fields: FIELDS_SIG,
       syncedAt: null, snapshot: SNAPSHOT_VERSION };
-    idbWrite([...words.values()], [], meta, true).catch(e => console.warn('vocab: cache write failed', e));
+    // Written after the first render, in chunks.
+    const all = [...words.values()], m = { ...meta };
+    fillPromise = new Promise(r => setTimeout(r, 1500)).then(() => idbFill(all, m))
+      .catch(e => console.warn('vocab: cache write failed', e));
   }
   const s = sync();
   // A warm start usually has a tiny delta: wait for it briefly so the first render is current.
