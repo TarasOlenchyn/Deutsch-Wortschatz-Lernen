@@ -17,6 +17,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 10 | Security pass and release | done, live (merged 2026-12-19; all SQL tests PASS, migration applied; two-user check waits for a second account) |
 | 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | done, live (merged 2026-12-19; migrations applied, corpus_positions + security + RLS tests PASS) |
 | 12 | UX simplification: one word list, one word card, «Як це працює», «Мої добірки» (Taras, 2026-12-19) | done, live (merged 2026-12-19; migrations applied, user_lists.sql + security.sql PASS) |
+| 13 | Platform philosophy: public lists «Добірки», «Усі слова» as default corpus (Taras, 2026-12-19) | built on its own branch; migration not applied yet (waits for Taras's go-ahead; rebased on session 11) |
 
 ## Platform principles (Taras, 2026-12-19)
 
@@ -135,6 +136,15 @@ Goal: a learner understands without help how learning works, where the word list
 - Help page `#help` («Як це працює») + first-visit card on Home.
 - «Мої добірки»: migration `20261219150000_user_lists.sql`, `get_list_queue`, test `user_lists.sql`.
 - Removed duplicates and low-value functions (UX.md §4.2). No new admin word-entry features (session 11).
+
+## Session 13 — Public lists and «Усі слова» by default (Taras, 2026-12-19)
+
+Implements the platform philosophy (ROADMAP "Philosophy" above): stage 1 = the whole language; word sets are made by users; lists are a public section.
+Decisions (Taras, AskUserQuestion 2026-12-19): anonymous visitors browse public lists; a public list shows the author's display name; moderation = admin hides a list (reversible, logged), no delete.
+
+- Migration `20261219170000_public_lists.sql` (after session 11's `20261219160000/160050/160100`): `user_lists.is_public/published_at/hidden_at/hidden_reason`; RPCs `set_list_public`, `public_lists`, `public_list`, `copy_list`, `admin_hide_list`; `get_list_queue` serves visible public lists; `profiles.corpus_size` default NULL for new accounts.
+- UI: one new navigation entry «Добірки» (`#lists`, `#lists/<id>`): browse + search, open, learn (`#learn/list/<id>`, anonymous learns locally), copy to own lists; publish in «Слова» → 📁 → «Керувати добіркою»; admin: «Показати приховані», hide/unhide; audit log shows the list actions. Anonymous default corpus «Усі слова».
+- Tests: `supabase/tests/public_lists.sql`; `security.sql` check 9 (list RPC grants, no direct writes of `is_public`/`hidden_at`).
 
 ## Risks
 

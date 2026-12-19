@@ -1,5 +1,5 @@
 -- Security invariants for the whole public schema (session 10) and the fixes of
--- migration 20261219120000_security_hardening.sql.
+-- migration 20261219120000_security_hardening.sql. Check 9: public lists (session 13).
 --
 -- Run as `postgres`: `supabase db query --remote -f supabase/tests/security.sql`.
 -- Checks 1–7 only read the catalog. Check 8 creates two throw-away users inside a
@@ -35,7 +35,13 @@ declare
     'vocabulary:INSERT', 'vocabulary:UPDATE'];
   internal_fns text[] := array['apply_review', 'apply_migration', 'award_points', 'leaderboard_rows',
     'classification_import', 'recompute_streak', 'handle_new_user', 'admin_period_points',
-    'vocab_require_admin', 'vocabulary_audit', 'tag_assignments_log'];
+    'vocab_require_admin', 'vocabulary_audit', 'tag_assignments_log',
+    'user_list_visible', 'user_lists_limit'];                         -- session 13 / 12
+  -- Session 13: the only list RPCs anonymous visitors may call (browse public lists);
+  -- everything else about lists needs a signed-in user.
+  anon_list_fns  text[] := array['public_lists', 'public_list'];
+  auth_list_fns  text[] := array['public_lists', 'public_list', 'set_list_public', 'copy_list',
+    'get_list_queue', 'admin_hide_list'];
 begin
   -- 1. Every table in public has row level security. ------------------------------------
   select string_agg(c.relname, ', ') into bad
@@ -122,6 +128,27 @@ begin
   if bad is not null then raise exception 'FAIL 7: admin RPCs without an is_admin() check: %', bad; end if;
   checks := checks + 1;
 
+  -- 9. List RPCs (session 13): anon may only browse; signed-in users reach the list RPCs;
+  --    every list RPC that reads other users' lists runs as definer with a fixed search_path.
+  select string_agg(p.proname, ', ') into bad
+    from pg_proc p join pg_namespace s on s.oid = p.pronamespace
+   where s.nspname = 'public' and p.proname = any (auth_list_fns)
+     and has_function_privilege('anon', p.oid, 'EXECUTE') and not p.proname = any (anon_list_fns);
+  if bad is not null then raise exception 'FAIL 9a: list RPCs executable by anon: %', bad; end if;
+  select count(*) into n
+    from pg_proc p join pg_namespace s on s.oid = p.pronamespace
+   where s.nspname = 'public' and p.proname = any (auth_list_fns) and p.prosecdef
+     and has_function_privilege('authenticated', p.oid, 'EXECUTE');
+  if n <> cardinality(auth_list_fns) then raise exception 'FAIL 9b: % of % list RPCs are definer + callable by users', n, cardinality(auth_list_fns); end if;
+  if has_table_privilege('anon', 'public.user_lists', 'SELECT') or has_table_privilege('anon', 'public.user_list_items', 'SELECT') then
+    raise exception 'FAIL 9c: anon can read the list tables';
+  end if;
+  if has_column_privilege('authenticated', 'public.user_lists', 'is_public', 'UPDATE')
+     or has_column_privilege('authenticated', 'public.user_lists', 'hidden_at', 'UPDATE') then
+    raise exception 'FAIL 9d: users can write is_public / hidden_at directly';
+  end if;
+  checks := checks + 1;
+
   -- 8. Behaviour: the admin_vocab_* RPCs still work for an admin after the revoke of
   --    vocab_require_admin, and refuse a regular user. Rolled back at the end.
   begin
@@ -162,7 +189,7 @@ begin
   perform set_config('request.jwt.claim.sub', '', true);
   select count(*) into n from auth.users where email like 'sectest-' || tag || '%';
   if n <> 0 then raise exception 'FAIL cleanup: test users left'; end if;
-  if checks <> 8 then raise exception 'FAIL: only % checks ran', checks; end if;
+  if checks <> 9 then raise exception 'FAIL: only % checks ran', checks; end if;
   raise notice 'security: % checks passed (test users rolled back)', checks;
 end
 $$;

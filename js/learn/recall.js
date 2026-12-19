@@ -301,7 +301,13 @@ export async function render({ root, arg }) {
   if (listId != null) {
     if (getState().session) await lists.load().catch(e => console.warn('lists', e));
     list = lists.get(listId);
-    if (!list) { root.innerHTML = `<div class="flash-wrap"><div class="msg msg-error" role="alert">${esc(t('lists.notFound'))}</div><a class="btn" href="#vocab">${esc(t('wl.title'))}</a></div>`; return; }
+    if (!list) {
+      // Session 13: a public list of another user (public_list RPC; anonymous too).
+      const pub = await lists.openPublic(listId).catch(e => { console.warn('public list', e); return null; });
+      if (pub) list = { id: pub.id, name: pub.name, items: new Set(pub.words) };
+    }
+    if (my !== renderSeq) return;
+    if (!list) { root.innerHTML = `<div class="flash-wrap"><div class="msg msg-error" role="alert">${esc(t('lists.notFound'))}</div><a class="btn" href="#lists">${esc(t('pl.title'))}</a></div>`; return; }
   }
   if (my !== renderSeq) return;
   const q = await progress.dailyQueue({ limit: 200, tagIds, list });

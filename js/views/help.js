@@ -10,7 +10,7 @@ const SECTIONS = [
   ['learning', 6, [['#learn', 'help.go.learn'], ['#settings', 'help.go.settings', 'anon'], ['#account', 'help.go.settings', 'auth']]],
   ['words', 3, [['#vocab', 'help.go.words'], ['#vocab/learned', 'help.go.learned']]],
   ['wcard', 2, []],
-  ['lists', 4, [['#vocab', 'help.go.words']]],
+  ['lists', 6, [['#vocab', 'help.go.words'], ['#lists', 'pl.title']]],
   ['source', 4, [['#add', 'help.go.add']]],
   ['practice', 2, [['#practice/cards', 'nav.cards'], ['#practice/test', 'nav.test'], ['#practice/quiz', 'nav.quiz']]],
 ];
@@ -19,6 +19,7 @@ const WHERE = [
   ['nav.home', '#home', 'help.where.home'],
   ['nav.learn', '#learn', 'help.where.learn'],
   ['nav.vocab', '#vocab', 'help.where.words'],
+  ['nav.lists', '#lists', 'help.where.lists'],
   ['nav.stats', '#progress', 'help.where.progress'],
   ['nav.leaderboard', '#leaderboard', 'help.where.leaderboard'],
   ['nav.account', '#account', 'help.where.account'],

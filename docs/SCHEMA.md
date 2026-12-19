@@ -32,7 +32,7 @@ create type public.tag_status      as enum ('auto', 'verified', 'needs_review');
 | `role` | app_role not null default `'user'` | changed only by `admin_set_role()` |
 | `status` | account_status not null default `'active'` | changed only by `admin_set_status()` |
 | `leaderboard_visible` | boolean not null default true | |
-| `corpus_size` | int null default 5000 | `check (corpus_size in (5000,7000,10000,15000))`; NULL = All words |
+| `corpus_size` | int null default NULL (5000 before session 13; existing rows keep their value) | `check (corpus_size in (5000,7000,10000,15000))`; NULL = All words |
 | `ui_language` | text not null default `'uk'` | `check (ui_language in ('uk','en'))` |
 | `translation_language` | text not null default `'uk'` | `check (… in ('uk','en','both'))` |
 | `daily_new_limit` | int not null default 10 | `check (between 5 and 50)` |
@@ -206,6 +206,8 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 `user_list_items`: PK `(list_id, vocab_id)`, `list_id` FK `user_lists on delete cascade`, `vocab_id int` FK `vocabulary on delete restrict`, `added_at`. Index `(vocab_id)`.
 Limits (trigger `user_lists_limit()`, errcode 54000): 50 lists per user, 2,000 words per list. Only active words can be added. Clients may update only `name`; no TRUNCATE/REFERENCES/TRIGGER. Migrations `20261219150000_user_lists.sql`, `20261219150100_user_lists_grants.sql` (exact grants).
 
+Session 13 (public lists, migration `20261219170000_public_lists.sql`): `is_public boolean not null default false`, `published_at timestamptz`, `hidden_at timestamptz`, `hidden_reason text` (1–300 characters). Partial index `(published_at desc, id desc) where is_public and hidden_at is null`. These columns change only through `set_list_public` (owner) and `admin_hide_list` (admin); the tables stay owner-only under RLS and other users' lists are read only through `public_lists` / `public_list` (no author `user_id` is returned). A list is *visible* to a caller when it is their own, or public, not hidden and its author's account is active, or the caller is an admin (`user_list_visible()`, internal). `admin_audit_log.action` also allows `hide_list`, `unhide_list`.
+
 ## 3. Functions
 
 | Function | Kind | EXECUTE granted to | Purpose |
@@ -216,7 +218,13 @@ Limits (trigger `user_lists_limit()`, errcode 54000): 50 lists per user, 2,000 w
 | `apply_review(…)` | SECURITY DEFINER | service_role | progress + history + stats + points in one transaction (ADR 0005) |
 | `apply_migration(…)` | SECURITY DEFINER | service_role | writes imported cards (`source = 'migration'`), sets `local_migrated_at` |
 | `get_daily_queue(p_tag_ids int[] default null, p_limit int default 100)` | SECURITY INVOKER | authenticated | queue order per ARCHITECTURE §2.4, scoped by `auth.uid()` |
-| `get_list_queue(p_list_id bigint, p_limit int default 100)` | SECURITY INVOKER, stable | authenticated | same order and daily new-word limit as `get_daily_queue`, but over the active words of one own list, ignoring the corpus; another user's list → 42501 (session 12) |
+| `get_list_queue(p_list_id bigint, p_limit int default 100)` | SECURITY DEFINER (since session 13), stable | authenticated | same order and daily new-word limit as `get_daily_queue`, but over the active words of one visible list (own or public), ignoring the corpus; a private list of another user → 42501 (session 12/13) |
+| `set_list_public(p_list_id bigint, p_public boolean)` | SECURITY DEFINER | authenticated | owner publishes / unpublishes an own list; refused while hidden (42501) or when the list has no active word (22023) (session 13) |
+| `public_lists(p_q text, p_limit int, p_offset int, p_hidden boolean)` | SECURITY DEFINER, stable | anon, authenticated | `{total, rows:[{id, name, author, words, published_at, own}]}` of public, not hidden lists of active authors, newest first, name search; `p_hidden` lists hidden ones for admins only (session 13) |
+| `public_list(p_list_id bigint)` | SECURITY DEFINER, stable | anon, authenticated | one visible list with its active word ids by rank; `hidden_reason` only for owner/admin; not visible → 42501 (session 13) |
+| `copy_list(p_list_id bigint, p_name text)` | SECURITY DEFINER | authenticated | copies a visible list into the caller's own lists (limits 50/2000 apply) (session 13) |
+| `admin_hide_list(p_list_id bigint, p_hidden boolean, p_reason text)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | hide (reason required) / unhide a list; logged in `admin_audit_log` (session 13) |
+| `user_list_visible(p_list_id bigint)` | SECURITY DEFINER, internal | service_role | visibility rule shared by the list RPCs (session 13) |
 | `get_corpus_counts()` | SECURITY INVOKER | anon, authenticated | per corpus (5000/7000/10000/15000/all): total; for a signed-in caller also studied/learning/learned/unstudied (anon: 0 / total) |
 | `get_my_stats(p_days int default 30)` | SECURITY INVOKER, stable | authenticated | "My Progress" (session 5): corpus and overall counts, due/overdue, today vs goal, totals with the live streak, accuracy, daily series of `p_days` (clamped 1–400) in the user's time zone; scoped by `auth.uid()`, raises 42501 without a profile. Definitions: §6 |
 | `propose_word(p jsonb)` | SECURITY DEFINER | authenticated | inserts `status = 'proposed'`, `created_by = auth.uid()`; max 50/day/user |
@@ -259,7 +267,7 @@ S = select, I = insert, U = update, D = delete. "own" = `user_id = auth.uid()` (
 | `tag_parents` | S | S | S · I · U · D |
 | `tag_assignments` | S (for active words) | S (for active words) | S · I · U · D |
 | `classification_log` | — | — | S · I/U/D — (import/Edge Function, trigger) |
-| `user_lists` | — | S own · I/U/D own, active account (U: `name` only) | same as USER (lists are private; no admin read) |
+| `user_lists` | — | S own · I/U/D own, active account (U: `name` only) | same as USER (no direct admin read; public lists via `public_lists`/`public_list`, moderation via `admin_hide_list`) |
 | `user_list_items` | — | S for own lists · I/D for own lists, active account (I: active words only) · U — | same as USER |
 
 Deactivated users: every USER write path requires `is_active()`, the Edge Functions reject them, and `leaderboard()` excludes them. They can still sign in and read their own data.
@@ -268,6 +276,7 @@ Deactivated users: every USER write path requires `is_active()`, the Edge Functi
 
 - `supabase/tests/rls_profiles.sql`: user A cannot read/update user B; cannot set own `role`/`status`.
 - `supabase/tests/rls_vocabulary.sql`: user insert/update/delete via REST rejected; anon sees only active words.
+- `supabase/tests/public_lists.sql` (session 13): new profiles get corpus NULL; publish needs words and goes only through the RPC; another user and anon browse/open/learn a public list but not a private one; anon cannot copy or use the queue; copy is an own list; only an admin hides (with reason, logged), owner sees the reason and cannot republish; unhide restores; a deactivated author's lists leave the public section.
 - `supabase/tests/user_lists.sql` (session 12): anon has no access; owner creates, renames, fills and deletes; another user sees and changes nothing; `get_list_queue` includes out-of-corpus words and shares the daily new-word limit; 50-list limit.
 - `supabase/tests/rls_progress.sql`: user cannot insert/update progress, history, points directly; sees only own rows.
 - `supabase/tests/points_idempotency.sql`: same `client_review_id` / event twice → one ledger row; every award rule and every no-points case (session 6).

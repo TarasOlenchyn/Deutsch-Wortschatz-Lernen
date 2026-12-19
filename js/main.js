@@ -23,6 +23,8 @@ route('vocab',    { load: () => import('./views/vocab.js') });
 route('home',     { load: () => import('./views/home.js') });
 route('learn',    { load: () => import('./learn/recall.js') });
 route('help',     { load: () => import('./views/help.js') });
+// Session 13: «Добірки», the public lists of users (browse also without an account).
+route('lists',    { load: () => import('./views/lists.js') });
 // Session 12: one word list. The old «Мої слова й прогрес» (#words) redirects to it;
 // #word/<id> opens the word card on top of the list.
 route('words',    { redirect: () => '#vocab' });
@@ -54,7 +56,7 @@ const ADMIN_PAGES = {
 };
 route('admin',    { load: arg => (ADMIN_PAGES[arg.split('/')[0]] || (() => import('./admin/users.js')))(), auth: true, admin: true });
 
-// Main navigation (index.html #mainnav): Home, Learn, Words, Progress,
+// Main navigation (index.html #mainnav): Home, Learn, Words, Lists, Progress,
 // Leaderboard, My account and — only when the database says is_admin() — Administration.
 let adminFor = null;   // user id the admin check ran for
 let adminOk = false;

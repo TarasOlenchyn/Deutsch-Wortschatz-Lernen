@@ -499,6 +499,20 @@ function saveAsList() {
   createListDialog(state.rows.map(w => w.id), { suggest: names.join(' + ') || f.q });
 }
 
+/** Session 13: publish an own list in «Добірки» (shown with the author's display name). */
+function pubBlock(l) {
+  if (!lists.publicAvailable()) return '';
+  if (l.hidden_at) {
+    return `<div id="lm-pub-box" class="msg msg-error small">${esc(t('pl.hiddenBy', { reason: l.hidden_reason || '—' }))}</div>`;
+  }
+  return `<div id="lm-pub-box" class="field">
+    <label class="row"><input type="checkbox" id="lm-public"${l.is_public ? ' checked' : ''}> ${esc(t('pl.publish'))}</label>
+    <span class="hint" id="lm-pub-hint">${pubHint(l)}</span></div>`;
+}
+function pubHint(l) {
+  return esc(t('pl.publishNote')) + (l.is_public ? ` <a href="#lists/${l.id}">${esc(t('pl.openPublic'))}</a>` : '');
+}
+
 function manageList(id) {
   const l = lists.get(id);
   if (!l) return;
@@ -507,6 +521,7 @@ function manageList(id) {
       <h2>📁 ${esc(l.name)}</h2>
       <p class="muted small">${esc(t('lists.size', { n: num(l.items.size) }))}</p>
       <label class="field">${esc(t('lists.name'))}<input type="text" id="lm-name" maxlength="60" required value="${esc(l.name)}" autocomplete="off"></label>
+      ${pubBlock(l)}
       <div class="row dlg-actions">
         <button type="button" class="btn ghost danger" id="lm-del">🗑 ${esc(t('lists.delete'))}</button>
         <span class="spacer"></span>
@@ -519,6 +534,19 @@ function manageList(id) {
     const name = dlg.querySelector('#lm-name').value.trim();
     if (!name || name === l.name) { dlg.close(); return; }
     try { await lists.rename(l.id, name); dlg.close(); toast(t('lists.renamed')); } catch (err) { toast(errorText(err)); }
+  });
+  const pub = dlg.querySelector('#lm-public');
+  if (pub) pub.addEventListener('change', async () => {
+    pub.disabled = true;
+    try {
+      await lists.setPublic(l.id, pub.checked);
+      toast(t(pub.checked ? 'pl.published' : 'pl.unpublished'));
+      dlg.querySelector('#lm-pub-hint').innerHTML = pubHint(l);
+    } catch (err) {
+      pub.checked = !pub.checked;
+      toast(err && err.code === '22023' ? t('pl.emptyNoPublish') : errorText(err));
+    }
+    pub.disabled = false;
   });
   dlg.querySelector('#lm-del').addEventListener('click', async () => {
     if (!confirm(t('lists.deleteConfirm', { name: l.name }))) return;

@@ -1,10 +1,10 @@
 // Device settings in localStorage ('dwl.settings'): theme, pronunciation, and the learning
-// settings of the anonymous mode. Signed-in users take learning settings from their profile.
+// settings of the anonymous mode. Corpus default «Усі слова» since session 13 (platform philosophy). Signed-in users take learning settings from their profile.
 // Old Leitner keys (intervals, maxReviews, …) stay stored: the import of old progress reads
 // `intervals`, nothing else uses them any more.
 
 const KEY = 'dwl.settings';
-export const DEFAULTS = { newPerDay: 10, dailyGoal: 20, corpus: 5000, trLang: 'uk', theme: 'auto', audio: 'auto', rate: 0.9 };
+export const DEFAULTS = { newPerDay: 10, dailyGoal: 20, corpus: 'all', trLang: 'uk', theme: 'auto', audio: 'auto', rate: 0.9 };
 
 export function readSettings() {
   try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return Object.assign({}, DEFAULTS); }

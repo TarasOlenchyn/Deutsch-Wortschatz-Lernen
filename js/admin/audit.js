@@ -16,7 +16,7 @@ export async function render({ root }) {
   ${adminNav('audit')}
   <div class="page-head"><div><h1>${esc(t('au.audit.title'))}</h1>
     <div class="muted small" id="aa-count">${esc(t('common.loading'))}</div></div>
-    <select id="aa-action" aria-label="${esc(t('au.audit.change'))}">${opt('', t('au.audit.any'), '')}${opt('set_status', t('au.audit.kind.set_status'), '')}${opt('set_role', t('au.audit.kind.set_role'), '')}</select>
+    <select id="aa-action" aria-label="${esc(t('au.audit.change'))}">${opt('', t('au.audit.any'), '')}${opt('set_status', t('au.audit.kind.set_status'), '')}${opt('set_role', t('au.audit.kind.set_role'), '')}${opt('hide_list', t('au.audit.kind.hide_list'), '')}${opt('unhide_list', t('au.audit.kind.unhide_list'), '')}</select>
   </div>
   <p class="muted small">${esc(t('au.audit.note'))}</p>
   <div id="aa-table"><div class="loading">${esc(t('common.loading'))}</div></div>

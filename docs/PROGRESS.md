@@ -526,3 +526,36 @@ Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). Migrations **
 3. Вирішіть щодо ~9 300 слів без українського перекладу: (а) Claude готує переклади з позначкою «не перевірено», (б) чекати іншого відкритого джерела, (в) лишити як пропозиції.
 4. Підтвердьте ліцензію Leipzig Corpora (https://wortschatz.uni-leipzig.de/en/download) або залиште її лише як сигнал перевірки (так зараз).
 5. Перегляньте `tools/corpus/review.tsv` (54 слова, які я не додав автоматично) і 611 підказок рівня в `data/corpus/audit.md`.
+
+## Session 13 — Public lists «Добірки», «Усі слова» by default (2026-12-19)
+
+Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` (session 11 merged and live). Implements the platform philosophy (Taras, 2026-12-19; ROADMAP "Philosophy"). **Not merged, migration not applied.**
+
+**Decisions (Taras, AskUserQuestion 2026-12-19)**: anonymous visitors may browse public lists; a public list shows its author's display name; moderation = an admin hides a list (reversible, logged with a reason the owner sees), no delete. Learning a public list also works without an account (local progress, like all anonymous learning) — the account is needed to copy and publish.
+
+**Done**
+- Migration `20261219170000_public_lists.sql` (idempotent, after session 11's `20261219160000/160050/160100`, all applied on production): `user_lists.is_public / published_at / hidden_at / hidden_reason`; SECURITY DEFINER RPCs with `search_path = ''` and exact grants: `set_list_public` (owner, refused while hidden or empty), `public_lists` and `public_list` (anon + authenticated; never return the author's user id), `copy_list` (signed in), `admin_hide_list` (checks `is_admin()`, logs `hide_list` / `unhide_list` in `admin_audit_log`), internal `user_list_visible`; `get_list_queue` now also serves visible public lists (runs as definer, all progress reads scoped to `auth.uid()`). Lists of deactivated authors leave the public section. Tables stay owner-only under RLS; clients still update only `name`.
+- `profiles.corpus_size` default NULL («Усі слова») for new accounts; existing profiles keep their value. Anonymous device default `corpus: 'all'` too (only devices that never chose a corpus change).
+- UI: one new navigation entry «Добірки» / «Lists» (`#lists`): search, list cards (name, author, words, date, «моя»), `#lists/<id>` with the words, «Вчити цю добірку», «Копіювати до моїх добірок», «Керувати добіркою» for the owner. Publishing: «Слова» → 📁 → «Керувати добіркою» → «Опублікувати в «Добірках»» (with a note that the profile name is shown). Admin: «Показати приховані», «Приховати (модерація)» / «Знову показати»; audit log filter and text for the list actions. «Як це працює» → «Теми і добірки» (2 new paragraphs) and «Де що знаходиться». While the migration is missing the page says «Публічні добірки ще не ввімкнено» and the publish checkbox is hidden.
+
+**Files changed**
+- New: `supabase/migrations/20261219170000_public_lists.sql`, `supabase/tests/public_lists.sql`, `js/views/lists.js`.
+- Changed: `js/data/lists.js`, `js/views/vocab.js`, `js/learn/recall.js`, `js/main.js`, `js/views/help.js`, `js/admin/audit.js`, `js/admin/common.js`, `js/core/settings.js`, `js/data/progress.js`, `js/core/i18n.js` (VERSION 11), `index.html` (nav entry, `style.css?v=14`, `main.js?v=18`), `sw.js` (`wortschatz-v24`, `lists.js` pre-cached), `css/style.css`, `i18n/uk.json`, `i18n/en.json` (39 keys added, 3 changed), `supabase/tests/security.sql` (check 9), `docs/SCHEMA.md`, `docs/ROADMAP.md`.
+- Rebase on session 11: conflicts in `index.html`, `sw.js`, `js/core/i18n.js`, `js/data/progress.js`, PROGRESS resolved (versions above main's `main.js?v=17`, i18n 10, `wortschatz-v23`; snapshot `?v=3` kept; anonymous corpus list keeps 20000 with fallback «Усі слова»).
+
+**Migrations**: `20261219170000_public_lists.sql` — **not applied** (needs Taras's go-ahead; production already has session 11's three).
+
+**Tests run**
+- No local Postgres/Docker on this machine, so `public_lists.sql` and the new `security.sql` check 9 have **not been run yet**; they run on production right after the migration (both roll back everything they create).
+- JS unit tests `tests/index.html`: 26/26 PASS.
+- Browser (built-in, localhost, anonymous): against the real database (no migration) `#lists` shows the "not enabled" message, no other errors; with the two read RPCs mocked in the page (local-only fetch stub, not in the repo): list page, search, `#lists/7` with words, «Вчити цю добірку» → `#learn/list/7` learns the list locally, unknown list → «Добірку не знайдено», English UI, 375 px (nav fits), help page; anonymous corpus select shows «Усі слова». Not checked in the browser: signed-in flows (publish checkbox, copy, admin hide) — no test account was used.
+
+**Open issues**
+- `public_lists` counts words per list on every page (fine at the current size; add a counter column if lists grow to thousands).
+- Nothing stops a user from publishing a list with an offensive *name*; moderation is after the fact (admin hide). A "report" button was not wanted for now.
+- The ROADMAP "Philosophy" section lives on the session-11 branch; this branch only references it.
+
+**Needs Taras** (покроково, українською)
+1. Сесію 11 уже злито й застосовано. Скажіть «Merge and apply» для цієї гілки — Claude застосує `20261219170000_public_lists.sql` (`supabase db push`, спершу dry run) і запустить `public_lists.sql`, `security.sql`, `user_lists.sql`.
+2. Після цього: «Слова» → 📁 виберіть добірку → «Керувати добіркою» → «Опублікувати в «Добірках»» → перевірте розділ «Добірки» (також у вікні без входу). Як адмін: відкрийте добірку → «Приховати (модерація)» → «Показати приховані» → «Знову показати».
+3. Ваш власний корпус лишається, як був (Топ 5000). Якщо хочете вчити весь словник — «Мій акаунт» → «Корпус слів» → «Усі слова».

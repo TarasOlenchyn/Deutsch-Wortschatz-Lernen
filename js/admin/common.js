@@ -70,5 +70,8 @@ export function auditChange(a) {
   if (a.action === 'set_role') {
     return t('au.audit.setRole', { from: t('admin.role.' + d.from), to: t('admin.role.' + d.to) });
   }
+  if (a.action === 'hide_list' || a.action === 'unhide_list') {
+    return t('au.audit.' + a.action, { name: d.list_name || ('#' + d.list_id), reason: d.reason || '—' });
+  }
   return a.action;
 }

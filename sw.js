@@ -1,11 +1,11 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія.
    Модулі з jsDelivr мають закріплені версії, тому для них — спершу кеш.
    Запити до Supabase (API, Auth) ніколи не кешуються. */
-const CACHE = 'wortschatz-v23';
+const CACHE = 'wortschatz-v24';
 // Admin pages and the leaderboard need the network anyway: they are not pre-cached (most
 // visitors never open them); the fetch handler below caches them on first use.
 const SHELL = [
-  './', 'index.html', 'css/style.css?v=13', 'js/forms.js?v=5', 'js/main.js?v=17', 'js/config.js', 'js/core/auth.js',
+  './', 'index.html', 'css/style.css?v=14', 'js/forms.js?v=5', 'js/main.js?v=18', 'js/config.js', 'js/core/auth.js',
   'js/core/db.js', 'js/core/dom.js', 'js/core/errors.js', 'js/core/i18n.js', 'js/core/router.js',
   'js/core/settings.js', 'js/core/speech.js', 'js/core/supabase.js', 'js/data/migrate.js',
   'js/data/lists.js', 'js/data/progress.js', 'js/data/tags.js', 'js/data/vocab.js', 'js/data/words.js', 'js/learn/fsrs.js', 'js/learn/normalize.js',
@@ -14,8 +14,8 @@ const SHELL = [
   'js/views/auth/register.js', 'js/views/auth/reset.js', 'js/views/home.js', 'js/views/migrate-dialog.js',
   'js/views/progress.js', 'js/views/charts.js', 'js/views/practice/cards.js', 'js/views/practice/common.js', 'js/views/practice/quiz.js',
   'js/views/practice/test.js', 'js/views/settings.js', 'js/views/stats.js', 'js/views/ui.js',
-  'js/views/help.js', 'js/views/vocab.js', 'js/views/word-detail.js', 'supabase/functions/_shared/cards.js',
-  'supabase/functions/_shared/fsrs-params.js', 'i18n/uk.json?v=10', 'i18n/en.json?v=10',
+  'js/views/help.js', 'js/views/lists.js', 'js/views/vocab.js', 'js/views/word-detail.js', 'supabase/functions/_shared/cards.js',
+  'supabase/functions/_shared/fsrs-params.js', 'i18n/uk.json?v=11', 'i18n/en.json?v=11',
   'data/vocab-snapshot.json?v=3', 'icons/icon.svg', 'manifest.webmanifest',
 ];
 const CDN = 'https://cdn.jsdelivr.net';
