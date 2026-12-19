@@ -1,0 +1,288 @@
+9601 +kultur~0.6 computer~0.6
+9603 arbeit~0.6
+9604 ! no topic
+9606 +charakter
+9607 +recht verkehr~0.6 finanzen~0.6
+9608 emotionen~0.6
+9615 natur~0.6
+9616 +kultur
+9617 ! no topic
+9618 umwelt
+9619 gesundheit
+9620 +recht~0.6
+9622 wirtschaft arbeitsplatz~0.6
+9623 +recht
+9624 freizeit +kultur
+9626 +wissenschaft natur~0.6
+9627 bildung familie~0.6
+9628 ! no topic
+9629 +recht
+9631 politik
+9632 ! no topic
+9633 bildung +wissenschaft~0.6
+9634 internet~0.6
+9635 haus wohnung~0.6
+9636 familie finanzen +recht~0.6
+9637 ! no topic
+9638 +recht wirtschaft~0.6
+9639 familie~0.6
+9640 +gesellschaft finanzen~0.6
+9641 ! no topic
+9642 politik verwaltung
+9643 ! no topic
+9644 ! no topic
+9646 +recht
+9647 finanzen wirtschaft
+9648 politik~0.6
+9649 wirtschaft
+9650 ! no topic
+9651 zeit
+9652 familie
+9653 buero~0.6 bildung~0.6
+9654 ! no topic
+9655 wirtschaft
+9656 ! no topic
+9657 ! no topic
+9658 ! no topic
+9659 +religion~0.6 +kultur~0.6
+9660 +wissenschaft bildung~0.6
+9661 ! no topic
+9662 verkehr
+9663 politik
+9664 ! no topic
+9665 bildung
+9666 emotionen~0.6
+9667 +wissenschaft technologie
+9668 ! function word
+9669 menschen~0.6
+9670 ! no topic
+9671 ! no topic
+9672 emotionen
+9673 politik +medien~0.6
+9674 finanzen beruf
+9675 +gesellschaft~0.6
+9676 ! no topic
+9677 emotionen
+9678 ! no topic
+9679 gesundheit
+9680 kommunikation~0.6
+9681 ! no topic
+9682 ! no topic
+9683 emotionen~0.6
+9684 kommunikation~0.6
+9685 finanzen~0.6
+9686 +medien +kultur~0.6
+9687 ! no topic
+9688 ! no topic
+9689 +charakter
+9690 gesundheit
+9691 politik~0.6 verwaltung~0.6
+9692 ! no topic
+9693 ! function word
+9694 ! no topic
+9695 kommunikation~0.6
+9696 ! no topic
+9697 freizeit +kultur~0.6 +gesellschaft~0.6
+9698 ! no topic
+9699 ! no topic
+9700 +recht~0.6
+9701 +medien politik~0.6
+9702 ! no topic
+9703 ! no topic
+9704 ! no topic
+9705 emotionen~0.6
+9706 finanzen
+9707 ! no topic
+9708 ! no topic
+9709 ! no topic
+9710 ! no topic
+9711 ! no topic
+9712 arbeit~0.6
+9713 wirtschaft~0.6
+9714 internet~0.6 computer~0.6
+9715 ! no topic
+9716 politik~0.6
+9717 beruf +wissenschaft
+9718 ! no topic
+9719 essen tiere~0.6
+9720 wetter
+9721 beruf haus~0.6
+9722 ! no topic
+9723 ! no topic
+9724 ! function word
+9725 ! no topic
+9726 +kultur
+9727 politik~0.6
+9728 sport~0.6 natur~0.6
+9729 finanzen arbeit~0.6
+9730 kommunikation~0.6
+9731 ! no topic
+9732 ! no topic
+9733 reisen beruf
+9734 ! no topic
+9735 ! no topic
+9736 ! no topic
+9737 ! no topic
+9738 ! no topic
+9739 technologie
+9740 +medien~0.6
+9741 arbeitsplatz beruf~0.6
+9742 ! no topic
+9743 ! function word
+9744 ! no topic
+9745 ! no topic
+9746 verkehr beruf
+9747 ! no topic
+9748 ! no topic
+9749 +kultur~0.6
+9750 ! no topic
+9751 ! no topic
+9752 ! no topic
+9753 ! no topic
+9754 wirtschaft bewerbung~0.6
+9755 beruf~0.6
+9756 verkehr~0.6
+9757 +koerper
+9758 +koerper
+9759 +kultur +medien~0.6
+9760 verwaltung~0.6
+9761 +medien freizeit
+9762 sport
+9763 emotionen
+9764 ! no topic
+9765 finanzen wirtschaft
+9766 ! no topic
+9767 ! no topic
+9768 verkehr
+9769 freizeit~0.6
+9770 emotionen
+9771 +militaer~0.6
+9772 technologie~0.6 beruf~0.6
+9773 bildung~0.6
+9774 ! no topic
+9775 ! no topic
+9776 wirtschaft~0.6
+9777 gesundheit
+9778 +recht
+9779 ! no topic
+9780 ! function word
+9781 +recht politik
+9782 ! no topic
+9783 arbeit~0.6
+9784 ! no topic
+9785 +recht
+9786 +medien bildung~0.6
+9787 emotionen~0.6 +charakter~0.6
+9788 ! no topic
+9789 freizeit~0.6 +kultur~0.6
+9790 kommunikation~0.6
+9791 freizeit +kultur
+9792 reisen wirtschaft~0.6
+9793 ! function word
+9794 ! no topic
+9795 +recht bildung
+9796 wirtschaft
+9797 emotionen~0.6
+9798 +wissenschaft +kultur~0.6
+9799 emotionen~0.6
+9800 ! no topic
+9801 ! no topic
+9802 zeit +religion~0.6
+9803 +medien
+9804 gesundheit finanzen verwaltung~0.6
+9805 freizeit +kultur
+9806 +gesellschaft~0.6 zeit~0.6
+9807 ! no topic
+9808 +wissenschaft beruf
+9809 ! no topic
+9810 kommunikation~0.6
+9811 ! no topic
+9812 ! no topic
+9813 +materialien~0.6
+9814 +religion reisen~0.6
+9815 ! no topic
+9816 freizeit +kultur~0.6
+9817 ! no topic
+9818 ! no topic
+9819 +religion
+9820 kommunikation~0.6
+9821 ! no topic
+9822 ! no topic
+9823 +gesellschaft~0.6
+9824 +kultur reisen~0.6
+9825 emotionen~0.6
+9826 ! no topic
+9827 ! no topic
+9828 ! no topic
+9829 +gesellschaft finanzen verwaltung~0.6
+9830 ! no topic
+9831 ! no topic
+9832 +stadt
+9833 +recht~0.6
+9834 politik +gesellschaft
+9835 finanzen~0.6
+9836 gesundheit
+9837 ! no topic
+9838 ! no topic
+9839 ! no topic
+9840 ! no topic
+9841 ! no topic
+9842 ! no topic
+9843 wirtschaft
+9844 ! no topic
+9845 freizeit +kultur~0.6
+9846 ! no topic
+9847 ! no topic
+9848 ! no topic
+9849 +recht buero~0.6
+9850 politik
+9851 ! no topic
+9852 ! no topic
+9853 ! no topic
+9854 ! no topic
+9855 ! no topic
+9856 reisen wirtschaft
+9857 +kultur +medien~0.6
+9858 ! no topic
+9859 ! no topic
+9860 ! no topic
+9861 haus
+9862 sport
+9863 ! no topic
+9864 verkehr
+9865 familie
+9866 +kultur +gesellschaft~0.6
+9867 ! no topic
+9868 ! no topic
+9869 verkehr~0.6
+9870 ! no topic
+9871 ! function word
+9872 +recht
+9873 ! no topic
+9874 ! no topic
+9875 bildung
+9876 ! no topic
+9877 +recht
+9878 ! no topic
+9879 ! no topic
+9880 tiere
+9881 gesundheit~0.6
+9882 +farben~0.6
+9883 +recht
+9884 ! no topic
+9885 natur +stadt~0.6
+9886 emotionen~0.6
+9887 ! no topic
+9888 finanzen
+9889 wohnung~0.6
+9890 ! no topic
+9891 ! no topic
+9892 ! no topic
+9893 ! no topic
+9894 ! no topic
+9895 ! no topic
+9896 zeit~0.6
+9897 wirtschaft
+9898 bildung
+9899 gesundheit
+9900 ! no topic

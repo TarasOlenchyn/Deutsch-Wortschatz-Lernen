@@ -1,0 +1,300 @@
+10201 +gesellschaft +kultur~0.6
+10202 zeit
+10203 ! no topic
+10204 verkehr wirtschaft
+10205 emotionen
+10206 kleidung~0.6
+10207 internet software
+10208 ! no topic
+10209 politik reisen~0.6
+10210 ! no topic
+10211 sport
+10212 ! no topic
+10213 +charakter~0.6
+10214 haus natur~0.6
+10215 +militaer
+10216 ! no topic
+10217 kommunikation +koerper~0.6
+10218 politik
+10219 emotionen~0.6
+10220 ! no topic
+10221 ! no topic
+10222 +farben
+10223 beruf~0.6
+10224 ! no topic
+10225 ! no topic
+10226 sport~0.6
+10227 ! no topic
+10228 ! no topic
+10229 bildung~0.6
+10230 kommunikation~0.6
+10231 gesundheit~0.6
+10232 +militaer~0.6
+10233 ! no topic
+10234 politik
+10235 ! no topic
+10236 ! no topic
+10237 menschen~0.6
+10238 +mengen
+10239 tiere~0.6
+10240 emotionen~0.6
+10241 ! no topic
+10242 +wissenschaft bildung
+10243 +charakter
+10244 ! no topic
+10245 ! no topic
+10246 umwelt
+10247 sport
+10248 ! no topic
+10249 +charakter
+10250 ! no topic
+10251 +wissenschaft~0.6 umwelt~0.6
+10252 haus natur~0.6
+10253 gesundheit~0.6
+10254 politik~0.6
+10255 emotionen
+10256 ! no topic
+10257 +charakter~0.6
+10258 zeit
+10259 natur~0.6 haus~0.6
+10260 ! no topic
+10261 haus
+10262 ! no topic
+10263 politik
+10264 verkehr
+10265 ! no topic
+10266 wirtschaft
+10267 ! no topic
+10268 +charakter~0.6
+10269 bildung +wissenschaft
+10270 freizeit~0.6
+10271 ! no topic
+10272 wetter~0.6
+10273 gesundheit
+10274 verkehr
+10275 wirtschaft~0.6
+10276 ! no topic
+10277 gesundheit familie~0.6
+10278 ! no topic
+10279 ! no topic
+10280 ! no topic
+10281 ! no topic
+10282 ! no topic
+10283 emotionen
+10284 emotionen
+10285 +medien
+10286 ! no topic
+10287 ! no topic
+10288 kommunikation
+10289 bildung~0.6 zeit~0.6
+10290 ! no topic
+10291 technologie~0.6 +werkzeuge
+10292 kommunikation~0.6
+10293 wirtschaft
+10294 politik~0.6
+10295 ! no topic
+10296 ! no topic
+10297 ! no topic
+10298 familie
+10299 technologie verkehr~0.6
+10300 +wissenschaft gesundheit~0.6
+10301 ! no topic
+10302 ! no topic
+10303 bildung~0.6
+10304 ! no topic
+10305 +kultur beruf
+10306 +stadt
+10307 ! no topic
+10308 familie
+10309 umwelt
+10310 kleidung
+10311 ! no topic
+10312 verkehr
+10313 natur +pflanzen
+10314 +recht
+10315 ! no topic
+10316 +recht~0.6
+10317 ! no topic
+10318 ! no topic
+10319 ! no topic
+10320 trinken
+10321 ! no topic
+10322 bildung beruf
+10323 ! no topic
+10324 ! no topic
+10325 bildung zeit
+10326 bildung
+10327 ! no topic
+10328 freizeit~0.6
+10329 ! function word
+10330 +recht
+10331 ! no topic
+10332 ! no topic
+10333 ! no topic
+10334 ! no topic
+10335 finanzen +gesellschaft~0.6
+10336 kleidung
+10337 sport freizeit~0.6
+10338 politik +gesellschaft~0.6
+10339 ! no topic
+10340 ! no topic
+10341 emotionen
+10342 kommunikation
+10343 +wissenschaft politik bildung~0.6
+10344 sport
+10345 technologie~0.6
+10346 ! no topic
+10347 beruf verkehr~0.6
+10348 reisen freizeit
+10349 ! no topic
+10350 arbeit
+10351 +recht
+10352 freizeit computer~0.6
+10353 ! no topic
+10354 kommunikation
+10355 ! no topic
+10356 arbeit~0.6
+10357 essen tiere~0.6
+10358 +charakter~0.6
+10359 emotionen
+10360 +medien wirtschaft~0.6
+10361 ! no topic
+10362 wirtschaft
+10363 ! no topic
+10364 freizeit +kultur~0.6
+10365 arbeit
+10366 essen
+10367 ! no topic
+10368 ! no topic
+10369 +charakter~0.6
+10370 +kultur beruf~0.6
+10371 +charakter~0.6 arbeit~0.6
+10372 reisen verwaltung~0.6
+10373 kommunikation~0.6
+10374 familie +recht~0.6
+10375 ! no topic
+10376 ! no topic
+10377 umwelt
+10378 emotionen~0.6
+10379 kommunikation~0.6
+10380 ! no topic
+10381 wirtschaft
+10382 ! no topic
+10383 ! no topic
+10384 haus
+10385 kommunikation
+10386 kommunikation~0.6
+10387 finanzen +einkaufen~0.6
+10388 wohnung haus
+10389 +gesellschaft
+10390 gesundheit~0.6
+10391 sport~0.6
+10392 kommunikation~0.6
+10393 beruf~0.6
+10394 ! no topic
+10395 umwelt
+10396 ! no topic
+10397 bildung arbeit
+10398 ! no topic
+10399 bildung reisen
+10400 freizeit +kultur~0.6
+10401 +koerper
+10402 +wissenschaft
+10403 ! no topic
+10404 ! no topic
+10405 freizeit natur~0.6
+10406 ! no topic
+10407 haus~0.6
+10408 verkehr
+10409 ! no topic
+10410 +koerper
+10411 ! no topic
+10412 ! no topic
+10413 ! no topic
+10414 ! no topic
+10415 natur +wissenschaft~0.6
+10416 ! no topic
+10417 internet~0.6
+10418 freizeit
+10419 +medien kommunikation~0.6
+10420 verkehr reisen essen~0.6
+10421 ! no topic
+10422 bildung beruf
+10423 ! no topic
+10424 essen haus~0.6
+10425 +einkaufen~0.6
+10426 ! no topic
+10427 +kultur~0.6
+10428 verkehr
+10429 zeit bildung~0.6
+10430 +charakter kommunikation~0.6
+10431 arbeit~0.6
+10432 kommunikation~0.6
+10433 ! no topic
+10434 wirtschaft gesundheit
+10435 buero technologie~0.6
+10436 arbeitsvertrag finanzen gesundheit~0.6
+10437 politik gesundheit
+10438 ! no topic
+10439 politik~0.6
+10440 wirtschaft finanzen~0.6
+10441 reisen verkehr
+10442 wirtschaft~0.6
+10443 finanzen
+10444 ! no topic
+10445 wirtschaft
+10446 beruf~0.6
+10447 bildung
+10448 umwelt natur~0.6
+10449 familie
+10450 beruf bildung~0.6
+10451 +recht
+10452 ! no topic
+10453 emotionen
+10454 arbeitsvertrag
+10455 familie
+10456 ! no topic
+10457 +mengen~0.6
+10458 ! no topic
+10459 verkehr
+10460 arbeitsvertrag finanzen~0.6
+10461 ! no topic
+10462 sport beruf~0.6
+10463 ! no topic
+10464 ! no topic
+10465 verkehr
+10466 ! no topic
+10467 umwelt wirtschaft~0.6
+10468 ! no topic
+10469 beruf bildung
+10470 bildung beruf
+10471 wirtschaft finanzen
+10472 arbeitsplatz~0.6
+10473 ! no topic
+10474 finanzen
+10475 wirtschaft
+10476 emotionen~0.6
+10477 wirtschaft beruf
+10478 +einkaufen~0.6
+10479 +farben
+10480 ! no topic
+10481 ! no topic
+10482 zeit freizeit~0.6
+10483 bildung~0.6
+10484 ! no topic
+10485 finanzen gesundheit~0.6
+10486 natur~0.6 +pflanzen~0.6
+10487 wirtschaft
+10488 ! no topic
+10489 gesundheit
+10490 gesundheit
+10491 haus~0.6
+10492 finanzen
+10493 ! no topic
+10494 kommunikation
+10495 +medien~0.6
+10496 wirtschaft zeit~0.6
+10497 wirtschaft
+10498 emotionen~0.6
+10499 +wissenschaft gesundheit~0.6
+10500 verwaltung

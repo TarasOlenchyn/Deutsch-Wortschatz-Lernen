@@ -1,0 +1,290 @@
+9901 +medien~0.6 +kultur~0.6
+9902 kommunikation
+9903 freizeit +kultur~0.6
+9905 kommunikation~0.6
+9910 technologie~0.6
+9911 +militaer~0.6
+9913 verkehr
+9914 ! no topic
+9915 politik~0.6 +geografie~0.6
+9916 gesundheit
+9917 verkehr
+9918 +kultur beruf~0.6 +medien~0.6
+9919 +recht~0.6
+9920 +medien +kultur~0.6
+9921 emotionen
+9922 gesundheit~0.6
+9923 ! no topic
+9924 gesundheit
+9925 +materialien haus~0.6
+9926 finanzen
+9927 ! no topic
+9928 +stadt
+9930 essen
+9931 bildung politik
+9932 emotionen~0.6
+9933 tiere~0.6
+9934 verkehr~0.6
+9935 bildung
+9936 wirtschaft~0.6
+9937 +militaer
+9938 wirtschaft
+9939 +religion reisen~0.6
+9940 +wissenschaft
+9941 +kultur reisen~0.6
+9942 ! no topic
+9943 ! no topic
+9944 +recht
+9945 emotionen~0.6
+9946 +recht
+9947 ! function word
+9948 finanzen~0.6
+9949 gesundheit
+9950 +charakter
+9951 verkehr
+9952 gesundheit
+9953 ! no topic
+9954 ! no topic
+9955 ! no topic
+9956 ! no topic
+9957 +recht
+9958 wirtschaft~0.6
+9959 +charakter
+9960 ! no topic
+9961 bildung~0.6
+9962 wohnung~0.6
+9963 technologie
+9964 umwelt technologie
+9965 technologie~0.6
+9966 +charakter
+9967 emotionen
+9968 arbeit~0.6 politik~0.6
+9970 freizeit +gesellschaft~0.6
+9971 verwaltung
+9973 ! no topic
+9974 ! no topic
+9975 ! function word
+9976 emotionen~0.6
+9977 bildung beruf
+9978 zeit arbeit~0.6
+9979 familie~0.6 politik~0.6
+9980 haus +kultur~0.6
+9981 natur
+9982 +medien freizeit~0.6 wirtschaft~0.6
+9983 ! no topic
+9984 ! no topic
+9985 ! no topic
+9986 +kultur~0.6 emotionen~0.6
+9987 +charakter~0.6
+9988 verkehr
+9989 ! no topic
+9990 ! no topic
+9991 +kultur~0.6
+9992 arbeitsvertrag arbeitsmarkt~0.6
+9993 ! no topic
+9994 ! no topic
+9995 +kultur~0.6
+9996 gesundheit
+9997 ! no topic
+9998 gesundheit +koerper~0.6
+9999 sport~0.6 natur~0.6
+10000 ! no topic
+10001 freizeit +kultur~0.6
+10002 +einkaufen~0.6
+10003 wirtschaft
+10004 ! no topic
+10005 ! no topic
+10006 kommunikation technologie
+10007 ! no topic
+10008 +einkaufen
+10009 sport~0.6
+10010 +stadt natur~0.6
+10011 ! no topic
+10012 ! no topic
+10013 kommunikation politik~0.6
+10014 +wissenschaft
+10015 politik
+10016 sport
+10017 bildung~0.6 +wissenschaft~0.6
+10018 +recht politik~0.6
+10019 ! no topic
+10020 +medien beruf
+10021 ! no topic
+10022 +militaer
+10023 wirtschaft
+10024 verkehr
+10025 +wissenschaft
+10026 +religion~0.6 familie~0.6
+10027 ! no topic
+10028 ! no topic
+10029 +stadt +kultur~0.6
+10030 ! no topic
+10031 technologie~0.6 haus~0.6
+10032 ! function word
+10033 +charakter
+10034 +charakter~0.6
+10035 emotionen~0.6
+10036 ! no topic
+10037 gesundheit
+10038 ! no topic
+10039 +gesellschaft
+10040 ! no topic
+10041 ! no topic
+10042 gesundheit beruf
+10043 ! no topic
+10044 +recht~0.6
+10045 haus
+10046 +kultur beruf~0.6
+10047 ! no topic
+10048 tiere natur~0.6
+10049 ! no topic
+10050 ! no topic
+10052 beruf~0.6
+10053 familie~0.6
+10054 +materialien
+10055 ! no topic
+10056 haus~0.6
+10057 ! no topic
+10058 zeit~0.6
+10059 +medien wirtschaft~0.6
+10060 zeit~0.6
+10061 finanzen
+10062 +militaer
+10063 ! no topic
+10064 ! no topic
+10065 ! no topic
+10066 wohnung~0.6 haus~0.6
+10067 ! no topic
+10068 +koerper
+10069 umwelt technologie
+10070 kommunikation~0.6
+10071 ! no topic
+10072 gesundheit emotionen
+10073 tiere natur~0.6 +wissenschaft~0.6
+10074 emotionen~0.6
+10075 ! no topic
+10076 politik +stadt
+10077 ! no topic
+10078 bewerbung~0.6
+10079 ! no topic
+10080 ! function word
+10081 +kultur~0.6
+10082 umwelt~0.6 technologie~0.6
+10083 ! no topic
+10084 ! no topic
+10085 kleidung~0.6
+10086 ! no topic
+10087 ! no topic
+10088 verkehr
+10089 freizeit +kultur beruf~0.6
+10090 ! no topic
+10091 ! no topic
+10092 +medien
+10093 +kultur reisen~0.6
+10094 ! no topic
+10095 ! no topic
+10096 emotionen
+10097 ! no topic
+10098 ! no topic
+10099 politik +recht
+10100 essen tiere
+10101 wirtschaft beruf~0.6
+10102 wirtschaft
+10103 verkehr~0.6
+10104 ! no topic
+10105 finanzen wirtschaft
+10106 +wissenschaft reisen~0.6
+10107 ! no topic
+10108 ! no topic
+10109 emotionen~0.6
+10110 ! no topic
+10111 familie~0.6
+10112 +charakter
+10113 verkehr
+10114 ! no topic
+10115 arbeit sport~0.6
+10116 ! no topic
+10117 gesundheit
+10118 ! no topic
+10119 ! no topic
+10120 natur
+10121 emotionen~0.6
+10122 +stadt
+10123 gesundheit
+10124 beruf
+10125 ! no topic
+10126 ! no topic
+10127 reisen~0.6
+10128 kommunikation~0.6
+10129 verkehr
+10130 gesundheit~0.6
+10131 +gesellschaft
+10132 ! no topic
+10133 ! no topic
+10134 trinken
+10135 ! no topic
+10136 wirtschaft
+10137 ! no topic
+10138 gesundheit
+10139 wirtschaft
+10140 sport
+10141 +mengen~0.6
+10142 ! no topic
+10143 beruf +einkaufen~0.6
+10144 reisen
+10145 +charakter~0.6
+10146 +charakter
+10147 finanzen arbeitsmarkt verwaltung~0.6
+10148 ! no topic
+10149 politik zeit~0.6
+10150 ! no topic
+10151 freizeit +kultur beruf~0.6
+10152 verkehr~0.6
+10153 ! no topic
+10154 ! no topic
+10155 ! no topic
+10156 familie
+10157 ! no topic
+10158 ! no topic
+10159 ! no topic
+10160 emotionen~0.6
+10161 ! no topic
+10162 haus~0.6
+10163 ! no topic
+10164 gesundheit
+10165 emotionen
+10166 essen~0.6 sport~0.6
+10167 ! no topic
+10168 ! no topic
+10169 +wissenschaft
+10170 finanzen wirtschaft~0.6
+10171 ! no topic
+10172 ! function word
+10173 ! no topic
+10174 ! no topic
+10175 ! no topic
+10176 ! no topic
+10177 ! no topic
+10178 ! no topic
+10179 finanzen
+10180 ! no topic
+10181 ! no topic
+10182 ! no topic
+10183 bildung
+10184 +charakter~0.6
+10185 familie
+10186 ! no topic
+10187 ! no topic
+10188 beruf arbeit
+10189 natur tiere~0.6
+10190 bildung +kultur
+10191 reisen verwaltung~0.6
+10192 ! no topic
+10193 +recht finanzen~0.6
+10194 ! no topic
+10195 ! no topic
+10196 ! no topic
+10197 +kultur
+10198 ! no topic
+10199 ! no topic
+10200 ! function word

@@ -1,0 +1,300 @@
+10501 +kultur~0.6 +charakter~0.6
+10502 ! no topic
+10503 sport zeit~0.6
+10504 natur umwelt~0.6
+10505 +koerper +wissenschaft~0.6
+10506 gesundheit
+10507 +mengen~0.6
+10508 ! no topic
+10509 ! no topic
+10510 zeit~0.6
+10511 zeit kommunikation~0.6
+10512 ! no topic
+10513 +wissenschaft~0.6
+10514 ! no topic
+10515 bildung beruf
+10516 ! no topic
+10517 kommunikation +koerper~0.6
+10518 computer~0.6
+10519 +kultur~0.6
+10520 gesundheit~0.6
+10521 ! no topic
+10522 familie
+10523 ! no topic
+10524 reisen verwaltung~0.6
+10525 familie~0.6 +gesellschaft~0.6
+10526 ! no topic
+10527 zeit~0.6
+10528 ! no topic
+10529 ! no topic
+10530 ! no topic
+10531 emotionen
+10532 +charakter
+10533 ! no topic
+10534 +charakter
+10535 ! no topic
+10536 ! no topic
+10537 gesundheit~0.6
+10538 ! no topic
+10539 ! no topic
+10540 ! no topic
+10541 finanzen haus~0.6
+10542 ! function word
+10543 zeit~0.6
+10544 reisen verwaltung~0.6
+10545 finanzen arbeit~0.6
+10546 arbeitsvertrag
+10547 finanzen wirtschaft
+10548 ! no topic
+10549 ! no topic
+10550 umwelt technologie
+10551 wirtschaft~0.6
+10552 gesundheit
+10553 ! no topic
+10554 ! no topic
+10555 +wissenschaft~0.6
+10556 +recht~0.6
+10557 gesundheit
+10558 arbeit
+10559 +charakter
+10560 umwelt
+10561 ! no topic
+10562 ! no topic
+10563 ! no topic
+10564 ! no topic
+10565 arbeitsplatz
+10566 kleidung~0.6
+10567 ! no topic
+10568 ! no topic
+10569 bildung beruf~0.6
+10570 ! no topic
+10571 politik
+10572 ! no topic
+10573 bildung +wissenschaft beruf~0.6
+10574 freizeit +kultur~0.6
+10575 natur +kultur~0.6
+10576 ! no topic
+10577 ! no topic
+10578 wirtschaft
+10579 ! no topic
+10580 +medien +kultur~0.6
+10581 emotionen
+10582 essen~0.6
+10583 ! no topic
+10584 emotionen +charakter~0.6
+10585 ! function word
+10586 +gesellschaft~0.6
+10587 familie
+10588 technologie~0.6
+10589 ! no topic
+10590 ! no topic
+10591 ! no topic
+10592 bildung +kultur
+10593 ! no topic
+10594 finanzen wirtschaft
+10595 ! no topic
+10596 sport
+10597 beruf bildung~0.6
+10598 kommunikation politik~0.6
+10599 zeit
+10600 +wissenschaft
+10601 ! no topic
+10602 beruf kleidung~0.6
+10603 wirtschaft
+10604 kommunikation verwaltung~0.6
+10605 +kultur
+10606 ! no topic
+10607 ! no topic
+10608 ! no topic
+10609 ! no topic
+10610 +medien +kultur~0.6
+10611 ! no topic
+10612 gesundheit
+10613 verkehr
+10614 zeit
+10615 arbeitsvertrag wohnung~0.6
+10616 kleidung
+10617 ! no topic
+10618 umwelt
+10619 +kultur freizeit~0.6
+10620 wirtschaft
+10621 +koerper~0.6
+10622 wirtschaft
+10623 +gesellschaft~0.6
+10624 tiere natur~0.6
+10625 ! no topic
+10626 ! no topic
+10627 reisen +medien~0.6
+10628 natur~0.6 haus~0.6
+10629 +recht
+10630 +religion~0.6 +kultur~0.6
+10631 ! no topic
+10632 ! no topic
+10633 ! no topic
+10634 +charakter
+10635 +kultur
+10636 +recht finanzen~0.6
+10637 sport
+10638 finanzen~0.6
+10639 ! no topic
+10640 ! no topic
+10641 bildung +kultur
+10642 hardware buero~0.6
+10643 politik~0.6
+10644 +kultur haus~0.6
+10645 arbeitsmarkt
+10646 familie
+10647 familie bildung~0.6
+10648 verkehr
+10649 internet
+10650 finanzen~0.6
+10651 verkehr~0.6
+10652 haus wohnung~0.6
+10653 wirtschaft
+10654 emotionen~0.6
+10655 natur
+10656 gesundheit +gesellschaft~0.6
+10657 verkehr +recht
+10658 ! no topic
+10659 ! no topic
+10660 emotionen
+10661 ! no topic
+10662 +recht +gesellschaft~0.6
+10663 arbeitsmarkt wirtschaft~0.6
+10664 kommunikation~0.6
+10665 ! no topic
+10666 +gesellschaft
+10667 ! no topic
+10668 +einkaufen finanzen~0.6
+10669 freizeit zeit~0.6
+10670 ! no topic
+10671 arbeit arbeitsmarkt~0.6
+10672 +kultur
+10673 essen~0.6
+10674 ! no topic
+10675 ! no topic
+10676 kleidung +kultur~0.6
+10677 ! no topic
+10678 bildung familie~0.6
+10679 ! no topic
+10680 finanzen wirtschaft
+10681 zeit
+10682 ! no topic
+10683 +charakter
+10684 ! no topic
+10685 wirtschaft
+10686 bildung
+10687 ! function word
+10688 kommunikation
+10689 kommunikation~0.6
+10690 bildung +kultur
+10691 ! no topic
+10692 arbeit~0.6
+10693 ! no topic
+10694 kommunikation~0.6 bildung~0.6
+10695 verkehr
+10696 arbeitsmarkt beruf~0.6
+10697 arbeit~0.6
+10698 arbeit arbeitsplatz~0.6
+10699 ! no topic
+10700 trinken
+10701 reisen
+10702 +pflanzen natur~0.6
+10703 finanzen +religion
+10704 ! no topic
+10705 ! no topic
+10706 wirtschaft
+10707 emotionen~0.6
+10708 umwelt~0.6 wirtschaft~0.6
+10709 ! no topic
+10710 +charakter~0.6
+10711 +koerper
+10712 freizeit +gesellschaft~0.6
+10713 ! function word
+10714 ! no topic
+10715 umwelt natur~0.6
+10716 +kultur
+10717 gesundheit
+10718 +wissenschaft +gesellschaft~0.6
+10719 +einkaufen
+10720 ! no topic
+10721 ! no topic
+10722 +stadt
+10723 ! no topic
+10724 freizeit~0.6
+10725 sport~0.6
+10726 verkehr
+10727 ! no topic
+10728 arbeitsvertrag~0.6
+10729 ! no topic
+10730 wetter verkehr~0.6
+10731 ! no topic
+10732 finanzen wirtschaft
+10733 ! no topic
+10734 ! no topic
+10735 politik~0.6 kommunikation~0.6
+10736 ! no topic
+10737 ! no topic
+10738 ! no topic
+10739 gesundheit +recht beruf~0.6
+10740 ! no topic
+10741 ! no topic
+10742 ! no topic
+10743 technologie~0.6
+10744 gesundheit beruf
+10745 +kultur~0.6 bewerbung~0.6
+10746 verkehr reisen~0.6
+10747 arbeit arbeitsmarkt~0.6
+10748 ! no topic
+10749 +charakter
+10750 natur~0.6 haus~0.6
+10751 beruf haus
+10752 finanzen
+10753 ! no topic
+10754 ! no topic
+10755 kleidung wetter~0.6
+10756 +wissenschaft kommunikation beruf~0.6
+10757 ! no topic
+10758 ! no topic
+10759 +koerper
+10760 +einkaufen wirtschaft~0.6
+10761 ! no topic
+10762 kleidung
+10763 wirtschaft
+10764 ! no topic
+10765 +recht politik~0.6
+10766 bildung freizeit~0.6
+10767 verkehr
+10768 familie
+10769 +medien freizeit~0.6
+10770 natur +pflanzen
+10771 sport
+10772 bildung
+10773 ! no topic
+10774 +medien
+10775 arbeit bildung~0.6
+10776 ! no topic
+10777 sport
+10778 familie +medien~0.6
+10779 natur~0.6
+10780 technologie~0.6
+10781 freizeit +kultur~0.6
+10782 ! no topic
+10783 ! no topic
+10784 ! no topic
+10785 politik
+10786 ! no topic
+10787 ! no topic
+10788 ! no topic
+10789 +medien freizeit~0.6
+10790 emotionen~0.6
+10791 finanzen politik~0.6
+10792 wohnung
+10793 wirtschaft~0.6
+10794 wirtschaft beruf~0.6
+10795 finanzen
+10796 natur
+10797 ! no topic
+10798 gesundheit
+10799 ! no topic
+10800 ! function word
