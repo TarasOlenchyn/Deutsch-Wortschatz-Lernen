@@ -15,7 +15,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 8b | Data enrichment (IPA, examples) | — |
 | 9 | Full i18n, navigation, branding, performance | done, live (merged 2026-12-19; Lighthouse mobile 100/100/100/100) |
 | 10 | Security pass and release | done, live (merged 2026-12-19; all SQL tests PASS, migration applied; two-user check waits for a second account) |
-| 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | done on branch `claude/eloquent-davinci-1aee29`, not applied (waits for Taras's go-ahead) |
+| 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | done, live (merged 2026-12-19; migrations applied, corpus_positions + security + RLS tests PASS) |
 | 12 | UX simplification: one word list, one word card, «Як це працює», «Мої добірки» (Taras, 2026-12-19) | done, live (merged 2026-12-19; migrations applied, user_lists.sql + security.sql PASS) |
 
 ## Platform principles (Taras, 2026-12-19)

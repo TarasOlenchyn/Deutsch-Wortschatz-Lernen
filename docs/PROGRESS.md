@@ -475,7 +475,7 @@ Worked in branch `claude/magical-satoshi-dc9a74`. On Taras's go-ahead (2026-12-1
 
 ## Session 11 — Corpus pipeline, 20,000 words (2026-12-19)
 
-Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). Migrations **applied to production 2026-12-19** after Taras's go-ahead; the branch (frontend) is not merged yet.
+Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). Migrations **applied to production 2026-12-19** after Taras's go-ahead; merged into `main` (`0283459`, fast-forward) and pushed the same day.
 
 **Done**
 - Decisions with Taras (2026-12-19): new words with a Wiktionary Ukrainian translation → active + «не перевірено»; without → proposals; corpus choice TOP 20,000 added; admin vocabulary editor = corrections only (CSV import, JSON export removed); `propose_word` and the classification of new words stay. Platform principles recorded in ROADMAP.md.
@@ -508,16 +508,21 @@ Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). Migrations **
 - Tests on production: `corpus_positions.sql` 8/8 PASS, `security.sql` PASS, `user_lists.sql` PASS, `rls_vocabulary.sql` PASS, `rls_progress.sql` PASS (after updating two checks to the session-11 decisions: admin CSV import now refused with 42501; `get_corpus_counts()` returns 6 corpora incl. 20,000).
 - The live frontend (`main`) keeps working: `admin_vocab_save` still accepts the old `freq_rank` field and writes `source_rank`.
 
+**Merge and live check (2026-12-19)**
+- `data/vocab-snapshot.json` regenerated from the database (13,790 active words, `snapshot_at` 2026-12-19T14:42Z), `SNAPSHOT_VERSION = 3`, `CACHE = 'wortschatz-v23'`, meta description 13 000+, README counts.
+- Bug found while testing: «Слова» used the memoised result of `vocab.load()`, so words added by a later delta sync (the 1,567 new words, for every browser with an older cache) were missing until a reload. Fixed in `js/views/vocab.js` (reads `vocab.list()`; the count line also follows sync).
+- Local check on a fresh origin: «Слова» 13,790, word card id 77 «der, die, das Erste» without an extra article, «Частотність № 2680», no gender tag; settings show «Топ 20 000 — 13 589 слів»; unit tests 26/26 PASS; no console errors.
+- Live (GitHub Pages, `sw.js` `wortschatz-v23`, Taras's session, read only): «Слова» 13,790, progress intact (11 learned, 3 learning), Wiktionary credit in the footer. The built-in browser still refuses the service worker ("unknown error when fetching the script"), as in session 12.
+
 **Open issues**
 - TOP 15,000 / 20,000 hold 13,612 words until the ~9,300 proposals get Ukrainian translations.
 - New words have level B2+ (rule, flagged); a B2/C1/C2 split needs an open list. Topics for the new words: session-8 classification run.
-- `data/vocab-snapshot.json` must be regenerated after the migration (`tools/export_vocab.py`) — until then clients get the new words by delta sync.
 - Leipzig licence page could not be read (bot check).
 - The corpus choice exists in both «Налаштування» and «Акаунт» — a duplicate to remove (principle 2).
 
 **Needs Taras** (покроково, українською)
 1. (зроблено 2026-12-19, Claude) Міграції застосовано, усі тести PASS.
-2. Після PASS — дозвіл злити гілку `claude/eloquent-davinci-1aee29` у `main` і відправити (Claude оновить `data/vocab-snapshot.json`, `?v` і `CACHE`).
+2. (зроблено 2026-12-19, Claude) Гілку злито в `main` і відправлено; сайт показує 13 790 слів.
 3. Вирішіть щодо ~9 300 слів без українського перекладу: (а) Claude готує переклади з позначкою «не перевірено», (б) чекати іншого відкритого джерела, (в) лишити як пропозиції.
 4. Підтвердьте ліцензію Leipzig Corpora (https://wortschatz.uni-leipzig.de/en/download) або залиште її лише як сигнал перевірки (так зараз).
 5. Перегляньте `tools/corpus/review.tsv` (54 слова, які я не додав автоматично) і 611 підказок рівня в `data/corpus/audit.md`.
