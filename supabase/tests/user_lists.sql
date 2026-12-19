@@ -127,7 +127,11 @@ begin
     if not exists (select 1 from public.get_list_queue(la, 100) q where q.vocab_id = v_out) then
       raise exception 'FAIL 4b: out-of-corpus word missing';
     end if;
-    if (select q.vocab_id from public.get_list_queue(la, 1) q) <> v1 then raise exception 'FAIL 4c: order'; end if;
+    -- Session 11b (20261219180200): new words come in a daily shuffled order, not strictly by
+    -- rank; a limit of 1 still returns one of the list's words.
+    if (select q.vocab_id from public.get_list_queue(la, 1) q) not in (select vocab_id from public.user_list_items where list_id = la) then
+      raise exception 'FAIL 4c: limit 1 returned a word outside the list';
+    end if;
     reset role;
     update public.profiles set daily_new_limit = 5 where id = ua;
     insert into public.user_word_progress (user_id, vocab_id, due, stability, difficulty, state, first_reviewed_at, source)
