@@ -48,7 +48,7 @@ Live: https://tarasolenchyn.github.io/Deutsch-Wortschatz-Lernen/ (GitHub Pages f
 | `20261218200000_points_leaderboard.sql` | points ledger, awards, leaderboard | applied |
 | `20261218210000_admin_users.sql` | admin users, audit log, analytics | applied |
 | `20261219090000_tags.sql`, `…090100_tags_rpc.sql` | tags, classification, tag queue | applied |
-| `20261219120000_security_hardening.sql` | 3 FK indexes, `vocab_require_admin` not an endpoint | **not yet** — Needs Taras 1 |
+| `20261219120000_security_hardening.sql` | 3 FK indexes, `vocab_require_admin` not an endpoint | applied 2026-12-19 (`security.sql` PASS) |
 
 ## Dependencies (pinned)
 

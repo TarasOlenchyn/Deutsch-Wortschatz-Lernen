@@ -389,7 +389,7 @@ Worked in branch `claude/session-9-i18n-nav-0dbcbe`. On Taras's go-ahead (2026-1
 
 ## Session 10 — Security pass and release (2026-12-19)
 
-Worked in branch `claude/session-10-security-bcb75c` (not merged, not pushed). Full results: [TEST_REPORT.md](TEST_REPORT.md); release report: [RELEASE.md](RELEASE.md).
+Worked in branch `claude/session-10-security-bcb75c`. On Taras's go-ahead (2026-12-19, «Merge and apply») fast-forwarded into `main` and pushed (`e028269`); migration applied (see Go-live). Full results: [TEST_REPORT.md](TEST_REPORT.md); release report: [RELEASE.md](RELEASE.md).
 
 **Done**
 - All 8 SQL tests run on production: **PASS** (rls_profiles, rls_vocabulary, rls_progress, rls_my_stats, points_idempotency, rls_leaderboard, admin_rpc, tags); row counts identical before and after. JS unit tests **26/26 PASS**.
@@ -404,7 +404,11 @@ Worked in branch `claude/session-10-security-bcb75c` (not merged, not pushed). F
 - New: `supabase/migrations/20261219120000_security_hardening.sql`, `supabase/tests/security.sql`, `supabase/tests/two_users_live.sql`, `docs/TEST_REPORT.md`, `docs/RELEASE.md`.
 - Changed: `css/style.css` (admin tab row on phones), `index.html` (`style.css?v=12`), `sw.js` (`CACHE = 'wortschatz-v19'`, `style.css?v=12`), `.gitignore`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
 
-**Migrations**: `20261219120000_security_hardening.sql` — written and tested in a rolled-back transaction, **not applied** (Needs Taras 1).
+**Migrations**: `20261219120000_security_hardening.sql` — applied to production 2026-12-19 by Claude (`supabase db push`, dry run first: only this file).
+
+**Go-live (2026-12-19)**
+- `main` = `e028269`, live: `sw.js` `wortschatz-v19`, `style.css?v=12`; at 375 px every admin page and Home are 375 px wide (Admin → Users was 505 px).
+- After the migration on production: `security: PASS` and again all 8 earlier SQL tests PASS. Advisors: unindexed foreign keys 0 (was 3), "callable by authenticated" 28 (was 29), 0 errors. Afterwards still 1 user, 6 reviews, 3 cards, 0 admin audit rows.
 
 **Tests run**: see above and TEST_REPORT.md (8 SQL tests PASS, `security.sql` FAIL 5 before / PASS with the migration, 26/26 JS, advisors, secret scan, live browser desktop + 375 px, API probes with the publishable key).
 
@@ -415,14 +419,11 @@ Worked in branch `claude/session-10-security-bcb75c` (not merged, not pushed). F
 - Unused-index advisor notes kept on purpose (one real user so far).
 
 **Needs Taras** (покроково, українською)
-1. **Злиття гілки й міграція.** Скажіть Claude «зливай і застосовуй» — Claude сам зробить fast-forward `claude/session-10-security-bcb75c` у `main`, push (виправлення меню адмінки на телефоні), `supabase db push --linked` і тест `security.sql`. Або самі в PowerShell у папці проєкту (після злиття в `main`):
-   - `supabase db push --linked --dry-run` — у списку має бути лише `20261219120000_security_hardening.sql`;
-   - `supabase db push --linked`;
-   - `supabase db query --linked -f supabase/tests/security.sql` — останній рядок `security: PASS`.
+1. (зроблено 2026-12-19, Claude) Злиття в `main`, push, міграція, тест `security.sql` — PASS.
 2. **Другий акаунт (зараз, коли зручно).** Без власного SMTP лист-підтвердження на іншу адресу не прийде, тому створіть користувача в панелі: Supabase Dashboard → Authentication → Users → **Add user → Create new user** → e-mail (наприклад, ваша друга адреса) і пароль → увімкніть **Auto Confirm User** → Create. Пароль Claude не надсилайте.
    - Відкрийте сайт у вікні інкогніто (Ctrl+Shift+N), увійдіть другим акаунтом, «Вчити далі» → оцініть 5–10 слів (різними оцінками).
    - У звичайному вікні (ваш адмін-акаунт) оцініть кілька слів теж (перші слова Топ 5000 однакові для обох — так буде спільне слово з різним розкладом).
    - Напишіть Claude «другий акаунт готовий» — Claude запустить `supabase/tests/two_users_live.sql` (лише читання) і запише результат.
 3. **Перевірки з паролем (тим самим другим акаунтом, в інкогніто):** вийти → увійти знову → «Забули пароль?» (лист прийде лише якщо e-mail — член вашої команди Supabase або після SMTP) → відкрийте `#admin/users`: має з'явитися «Немає доступу» (не адмін). На телефоні: «Вчити далі» → кнопка 🎤 → скажіть переклад українською.
 4. **Налаштування Auth у Dashboard:** Authentication → Providers → Email → мінімальна довжина пароля **8**; Authentication → Emails → SMTP Settings → власний SMTP (Brevo, Resend, Gmail app password…), потім шаблони з `docs/EMAIL_TEMPLATES.md`. «Leaked password protection» доступний лише на платному плані Pro — на безкоштовному залишається вимкненим.
-5. Необов'язково: у Chrome F12 → Application → Service workers — має бути `sw.js` «activated», у Cache storage `wortschatz-v19` (після злиття).
+5. Необов'язково: у Chrome F12 → Application → Service workers — має бути `sw.js` «activated», у Cache storage `wortschatz-v19` .
