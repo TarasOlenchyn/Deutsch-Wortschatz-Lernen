@@ -549,6 +549,8 @@ Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` 
 - Dry run listed exactly `20261219170000`; applied without errors. Remote migration list = local (19).
 - Tests on production right after: `public_lists.sql` **PASS** (6 checks, first run), `security.sql` **PASS** (incl. new check 9), `user_lists.sql` PASS, `rls_progress.sql` PASS, `corpus_positions.sql` PASS.
 - Read-only check after the tests: `profiles.corpus_size` default NULL, 0 lists, 0 public lists, 0 list audit rows (tests rolled back), 1 user, 14 cards (unchanged).
+- `main` = `54f00e4`, live `sw.js` `wortschatz-v24`. Live check (built-in browser, Taras's session, read only): `#lists` shows «Ще ніхто не опублікував добірку» and the admin «Показати приховані»; no console errors except the known service-worker refusal of the built-in browser.
+- Found on go-live: right after the deploy the same page showed raw keys (`pl.title`) and «lists.browse is not a function» for ~10 minutes. Only `main.js` carries `?v=`; its imports (`js/data/lists.js`, `js/core/i18n.js`, …) came from the browser's HTTP cache (GitHub Pages `max-age=600`). Fixed itself after the cache expired; affects every deploy (open issue below).
 
 **Tests run**
 - No local Postgres/Docker: the SQL tests ran on production after the migration (see Go-live), all PASS.
@@ -556,6 +558,7 @@ Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` 
 - Browser (built-in, localhost, anonymous): against the real database (no migration) `#lists` shows the "not enabled" message, no other errors; with the two read RPCs mocked in the page (local-only fetch stub, not in the repo): list page, search, `#lists/7` with words, «Вчити цю добірку» → `#learn/list/7` learns the list locally, unknown list → «Добірку не знайдено», English UI, 375 px (nav fits), help page; anonymous corpus select shows «Усі слова». Not checked in the browser: signed-in flows (publish checkbox, copy, admin hide) — no test account was used.
 
 **Open issues**
+- After each deploy, visitors may get the new `main.js` with up to 10-minute-old module files (only `main.js` is versioned). Fix: version every module import (or import map with `?v=`) in one place.
 - `public_lists` counts words per list on every page (fine at the current size; add a counter column if lists grow to thousands).
 - Nothing stops a user from publishing a list with an offensive *name*; moderation is after the fact (admin hide). A "report" button was not wanted for now.
 - The ROADMAP "Philosophy" section lives on the session-11 branch; this branch only references it.
