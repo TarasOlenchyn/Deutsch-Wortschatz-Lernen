@@ -257,7 +257,7 @@ begin
   exception when insufficient_privilege then null;
   end;
   select count(*) into n from public.get_corpus_counts();
-  if n <> 5 then raise exception 'FAIL 12d: anon corpus counts returned % rows', n; end if;
+  if n <> 6 then raise exception 'FAIL 12d: anon corpus counts returned % rows', n; end if;  -- 5k 7k 10k 15k 20k all
   checks := checks + 4;
 
   -- Deactivated user B ---------------------------------------------------------

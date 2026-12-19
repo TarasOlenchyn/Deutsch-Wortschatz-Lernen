@@ -475,7 +475,7 @@ Worked in branch `claude/magical-satoshi-dc9a74`. On Taras's go-ahead (2026-12-1
 
 ## Session 11 — Corpus pipeline, 20,000 words (2026-12-19)
 
-Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). **Not applied to production** — waits for Taras's go-ahead.
+Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). Migrations **applied to production 2026-12-19** after Taras's go-ahead; the branch (frontend) is not merged yet.
 
 **Done**
 - Decisions with Taras (2026-12-19): new words with a Wiktionary Ukrainian translation → active + «не перевірено»; without → proposals; corpus choice TOP 20,000 added; admin vocabulary editor = corrections only (CSV import, JSON export removed); `propose_word` and the classification of new words stay. Platform principles recorded in ROADMAP.md.
@@ -488,15 +488,25 @@ Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). **Not applied
 
 **Files changed**
 - New: `tools/corpus/{wiktionary,dump_vocab,build,make_sql,audit}.py`, `tools/corpus/review.tsv`, `data/corpus/{rematch,candidates,excluded,audit}.tsv`, `data/corpus/{report,audit}.md`, `docs/adr/0007-dictionary-position.md`, `supabase/migrations/20261219160000_corpus_pipeline.sql`, `supabase/migrations/20261219160100_corpus_20k_data.sql` (generated), `supabase/tests/corpus_positions.sql`.
+- Tests changed: `supabase/tests/rls_vocabulary.sql` (check 19), `supabase/tests/rls_progress.sql` (12d).
 - Changed: `js/admin/vocab.js`, `js/admin/users.js`, `js/views/{account,settings,vocab}.js`, `js/data/progress.js`, `js/core/i18n.js` (VERSION 10), `i18n/uk.json`, `i18n/en.json`, `index.html` (footer, `main.js?v=17`), `sw.js` (`CACHE = 'wortschatz-v22'`), `.gitignore` (`tools/sources/`), `docs/{CORPORA,DATA_SOURCES,ROADMAP,PROGRESS}.md`.
 
-**Migrations** (not applied)
+**Migrations** (applied 2026-12-19 by Claude, `supabase db push`, dry run first)
 - `20261219160000_corpus_pipeline.sql`: backup `backup.vocabulary_20261219` first; `source_rank` column (copied from `freq_rank` on first run), `vocab_recompute_positions()` + triggers, audit ignores `freq_rank`, `admin_vocab_save` writes `source_rank`, `corpus_size` 20000 in checks / `get_corpus_counts` / admin stats, `admin_vocab_import` revoked.
+- `20261219160050_positions_trigger_fix.sql`: fix found on go-live (see below).
 - `20261219160100_corpus_20k_data.sql`: article fixes, re-matched ranks, proposals filled / approved / rejected, new words inserted, positions recomputed. Every change guarded by id + lemma (an admin edit wins), idempotent.
 
 **Tests run**
 - Production read-only queries (status counts, full dump, id 77 tags). Syntax of both migrations and the test file parsed with pglast (31 + 40 statements, all PL/pgSQL bodies). **Not executed against any database** (no local Postgres/Docker).
 - Browser (built-in, local static server): «Слова» shows TOP 20 000, footer credit, no console errors. Admin pages not checked (need a sign-in).
+
+**Go-live (2026-12-19)**
+- Before: production unchanged since the dump (12,223 active, 14 cards). Dry run listed exactly `160000` and `160100`.
+- `160000` applied; `160100` failed and was rolled back: `vocabulary_positions_trigger()` read `new_rows` in the same expression as the `tg_op` test, and PL/pgSQL plans the whole expression, so the UPDATE trigger (no transition table) raised 42P01. Every status/source_rank update failed in that window (minutes, no user writes). Fixed at once by `20261219160050_positions_trigger_fix.sql` (nested IF), then `160050` + `160100` applied.
+- Result: active 13,790 (+1,567), ranked 13,589, proposed 9,740, rejected 482, backup 18,766 rows, cards 14 (unchanged). TOP 5,000 / 7,000 / 10,000 exact; TOP 15,000 / 20,000 = 13,589. id 77: no article, source rank 2850, position 2680.
+- 23 fewer than predicted (1,590): old proposals that already had a translation from session 3 (`tools/candidates.tsv`, e.g. *scheiden*, *Kapelle*, *Akzent*). The guard `v.uk = ''` kept their data, so they were not approved; they are complete and wait in the admin proposals queue.
+- Tests on production: `corpus_positions.sql` 8/8 PASS, `security.sql` PASS, `user_lists.sql` PASS, `rls_vocabulary.sql` PASS, `rls_progress.sql` PASS (after updating two checks to the session-11 decisions: admin CSV import now refused with 42501; `get_corpus_counts()` returns 6 corpora incl. 20,000).
+- The live frontend (`main`) keeps working: `admin_vocab_save` still accepts the old `freq_rank` field and writes `source_rank`.
 
 **Open issues**
 - TOP 15,000 / 20,000 hold 13,612 words until the ~9,300 proposals get Ukrainian translations.
@@ -504,10 +514,9 @@ Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). **Not applied
 - `data/vocab-snapshot.json` must be regenerated after the migration (`tools/export_vocab.py`) — until then clients get the new words by delta sync.
 - Leipzig licence page could not be read (bot check).
 - The corpus choice exists in both «Налаштування» and «Акаунт» — a duplicate to remove (principle 2).
-- The frontend needs the `source_rank` column (admin editor): apply the migrations before merging this branch.
 
 **Needs Taras** (покроково, українською)
-1. Дайте Claude дозвіл застосувати міграції: Claude виконає `supabase db push --linked --dry-run`, покаже список, потім `supabase db push --linked` (лише `20261219160000` і `20261219160100`), і запустить `supabase/tests/corpus_positions.sql` — усі рядки мають бути PASS.
+1. (зроблено 2026-12-19, Claude) Міграції застосовано, усі тести PASS.
 2. Після PASS — дозвіл злити гілку `claude/eloquent-davinci-1aee29` у `main` і відправити (Claude оновить `data/vocab-snapshot.json`, `?v` і `CACHE`).
 3. Вирішіть щодо ~9 300 слів без українського перекладу: (а) Claude готує переклади з позначкою «не перевірено», (б) чекати іншого відкритого джерела, (в) лишити як пропозиції.
 4. Підтвердьте ліцензію Leipzig Corpora (https://wortschatz.uni-leipzig.de/en/download) або залиште її лише як сигнал перевірки (так зараз).

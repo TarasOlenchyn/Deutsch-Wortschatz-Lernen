@@ -279,17 +279,14 @@ begin
       end;
       checks := checks + 1;
 
-      -- 19. Import preview: duplicate of an existing word, new word, invalid row.
-      j := public.admin_vocab_import(jsonb_build_array(
-             jsonb_build_object('lemma', tag || '-prop-a', 'pos', 'Verb'),
-             jsonb_build_object('lemma', tag || '-neu', 'pos', 'Adjektiv', 'level', 'A2', 'uk', 'новий'),
-             jsonb_build_object('lemma', '')), 'active', true);
-      if j -> 0 ->> 'result' <> 'duplicate' or j -> 1 ->> 'result' <> 'new' or j -> 2 ->> 'result' <> 'invalid' then
-        raise exception 'FAIL 19: import preview %', j;
-      end if;
-      select count(*) into n from public.vocabulary where lemma = tag || '-neu';
-      if n <> 0 then raise exception 'FAIL 19b: dry run inserted a row'; end if;
-      checks := checks + 2;
+      -- 19. Session 11 (Taras, 2026-12-19): the admin editor is corrections only, so even an
+      --     admin can no longer call the CSV import; new words come from the corpus pipeline.
+      begin
+        j := public.admin_vocab_import(jsonb_build_array(jsonb_build_object('lemma', tag || '-neu')), 'active', true);
+        raise exception 'FAIL 19: admin called admin_vocab_import';
+      exception when insufficient_privilege then null;
+      end;
+      checks := checks + 1;
 
       -- 20. Base import rejects ids outside 1–12240.
       begin
