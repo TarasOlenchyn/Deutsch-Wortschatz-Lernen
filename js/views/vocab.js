@@ -166,6 +166,7 @@ export async function render({ root, arg, navigate }) {
   <div class="wl-active" id="v-active"></div>
   <div class="list-meta"><span id="v-count" aria-live="polite"></span>
     <div class="row">
+      <a class="btn small primary" id="v-review" href="#learn/review" hidden>🔁 ${esc(t('learn.review.btn'))}</a>
       <button class="btn small ghost" id="v-reset" type="button">${esc(t('vocab.reset'))}</button>
     </div></div>
   <div class="vlist" id="v-list" role="list"></div>`;
@@ -263,6 +264,8 @@ function refilter(keepScroll) {
   state.rows = sortRows(state.base.filter(w => inStatus(w, f.status)), f.sort);
   const list = state.root.querySelector('#v-list');
   state.root.querySelector('#v-count').textContent = t('vocab.count', { n: num(state.rows.length), total: num(state.all.length) });
+  // «Вивчені» tab: repeat the learned words in «Вчити» (#learn/review).
+  state.root.querySelector('#v-review').hidden = !(state.f.status === 'learned' && state.rows.length);
   for (const x of state.root.querySelectorAll('[data-count]')) {
     const s = x.dataset.count;
     x.textContent = num(s === f.status ? state.rows.length : state.base.reduce((n, w) => n + (inStatus(w, s) ? 1 : 0), 0));

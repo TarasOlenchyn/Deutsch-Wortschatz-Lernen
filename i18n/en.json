@@ -1212,7 +1212,7 @@
   "help.learning.p1": "In “Learn” the app shows a German word. You type or say the translation, press “Check” and see the right answer with an example.",
   "help.learning.p2": "Then you rate how easily you remembered it. The rating decides when the word comes back (FSRS spaced repetition). The buttons show the approximate time: “≈ 10 min”, “≈ 3 d” and so on.",
   "help.learning.p3": "First the words you are learning right now. Then reviews, with new words mixed in between. New words come from the most frequent ones, in a different order every day.",
-  "help.learning.p4": "10 new words at a time (you can change it in “Me → Account”). When you finish them, the next ones follow at once: Learn never stops. Every new word comes back a few more times in the following weeks.",
+  "help.learning.p4": "10 new words at a time (you can change it in “Me → Account”). When you finish them, the next ones follow at once: Learn never stops. Every new word comes back a few more times in the following weeks. You can review learned words any time: Learn → “🔁 Review learned words” (no points for this).",
   "help.learning.p5": "“Learning” means the word is still in progress. “Learned” means you remember it reliably for 3 weeks or longer. Without an account your progress stays in this browser only; with an account it is on the server and learning earns leaderboard points.",
   "help.learning.p6": "Word status: “New” — not studied yet; “Learning” — in progress; “Learned” — you reliably remember it for 3 weeks or longer (FSRS stability ≥ 21 days). Without an account progress stays in this browser; with one it is on the server and reviews earn leaderboard points.",
   "help.rate.again": "Didn't remember — the word comes back in a few minutes.",
@@ -1290,5 +1290,10 @@
   "me.ofAll": "{n} of {total} learned",
   "me.byLevel": "By level",
   "help.where.me": "Your progress (learned / learning / not started), the leaderboard and your account.",
-  "learn.morePortion": "Daily portion done — carrying on with new words."
+  "learn.morePortion": "Daily portion done — carrying on with new words.",
+  "learn.review.btn": "Review learned words",
+  "learn.review.banner": "Reviewing learned words. No points for this, but your memory gets stronger.",
+  "learn.kind.repeat": "learned",
+  "learn.review.doneTitle": "All learned words reviewed!",
+  "learn.review.none": "No learned words yet"
 }

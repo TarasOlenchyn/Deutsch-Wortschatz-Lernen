@@ -72,15 +72,37 @@ async function loadMore() {
   const s = st, my = renderSeq;
   el.innerHTML = `<div class="flash-wrap recall">${header()}<div class="loading">${esc(t('common.loading'))}</div></div>`;
   let q = [];
-  try { q = await progress.dailyQueue({ limit: 200, tagIds: s.tagIds, list: s.list, more: true }); }
+  if (s.review) q = learnedPortion(s.seen);
+  else try { q = await progress.dailyQueue({ limit: 200, tagIds: s.tagIds, list: s.list, more: true }); }
   catch (e) { console.warn('learn: next portion', e); }
   if (s !== st || my !== renderSeq) return;
   const skip = new Set([...s.seen, ...s.relearn.map(x => x.id)]);
   const fresh = mixQueue(q.filter(x => !skip.has(x.vocab_id)));
   if (!fresh.length) { s.exhausted = true; next(); return; }
   s.queue = fresh.map(x => ({ id: x.vocab_id, kind: x.kind }));
-  s.more = true;
+  s.more = !s.review;
   next();
+}
+
+/**
+ * «Повторити вивчені» (#learn/review, Taras 2026-12-19: «має бути змога повторювати вже вивчені
+ * слова»): learned words, the ones whose review comes soonest first, 20 at a time. A normal FSRS
+ * grade (early review): the server stores it with was_due = false, so it gives no points; «Знову»
+ * honestly lowers the word's stability.
+ */
+const REVIEW_PORTION = 20;
+function learnedPortion(seen) {
+  const out = [];
+  for (const [id, c] of progress.allCards()) {
+    if (seen.has(id) || !vocab.get(id) || progress.status(id) !== 'learned') continue;
+    out.push({ vocab_id: id, kind: 'repeat', due: Date.parse(c.due) || 0 });
+  }
+  return out.sort((a, b) => a.due - b.due || a.vocab_id - b.vocab_id).slice(0, REVIEW_PORTION);
+}
+function learnedCount() {
+  let n = 0;
+  for (const id of progress.allCards().keys()) if (vocab.get(id) && progress.status(id) === 'learned') n++;
+  return n;
 }
 
 function stopVoice() { if (st && st.stopVoice) { st.stopVoice(); st.stopVoice = null; } }
@@ -92,7 +114,8 @@ function header() {
       <span class="muted">${esc(t('learn.progress', { done: st.done, left }))}</span></div>
     <div class="progress"><i style="width:${pct}%"></i></div>
     ${st.more ? `<div class="muted small learn-more">✓ ${esc(t('learn.morePortion'))}</div>` : ''}
-    <div class="muted small learn-total"><a href="${progress.getMode() === 'remote' ? '#progress' : '#stats'}">${esc(learnedLine())}</a></div>
+    <div class="muted small learn-total row"><a href="${progress.getMode() === 'remote' ? '#progress' : '#stats'}">${esc(learnedLine())}</a>
+      ${!st.review && learnedCount() ? `<span class="spacer"></span><a href="#learn/review">🔁 ${esc(t('learn.review.btn'))}</a>` : ''}</div>
     ${syncLine()}
     ${helpCard()}
     ${progress.getMode() === 'local' ? `<div class="msg msg-info small" role="status">${esc(t('learn.anon'))} <a href="#login">${esc(t('nav.login'))}</a></div>` : ''}`;
@@ -288,6 +311,16 @@ function helpCard() {
 }
 
 function renderDone() {
+  if (st.review) {
+    el.innerHTML = `<div class="flash-wrap recall">${header()}
+    <div class="card" style="text-align:center">
+      <div style="font-size:42px" aria-hidden="true">${st.done ? '🎉' : '✅'}</div>
+      <h2>${esc(t(st.done ? 'learn.review.doneTitle' : 'learn.review.none'))}</h2>
+      ${st.done ? `<p>${esc(t('learn.doneText', { n: st.done, again: st.again }))}</p>` : ''}
+      <div class="row" style="justify-content:center"><a class="btn primary" href="#learn">▶ ${esc(t('learn.title'))}</a></div>
+    </div></div>`;
+    return;
+  }
   const nd = nextDue();
   el.innerHTML = `<div class="flash-wrap recall">${header()}
     <div class="card" style="text-align:center">
@@ -339,11 +372,16 @@ export async function render({ root, arg }) {
     if (!list) { root.innerHTML = `<div class="flash-wrap"><div class="msg msg-error" role="alert">${esc(t('lists.notFound'))}</div><a class="btn" href="#lists">${esc(t('pl.title'))}</a></div>`; return; }
   }
   if (my !== renderSeq) return;
-  const q = mixQueue(await progress.dailyQueue({ limit: 200, tagIds, list }));
+  const review = arg === 'review';
+  const q = review ? learnedPortion(new Set()) : mixQueue(await progress.dailyQueue({ limit: 200, tagIds, list }));
   if (my !== renderSeq) return;
   let banner = '';
   if (list) {
     banner = `<div class="card topic-banner row"><span>${esc(t('lists.learning', { name: list.name }))}</span>
+      <span class="spacer"></span><a class="btn small" href="#learn">${esc(t('tags.learnAll'))}</a></div>`;
+  }
+  if (review) {
+    banner = `<div class="card topic-banner row"><span>🔁 ${esc(t('learn.review.banner'))}</span>
       <span class="spacer"></span><a class="btn small" href="#learn">${esc(t('tags.learnAll'))}</a></div>`;
   }
   if (tagIds) {
@@ -353,7 +391,7 @@ export async function render({ root, arg }) {
       <span class="spacer"></span><a class="btn small" href="#learn">${esc(t('tags.learnAll'))}</a></div>`;
   }
   st = { queue: q.map(x => ({ id: x.vocab_id, kind: x.kind })), relearn: [], done: 0, again: 0, cur: null, phase: 'ask',
-    tagIds, list, seen: new Set(), more: false, exhausted: false,
+    tagIds, list, review, seen: new Set(), more: false, exhausted: false,
     input: '', usedVoice: false, check: null, previews: null, stopVoice: null, busy: false, answerMode: 'none' };
   el = document.createElement('div');
   root.innerHTML = banner;
