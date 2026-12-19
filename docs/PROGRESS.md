@@ -266,21 +266,15 @@ Started in one session (stopped on a usage limit after commit `e98f601`), finish
 **Tests run**
 - Public API with the publishable key (anon): `admin_list_users`, `admin_corpus_stats`, `admin_audit_list` → **42501** permission denied.
 - Read-only query on the live DB: 0 leftover test users (`admtest-%`), 0 audit rows, 1 active admin.
-- `supabase/tests/admin_rpc.sql` (11 groups: anon and regular user get 42501 on every admin RPC and cannot touch the audit log; list filters/sort/paging/no secret columns; detail; self-action refused; status change + audit + deactivated user cannot review and leaves the board; grant/revoke admin; last admin cannot be demoted or deactivated; audit log append-only and kept on deletion; corpus stats; all rolled back): **not run in session 7** — Supabase CLI 3.7.0 now refuses SQL on the production project from an agent without the owner's confirmation. See Needs Taras.
+- `supabase/tests/admin_rpc.sql` (11 groups: anon and regular user get 42501 on every admin RPC and cannot touch the audit log; list filters/sort/paging/no secret columns; detail; self-action refused; status change + audit + deactivated user cannot review and leaves the board; grant/revoke admin; last admin cannot be demoted or deactivated; audit log append-only and kept on deletion; corpus stats; all rolled back): **PASS** on the live DB (2026-12-19, run by Claude via `supabase db query --remote --yes` after Taras's go-ahead). Afterwards: 0 test users, 0 audit rows, 1 active admin, so the rollback left nothing behind.
 - Local (python http.server, anonymous): `#admin/audit` → `#login/admin/audit`, no console errors.
 
 **Open issues**
-- `admin_rpc.sql` still to be run (Needs Taras 1).
 - Admin pages were not clicked through live as Taras in the second session (no access to his signed-in browser while he was away).
 - Desktop nav crowding with «Адмін» (from session 6) — session 9.
 
 **Needs Taras**
-1. Запустити SQL-тест адмін-функцій (він нічого не залишає в базі — усе відкочується):
-   1. Відкрийте https://supabase.com/dashboard → проєкт **Deutsch Wortschatz lernen** → ліворуч **SQL Editor** → **New query** (або «+»).
-   2. У VS Code / Блокноті відкрийте файл `supabase/tests/admin_rpc.sql`, виділіть усе (Ctrl+A), скопіюйте (Ctrl+C) і вставте в поле запиту (Ctrl+V).
-   3. Натисніть **Run** (Ctrl+Enter). Якщо з'явиться попередження про «destructive operations», натисніть **Run query**.
-   4. Очікуваний результат: унизу повідомлення `admin_rpc: PASS` (у вкладці Results або Messages). Якщо бачите `FAIL …` — скопіюйте текст помилки і надішліть мені.
-   - Альтернатива в терміналі (PowerShell, у папці проєкту): `supabase db query --remote --yes -f supabase/tests/admin_rpc.sql` — очікувано `admin_rpc: PASS`.
-2. Запушити: `git push` (у папці проєкту), коли захочете, щоб зміни з'явилися на сайті.
+1. (done 2026-12-19, PASS, run by Claude) SQL-тест адмін-функцій.
+2. (done 2026-12-19, by Claude) Push.
 3. Після пушу (через 1–2 хв) відкрийте сайт, увійдіть, натисніть «Адмін» → «Користувачі», «Журнал», «Аналітика» — кожна сторінка має відкритися без «Немає доступу». Якщо щось не так — напишіть, що саме бачите.
 
