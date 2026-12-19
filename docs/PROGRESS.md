@@ -643,7 +643,7 @@ Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `63349f6`. Taras: «�
   - Snapshot regenerated (22,930 words, 4.7 MB), `SNAPSHOT_VERSION = 6`, `vocab-snapshot.json?v=6` in `sw.js`. `tools/version_assets.py`: modules `?v=29`, `CACHE = 'wortschatz-v35'`.
 
 **Open issues (translations)**
-- Update the stale checks in `supabase/tests/admin_rpc.sql` (11: 6 corpora) and `supabase/tests/rls_profiles.sql` (1: current `corpus_size` default).
+- (done 2026-12-19, Taras: «Так, онови») Stale checks updated: `admin_rpc` 11 now expects 6 corpora with «all» last; `rls_profiles` 1 expects `corpus_size` NULL (default since 20261219170000). Both PASS on production. Tests only, no migration.
 - 63 words stay proposals with no translation (`?`); 9,136 new translations are marked «не перевірено» for review.
 
 - Learn screen, UI pass 2 (Taras approved 7 suggestions with «роби»; branch `claude/happy-dubinsky-627ca5`, merged into `main` 2026-12-19 after Taras's «Так, зливай»):

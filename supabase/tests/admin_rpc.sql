@@ -315,12 +315,12 @@ begin
     end if;
     checks := checks + 1;
 
-    -- 11. Corpus analytics: five corpora with word counts. --------------------------------
+    -- 11. Corpus analytics: six corpora (5000 … 20000, all; since 20261219160000) with word counts.
     perform pg_temp.as_user(adm2);
     set local role authenticated;
     j := public.admin_corpus_stats();
-    if jsonb_array_length(j -> 'corpora') <> 5 or j -> 'corpora' -> 4 ->> 'corpus' <> 'all'
-       or (j -> 'corpora' -> 4 ->> 'words')::int < (j -> 'corpora' -> 0 ->> 'words')::int
+    if jsonb_array_length(j -> 'corpora') <> 6 or j -> 'corpora' -> 5 ->> 'corpus' <> 'all'
+       or (j -> 'corpora' -> 5 ->> 'words')::int < (j -> 'corpora' -> 0 ->> 'words')::int
        or jsonb_array_length(j -> 'series') <> 30 or (j -> 'users' ->> 'total')::int < 3 then
       raise exception 'FAIL 11: %', j - 'series';
     end if;

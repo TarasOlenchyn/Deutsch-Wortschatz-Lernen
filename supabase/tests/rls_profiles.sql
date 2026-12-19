@@ -28,10 +28,10 @@ begin
     (b, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
      'rls-test-b-' || b || '@example.invalid', '{}'::jsonb, now(), now());
 
-  -- 1. Trigger created both profiles with safe defaults; metadata "role" ignored.
+  -- 1. Trigger created both profiles with safe defaults (corpus_size NULL = «Усі слова» since 20261219170000); metadata "role" ignored.
   select count(*) into n from public.profiles
    where id in (a, b) and role = 'user' and status = 'active'
-     and corpus_size = 5000 and daily_new_limit = 10 and daily_goal = 20 and tz = 'Europe/Berlin';
+     and corpus_size is null and daily_new_limit = 10 and daily_goal = 20 and tz = 'Europe/Berlin';
   if n <> 2 then raise exception 'FAIL 1: trigger defaults (got % rows)', n; end if;
   select display_name into txt from public.profiles where id = a;
   if txt <> 'Tester A' then raise exception 'FAIL 1b: display_name from metadata (got %)', txt; end if;
