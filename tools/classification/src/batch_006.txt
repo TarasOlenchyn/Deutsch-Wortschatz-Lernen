@@ -1,0 +1,145 @@
+1501 wetter
+1502 finanzen~0.6 +einkaufen
+1503 +recht
+1506 verkehr reisen
+1509 wirtschaft +einkaufen
+1510 politik
+1513 sport freizeit~0.6
+1515 beruf wirtschaft~0.6
+1516 bildung @0.6
+1517 finanzen~0.6 +mengen
+1520 wetter
+1525 zeit~0.65 buero~0.6
+1528 wirtschaft
+1529 +farben
+1530 zeit
+1532 politik
+1533 trinken
+1534 beruf +wissenschaft
+1538 wirtschaft~0.6 politik~0.6
+1539 freizeit +kultur
+1540 politik
+1541 +religion
+1542 zeit
+1543 freizeit~0.6 +kultur
+1547 +recht
+1551 kommunikation @0.65
+1552 zeit
+1556 politik~0.6 +militaer
+1558 politik~0.6 kommunikation~0.6
+1559 arbeit arbeitsvertrag~0.65
+1561 politik~0.6 +stadt +geografie
+1563 wirtschaft
+1567 freizeit @0.65
+1568 gesundheit
+1570 kommunikation
+1572 politik kommunikation~0.65
+1574 kommunikation @0.65
+1577 verwaltung
+1578 freizeit~0.6 +kultur
+1579 wohnung~0.6 verwaltung~0.6
+1581 +charakter
+1582 finanzen
+1583 freizeit +kultur
+1584 wirtschaft
+1585 kommunikation
+1587 +farben
+1588 kommunikation~0.6 menschen~0.6
+1589 finanzen~0.6 +einkaufen
+1591 menschen
+1592 politik~0.6 +recht
+1593 +mengen
+1596 arbeit arbeitsvertrag~0.65
+1597 verkehr beruf~0.6
+1598 +gesellschaft
+1600 finanzen
+1603 arbeitsmarkt politik~0.6
+1604 wirtschaft
+1607 politik
+1608 +geografie
+1610 voegel
+1612 wetter @0.6
+1615 politik
+1617 verwaltung beruf~0.7
+1618 finanzen wirtschaft~0.7
+1620 verkehr @0.7
+1622 kommunikation
+1623 sport
+1626 +geografie
+1627 beruf +recht
+1628 politik
+1629 +medien
+1631 verkehr
+1634 gesundheit
+1638 +religion
+1640 kommunikation @0.7
+1641 gesundheit
+1643 kommunikation verwaltung~0.6
+1644 finanzen
+1649 verkehr reisen
+1651 freizeit~0.6 +stadt
+1652 verkehr reisen~0.7
+1654 politik
+1655 +kultur
+1656 verkehr
+1660 politik
+1662 beruf~0.6 +religion
+1664 zeit
+1665 natur~0.6 +materialien
+1668 arbeitsplatz @0.65
+1669 wirtschaft~0.6 +medien
+1674 beruf~0.65 +wissenschaft
+1676 zeit @0.7
+1677 finanzen~0.6 +einkaufen
+1683 verkehr~0.7 gesundheit~0.6
+1685 zeit
+1689 zeit wetter~0.6
+1692 +mengen
+1694 beruf +medien
+1698 computer @0.65
+1701 verkehr~0.65 +stadt
+1702 wirtschaft beruf~0.65
+1715 beruf +recht
+1716 technologie
+1717 sport
+1718 bildung
+1719 kleidung
+1721 zeit
+1722 wirtschaft +einkaufen
+1723 wirtschaft +einkaufen
+1724 finanzen wirtschaft
+1726 beruf arbeit
+1727 haus @0.65
+1728 technologie @0.6
+1729 zeit
+1730 finanzen
+1732 verkehr sport~0.6
+1734 freizeit~0.6 +medien
+1736 +charakter
+1738 wohnung @0.65
+1740 finanzen
+1741 sport @0.65
+1745 buero~0.65 politik~0.6
+1747 politik
+1748 essen freizeit~0.6
+1749 beruf +kultur
+1752 wirtschaft @0.65
+1754 familie @0.7
+1756 politik
+1759 wirtschaft beruf~0.6
+1761 +kultur
+1762 sport
+1764 emotionen~0.6 +charakter
+1766 beruf +kultur
+1767 verkehr~0.65 gesundheit~0.6
+1768 arbeitsplatz
+1776 kommunikation @0.65
+1780 emotionen~0.6 +religion
+1782 wirtschaft beruf~0.65
+1784 internet~0.6 +medien
+1786 essen~0.7 trinken~0.7 freizeit~0.6
+1790 haus
+1791 +mengen
+1793 verwaltung~0.6 +stadt
+1798 emotionen~0.6 +charakter
+1800 beruf +kultur

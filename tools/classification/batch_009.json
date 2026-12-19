@@ -1,0 +1,2969 @@
+{
+"batch": "batch_009",
+"model": "claude-opus-5-5 (offline, Claude Code session 8)",
+"id_range": [
+2401,
+2700
+],
+"words": 300,
+"created": "2026-12-19",
+"items": [
+{
+"vocab_id": 2401,
+"lemma": "weshalb",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2402,
+"lemma": "übersetzen",
+"pos": "Verb",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2403,
+"lemma": "steuern",
+"pos": "Verb",
+"tags": [
+"verkehr"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2404,
+"lemma": "der Verdacht",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"recht"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2405,
+"lemma": "der Tourismus",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2406,
+"lemma": "traurig",
+"pos": "Adjektiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2407,
+"lemma": "auswählen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2408,
+"lemma": "arm",
+"pos": "Adjektiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"finanzen": 0.65
+},
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 2409,
+"lemma": "normalerweise",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2410,
+"lemma": "auffordern",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2411,
+"lemma": "enttäuschen",
+"pos": "Verb",
+"tags": [
+"emotionen"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 2412,
+"lemma": "gewaltig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2413,
+"lemma": "eintragen",
+"pos": "Verb",
+"tags": [
+"verwaltung"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2414,
+"lemma": "gegenseitig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2415,
+"lemma": "träumen",
+"pos": "Verb",
+"tags": [
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2416,
+"lemma": "der Schriftsteller",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"beruf": 0.65
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 2417,
+"lemma": "grundlegend",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2418,
+"lemma": "verheiratet",
+"pos": "Adjektiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2419,
+"lemma": "stützen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2420,
+"lemma": "voraussetzen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2421,
+"lemma": "umdrehen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2422,
+"lemma": "die Therapie",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2423,
+"lemma": "die Armee",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"militaer"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2424,
+"lemma": "die Überlegung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2425,
+"lemma": "zugeben",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2426,
+"lemma": "ansetzen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2427,
+"lemma": "die Erkrankung",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2428,
+"lemma": "die Beschreibung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2429,
+"lemma": "die Stirn",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"koerper"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2430,
+"lemma": "das Boot",
+"pos": "Substantiv",
+"tags": [
+"verkehr",
+"reisen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verkehr": 0.65,
+"reisen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2431,
+"lemma": "die Physik",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"proposed_tags": [
+"wissenschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 2432,
+"lemma": "das Gehirn",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"koerper"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2433,
+"lemma": "bevorzugen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2434,
+"lemma": "einander",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2435,
+"lemma": "die Strategie",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft",
+"politik"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.6,
+"politik": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2436,
+"lemma": "zuhören",
+"pos": "Verb",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2437,
+"lemma": "der Bundeskanzler, Kanzler",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2438,
+"lemma": "zusammenhängen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2439,
+"lemma": "aufwachsen",
+"pos": "Verb",
+"tags": [
+"familie",
+"menschen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6,
+"menschen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2440,
+"lemma": "desto",
+"pos": "Konjunktion",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 2441,
+"lemma": "hinsichtlich",
+"pos": "Präposition",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 2442,
+"lemma": "beinahe, beinah",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2443,
+"lemma": "kennzeichnen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2444,
+"lemma": "inhaltlich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2445,
+"lemma": "exakt",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2446,
+"lemma": "fünfzehn",
+"pos": "Numerale",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"mengen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2447,
+"lemma": "die Fotografie",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 2448,
+"lemma": "das Schicksal",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2449,
+"lemma": "künstlich",
+"pos": "Adjektiv",
+"tags": [
+"ki"
+],
+"confidence": 0.6,
+"note": "künstlich = artificial (künstliche Intelligenz)"
+},
+{
+"vocab_id": 2450,
+"lemma": "sauber",
+"pos": "Adjektiv",
+"tags": [
+"haus"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2451,
+"lemma": "das Knie",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"koerper"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2452,
+"lemma": "sofern",
+"pos": "Konjunktion",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 2453,
+"lemma": "entschuldigen",
+"pos": "Verb",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2454,
+"lemma": "die Schrift",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6,
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2455,
+"lemma": "gelegentlich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2456,
+"lemma": "die Dimension",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2457,
+"lemma": "dahinter",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2458,
+"lemma": "zitieren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2459,
+"lemma": "gewohnt",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2460,
+"lemma": "gefährden",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2461,
+"lemma": "bay(e)risch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2462,
+"lemma": "parallel",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2463,
+"lemma": "tanzen",
+"pos": "Verb",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 2464,
+"lemma": "der Organismus",
+"pos": "Substantiv",
+"tags": [
+"natur"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"natur": 0.6
+},
+"proposed_tags": [
+"wissenschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 2465,
+"lemma": "die Integration",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"politik": 0.6
+},
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 2466,
+"lemma": "wandern",
+"pos": "Verb",
+"tags": [
+"freizeit",
+"sport",
+"reisen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"sport": 0.65,
+"reisen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2467,
+"lemma": "grob",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2468,
+"lemma": "ausgeben",
+"pos": "Verb",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2469,
+"lemma": "das Abitur",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2470,
+"lemma": "das Radio",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"medien"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2471,
+"lemma": "vergleichbar",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2472,
+"lemma": "die Beschäftigung",
+"pos": "Substantiv",
+"tags": [
+"arbeit",
+"arbeitsmarkt"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeitsmarkt": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2473,
+"lemma": "die Verpflichtung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2474,
+"lemma": "beeindrucken",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2475,
+"lemma": "aussetzen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2476,
+"lemma": "flach",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2477,
+"lemma": "die Betrachtung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2478,
+"lemma": "gewähren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2479,
+"lemma": "kompliziert",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2480,
+"lemma": "das Lebensmittel",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2481,
+"lemma": "die Kompetenz",
+"pos": "Substantiv",
+"tags": [
+"arbeit",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeit": 0.6,
+"bildung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2482,
+"lemma": "das Vermögen",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2483,
+"lemma": "der Strand",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"natur",
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"natur": 0.6,
+"freizeit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2484,
+"lemma": "allmählich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2485,
+"lemma": "befragen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2486,
+"lemma": "aufheben",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2487,
+"lemma": "die Treppe",
+"pos": "Substantiv",
+"tags": [
+"haus"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2488,
+"lemma": "die Bezeichnung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2489,
+"lemma": "zuordnen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2490,
+"lemma": "der Bestandteil",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2491,
+"lemma": "das Wesen",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 2492,
+"lemma": "sich entschließen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2493,
+"lemma": "sich befassen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2494,
+"lemma": "der Gebrauch",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 2495,
+"lemma": "die Arbeitslosigkeit",
+"pos": "Substantiv",
+"tags": [
+"arbeitsmarkt"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2496,
+"lemma": "lehren",
+"pos": "Verb",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2497,
+"lemma": "die Beobachtung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2498,
+"lemma": "gegebenenfalls",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2499,
+"lemma": "garantieren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2500,
+"lemma": "die CD",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 2501,
+"lemma": "strategisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2502,
+"lemma": "der Russe",
+"pos": "Substantiv",
+"tags": [
+"menschen"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"geografie"
+],
+"note": ""
+},
+{
+"vocab_id": 2503,
+"lemma": "müde",
+"pos": "Adjektiv",
+"tags": [
+"gesundheit",
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6,
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2504,
+"lemma": "die Taste",
+"pos": "Substantiv",
+"tags": [
+"computer"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 2505,
+"lemma": "die Versicherung",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2506,
+"lemma": "der Nutzen",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2507,
+"lemma": "die Lippe",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"koerper"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2508,
+"lemma": "berechtigen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2509,
+"lemma": "das Signal",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2510,
+"lemma": "der Vordergrund",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2511,
+"lemma": "die Substanz",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2512,
+"lemma": "die Komponente",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2513,
+"lemma": "das Experiment",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"wissenschaft"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2514,
+"lemma": "der Grundsatz",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2515,
+"lemma": "die Oberfläche",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no topic"
+},
+{
+"vocab_id": 2516,
+"lemma": "rühren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2517,
+"lemma": "der Schlag",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2518,
+"lemma": "der Glaube",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"religion"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2519,
+"lemma": "schrecklich",
+"pos": "Adjektiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 2520,
+"lemma": "hierher",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2521,
+"lemma": "die Sendung",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 2522,
+"lemma": "mischen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2523,
+"lemma": "konservativ",
+"pos": "Adjektiv",
+"tags": [
+"politik"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 2524,
+"lemma": "kühl",
+"pos": "Adjektiv",
+"tags": [
+"wetter"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 2525,
+"lemma": "nackt",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2526,
+"lemma": "die Technologie",
+"pos": "Substantiv",
+"tags": [
+"technologie"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2527,
+"lemma": "das Reich",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"politik": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2528,
+"lemma": "physikalisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"wissenschaft"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2529,
+"lemma": "das Umfeld",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2530,
+"lemma": "touristisch",
+"pos": "Adjektiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2531,
+"lemma": "die Spannung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2532,
+"lemma": "angucken",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2533,
+"lemma": "vielfach",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2534,
+"lemma": "wecken",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2535,
+"lemma": "vereinigen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2536,
+"lemma": "ausgerechnet",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2537,
+"lemma": "die Truppe",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"militaer"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2538,
+"lemma": "beruhen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2539,
+"lemma": "gewöhnlich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2540,
+"lemma": "das Viertel",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"stadt",
+"mengen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2541,
+"lemma": "die Identität",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2542,
+"lemma": "anhören",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2543,
+"lemma": "bewirken",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2544,
+"lemma": "aufführen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2545,
+"lemma": "israelisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2546,
+"lemma": "herausstellen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2547,
+"lemma": "anstellen",
+"pos": "Verb",
+"tags": [
+"arbeit"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2548,
+"lemma": "der Kanal",
+"pos": "Substantiv",
+"tags": [
+"natur"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"natur": 0.6
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 2549,
+"lemma": "das Erlebnis",
+"pos": "Substantiv",
+"tags": [
+"freizeit",
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6,
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2550,
+"lemma": "bedenken",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2551,
+"lemma": "das Plus",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2552,
+"lemma": "einbringen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2553,
+"lemma": "der Sender",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"medien"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2554,
+"lemma": "die Tiefe",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2555,
+"lemma": "rechtfertigen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2556,
+"lemma": "der Verlauf",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2557,
+"lemma": "sich verlieben",
+"pos": "Verb",
+"tags": [
+"emotionen",
+"menschen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"menschen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2558,
+"lemma": "der Kredit",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2559,
+"lemma": "der Rechner",
+"pos": "Substantiv",
+"tags": [
+"computer"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2560,
+"lemma": "der Schlaf",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6,
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2561,
+"lemma": "befreien",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2562,
+"lemma": "aufsteigen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2563,
+"lemma": "das Tal",
+"pos": "Substantiv",
+"tags": [
+"natur"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"geografie"
+],
+"note": ""
+},
+{
+"vocab_id": 2564,
+"lemma": "vierzig",
+"pos": "Numerale",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"mengen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2565,
+"lemma": "besprechen",
+"pos": "Verb",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2566,
+"lemma": "das Einkommen",
+"pos": "Substantiv",
+"tags": [
+"finanzen",
+"arbeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeit": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 2567,
+"lemma": "die Zigarette",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": "cigarette"
+},
+{
+"vocab_id": 2568,
+"lemma": "die Auffassung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2569,
+"lemma": "braun",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"farben"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2570,
+"lemma": "der Atem",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"proposed_tags": [
+"koerper"
+],
+"note": ""
+},
+{
+"vocab_id": 2571,
+"lemma": "aufpassen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2572,
+"lemma": "hinein",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2573,
+"lemma": "hoffentlich",
+"pos": "Adverb",
+"tags": [
+"emotionen"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2574,
+"lemma": "die Geburt",
+"pos": "Substantiv",
+"tags": [
+"familie",
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2575,
+"lemma": "der Mittag",
+"pos": "Substantiv",
+"tags": [
+"zeit",
+"essen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"essen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2576,
+"lemma": "einheitlich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2577,
+"lemma": "einziehen",
+"pos": "Verb",
+"tags": [
+"wohnung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2578,
+"lemma": "die Erziehung",
+"pos": "Substantiv",
+"tags": [
+"familie",
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2579,
+"lemma": "die Norm",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2580,
+"lemma": "geradezu",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2581,
+"lemma": "der Sturm",
+"pos": "Substantiv",
+"tags": [
+"wetter"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2582,
+"lemma": "siebzig",
+"pos": "Numerale",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"mengen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2583,
+"lemma": "real",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2584,
+"lemma": "die Trauer",
+"pos": "Substantiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2585,
+"lemma": "riechen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"koerper"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2586,
+"lemma": "überlassen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2587,
+"lemma": "der Schnee",
+"pos": "Substantiv",
+"tags": [
+"wetter"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2588,
+"lemma": "vorgeben",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2589,
+"lemma": "zögern",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2590,
+"lemma": "statistisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2591,
+"lemma": "vorhaben",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2592,
+"lemma": "tja",
+"pos": "Interjektion",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 2593,
+"lemma": "die Träne",
+"pos": "Substantiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"koerper"
+],
+"note": ""
+},
+{
+"vocab_id": 2594,
+"lemma": "aufhalten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2595,
+"lemma": "zufällig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2596,
+"lemma": "das Argument",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 2597,
+"lemma": "zugrunde liegen",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2598,
+"lemma": "bezüglich",
+"pos": "Präposition",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 2599,
+"lemma": "ableiten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2600,
+"lemma": "berühren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2601,
+"lemma": "der Zufall",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2602,
+"lemma": "der Bescheid",
+"pos": "Substantiv",
+"tags": [
+"verwaltung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2603,
+"lemma": "die Bundeswehr",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"politik": 0.6
+},
+"proposed_tags": [
+"militaer"
+],
+"note": ""
+},
+{
+"vocab_id": 2604,
+"lemma": "dramatisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2605,
+"lemma": "das Arzneimittel",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2606,
+"lemma": "der Außenminister",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2607,
+"lemma": "die Annahme",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2608,
+"lemma": "erkennbar",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2609,
+"lemma": "ausstatten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2610,
+"lemma": "die Existenz",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2611,
+"lemma": "der Benutzer",
+"pos": "Substantiv",
+"tags": [
+"software",
+"internet"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"software": 0.65,
+"internet": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2612,
+"lemma": "einräumen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2613,
+"lemma": "ergreifen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2614,
+"lemma": "die Blume",
+"pos": "Substantiv",
+"tags": [
+"natur"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"pflanzen"
+],
+"note": ""
+},
+{
+"vocab_id": 2615,
+"lemma": "die Disziplin",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2616,
+"lemma": "innen",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2617,
+"lemma": "entlassen",
+"pos": "Verb",
+"tags": [
+"arbeitsvertrag",
+"arbeitsmarkt"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"arbeitsmarkt": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2618,
+"lemma": "das Individuum",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2619,
+"lemma": "komisch",
+"pos": "Adjektiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2620,
+"lemma": "die Katastrophe",
+"pos": "Substantiv",
+"tags": [
+"natur"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"natur": 0.6
+},
+"note": "disaster"
+},
+{
+"vocab_id": 2621,
+"lemma": "der Hinblick",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2622,
+"lemma": "das Grundgesetz",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"recht"
+],
+"note": ""
+},
+{
+"vocab_id": 2623,
+"lemma": "fern",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2624,
+"lemma": "der Papa",
+"pos": "Substantiv",
+"tags": [
+"familie"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2625,
+"lemma": "der Sand",
+"pos": "Substantiv",
+"tags": [
+"natur",
+"reisen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"reisen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2626,
+"lemma": "regieren",
+"pos": "Verb",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2627,
+"lemma": "objektiv",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2628,
+"lemma": "die Tendenz",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2629,
+"lemma": "sorgfältig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2630,
+"lemma": "seltsam",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2631,
+"lemma": "vorwiegend",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2632,
+"lemma": "die Versorgung",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6
+},
+"note": "supply / care"
+},
+{
+"vocab_id": 2633,
+"lemma": "der Verkäufer",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 2634,
+"lemma": "die Verkäuferin",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 2635,
+"lemma": "trauen",
+"pos": "Verb",
+"tags": [
+"familie",
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6,
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2636,
+"lemma": "zurückführen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2637,
+"lemma": "sich wehren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2638,
+"lemma": "vernünftig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"charakter"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2639,
+"lemma": "vierzehn",
+"pos": "Numerale",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"mengen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2640,
+"lemma": "aufgehen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2641,
+"lemma": "der Wandel",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2642,
+"lemma": "ausziehen",
+"pos": "Verb",
+"tags": [
+"kleidung",
+"wohnung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kleidung": 0.7,
+"wohnung": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 2643,
+"lemma": "aussuchen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2644,
+"lemma": "zugehen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2645,
+"lemma": "das Ausmaß",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2646,
+"lemma": "die Angelegenheit",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2647,
+"lemma": "analysieren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2648,
+"lemma": "ahnen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2649,
+"lemma": "gefangen",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"recht"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2650,
+"lemma": "erarbeiten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2651,
+"lemma": "der Fleck",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2652,
+"lemma": "mathematisch",
+"pos": "Adjektiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.6
+},
+"proposed_tags": [
+"wissenschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 2653,
+"lemma": "derart",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2654,
+"lemma": "der Koffer",
+"pos": "Substantiv",
+"tags": [
+"reisen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2655,
+"lemma": "das Immunsystem",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"koerper"
+],
+"note": ""
+},
+{
+"vocab_id": 2656,
+"lemma": "die Handlung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"kultur"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2657,
+"lemma": "griechisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2658,
+"lemma": "die Entfernung",
+"pos": "Substantiv",
+"tags": [
+"verkehr"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verkehr": 0.6
+},
+"proposed_tags": [
+"mengen"
+],
+"note": ""
+},
+{
+"vocab_id": 2659,
+"lemma": "schalten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2660,
+"lemma": "die Persönlichkeit",
+"pos": "Substantiv",
+"tags": [
+"menschen"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"charakter"
+],
+"note": ""
+},
+{
+"vocab_id": 2661,
+"lemma": "verarbeiten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2662,
+"lemma": "radikal",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2663,
+"lemma": "der Schreibtisch",
+"pos": "Substantiv",
+"tags": [
+"buero",
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2664,
+"lemma": "der Schlüssel",
+"pos": "Substantiv",
+"tags": [
+"haus",
+"wohnung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"haus": 0.65,
+"wohnung": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2665,
+"lemma": "die Wahrnehmung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2666,
+"lemma": "sich wundern",
+"pos": "Verb",
+"tags": [
+"emotionen"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 2667,
+"lemma": "versehen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2668,
+"lemma": "winzig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2669,
+"lemma": "systematisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2670,
+"lemma": "vertraut",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2671,
+"lemma": "wozu",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2672,
+"lemma": "verrückt",
+"pos": "Adjektiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"emotionen": 0.6
+},
+"proposed_tags": [
+"charakter"
+],
+"note": ""
+},
+{
+"vocab_id": 2673,
+"lemma": "der Angestellte",
+"pos": "Substantiv",
+"tags": [
+"arbeitsplatz",
+"beruf"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"beruf": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2674,
+"lemma": "ausfallen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2675,
+"lemma": "abbauen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2676,
+"lemma": "aufeinander",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2677,
+"lemma": "abwarten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2678,
+"lemma": "die Dienstleistung",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2679,
+"lemma": "einbeziehen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2680,
+"lemma": "dorthin",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2681,
+"lemma": "ernsthaft",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2682,
+"lemma": "die Äußerung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2683,
+"lemma": "ehe",
+"pos": "Konjunktion",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 2684,
+"lemma": "die Erzählung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"kultur"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2685,
+"lemma": "die Datei",
+"pos": "Substantiv",
+"tags": [
+"computer",
+"software"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2686,
+"lemma": "die Ferne",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2687,
+"lemma": "einbauen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2688,
+"lemma": "erstaunlich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2689,
+"lemma": "interpretieren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2690,
+"lemma": "glatt",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2691,
+"lemma": "das Konto",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2692,
+"lemma": "die Operation",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.7
+},
+"proposed_tags": [
+"militaer"
+],
+"note": ""
+},
+{
+"vocab_id": 2693,
+"lemma": "das Gedicht",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"kultur"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2694,
+"lemma": "die Sammlung",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 2695,
+"lemma": "die Gründung",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2696,
+"lemma": "scheinbar",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2697,
+"lemma": "hübsch",
+"pos": "Adjektiv",
+"tags": [
+"menschen"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2698,
+"lemma": "die Qualifikation",
+"pos": "Substantiv",
+"tags": [
+"beruf",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 2699,
+"lemma": "ordnen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2700,
+"lemma": "sanft",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"charakter"
+],
+"note": "no clear topic"
+}
+]
+}

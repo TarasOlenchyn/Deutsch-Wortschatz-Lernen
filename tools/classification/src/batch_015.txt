@@ -1,0 +1,259 @@
+4201 verkehr
+4202 freizeit~0.6
+4203 zeit
+4205 tiere~0.65 familie~0.6
+4206 +medien
+4208 finanzen +einkaufen
+4209 kommunikation~0.65
+4210 finanzen
+4211 +stadt
+4212 gesundheit beruf
+4213 computer~0.6
+4216 +charakter
+4217 emotionen
+4219 finanzen~0.6 +gesellschaft
+4220 essen gesundheit~0.6
+4221 essen
+4223 gesundheit~0.6
+4224 emotionen
+4225 +recht
+4226 haustiere
+4227 kommunikation @0.6
+4228 essen
+4229 essen
+4230 beruf +medien
+4231 umwelt haus~0.6
+4232 essen
+4234 +einkaufen
+4235 zeit
+4237 haus wohnung~0.6
+4238 wetter~0.65 gesundheit~0.6
+4239 +koerper
+4240 +recht
+4241 gesundheit
+4242 haus~0.65 verkehr~0.6
+4243 wohnung kleidung~0.6
+4245 wohnung~0.6
+4246 kommunikation
+4247 essen @0.65
+4248 essen
+4249 ! no topic
+4250 haus wohnung~0.6
+4251 +einkaufen +stadt
+4252 bildung
+4253 kleidung~0.65
+4254 insekten
+4255 zeit arbeit~0.6
+4257 haus @0.65
+4259 computer internet
+4260 gesundheit~0.65
+4261 wohnung~0.6 gesundheit~0.6
+4264 internet
+4265 reisen~0.6 finanzen~0.6
+4266 +kultur
+4267 insekten
+4268 buero zeit~0.65
+4269 verkehr
+4270 kleidung~0.6
+4272 freizeit
+4273 verkehr
+4274 verkehr +recht
+4275 emotionen @0.6
+4276 reisen @0.6
+4277 finanzen
+4278 +einkaufen essen~0.6
+4279 freizeit
+4280 verkehr reisen
+4281 familie
+4282 essen
+4283 ! no topic
+4284 finanzen~0.6 +einkaufen
+4285 ! no topic
+4286 familie haus~0.6
+4288 haus wohnung~0.6
+4289 essen~0.6
+4290 essen natur~0.65
+4291 haus wohnung~0.6
+4292 emotionen
+4293 sport gesundheit~0.65
+4294 freizeit~0.6 +kultur
+4295 zeit
+4296 trinken
+4297 technologie~0.6
+4298 trinken
+4299 haus essen~0.6
+4300 kommunikation
+4301 wohnung reisen~0.6
+4302 politik~0.6 +medien
+4303 haus~0.6 essen~0.6
+4305 verkehr reisen~0.65
+4306 internet computer~0.65
+4307 kommunikation
+4310 natur +pflanzen
+4311 verkehr
+4312 arbeitsmarkt politik~0.6
+4313 emotionen~0.6
+4314 beruf +kultur
+4315 verwaltung
+4316 wohnung verwaltung~0.65
+4317 essen
+4319 tiere
+4320 freizeit emotionen~0.6
+4321 bewerbung
+4322 kommunikation~0.6 ! busy (line) / occupied
+4323 buero kommunikation~0.6
+4324 reisen wohnung~0.65
+4325 +werkzeuge +koerper
+4326 software~0.6 bildung~0.6
+4327 haustiere essen~0.65
+4328 +mengen
+4329 familie
+4330 +recht
+4331 politik~0.6 +gesellschaft
+4332 bildung finanzen~0.65
+4334 essen
+4336 bildung beruf~0.7
+4337 internet~0.6 +kultur
+4338 freizeit~0.6 gesundheit~0.6
+4339 gesundheit beruf
+4340 reisen
+4341 kleidung +materialien
+4343 verwaltung
+4344 essen~0.6 haus~0.6
+4345 +charakter
+4346 +medien
+4347 verkehr +stadt
+4348 verkehr haus~0.6
+4349 zeit
+4350 familie
+4351 emotionen
+4352 arbeit zeit~0.65
+4353 essen~0.6 +koerper
+4354 zeit
+4355 verkehr reisen~0.65
+4356 trinken
+4357 verkehr~0.6 technologie~0.6
+4359 verwaltung
+4360 essen
+4361 menschen
+4362 haus wohnung
+4363 kleidung freizeit~0.6
+4364 essen
+4365 essen~0.6 +koerper
+4367 technologie
+4368 haustiere
+4369 natur +wissenschaft
+4371 arbeitsplatz arbeitsvertrag~0.6
+4372 verkehr
+4373 kommunikation +medien
+4374 ! no topic
+4375 essen~0.6 +koerper
+4376 +mengen finanzen~0.6
+4377 essen beruf
+4378 +medien +wissenschaft
+4379 kommunikation technologie~0.65
+4380 haus wohnung~0.6
+4383 +geografie
+4384 emotionen~0.6
+4385 emotionen @0.65
+4386 bildung
+4387 +einkaufen +stadt
+4388 sport
+4389 gesundheit~0.6
+4390 essen
+4391 sport internet~0.65
+4392 kommunikation~0.6
+4393 haustiere~0.6 +stadt
+4394 beruf +recht
+4395 gesundheit bildung~0.6
+4396 reisen
+4397 sport @0.65
+4399 ! no topic
+4400 essen freizeit~0.6
+4401 menschen @0.6
+4403 bildung arbeit~0.6
+4404 freizeit~0.6
+4405 emotionen @0.6
+4406 essen~0.65 emotionen~0.65
+4407 +geografie
+4408 +religion
+4409 kleidung +kultur
+4410 +mengen
+4411 umwelt
+4413 kommunikation
+4414 voegel
+4415 sport @0.6
+4416 wetter~0.6
+4417 essen haus~0.6
+4418 hardware computer
+4419 reisen
+4420 zeit
+4421 freizeit kommunikation~0.65
+4422 kommunikation verwaltung~0.6
+4423 politik~0.6 +gesellschaft
+4424 freizeit +einkaufen +religion
+4426 computer hardware
+4428 natur +pflanzen
+4429 wohnung
+4430 kleidung
+4431 gesundheit
+4432 gesundheit~0.6
+4433 freizeit
+4434 computer hardware~0.65
+4435 kommunikation
+4436 kommunikation~0.6
+4437 gesundheit kommunikation~0.6
+4438 bewerbung
+4439 gesundheit~0.6 +einkaufen
+4440 kommunikation~0.6 menschen~0.6
+4441 ! no topic
+4444 freizeit +religion
+4445 +einkaufen +stadt
+4446 computer @0.6
+4447 zeit
+4448 computer~0.6 +kultur
+4449 +koerper
+4450 +einkaufen freizeit~0.6
+4451 essen
+4453 sport
+4454 +charakter
+4455 wildtiere
+4456 haus technologie~0.6
+4457 +religion
+4458 reisen
+4459 essen
+4460 essen
+4461 menschen
+4462 ! no topic
+4463 wetter
+4464 freizeit sport~0.6
+4465 haus @0.6
+4466 +farben
+4467 essen computer~0.6
+4468 verkehr
+4469 gesundheit~0.6 verkehr~0.6
+4470 emotionen menschen~0.6
+4473 natur wirtschaft~0.6
+4475 verkehr reisen
+4477 +recht
+4479 +recht
+4480 +kultur
+4481 verkehr reisen
+4482 +charakter
+4483 +materialien
+4484 +geografie
+4485 +charakter
+4486 essen
+4487 kommunikation~0.6 emotionen~0.6
+4488 verkehr
+4489 verkehr sport~0.6
+4490 haus~0.6
+4492 emotionen
+4493 politik~0.6 +gesellschaft
+4494 kommunikation @0.6
+4495 +medien
+4496 wetter~0.6
+4497 essen +pflanzen
+4498 sport
+4499 technologie~0.6 +medien
+4500 freizeit sport~0.6 reisen~0.6

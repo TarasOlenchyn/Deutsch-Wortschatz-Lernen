@@ -1,0 +1,111 @@
+901 technologie
+902 wetter @0.75
+904 gesundheit @0.6
+906 +militaer
+917 beruf~0.6 +kultur
+923 +kultur
+932 finanzen arbeit~0.65
+933 finanzen +einkaufen
+934 +geografie
+938 finanzen
+939 +koerper
+945 politik verwaltung~0.6
+948 emotionen @0.65
+950 wetter @0.65
+955 natur wetter~0.6
+957 menschen
+958 reisen~0.65 verkehr~0.65
+959 haus
+960 +farben
+961 finanzen @0.7 +einkaufen
+967 +koerper
+969 buero~0.6 +materialien
+970 kommunikation @0.6
+971 natur wetter
+975 zeit
+978 gesundheit~0.6 emotionen~0.6
+979 wirtschaft @0.65
+980 +mengen
+981 haus essen~0.7
+982 bildung~0.7 finanzen~0.6
+984 finanzen +einkaufen
+990 haus natur~0.6
+991 +wissenschaft
+997 +mengen
+999 essen
+1001 zeit @0.7
+1005 reisen
+1008 natur reisen~0.6
+1011 arbeit~0.65 wirtschaft~0.6
+1012 freizeit~0.6 +kultur
+1015 +koerper
+1016 emotionen
+1018 +gesellschaft
+1022 zeit @0.7
+1024 zeit
+1025 politik @0.65
+1027 natur +pflanzen
+1028 zeit
+1030 verwaltung politik~0.6
+1031 internet @0.6
+1034 +wissenschaft
+1037 +koerper
+1043 +farben
+1045 gesundheit @0.6
+1046 zeit
+1047 menschen
+1048 +geografie
+1049 +geografie
+1050 trinken~0.6 +materialien
+1054 natur
+1056 technologie
+1058 umwelt
+1059 politik beruf~0.7
+1060 freizeit~0.6 +kultur
+1061 arbeitsplatz~0.6 sport~0.6
+1062 haustiere
+1063 haus~0.7 finanzen~0.6
+1068 freizeit sport~0.6
+1074 freizeit~0.7 +medien
+1075 freizeit
+1081 beruf~0.65 +militaer
+1083 wirtschaft
+1087 wetter
+1090 +materialien
+1091 politik~0.6 +gesellschaft
+1094 verkehr
+1095 +militaer
+1097 arbeit
+1103 arbeitsplatz
+1104 verwaltung
+1106 wetter~0.6 +mengen
+1111 zeit
+1114 emotionen
+1115 umwelt @0.6
+1118 verwaltung
+1119 wetter @0.7
+1120 reisen +geografie
+1121 +stadt
+1126 reisen
+1128 +wissenschaft
+1133 gesundheit
+1136 bildung
+1138 +kultur
+1144 natur +geografie
+1150 +recht
+1156 natur
+1158 politik @0.65
+1162 kommunikation @0.7
+1165 wirtschaft
+1176 gesundheit @0.65
+1177 arbeitsplatz arbeitsmarkt~0.6
+1178 +geografie
+1182 reisen freizeit
+1184 emotionen
+1186 beruf arbeit~0.7
+1188 +geografie
+1189 verkehr reisen~0.6
+1191 zeit
+1194 freizeit~0.6 +kultur
+1196 haus~0.6 +stadt
+1199 bildung

@@ -1,0 +1,138 @@
+2402 kommunikation
+2403 verkehr @0.6
+2404 +recht
+2405 reisen
+2406 emotionen
+2408 finanzen~0.65 +gesellschaft
+2411 emotionen @0.65
+2413 verwaltung @0.6
+2415 emotionen~0.6
+2416 beruf~0.65 +kultur
+2418 familie
+2422 gesundheit
+2423 +militaer
+2427 gesundheit
+2429 +koerper
+2430 verkehr~0.65 reisen~0.6
+2431 bildung~0.6 +wissenschaft
+2432 +koerper
+2435 wirtschaft~0.6 politik~0.6
+2436 kommunikation
+2437 politik
+2439 familie~0.6 menschen~0.6
+2446 +mengen
+2447 freizeit~0.6 +kultur
+2449 ki @0.6 ! künstlich = artificial (künstliche Intelligenz)
+2450 haus @0.6
+2451 +koerper
+2453 kommunikation
+2454 kommunikation~0.6 bildung~0.6
+2461 +geografie
+2463 freizeit +kultur
+2464 natur~0.6 +wissenschaft
+2465 +gesellschaft politik~0.6
+2466 freizeit sport~0.65 reisen~0.6
+2468 finanzen
+2469 bildung
+2470 +medien
+2472 arbeit arbeitsmarkt~0.6
+2480 essen
+2481 arbeit~0.6 bildung~0.6
+2482 finanzen
+2483 reisen natur~0.6 freizeit~0.6
+2487 haus
+2491 ! no topic
+2494 ! no topic
+2495 arbeitsmarkt
+2496 bildung
+2500 freizeit~0.6 +kultur
+2502 menschen +geografie
+2503 gesundheit~0.6 emotionen~0.6
+2504 computer @0.65
+2505 finanzen
+2507 +koerper
+2513 +wissenschaft
+2515 ! no topic
+2518 +religion
+2519 emotionen @0.65
+2521 +medien kommunikation~0.6
+2523 politik @0.65
+2524 wetter @0.7
+2526 technologie
+2527 politik~0.6
+2528 +wissenschaft
+2530 reisen
+2537 +militaer
+2540 +stadt +mengen
+2545 +geografie
+2547 arbeit @0.6
+2548 +medien natur~0.6
+2549 freizeit~0.6 emotionen~0.6
+2553 +medien
+2557 emotionen menschen~0.6
+2558 finanzen
+2559 computer
+2560 gesundheit~0.6 haus~0.6
+2563 natur +geografie
+2564 +mengen
+2565 kommunikation
+2566 finanzen arbeit~0.65
+2567 gesundheit~0.6 ! cigarette
+2569 +farben
+2570 +koerper gesundheit~0.6
+2573 emotionen @0.6
+2574 familie gesundheit~0.6
+2575 zeit essen~0.6
+2577 wohnung
+2578 familie bildung
+2581 wetter
+2582 +mengen
+2584 emotionen
+2585 +koerper
+2587 wetter
+2593 emotionen +koerper
+2596 kommunikation @0.65
+2602 verwaltung
+2603 +militaer politik~0.6
+2605 gesundheit
+2606 politik
+2611 software~0.65 internet~0.6
+2614 natur +pflanzen
+2617 arbeitsvertrag arbeitsmarkt~0.6
+2619 emotionen~0.6
+2620 natur~0.6 ! disaster
+2622 politik +recht
+2624 familie
+2625 natur reisen~0.6
+2626 politik
+2632 gesundheit~0.6 ! supply / care
+2633 beruf +einkaufen
+2634 beruf +einkaufen
+2635 familie~0.6 emotionen~0.6
+2638 +charakter
+2639 +mengen
+2642 kleidung~0.7 wohnung~0.65
+2649 +recht
+2652 bildung~0.6 +wissenschaft
+2654 reisen
+2655 gesundheit +koerper
+2656 +kultur
+2657 +geografie
+2658 verkehr~0.6 +mengen
+2660 menschen +charakter
+2663 buero haus~0.6
+2664 haus~0.65 wohnung~0.6
+2666 emotionen @0.65
+2672 emotionen~0.6 +charakter
+2673 arbeitsplatz beruf~0.6
+2678 wirtschaft
+2684 +kultur
+2685 computer software
+2691 finanzen
+2692 gesundheit~0.7 +militaer
+2693 +kultur
+2694 freizeit~0.6 +kultur
+2695 wirtschaft @0.6
+2697 menschen @0.6
+2698 beruf bildung~0.65
+2700 +charakter

@@ -1,0 +1,18 @@
+slug	type	parent	name_de	name_uk	name_en	reason
+koerper	topic		Körper	Тіло	Body	Body parts and bodily functions; not the same as health/illness
+farben	topic		Farben	Кольори	Colours	Colour words have no topic in the taxonomy
+mengen	topic		Zahlen und Mengen	Числа й кількість	Numbers and quantities	Quantities, measures, amounts (Numerale is only a POS)
+recht	topic		Recht und Kriminalität	Право і злочинність	Law and crime	Courts, police, crime, laws — partly Politik/Verwaltung but distinct
+religion	topic		Religion	Релігія	Religion	Church, faith, holidays of faith
+kultur	topic		Kunst und Kultur	Мистецтво й культура	Arts and culture	Music, film, literature, theatre, museums
+medien	topic		Medien	Медіа	Media	Press, television, radio, news
+wissenschaft	topic		Wissenschaft	Наука	Science	Research, physics, chemistry, mathematics
+geografie	topic		Geografie	Географія	Geography	Countries, continents, landscapes, directions
+militaer	topic		Militär und Krieg	Армія і війна	Military and war	Army, weapons, war, peace
+einkaufen	topic		Einkaufen	Покупки	Shopping	Shops, buying, prices — partly Finanzen/Wirtschaft
+stadt	topic		Stadt und Orte	Місто й місця	Town and places	Buildings, streets, public places
+pflanzen	subtopic	natur	Pflanzen	Рослини	Plants	Trees, flowers, plants — a subtopic of Natur
+charakter	subtopic	menschen	Charakter	Характер	Personality	Personality traits and behaviour of people
+gesellschaft	topic		Gesellschaft	Суспільство	Society	Social groups, social problems, migration, customs
+materialien	topic		Materialien	Матеріали	Materials	Wood, metal, glass, fabrics
+werkzeuge	subtopic	haus	Werkzeuge	Інструменти	Tools	Tools and crafts

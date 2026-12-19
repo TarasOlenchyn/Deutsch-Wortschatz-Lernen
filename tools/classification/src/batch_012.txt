@@ -1,0 +1,154 @@
+3302 freizeit~0.6 gesundheit~0.6
+3303 sport freizeit~0.6
+3304 politik~0.6 wirtschaft~0.6
+3306 menschen~0.6 gesundheit~0.6
+3310 essen haus~0.6
+3314 buero @0.6
+3317 +kultur
+3319 +recht
+3322 finanzen
+3323 wirtschaft @0.65
+3324 bildung
+3325 emotionen @0.65
+3326 essen
+3327 technologie @0.6
+3330 zeit~0.6 haus~0.6
+3331 wildtiere
+3336 +charakter emotionen~0.6
+3338 verwaltung buero~0.65
+3340 kommunikation bildung~0.65
+3342 +militaer
+3343 wirtschaft arbeit~0.6
+3345 politik~0.6 +gesellschaft
+3346 politik~0.6 reisen~0.6
+3350 natur~0.6 +koerper
+3351 familie bildung
+3353 emotionen +charakter
+3354 wildtiere~0.65 freizeit~0.6
+3355 +wissenschaft
+3357 +charakter
+3359 beruf +kultur
+3361 menschen
+3363 +kultur
+3366 zeit~0.6 +kultur
+3368 zeit~0.6 +kultur
+3369 verkehr @0.65
+3370 haus wohnung
+3372 politik
+3374 arbeitsplatz @0.65
+3375 gesundheit~0.6 +wissenschaft
+3376 beruf~0.6 sport~0.6
+3377 +koerper gesundheit~0.6
+3378 +geografie
+3379 haus essen~0.6
+3380 politik~0.6 +gesellschaft
+3382 gesundheit familie
+3383 haus wohnung
+3384 freizeit
+3385 sport freizeit~0.6 haustiere~0.6
+3386 haus~0.6
+3387 buero beruf
+3390 politik arbeitsvertrag~0.6
+3391 +recht
+3392 sport
+3398 haus
+3399 essen haus~0.6
+3407 kommunikation~0.6 +kultur
+3412 emotionen
+3413 +kultur verwaltung~0.6
+3414 finanzen~0.6 +gesellschaft
+3415 freizeit~0.6 reisen~0.6
+3416 politik +militaer
+3420 +kultur
+3428 gesundheit
+3429 verwaltung bewerbung~0.6
+3430 natur +pflanzen
+3432 kommunikation bildung~0.65
+3435 freizeit~0.6 kommunikation~0.6
+3436 emotionen
+3437 +mengen
+3439 emotionen @0.6
+3443 +religion
+3444 menschen
+3445 emotionen
+3446 freizeit~0.65 gesundheit~0.65
+3447 kommunikation @0.6
+3448 +militaer
+3449 kommunikation~0.6 +recht
+3450 +recht +militaer
+3451 natur
+3452 natur~0.65 +geografie
+3454 +wissenschaft
+3455 kommunikation~0.6
+3457 +stadt
+3459 natur +pflanzen
+3460 technologie
+3461 menschen @0.65
+3463 computer~0.6 ! put out (fire) / delete
+3464 politik~0.6 +wissenschaft
+3465 beruf technologie
+3467 gesundheit
+3468 natur +geografie
+3470 +koerper gesundheit~0.6
+3472 +geografie
+3473 kommunikation bildung~0.65
+3475 verwaltung~0.6 +recht
+3477 +charakter
+3478 gesundheit~0.6 +koerper
+3481 +kultur
+3482 kommunikation
+3483 natur~0.6 +wissenschaft
+3485 freizeit kommunikation~0.65
+3486 emotionen
+3489 +recht
+3491 emotionen @0.65
+3492 technologie @0.6
+3494 bildung
+3495 verkehr @0.65
+3496 +charakter
+3500 ! no topic
+3501 verwaltung~0.65 buero~0.6
+3505 freizeit~0.6 +kultur
+3510 +werkzeuge
+3515 +koerper
+3516 essen
+3520 gesundheit
+3528 politik
+3530 kommunikation~0.6 bildung~0.6
+3531 bildung
+3534 haus essen~0.65
+3546 gesundheit +wissenschaft
+3547 emotionen
+3548 computer hardware~0.65
+3550 gesundheit
+3553 natur +pflanzen
+3554 beruf~0.6 wirtschaft~0.6
+3555 software computer
+3557 finanzen~0.6 +recht
+3558 emotionen~0.6
+3562 gesundheit
+3563 gesundheit~0.6 kleidung~0.6
+3565 +wissenschaft
+3566 +kultur
+3568 emotionen
+3569 emotionen
+3571 essen
+3572 tiere essen~0.6
+3576 natur~0.6 haus~0.6 +pflanzen
+3578 +koerper
+3580 kommunikation
+3581 familie
+3584 ! no topic
+3585 verwaltung
+3586 wirtschaft +einkaufen
+3587 natur~0.65 wirtschaft
+3588 +religion
+3590 emotionen
+3592 natur
+3593 essen trinken~0.65 freizeit~0.6
+3594 +charakter
+3596 finanzen
+3597 umwelt~0.6 +stadt
+3598 umwelt~0.6 natur~0.6 +materialien
+3599 wetter @0.6
+3600 +kultur

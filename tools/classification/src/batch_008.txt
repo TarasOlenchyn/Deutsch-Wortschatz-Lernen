@@ -1,0 +1,143 @@
+2102 beruf~0.6 +kultur
+2103 +koerper
+2104 bildung~0.6 +kultur
+2105 bildung~0.65 +kultur
+2106 gesundheit~0.6 +wissenschaft
+2107 bildung freizeit~0.6
+2112 essen
+2113 politik
+2116 natur~0.6
+2118 +mengen
+2119 +koerper
+2120 bildung~0.6 +wissenschaft
+2121 bildung @0.6
+2122 +koerper
+2124 gesundheit
+2127 politik~0.6 +militaer +recht
+2129 bildung
+2132 emotionen @0.65
+2134 essen @0.6
+2135 +wissenschaft
+2136 freizeit
+2137 natur~0.6 +geografie
+2139 menschen familie~0.6
+2140 kommunikation @0.6
+2141 menschen @0.65
+2144 zeit~0.6 haus~0.6
+2149 +koerper
+2150 wirtschaft
+2153 kommunikation
+2160 kommunikation~0.6 emotionen~0.6
+2161 menschen +geografie
+2162 beruf arbeitsplatz~0.65
+2168 familie
+2171 emotionen~0.6 +charakter
+2172 gesundheit @0.6
+2174 familie
+2176 +mengen
+2177 +charakter
+2181 zeit @0.75
+2182 +militaer
+2183 bildung zeit~0.6
+2185 familie
+2192 kleidung
+2194 +religion
+2195 politik~0.6 +recht
+2196 bildung~0.6
+2197 kommunikation
+2199 kommunikation~0.65 menschen~0.6
+2200 verkehr reisen
+2201 +farben
+2202 +mengen
+2205 freizeit
+2206 kommunikation bildung~0.65
+2207 haus~0.6 +stadt
+2209 +mengen
+2213 emotionen
+2214 zeit @0.7
+2216 zeit
+2219 +mengen +wissenschaft
+2224 natur @0.6
+2225 bildung beruf~0.65
+2226 haustiere
+2228 technologie @0.7
+2229 gesundheit +koerper
+2231 sport
+2232 +farben
+2235 +geografie
+2237 menschen~0.65 +gesellschaft +geografie
+2238 +koerper
+2239 haus
+2241 +wissenschaft
+2242 menschen wohnung~0.6
+2243 verkehr~0.6 +wissenschaft
+2246 gesundheit +wissenschaft
+2247 politik~0.6 +recht
+2253 gesundheit @0.6
+2258 wirtschaft @0.6
+2259 verkehr sport~0.65
+2261 +recht +militaer
+2262 +kultur
+2267 natur @0.6
+2269 natur~0.65 +wissenschaft
+2270 gesundheit @0.6
+2271 +mengen
+2272 reisen @0.6
+2274 haus
+2275 emotionen
+2276 gesundheit
+2277 essen
+2279 essen meerestiere~0.7
+2280 natur~0.65 +wissenschaft
+2282 arbeit~0.6 +charakter
+2287 emotionen @0.6
+2288 wirtschaft
+2290 arbeitsmarkt
+2291 +religion
+2292 politik @0.6
+2294 +koerper +charakter
+2295 familie
+2296 kommunikation~0.65 bildung~0.6
+2298 bildung beruf~0.6
+2300 +koerper
+2302 +mengen
+2306 +religion
+2308 kleidung
+2309 reisen
+2311 emotionen~0.6 +charakter
+2313 kommunikation
+2316 kommunikation @0.65
+2324 emotionen @0.65
+2325 natur~0.65 wirtschaft
+2331 essen
+2333 ! no topic
+2336 +religion
+2338 zeit
+2340 technologie~0.6 +wissenschaft
+2341 trinken @0.7
+2342 bildung
+2345 gesundheit~0.65 +koerper
+2346 haus~0.65 kleidung~0.6
+2351 kommunikation bildung
+2353 +einkaufen
+2354 bildung beruf~0.65
+2356 kommunikation bildung~0.6
+2358 +mengen
+2363 wirtschaft~0.6 +einkaufen
+2366 +charakter
+2372 emotionen @0.65
+2373 bildung +wissenschaft
+2376 +koerper
+2378 sport freizeit~0.6
+2381 emotionen @0.65
+2382 kommunikation~0.6 +geografie
+2390 ! no topic
+2391 essen @0.6
+2392 freizeit~0.6 +kultur
+2393 +kultur ! record / plate
+2394 +mengen
+2395 buero~0.6 computer~0.6
+2396 wirtschaft arbeit~0.65
+2397 emotionen @0.6
+2398 kommunikation bildung~0.65
+2400 emotionen

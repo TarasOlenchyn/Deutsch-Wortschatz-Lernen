@@ -1,0 +1,127 @@
+1207 emotionen
+1210 kommunikation @0.6
+1212 essen~0.6 +recht
+1213 wirtschaft finanzen~0.7
+1216 politik @0.6
+1217 zeit
+1225 politik @0.65
+1228 +geografie
+1229 politik @0.7
+1231 sport @0.65
+1233 emotionen @0.6
+1245 zeit
+1248 beruf
+1251 zeit
+1255 zeit @0.7
+1259 essen @0.65
+1260 freizeit~0.6 +kultur
+1261 +mengen
+1262 zeit wetter~0.65
+1264 zeit
+1268 kommunikation +medien
+1269 +mengen
+1270 bildung
+1271 natur +geografie
+1272 zeit
+1274 familie~0.6 +gesellschaft
+1276 natur +pflanzen
+1280 arbeitsplatz @0.65
+1283 zeit
+1288 bildung @0.65
+1292 kommunikation +medien
+1293 zeit
+1303 kommunikation
+1306 +gesellschaft +kultur
+1307 menschen
+1309 +kultur
+1312 verwaltung
+1313 freizeit~0.6 +kultur
+1323 arbeit @0.65
+1324 zeit wetter~0.65
+1328 kommunikation
+1329 politik verwaltung~0.7
+1330 verkehr reisen~0.65
+1331 politik
+1333 politik
+1334 politik~0.6 +geografie
+1335 natur~0.65 +materialien
+1346 emotionen
+1349 trinken
+1350 +geografie
+1351 haus @0.65
+1352 freizeit
+1354 finanzen +einkaufen
+1357 gesundheit @0.6
+1358 zeit
+1359 politik~0.6 +mengen
+1362 freizeit
+1364 finanzen @0.65
+1365 +geografie
+1366 emotionen @0.65
+1367 natur +geografie
+1369 sport
+1371 politik verwaltung~0.65
+1374 haus
+1375 politik @0.65
+1381 natur~0.6 +wissenschaft
+1382 finanzen @0.7
+1386 wirtschaft @0.65
+1387 essen~0.6 +einkaufen
+1388 sport @0.6
+1389 finanzen~0.6 +einkaufen
+1391 +einkaufen
+1395 beruf~0.6 sport~0.6
+1396 politik +militaer
+1399 wirtschaft
+1404 wirtschaft
+1405 +charakter
+1406 wirtschaft @0.65
+1409 sport
+1410 finanzen~0.6 +einkaufen
+1411 wirtschaft @0.6
+1414 haustiere
+1415 buero
+1417 +kultur
+1418 +recht
+1419 wirtschaft
+1420 internet
+1421 zeit
+1424 bildung~0.65 sport~0.6
+1426 bildung
+1429 sport~0.6 +militaer
+1430 finanzen
+1431 sport @0.65
+1432 zeit
+1433 gesundheit
+1439 freizeit
+1441 +geografie
+1443 natur +geografie
+1444 finanzen~0.6 +medien
+1445 kommunikation @0.6
+1447 +charakter
+1448 menschen wohnung~0.65
+1450 politik +geografie
+1455 software
+1460 kommunikation technologie~0.65
+1462 sport beruf~0.6
+1463 verkehr
+1465 haus
+1466 wirtschaft~0.6 +religion
+1472 emotionen
+1475 verkehr~0.6 reisen~0.6
+1479 technologie
+1480 gesundheit
+1481 beruf~0.65 +recht
+1484 wirtschaft
+1485 +recht
+1486 menschen
+1487 finanzen~0.6 +recht
+1489 zeit
+1491 trinken
+1492 emotionen
+1493 wetter
+1494 sport~0.6 wirtschaft~0.6
+1496 kleidung @0.65
+1497 freizeit~0.6 emotionen~0.6
+1499 +medien +kultur
+1500 +militaer +recht

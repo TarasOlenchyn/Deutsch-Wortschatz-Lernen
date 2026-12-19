@@ -1,0 +1,3150 @@
+{
+"batch": "batch_007",
+"model": "claude-opus-5-5 (offline, Claude Code session 8)",
+"id_range": [
+1801,
+2100
+],
+"words": 300,
+"created": "2026-12-19",
+"items": [
+{
+"vocab_id": 1801,
+"lemma": "die Republik",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1802,
+"lemma": "der Stil",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1803,
+"lemma": "absolvieren",
+"pos": "Verb",
+"tags": [
+"bildung"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 1804,
+"lemma": "ungewöhnlich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1805,
+"lemma": "das Handy",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"technologie"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"technologie": 0.7
+},
+"note": ""
+},
+{
+"vocab_id": 1806,
+"lemma": "laden",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1807,
+"lemma": "der Fan",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1808,
+"lemma": "die Kooperation",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1809,
+"lemma": "errichten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1810,
+"lemma": "der Einwohner",
+"pos": "Substantiv",
+"tags": [
+"wohnung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wohnung": 0.6
+},
+"proposed_tags": [
+"stadt"
+],
+"note": ""
+},
+{
+"vocab_id": 1811,
+"lemma": "lehnen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1812,
+"lemma": "verleihen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1813,
+"lemma": "der Täter",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"recht"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1814,
+"lemma": "die Tour",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1815,
+"lemma": "attraktiv",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1816,
+"lemma": "weiblich",
+"pos": "Adjektiv",
+"tags": [
+"menschen"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 1817,
+"lemma": "der Beschluss",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1818,
+"lemma": "die Börse",
+"pos": "Substantiv",
+"tags": [
+"finanzen",
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.7
+},
+"note": ""
+},
+{
+"vocab_id": 1819,
+"lemma": "bewerten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1820,
+"lemma": "ausdrücklich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1821,
+"lemma": "intern",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1822,
+"lemma": "der Flüchtling",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"politik": 0.65
+},
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 1823,
+"lemma": "loben",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1824,
+"lemma": "der Kindergarten",
+"pos": "Substantiv",
+"tags": [
+"bildung",
+"familie"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1825,
+"lemma": "hinterlassen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1826,
+"lemma": "registrieren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1827,
+"lemma": "der Stress",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6,
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1828,
+"lemma": "senden",
+"pos": "Verb",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.65
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 1829,
+"lemma": "verurteilen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"recht"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1830,
+"lemma": "der Ball",
+"pos": "Substantiv",
+"tags": [
+"sport",
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1831,
+"lemma": "die Aussicht",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1832,
+"lemma": "das Geschenk",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 1833,
+"lemma": "der Höhepunkt",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1834,
+"lemma": "fangen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1835,
+"lemma": "das Kreuz",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"religion"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1836,
+"lemma": "kürzlich",
+"pos": "Adverb",
+"tags": [
+"zeit"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 1837,
+"lemma": "mehrfach",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1838,
+"lemma": "profitieren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1839,
+"lemma": "der Vortrag",
+"pos": "Substantiv",
+"tags": [
+"bildung",
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.65,
+"kommunikation": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 1840,
+"lemma": "der Ring",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1841,
+"lemma": "danken",
+"pos": "Verb",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1842,
+"lemma": "daraufhin",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1843,
+"lemma": "das Gold",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"finanzen": 0.6
+},
+"proposed_tags": [
+"materialien"
+],
+"note": ""
+},
+{
+"vocab_id": 1844,
+"lemma": "die Klage",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"recht"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1845,
+"lemma": "die Marke",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 1846,
+"lemma": "kündigen",
+"pos": "Verb",
+"tags": [
+"arbeitsvertrag"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1847,
+"lemma": "die Klinik",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1848,
+"lemma": "der Pass",
+"pos": "Substantiv",
+"tags": [
+"reisen",
+"verwaltung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verwaltung": 0.7
+},
+"note": ""
+},
+{
+"vocab_id": 1849,
+"lemma": "das Weihnachten",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"religion"
+],
+"note": ""
+},
+{
+"vocab_id": 1850,
+"lemma": "die Serie",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"medien"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1851,
+"lemma": "verteidigen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"militaer"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1852,
+"lemma": "ausführlich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1853,
+"lemma": "beantragen",
+"pos": "Verb",
+"tags": [
+"verwaltung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1854,
+"lemma": "hervorragend",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1855,
+"lemma": "trainieren",
+"pos": "Verb",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1856,
+"lemma": "die Umfrage",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1857,
+"lemma": "stellvertretend",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1858,
+"lemma": "anmelden",
+"pos": "Verb",
+"tags": [
+"verwaltung",
+"internet"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verwaltung": 0.65,
+"internet": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1859,
+"lemma": "evangelisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"religion"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1860,
+"lemma": "die Note",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.65
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 1861,
+"lemma": "nachhaltig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1862,
+"lemma": "der Nachfolger",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1863,
+"lemma": "der Protest",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1864,
+"lemma": "der Schuss",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"militaer"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1865,
+"lemma": "selbe, selber, selbes",
+"pos": "Pronomen",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 1866,
+"lemma": "der Sieger",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 1867,
+"lemma": "sperren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1868,
+"lemma": "das Turnier",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1869,
+"lemma": "wunderschön",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1870,
+"lemma": "bestreiten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1871,
+"lemma": "die Ermittlung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1872,
+"lemma": "das Japanisch",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"proposed_tags": [
+"geografie"
+],
+"note": ""
+},
+{
+"vocab_id": 1873,
+"lemma": "der Saal",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1874,
+"lemma": "das Motto",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1875,
+"lemma": "der Quadratmeter, m²",
+"pos": "Substantiv",
+"tags": [
+"wohnung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wohnung": 0.6
+},
+"proposed_tags": [
+"mengen"
+],
+"note": ""
+},
+{
+"vocab_id": 1876,
+"lemma": "der Nutzer",
+"pos": "Substantiv",
+"tags": [
+"internet",
+"software"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"software": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 1877,
+"lemma": "die Überraschung",
+"pos": "Substantiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 1878,
+"lemma": "übergeben",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1879,
+"lemma": "das Vorhaben",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1880,
+"lemma": "wertvoll",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1881,
+"lemma": "werben",
+"pos": "Verb",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.65
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 1882,
+"lemma": "die Werbung",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.65
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 1883,
+"lemma": "die Anzeige",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"medien"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1884,
+"lemma": "die Meldung",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.65
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 1885,
+"lemma": "die Schulden",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1886,
+"lemma": "der Tipp",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1887,
+"lemma": "das Stadion",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1888,
+"lemma": "der Zeuge",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"recht"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1889,
+"lemma": "stoppen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1890,
+"lemma": "verfügbar",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1891,
+"lemma": "die Beschwerde",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1892,
+"lemma": "die Bundesliga",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1893,
+"lemma": "divers",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1894,
+"lemma": "das Gelände",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1895,
+"lemma": "kreativ",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1896,
+"lemma": "der Lohn",
+"pos": "Substantiv",
+"tags": [
+"arbeit",
+"finanzen",
+"arbeitsvertrag"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"finanzen": 0.7,
+"arbeitsvertrag": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 1897,
+"lemma": "die Partie",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1898,
+"lemma": "die Stiftung",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"finanzen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1899,
+"lemma": "das Rathaus",
+"pos": "Substantiv",
+"tags": [
+"verwaltung",
+"politik"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"politik": 0.6
+},
+"proposed_tags": [
+"stadt"
+],
+"note": ""
+},
+{
+"vocab_id": 1900,
+"lemma": "veranstalten",
+"pos": "Verb",
+"tags": [
+"freizeit"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 1901,
+"lemma": "die Show",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.65
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 1902,
+"lemma": "super",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1903,
+"lemma": "die Version",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1904,
+"lemma": "die Anfrage",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1905,
+"lemma": "die Auflage",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1906,
+"lemma": "der Wähler",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1907,
+"lemma": "der Ausbau",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1908,
+"lemma": "extern",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1909,
+"lemma": "der Landkreis",
+"pos": "Substantiv",
+"tags": [
+"verwaltung",
+"politik"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"politik": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1910,
+"lemma": "der Investor",
+"pos": "Substantiv",
+"tags": [
+"finanzen",
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.7
+},
+"note": ""
+},
+{
+"vocab_id": 1911,
+"lemma": "heimisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1912,
+"lemma": "die Plattform",
+"pos": "Substantiv",
+"tags": [
+"internet"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 1913,
+"lemma": "die Pflege",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 1914,
+"lemma": "der Rock",
+"pos": "Substantiv",
+"tags": [
+"kleidung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kleidung": 0.65
+},
+"proposed_tags": [
+"kultur"
+],
+"note": "skirt / rock music"
+},
+{
+"vocab_id": 1915,
+"lemma": "professionell",
+"pos": "Adjektiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 1916,
+"lemma": "der Tanz",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 1917,
+"lemma": "der Ausgleich",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1918,
+"lemma": "der Bezirk",
+"pos": "Substantiv",
+"tags": [
+"verwaltung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verwaltung": 0.65
+},
+"proposed_tags": [
+"stadt"
+],
+"note": ""
+},
+{
+"vocab_id": 1919,
+"lemma": "chinesisch",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1920,
+"lemma": "die Empfehlung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1921,
+"lemma": "die Eröffnung",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1922,
+"lemma": "kostenlos",
+"pos": "Adjektiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"finanzen": 0.6
+},
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 1923,
+"lemma": "monatlich",
+"pos": "Adjektiv",
+"tags": [
+"zeit"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 1924,
+"lemma": "der Senat",
+"pos": "Substantiv",
+"tags": [
+"politik"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1925,
+"lemma": "verpassen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1926,
+"lemma": "die Teilnahme",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1927,
+"lemma": "gemütlich",
+"pos": "Adjektiv",
+"tags": [
+"wohnung",
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wohnung": 0.6,
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1928,
+"lemma": "das Festival",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 1929,
+"lemma": "die Grundschule",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1930,
+"lemma": "die Galerie",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"kultur"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1931,
+"lemma": "gespannt",
+"pos": "Adjektiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 1932,
+"lemma": "die Innenstadt",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"stadt"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1933,
+"lemma": "mobil",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1934,
+"lemma": "der Liter",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"mengen"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1935,
+"lemma": "das Netzwerk",
+"pos": "Substantiv",
+"tags": [
+"internet",
+"computer"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"internet": 0.65,
+"computer": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1936,
+"lemma": "locken",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1937,
+"lemma": "voraussichtlich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1938,
+"lemma": "erhältlich",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1939,
+"lemma": "die Feuerwehr",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"beruf": 0.6
+},
+"proposed_tags": [
+"recht"
+],
+"note": "fire brigade"
+},
+{
+"vocab_id": 1940,
+"lemma": "der Helfer",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1941,
+"lemma": "kommentieren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1942,
+"lemma": "jegliche",
+"pos": "Pronomen",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 1943,
+"lemma": "die Party",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1944,
+"lemma": "die Liga",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1945,
+"lemma": "olympisch",
+"pos": "Adjektiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1946,
+"lemma": "der Chor",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 1947,
+"lemma": "das Design",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1948,
+"lemma": "der Eintritt",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1949,
+"lemma": "langjährig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1950,
+"lemma": "der Kommentar",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"kommunikation": 0.6
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 1951,
+"lemma": "der Parkplatz",
+"pos": "Substantiv",
+"tags": [
+"verkehr"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1952,
+"lemma": "willkommen",
+"pos": "Adjektiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 1953,
+"lemma": "das Forum",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1954,
+"lemma": "hochwertig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1955,
+"lemma": "installieren",
+"pos": "Verb",
+"tags": [
+"software",
+"computer"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"computer": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 1956,
+"lemma": "der Sänger",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"beruf": 0.65
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 1957,
+"lemma": "der Veranstalter",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1958,
+"lemma": "der Gemeinderat",
+"pos": "Substantiv",
+"tags": [
+"politik",
+"verwaltung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1959,
+"lemma": "die Kommune",
+"pos": "Substantiv",
+"tags": [
+"verwaltung",
+"politik"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"politik": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1960,
+"lemma": "der Gruß",
+"pos": "Substantiv",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1961,
+"lemma": "der Koch",
+"pos": "Substantiv",
+"tags": [
+"essen",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1962,
+"lemma": "das Profil",
+"pos": "Substantiv",
+"tags": [
+"internet"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 1963,
+"lemma": "die Mark",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1964,
+"lemma": "der Hamburger",
+"pos": "Substantiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1965,
+"lemma": "das China",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1966,
+"lemma": "das Frankreich",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1967,
+"lemma": "absolut",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1968,
+"lemma": "der Genuss",
+"pos": "Substantiv",
+"tags": [
+"essen",
+"emotionen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"essen": 0.6,
+"emotionen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 1969,
+"lemma": "interessiert",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1970,
+"lemma": "das Schreiben",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1971,
+"lemma": "inklusive",
+"pos": "Präposition",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 1972,
+"lemma": "das England",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1973,
+"lemma": "konzentriert",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1974,
+"lemma": "dank",
+"pos": "Präposition",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 1975,
+"lemma": "der Service",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 1976,
+"lemma": "das Österreich",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1977,
+"lemma": "die Türkei",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1978,
+"lemma": "die E-Mail, Email",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"internet"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1979,
+"lemma": "das Russland",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1980,
+"lemma": "achte",
+"pos": "Numerale",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1981,
+"lemma": "die Website",
+"pos": "Substantiv",
+"tags": [
+"internet"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1982,
+"lemma": "ausreichend",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1983,
+"lemma": "das Großbritannien",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1984,
+"lemma": "die Schweiz",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1985,
+"lemma": "das Japan",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1986,
+"lemma": "die Homepage",
+"pos": "Substantiv",
+"tags": [
+"internet"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1987,
+"lemma": "die Garantie",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.6
+},
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 1988,
+"lemma": "die Spende",
+"pos": "Substantiv",
+"tags": [
+"finanzen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"finanzen": 0.6
+},
+"proposed_tags": [
+"gesellschaft"
+],
+"note": ""
+},
+{
+"vocab_id": 1989,
+"lemma": "das Spanien",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 1990,
+"lemma": "selber",
+"pos": "Pronomen",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 1991,
+"lemma": "raus",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1992,
+"lemma": "der Blog",
+"pos": "Substantiv",
+"tags": [
+"internet"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 1993,
+"lemma": "das Nein",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1994,
+"lemma": "der Link",
+"pos": "Substantiv",
+"tags": [
+"internet"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 1995,
+"lemma": "folgend",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1996,
+"lemma": "zirka, circa, ca.",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 1997,
+"lemma": "der Brand",
+"pos": "Substantiv",
+"tags": [
+"natur"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"natur": 0.6
+},
+"proposed_tags": [
+"recht"
+],
+"note": "fire (blaze); proposed topic only roughly"
+},
+{
+"vocab_id": 1998,
+"lemma": "der Treffpunkt",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 1999,
+"lemma": "der Senior",
+"pos": "Substantiv",
+"tags": [
+"menschen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2000,
+"lemma": "das Fax",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"buero"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"buero": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 2001,
+"lemma": "geeignet",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2002,
+"lemma": "der Sonnabend",
+"pos": "Substantiv",
+"tags": [
+"zeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2003,
+"lemma": "begeistert",
+"pos": "Adjektiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 2004,
+"lemma": "der Deutsche",
+"pos": "Substantiv",
+"tags": [
+"menschen"
+],
+"confidence": 0.9,
+"proposed_tags": [
+"geografie"
+],
+"note": ""
+},
+{
+"vocab_id": 2005,
+"lemma": "das Polen",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2006,
+"lemma": "vierte",
+"pos": "Numerale",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2007,
+"lemma": "das Italien",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2008,
+"lemma": "beschäftigt",
+"pos": "Adjektiv",
+"tags": [
+"arbeit"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 2009,
+"lemma": "sogenannt",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2010,
+"lemma": "der Star",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2011,
+"lemma": "das München",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie",
+"stadt"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2012,
+"lemma": "das Wissen",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2013,
+"lemma": "die Anmeldung",
+"pos": "Substantiv",
+"tags": [
+"verwaltung",
+"internet"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"verwaltung": 0.65,
+"internet": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2014,
+"lemma": "das Amerika",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2015,
+"lemma": "dritte",
+"pos": "Numerale",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2016,
+"lemma": "nämlich",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2017,
+"lemma": "der Autofahrer",
+"pos": "Substantiv",
+"tags": [
+"verkehr"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2018,
+"lemma": "der Tote",
+"pos": "Substantiv",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2019,
+"lemma": "das Schweden",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2020,
+"lemma": "überlegen",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2021,
+"lemma": "das Los",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2022,
+"lemma": "das Europa",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2023,
+"lemma": "verboten",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2024,
+"lemma": "der Aufzug",
+"pos": "Substantiv",
+"tags": [
+"haus"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 2025,
+"lemma": "geschlossen",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2026,
+"lemma": "der Bach",
+"pos": "Substantiv",
+"tags": [
+"natur"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2027,
+"lemma": "das Treffen",
+"pos": "Substantiv",
+"tags": [
+"freizeit",
+"kommunikation"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6,
+"kommunikation": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2028,
+"lemma": "angeblich",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2029,
+"lemma": "gar",
+"pos": "Adjektiv",
+"tags": [
+"essen"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2030,
+"lemma": "begeistert",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2031,
+"lemma": "das Köln",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie",
+"stadt"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2032,
+"lemma": "das Bayern",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2033,
+"lemma": "der Angeklagte(r)",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"recht"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2034,
+"lemma": "der Newsletter",
+"pos": "Substantiv",
+"tags": [
+"internet"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"internet": 0.65
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 2035,
+"lemma": "das Album",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 2036,
+"lemma": "auszeichnen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2037,
+"lemma": "sich unterscheiden",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2038,
+"lemma": "vergangen",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2039,
+"lemma": "der Betroffene",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2040,
+"lemma": "die Immobilie",
+"pos": "Substantiv",
+"tags": [
+"haus",
+"wohnung",
+"finanzen"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"finanzen": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2041,
+"lemma": "erfahren",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2042,
+"lemma": "der Gastgeber",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 2043,
+"lemma": "bundesweit",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2044,
+"lemma": "ehrenamtlich",
+"pos": "Adjektiv",
+"tags": [
+"arbeit"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2045,
+"lemma": "der Esslöffel",
+"pos": "Substantiv",
+"tags": [
+"essen",
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"essen": 0.65,
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2046,
+"lemma": "der Wolf",
+"pos": "Substantiv",
+"tags": [
+"wildtiere"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2047,
+"lemma": "die Sanierung",
+"pos": "Substantiv",
+"tags": [
+"haus"
+],
+"confidence": 0.65,
+"note": ""
+},
+{
+"vocab_id": 2048,
+"lemma": "das Finale",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2049,
+"lemma": "beteiligt",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2050,
+"lemma": "leeren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2051,
+"lemma": "die Staffel",
+"pos": "Substantiv",
+"tags": [
+"sport"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"sport": 0.6
+},
+"proposed_tags": [
+"medien"
+],
+"note": ""
+},
+{
+"vocab_id": 2052,
+"lemma": "sich beschäftigen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2053,
+"lemma": "(sich) kehren",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2054,
+"lemma": "die Falle",
+"pos": "Substantiv",
+"tags": [
+"wildtiere"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wildtiere": 0.6
+},
+"note": "trap"
+},
+{
+"vocab_id": 2055,
+"lemma": "die USA",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"geografie"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2056,
+"lemma": "stillen",
+"pos": "Verb",
+"tags": [
+"familie",
+"gesundheit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"familie": 0.6,
+"gesundheit": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2057,
+"lemma": "der Song",
+"pos": "Substantiv",
+"tags": [
+"freizeit"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"freizeit": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 2058,
+"lemma": "der Beteiligte",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2059,
+"lemma": "erledigt",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2060,
+"lemma": "ansprechend",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2061,
+"lemma": "das Deutsch",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.65
+},
+"proposed_tags": [
+"geografie"
+],
+"note": ""
+},
+{
+"vocab_id": 2062,
+"lemma": "abends",
+"pos": "Adverb",
+"tags": [
+"zeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2063,
+"lemma": "morgens",
+"pos": "Adverb",
+"tags": [
+"zeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2064,
+"lemma": "nachts",
+"pos": "Adverb",
+"tags": [
+"zeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2065,
+"lemma": "früher",
+"pos": "Adverb",
+"tags": [
+"zeit"
+],
+"confidence": 0.75,
+"note": ""
+},
+{
+"vocab_id": 2066,
+"lemma": "wert",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2067,
+"lemma": "ach",
+"pos": "Interjektion",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2068,
+"lemma": "die Schülerin",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2069,
+"lemma": "vergehen",
+"pos": "Verb",
+"tags": [
+"zeit"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 2070,
+"lemma": "die Lehrerin",
+"pos": "Substantiv",
+"tags": [
+"bildung",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2071,
+"lemma": "die Abbildung, Abb.",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2072,
+"lemma": "der Absatz, Abs.",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2073,
+"lemma": "-jährig",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2074,
+"lemma": "kriegen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2075,
+"lemma": "zunehmen",
+"pos": "Verb",
+"tags": [
+"gesundheit"
+],
+"confidence": 0.6,
+"note": ""
+},
+{
+"vocab_id": 2076,
+"lemma": "der Arm",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"proposed_tags": [
+"koerper"
+],
+"note": "no clear topic"
+},
+{
+"vocab_id": 2077,
+"lemma": "zuhause, zu Hause",
+"pos": "Adverb",
+"tags": [
+"haus",
+"wohnung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wohnung": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 2078,
+"lemma": "das Zuhause",
+"pos": "Substantiv",
+"tags": [
+"haus",
+"wohnung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wohnung": 0.65
+},
+"note": ""
+},
+{
+"vocab_id": 2079,
+"lemma": "die Studentin",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2080,
+"lemma": "die Ärztin",
+"pos": "Substantiv",
+"tags": [
+"gesundheit",
+"beruf"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2081,
+"lemma": "sich verhalten",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2082,
+"lemma": "das Auftreten",
+"pos": "Substantiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2083,
+"lemma": "das Englisch",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.65
+},
+"proposed_tags": [
+"geografie"
+],
+"note": ""
+},
+{
+"vocab_id": 2084,
+"lemma": "das Französisch",
+"pos": "Substantiv",
+"tags": [
+"kommunikation",
+"bildung"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"bildung": 0.65
+},
+"proposed_tags": [
+"geografie"
+],
+"note": ""
+},
+{
+"vocab_id": 2085,
+"lemma": "die Kundin",
+"pos": "Substantiv",
+"tags": [
+"wirtschaft"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"wirtschaft": 0.6
+},
+"proposed_tags": [
+"einkaufen"
+],
+"note": ""
+},
+{
+"vocab_id": 2086,
+"lemma": "irgendwo",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2087,
+"lemma": "die Kollegin",
+"pos": "Substantiv",
+"tags": [
+"arbeitsplatz"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2088,
+"lemma": "das Fach",
+"pos": "Substantiv",
+"tags": [
+"bildung"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 2089,
+"lemma": "euch",
+"pos": "Pronomen",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 2090,
+"lemma": "innerer, innere, inneres",
+"pos": "Adjektiv",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2091,
+"lemma": "vorkommen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2092,
+"lemma": "irgendetwas, irgendwas",
+"pos": "Pronomen",
+"tags": [],
+"confidence": 0.85,
+"note": "function word"
+},
+{
+"vocab_id": 2093,
+"lemma": "schlafen",
+"pos": "Verb",
+"tags": [
+"gesundheit",
+"haus"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"gesundheit": 0.6,
+"haus": 0.6
+},
+"note": ""
+},
+{
+"vocab_id": 2094,
+"lemma": "das Lächeln",
+"pos": "Substantiv",
+"tags": [
+"emotionen"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 2095,
+"lemma": "lächeln",
+"pos": "Verb",
+"tags": [
+"emotionen"
+],
+"confidence": 0.7,
+"note": ""
+},
+{
+"vocab_id": 2096,
+"lemma": "die Autorin",
+"pos": "Substantiv",
+"tags": [
+"beruf"
+],
+"confidence": 0.9,
+"tag_confidence": {
+"beruf": 0.6
+},
+"proposed_tags": [
+"kultur"
+],
+"note": ""
+},
+{
+"vocab_id": 2097,
+"lemma": "meistens",
+"pos": "Adverb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2098,
+"lemma": "der Augenblick",
+"pos": "Substantiv",
+"tags": [
+"zeit"
+],
+"confidence": 0.9,
+"note": ""
+},
+{
+"vocab_id": 2099,
+"lemma": "ausreichen",
+"pos": "Verb",
+"tags": [],
+"confidence": 0.85,
+"note": "no clear topic"
+},
+{
+"vocab_id": 2100,
+"lemma": "schweigen",
+"pos": "Verb",
+"tags": [
+"kommunikation"
+],
+"confidence": 0.65,
+"note": ""
+}
+]
+}

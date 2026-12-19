@@ -1,0 +1,81 @@
+306 zeit
+317 zeit @0.75
+321 +koerper
+324 +gesellschaft
+326 kommunikation
+329 menschen
+335 kommunikation @0.7
+341 trinken natur~0.6
+343 bildung~0.6 +kultur
+345 zeit
+350 zeit
+351 zeit
+357 +koerper
+362 familie
+363 bildung~0.6
+364 zeit @0.8
+367 bildung
+370 menschen
+375 politik
+376 menschen
+386 zeit
+387 familie
+391 kommunikation
+396 menschen
+398 +mengen
+400 verkehr +stadt
+403 +koerper
+406 kommunikation bildung~0.65
+417 +farben
+424 bildung
+425 zeit
+426 politik~0.6 +gesellschaft
+428 +stadt
+430 wohnung
+431 politik~0.6 +recht
+437 +mengen
+446 bildung
+448 haus
+449 politik~0.7 +militaer
+454 emotionen @0.7
+457 kommunikation
+463 +geografie
+468 politik
+474 wohnung
+475 +mengen
+480 finanzen @0.7 +einkaufen
+486 bildung beruf
+490 bildung
+492 zeit
+493 familie
+498 +farben
+513 emotionen
+514 kommunikation @0.7
+518 freizeit +kultur
+519 +kultur
+530 politik
+532 beruf arbeit
+535 +religion
+537 verkehr
+539 familie
+541 zeit
+542 haus
+543 menschen @0.7
+548 finanzen
+551 politik
+552 familie
+555 emotionen
+556 +religion
+558 politik
+559 +geografie
+561 wirtschaft +einkaufen
+564 freizeit +kultur +medien
+573 zeit
+575 gesundheit beruf~0.7
+576 wirtschaft
+587 kommunikation @0.8
+588 wirtschaft arbeit~0.7
+589 menschen
+597 emotionen
+598 politik~0.7 +recht
+599 wirtschaft arbeit~0.7

@@ -1,0 +1,39 @@
+40 zeit
+47 zeit
+59 kommunikation
+95 finanzen
+105 menschen
+113 menschen familie~0.75
+119 zeit
+122 zeit @0.8
+125 +stadt ! town; proposed topic only
+126 zeit
+128 +mengen
+132 +geografie ! nationality adjective
+141 menschen familie~0.65
+144 zeit
+147 zeit
+158 menschen familie~0.65
+159 zeit
+164 +geografie
+165 +geografie
+170 kommunikation @0.75
+181 haus
+186 freizeit sport~0.6
+191 freizeit sport~0.6
+194 +mengen
+209 zeit @0.8
+222 zeit
+225 kommunikation @0.7
+226 arbeit
+230 kommunikation
+233 zeit
+236 bildung
+247 wirtschaft arbeit~0.7
+248 arbeit
+258 verkehr
+260 kommunikation @0.75
+277 zeit @0.8
+278 zeit @0.75
+282 kommunikation @0.7
+296 finanzen

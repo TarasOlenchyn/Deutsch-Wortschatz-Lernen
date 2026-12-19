@@ -1,0 +1,165 @@
+3602 +mengen
+3605 wirtschaft @0.6
+3606 sport
+3609 arbeit bildung~0.7 bewerbung~0.6
+3611 +recht
+3612 bildung~0.6 +wissenschaft
+3613 +religion
+3615 haus wohnung~0.6
+3616 trinken haus~0.6
+3618 natur~0.6 +pflanzen
+3620 +recht
+3625 politik~0.6
+3627 ! no topic
+3629 ! no topic
+3630 ! no topic
+3636 kleidung haus~0.65
+3638 +koerper
+3639 arbeitsplatz~0.6 +werkzeuge
+3645 gesundheit
+3649 haus~0.6 ! exit / outcome
+3650 freizeit reisen
+3652 ! no topic
+3657 +kultur +stadt
+3658 kleidung
+3662 essen
+3663 bildung~0.6 +wissenschaft
+3664 beruf +kultur
+3667 menschen~0.6 +farben
+3669 arbeit
+3673 sport
+3679 +wissenschaft
+3680 technologie +wissenschaft
+3681 verkehr reisen
+3683 gesundheit
+3684 finanzen verwaltung~0.6
+3688 +recht
+3690 +kultur
+3691 beruf +werkzeuge
+3692 kommunikation @0.6
+3693 bildung
+3694 emotionen
+3695 +recht
+3696 politik~0.6 +militaer
+3697 reisen
+3701 wildtiere~0.6 beruf~0.6
+3702 +religion
+3703 wirtschaft
+3704 essen
+3706 politik~0.6
+3708 politik~0.6 kommunikation~0.6
+3711 +charakter ki~0.6
+3712 essen
+3713 +kultur
+3715 gesundheit~0.6 +koerper
+3716 +recht
+3717 kommunikation~0.6 haus~0.6
+3718 haustiere
+3719 wirtschaft~0.6 +einkaufen
+3720 emotionen
+3721 familie~0.6
+3722 +koerper
+3723 wetter~0.6
+3724 +mengen gesundheit~0.6
+3730 wirtschaft
+3731 natur~0.6 +wissenschaft
+3733 beruf~0.6 +religion
+3734 gesundheit familie
+3735 beruf +kultur
+3737 ! no topic
+3738 wetter
+3739 +koerper
+3740 bildung~0.6
+3742 freizeit~0.6
+3744 emotionen~0.6 menschen~0.6
+3745 emotionen~0.6
+3746 +charakter
+3747 gesundheit~0.6
+3750 finanzen
+3754 haus technologie~0.6
+3758 verwaltung~0.65
+3760 wohnung
+3761 gesundheit~0.6 +recht
+3762 +charakter
+3764 +recht
+3766 +recht arbeitsvertrag~0.6
+3767 emotionen freizeit~0.6
+3775 zeit
+3777 verwaltung
+3779 haus wohnung~0.6
+3781 wohnung haus
+3782 finanzen
+3783 +militaer
+3785 verwaltung~0.65 verkehr~0.6
+3787 finanzen
+3788 +geografie
+3790 emotionen
+3791 +mengen
+3794 verkehr
+3795 technologie~0.6 hardware~0.6
+3796 +farben gesundheit~0.6
+3798 wirtschaft arbeitsplatz~0.6
+3800 +recht
+3803 freizeit~0.6 +kultur
+3805 familie
+3807 freizeit gesundheit~0.6 reisen~0.6
+3808 trinken
+3809 politik~0.6
+3810 +militaer
+3812 menschen +geografie
+3813 emotionen
+3814 +koerper
+3815 +militaer
+3816 +charakter
+3818 haus
+3819 haus @0.6
+3820 +recht +wissenschaft
+3822 menschen +geografie
+3823 politik
+3824 beruf +werkzeuge
+3825 wohnung
+3826 politik +recht
+3827 +charakter +kultur
+3828 +medien
+3830 politik verwaltung
+3833 politik~0.6 +gesellschaft
+3834 kommunikation~0.6 +charakter
+3835 +militaer
+3836 computer~0.6 wildtiere~0.6 haustiere~0.6
+3837 familie~0.6 menschen~0.6
+3838 +kultur
+3840 zeit
+3841 bildung~0.6 +wissenschaft
+3843 emotionen
+3844 menschen~0.6 +koerper
+3845 politik~0.6 +geografie
+3846 gesundheit
+3847 menschen~0.6
+3849 familie +recht
+3850 beruf
+3851 arbeitsplatz~0.6 politik~0.6
+3853 essen
+3854 emotionen
+3856 reisen verkehr
+3858 +recht
+3859 finanzen~0.6
+3862 kleidung~0.65 +militaer
+3865 verkehr
+3866 bildung~0.6 kommunikation~0.6
+3867 bildung
+3868 wetter @0.6
+3873 gesundheit essen~0.65
+3874 bildung beruf~0.7
+3877 +charakter
+3878 essen
+3881 technologie @0.6
+3888 arbeitsmarkt arbeit~0.65
+3889 essen
+3890 politik~0.6 +recht
+3891 +militaer sport~0.6
+3892 bildung
+3896 +kultur
+3897 beruf~0.6 arbeitsplatz~0.6
+3898 +religion
+3899 +werkzeuge
+3900 essen~0.6 emotionen~0.6

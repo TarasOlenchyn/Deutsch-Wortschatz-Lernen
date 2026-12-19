@@ -1,0 +1,298 @@
+4501 gesundheit
+4502 kommunikation~0.6
+4503 kommunikation verkehr~0.6
+4504 +religion
+4505 +medien beruf~0.6
+4506 +recht menschen~0.6
+4507 haus
+4508 reisen verwaltung
+4509 trinken gesundheit~0.6
+4510 +recht
+4511 +einkaufen~0.6
+4512 kommunikation
+4513 freizeit
+4514 zeit freizeit~0.6
+4515 verwaltung +recht~0.6
+4516 emotionen @0.6
+4517 verkehr
+4518 verkehr
+4519 zeit
+4520 verkehr~0.65 +stadt
+4521 arbeitsplatz
+4522 +geografie
+4523 it bildung
+4524 +recht
+4525 essen haus~0.6
+4526 ! no topic
+4527 wirtschaft
+4528 +charakter
+4529 bildung beruf
+4530 +charakter emotionen~0.6
+4531 haus gesundheit~0.6
+4532 kommunikation freizeit~0.6
+4533 +geografie
+4534 essen
+4535 verkehr
+4536 familie
+4537 verkehr reisen
+4538 finanzen
+4539 zeit +charakter~0.6
+4540 haus~0.6 +mengen
+4541 finanzen
+4542 reisen
+4543 umwelt
+4544 kleidung~0.6 +koerper
+4545 ! no topic
+4546 ! no topic
+4547 ! no topic
+4548 bildung~0.6
+4549 ! no topic
+4550 verwaltung wirtschaft~0.6
+4551 sport~0.6
+4552 ! no topic
+4553 essen freizeit~0.6
+4554 ! no topic
+4556 reisen +stadt
+4557 menschen arbeit~0.6
+4558 gesundheit~0.6 essen~0.6
+4559 +recht
+4560 zeit
+4561 gesundheit
+4562 bildung bewerbung~0.6
+4563 +geografie
+4564 zeit freizeit
+4565 natur wirtschaft~0.6
+4566 freizeit
+4567 gesundheit
+4568 reisen
+4569 verkehr
+4570 essen bildung~0.6
+4571 kommunikation~0.6
+4572 +einkaufen umwelt~0.6
+4573 ! no topic
+4574 ! no topic
+4575 kommunikation bildung~0.65
+4576 sport
+4577 essen
+4578 +charakter
+4579 kommunikation~0.6
+4580 verkehr
+4581 zeit
+4582 essen haus
+4583 +geografie
+4584 arbeit zeit
+4585 haus verkehr
+4586 freizeit
+4587 +recht
+4588 zeit
+4589 +medien internet~0.6
+4590 verkehr
+4591 +mengen
+4592 +medien +charakter~0.6
+4593 haus~0.6 +werkzeuge
+4594 beruf bildung
+4595 kleidung
+4596 arbeitsmarkt
+4597 beruf~0.6 kleidung~0.6
+4598 politik verwaltung~0.6
+4600 +charakter emotionen~0.6
+4601 freizeit +kultur
+4602 ! no topic
+4603 +einkaufen~0.6
+4604 essen
+4605 +recht~0.6
+4606 reisen
+4607 +charakter
+4608 +religion
+4609 +koerper
+4610 emotionen
+4611 natur haus~0.6
+4612 finanzen verwaltung~0.6
+4613 beruf +gesellschaft
+4614 wetter
+4615 finanzen
+4616 +medien~0.6
+4617 ! no topic
+4618 essen
+4619 computer internet
+4620 essen~0.6 +einkaufen~0.6
+4621 beruf
+4622 reisen freizeit
+4623 verkehr~0.6
+4624 ! no topic
+4625 +einkaufen bildung~0.6
+4626 finanzen gesundheit~0.6
+4627 zeit
+4628 zeit
+4629 verkehr
+4630 +kultur
+4631 haus wohnung~0.6
+4632 ! no topic
+4633 ! function word
+4634 +materialien umwelt~0.6
+4635 ! no topic
+4636 reisen
+4637 +stadt +kultur
+4638 +koerper
+4639 beruf natur~0.6
+4640 essen
+4641 essen
+4642 emotionen
+4643 ! no topic
+4644 freizeit +kultur
+4645 essen
+4646 freizeit~0.6
+4647 wildtiere
+4648 emotionen
+4649 verwaltung
+4650 kleidung
+4651 zeit
+4652 haus~0.6 freizeit~0.6
+4653 +recht~0.6
+4654 essen
+4655 haustiere
+4656 wildtiere haustiere~0.6
+4657 +stadt~0.6 +geografie~0.6
+4658 +materialien kleidung~0.6
+4659 +mengen
+4660 +charakter
+4661 arbeitsvertrag arbeitsmarkt~0.65
+4662 gesundheit
+4663 +charakter
+4664 +farben
+4665 emotionen
+4666 beruf wirtschaft
+4667 buero verwaltung~0.6
+4668 essen
+4669 ! no topic
+4670 verkehr
+4671 internet +medien
+4672 kommunikation~0.6
+4673 beruf
+4674 kommunikation
+4675 reisen
+4676 bildung
+4677 ! no topic
+4678 wirtschaft umwelt~0.6
+4679 beruf essen
+4680 verkehr
+4681 buero kommunikation~0.6
+4682 reisen
+4683 essen bildung
+4684 buero bildung~0.6
+4685 verkehr
+4686 kleidung
+4687 ! no topic
+4688 finanzen arbeit~0.6
+4689 ! no topic
+4690 wetter
+4691 menschen~0.6
+4692 reisen
+4693 technologie umwelt~0.6
+4694 +einkaufen finanzen~0.6
+4695 kleidung freizeit~0.6
+4696 ! no topic
+4697 ! no topic
+4698 reisen verkehr
+4699 haus
+4700 insekten
+4701 haus wohnung
+4702 kommunikation
+4703 essen
+4704 essen
+4705 essen
+4706 +geografie
+4707 bildung
+4708 freizeit
+4709 trinken
+4710 kommunikation
+4711 +einkaufen +stadt
+4712 ! no topic
+4713 finanzen +charakter
+4714 finanzen verwaltung~0.6
+4715 insekten
+4716 +recht
+4717 menschen
+4718 verkehr~0.6 haus~0.6
+4719 kleidung~0.6 +werkzeuge
+4720 buero computer~0.6
+4721 kommunikation~0.6 verwaltung~0.6
+4722 sport finanzen~0.6
+4723 ! no topic
+4724 technologie hardware~0.65
+4725 sport
+4726 ! no topic
+4727 menschen~0.6 +gesellschaft
+4728 gesundheit~0.6
+4729 essen beruf~0.6
+4730 kommunikation~0.6 +charakter
+4731 trinken
+4732 verkehr reisen~0.65
+4733 +geografie
+4734 kommunikation~0.6
+4735 buero kommunikation~0.6
+4736 ! no topic
+4737 +medien~0.6 freizeit~0.6
+4738 finanzen wirtschaft~0.6
+4739 gesundheit~0.6 +koerper
+4740 arbeitsvertrag arbeitsmarkt~0.6
+4741 wohnung
+4742 +charakter
+4743 finanzen
+4744 +einkaufen finanzen~0.6
+4745 bildung beruf~0.6
+4746 haus wohnung~0.6
+4747 haus wohnung~0.6
+4748 emotionen
+4749 trinken~0.6 gesundheit~0.6
+4750 internet computer
+4751 beruf technologie
+4752 freizeit tiere~0.6
+4753 +medien~0.6 reisen~0.6
+4754 haus wohnung
+4755 ! no topic
+4756 buero
+4757 hardware computer
+4758 +recht~0.6
+4759 reisen
+4760 verkehr
+4761 gesundheit familie~0.6
+4762 familie
+4763 kommunikation freizeit~0.6
+4764 sport freizeit
+4765 gesundheit
+4766 tiere
+4767 ! no topic
+4768 reisen~0.6
+4769 ! no topic
+4770 freizeit~0.6
+4771 tiere~0.6
+4772 essen
+4773 haus
+4774 essen
+4775 +geografie
+4776 freizeit +medien
+4777 insekten kleidung~0.6
+4778 sport
+4779 ! no topic
+4780 beruf wohnung~0.6
+4781 emotionen
+4782 freizeit +stadt~0.6
+4783 +stadt wohnung~0.6
+4784 kleidung
+4785 gesundheit
+4786 technologie hardware~0.6
+4787 haus wohnung
+4788 computer buero~0.6
+4789 hardware computer
+4790 +charakter essen~0.6
+4791 ! no topic
+4792 kleidung
+4793 +einkaufen
+4794 ! no topic
+4795 ! no topic
+4796 kleidung
+4797 emotionen arbeit~0.6
+4798 reisen~0.6 kleidung~0.6
+4799 emotionen~0.6 +charakter
+4800 computer internet

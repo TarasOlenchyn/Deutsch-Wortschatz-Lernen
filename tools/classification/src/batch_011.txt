@@ -1,0 +1,148 @@
+3001 wetter @0.65
+3002 kommunikation
+3003 kommunikation
+3006 freizeit~0.6 +kultur
+3007 familie menschen~0.6
+3008 wetter
+3011 gesundheit~0.6 +wissenschaft
+3015 +koerper
+3016 beruf +kultur
+3017 menschen
+3023 gesundheit
+3025 beruf verkehr~0.65
+3027 kommunikation~0.65 bildung~0.6
+3029 trinken essen~0.6
+3030 +recht
+3031 beruf kommunikation~0.65
+3032 natur
+3033 bildung
+3034 haus~0.6 ! floor (storey) / stick
+3035 +recht
+3039 familie menschen~0.65
+3045 natur @0.6
+3046 essen~0.6 wetter~0.6 ! ice / ice cream
+3047 verkehr reisen~0.65
+3049 ! flee; no clear topic
+3051 +mengen
+3053 familie
+3054 menschen +geografie
+3056 essen gesundheit~0.65
+3057 wirtschaft
+3058 +geografie +gesellschaft
+3059 wirtschaft
+3060 essen~0.6 gesundheit~0.6
+3061 freizeit~0.6 gesundheit~0.6
+3062 emotionen @0.6
+3063 familie freizeit~0.6
+3064 zeit @0.6
+3065 +militaer politik~0.6
+3066 gesundheit~0.6 +wissenschaft
+3069 familie
+3071 haus
+3073 +medien
+3074 wirtschaft umwelt~0.6 +materialien
+3076 haus @0.65
+3079 +mengen
+3080 +mengen +wissenschaft
+3086 verkehr
+3087 umwelt~0.6 +wissenschaft
+3093 kommunikation~0.6 reisen~0.6
+3094 +medien
+3097 politik
+3099 kommunikation~0.6 freizeit~0.6
+3106 +religion
+3107 finanzen wirtschaft~0.65
+3111 bewerbung
+3112 +kultur
+3115 zeit
+3116 haus wohnung~0.6
+3118 emotionen
+3121 wirtschaft~0.6 natur~0.6
+3124 zeit @0.65
+3125 kleidung
+3126 wirtschaft
+3127 politik @0.65
+3128 +kultur +medien
+3129 politik @0.6
+3130 trinken freizeit~0.65
+3131 +geografie
+3133 +mengen +wissenschaft
+3134 essen~0.65 haus~0.6
+3135 kleidung~0.6 ! chain / necklace
+3137 emotionen @0.6
+3138 natur reisen~0.6 +geografie
+3139 verkehr reisen
+3142 +kultur ! sample / rehearsal
+3147 emotionen
+3149 +kultur
+3151 emotionen
+3152 kleidung @0.65
+3154 sport
+3157 kommunikation
+3160 gesundheit
+3161 wetter @0.6
+3163 reisen freizeit~0.65
+3165 emotionen
+3172 gesundheit computer~0.6
+3174 natur
+3175 kommunikation
+3177 +einkaufen essen~0.6
+3178 +einkaufen
+3179 politik +militaer
+3181 +kultur ! castle; history
+3183 verwaltung @0.6
+3185 bildung
+3186 kommunikation bildung~0.6
+3188 +charakter
+3191 kommunikation~0.65 +geografie
+3194 kommunikation
+3199 verkehr~0.6 wirtschaft~0.6
+3200 politik
+3205 +recht
+3206 kommunikation
+3207 bildung~0.6 +koerper
+3210 familie
+3211 +religion
+3216 +militaer
+3217 bildung~0.6 +wissenschaft
+3218 essen
+3219 +charakter
+3220 wetter
+3222 +medien
+3224 emotionen
+3225 finanzen~0.6 ! note / appearance
+3230 gesundheit
+3231 natur +pflanzen
+3233 essen~0.65 +charakter
+3236 kommunikation @0.6
+3237 emotionen @0.6
+3238 reisen~0.6 wohnung~0.6
+3241 +medien
+3244 wirtschaft @0.6
+3246 bildung bewerbung~0.65
+3247 gesundheit
+3250 +militaer
+3253 wetter~0.65 +mengen
+3259 arbeitsmarkt verwaltung
+3263 gesundheit
+3265 zeit~0.6 +kultur
+3268 gesundheit~0.6 +recht
+3271 +recht finanzen~0.6
+3272 familie
+3273 kleidung~0.6
+3274 +kultur
+3277 verkehr~0.6 sport~0.6 beruf~0.6
+3279 menschen emotionen~0.6
+3280 +koerper
+3281 +mengen
+3283 gesundheit
+3284 haus @0.6
+3286 zeit
+3287 verkehr
+3289 +koerper gesundheit~0.6
+3290 +recht
+3291 +kultur
+3292 natur
+3293 +recht
+3295 kleidung
+3297 finanzen arbeit~0.6

@@ -1,0 +1,135 @@
+2702 essen
+2704 kommunikation @0.6
+2708 finanzen
+2711 familie
+2713 arbeit beruf~0.65
+2715 bildung
+2716 +koerper
+2718 emotionen @0.65
+2719 politik @0.65
+2722 emotionen
+2729 technologie~0.6 +wissenschaft
+2733 bildung
+2735 kleidung
+2736 +medien freizeit~0.6
+2737 finanzen wirtschaft
+2738 +recht
+2741 finanzen
+2742 gesundheit @0.6
+2743 emotionen @0.6
+2745 verkehr~0.65 technologie~0.6
+2753 politik
+2754 kommunikation @0.6
+2755 essen
+2756 gesundheit @0.6
+2759 ! no topic
+2760 gesundheit
+2763 wetter natur~0.6
+2765 +koerper gesundheit~0.6
+2767 haus~0.6 reisen~0.6
+2768 gesundheit @0.6
+2769 +koerper gesundheit~0.6
+2771 beruf~0.6 +kultur
+2773 familie~0.6 menschen~0.6
+2775 politik +recht
+2778 umwelt natur~0.6
+2782 beruf haus~0.6
+2787 ! no topic
+2788 +medien
+2793 haus @0.6
+2797 +charakter
+2798 bewerbung
+2800 buero~0.6 computer~0.6
+2802 +religion
+2804 +militaer +recht
+2807 familie
+2808 +charakter
+2810 kleidung
+2811 verkehr reisen~0.65
+2812 verkehr @0.6
+2814 bildung
+2815 menschen
+2816 +militaer
+2820 +charakter emotionen~0.6
+2821 freizeit~0.6 +kultur
+2822 gesundheit
+2823 +kultur
+2824 wirtschaft
+2825 wetter umwelt~0.65
+2826 +geografie
+2827 kommunikation~0.65 ! parcel (post)
+2828 arbeitsvertrag
+2829 kleidung
+2830 gesundheit
+2832 sport @0.65
+2836 ! no topic
+2841 reisen @0.6
+2842 verkehr
+2843 politik
+2845 ! no topic
+2853 ! no topic
+2854 emotionen
+2856 trinken gesundheit~0.6
+2858 reisen @0.65
+2861 natur +geografie
+2863 arbeit @0.65
+2865 finanzen~0.6 +recht
+2871 bildung~0.6 +wissenschaft
+2874 essen
+2876 haus~0.6 wohnung~0.6
+2877 verwaltung~0.6 zeit~0.6
+2883 arbeit~0.6 kommunikation~0.6
+2885 emotionen menschen~0.6
+2886 +charakter
+2889 +geografie
+2890 sport freizeit~0.6
+2893 +medien
+2895 +recht
+2897 +koerper gesundheit~0.65
+2898 +geografie +stadt
+2900 haus wohnung~0.6
+2903 kommunikation~0.6 emotionen~0.6
+2904 bildung sport~0.6
+2907 familie +recht
+2910 +geografie
+2915 gesundheit @0.6
+2916 kommunikation @0.6
+2919 ! no topic
+2921 emotionen~0.6 +koerper
+2922 +militaer
+2924 ! no topic
+2925 +charakter
+2927 finanzen~0.6
+2928 reisen verkehr
+2929 freizeit bildung~0.7 reisen~0.6
+2930 menschen emotionen~0.65
+2932 haus @0.6
+2937 verkehr reisen~0.6 +stadt
+2938 arbeit finanzen arbeitsvertrag~0.65
+2941 essen
+2943 wohnung finanzen~0.7
+2944 essen
+2945 gesundheit
+2946 bildung @0.6
+2947 essen~0.6 wirtschaft~0.6
+2948 kleidung
+2953 essen~0.6 +wissenschaft
+2954 trinken
+2955 verkehr
+2957 buero~0.6 verwaltung~0.6
+2960 emotionen @0.6
+2961 wetter~0.6 wirtschaft~0.6
+2964 internet computer~0.6
+2969 +stadt
+2974 verkehr @0.6
+2975 gesundheit @0.6
+2977 ! no topic
+2979 gesundheit~0.6 familie~0.6
+2981 arbeitsmarkt
+2986 kommunikation
+2988 emotionen
+2989 +militaer
+2990 gesundheit~0.6 +koerper
+2994 natur~0.6 verkehr~0.6 haus~0.6
+2998 kommunikation
+2999 gesundheit~0.6 haus~0.6

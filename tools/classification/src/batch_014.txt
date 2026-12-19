@@ -1,0 +1,210 @@
+3902 +charakter
+3903 finanzen
+3904 trinken freizeit~0.65
+3906 essen
+3907 +militaer
+3912 zeit
+3913 verkehr
+3914 beruf @0.65
+3917 haus wohnung~0.6
+3918 +kultur
+3921 finanzen @0.65
+3922 +recht politik~0.6
+3924 natur +geografie
+3925 bildung
+3927 voegel~0.6
+3930 ! no topic
+3931 menschen +geografie
+3932 essen natur~0.6 +pflanzen
+3933 kommunikation~0.6 +medien
+3934 +kultur +gesellschaft
+3938 menschen @0.6
+3939 zeit wetter~0.65
+3940 essen~0.6 ! lens / lentil
+3941 kleidung
+3945 freizeit~0.6 wildtiere~0.6
+3948 natur~0.6 +geografie
+3949 haus
+3950 +materialien
+3952 +charakter emotionen~0.6
+3953 +militaer +recht
+3954 beruf +wissenschaft
+3955 natur +geografie
+3956 buero computer~0.6
+3957 menschen~0.6 +charakter
+3959 natur +pflanzen
+3960 politik
+3961 politik
+3962 haus~0.6 verkehr~0.6
+3964 kommunikation~0.6 emotionen~0.6
+3965 +medien
+3967 reisen kleidung~0.6
+3972 haus~0.6
+3973 gesundheit
+3977 wohnung
+3978 gesundheit beruf
+3983 sport
+3985 finanzen reisen~0.6
+3986 emotionen
+3988 +mengen
+3990 buero verwaltung~0.65
+3992 umwelt haus~0.6
+3994 menschen +geografie
+3995 verwaltung reisen~0.65
+3998 haus wohnung~0.6
+4004 arbeitsvertrag arbeitsplatz~0.7
+4005 zeit wetter~0.65
+4007 freizeit
+4008 haus~0.6 +stadt
+4009 +medien
+4010 +religion
+4012 politik~0.6
+4014 +materialien
+4016 gesundheit verwaltung~0.65 finanzen~0.6
+4017 politik
+4018 +koerper kleidung~0.6
+4019 emotionen @0.6
+4020 haus~0.6
+4022 +geografie
+4023 bildung~0.6 +wissenschaft
+4024 emotionen
+4025 essen
+4026 +geografie
+4027 umwelt~0.6 +wissenschaft
+4029 politik~0.6
+4031 ! no topic
+4033 wildtiere~0.6
+4035 natur @0.65
+4036 kommunikation~0.6
+4037 verkehr @0.65
+4038 haus @0.6
+4039 sport freizeit~0.65
+4041 technologie
+4043 haustiere essen~0.65
+4046 wohnung~0.6 +stadt
+4047 politik~0.6 kommunikation~0.6
+4048 kommunikation~0.6 +kultur
+4049 menschen @0.6
+4053 umwelt~0.6 wirtschaft~0.6
+4055 kommunikation~0.6 +kultur
+4056 computer~0.6 internet~0.6
+4057 +recht
+4058 +religion
+4059 +geografie
+4060 gesundheit
+4061 kommunikation
+4062 essen haus~0.6
+4063 ! no topic
+4064 essen trinken~0.6
+4065 gesundheit
+4066 essen
+4067 sport @0.65
+4068 kommunikation
+4069 gesundheit meerestiere~0.6
+4071 kleidung~0.6 reisen~0.6
+4072 essen~0.6 reisen~0.6
+4073 +charakter
+4074 emotionen~0.6
+4075 verkehr
+4078 kommunikation
+4079 familie verkehr~0.6
+4080 wohnung haus
+4081 wildtiere
+4082 +geografie
+4083 reisen~0.6 freizeit~0.6
+4084 reisen @0.6
+4085 technologie @0.6
+4087 emotionen @0.6
+4088 haus @0.6
+4089 essen +pflanzen
+4091 wirtschaft~0.6 +einkaufen
+4092 reisen
+4093 verkehr verwaltung~0.6
+4094 +koerper
+4095 ! no topic
+4096 bildung @0.6
+4097 verwaltung @0.6
+4099 arbeit zeit~0.65
+4100 familie~0.6 freizeit~0.6
+4102 kleidung
+4103 finanzen~0.6 verkehr~0.6
+4105 wetter
+4106 politik~0.6 buero~0.6
+4107 +kultur
+4108 +farben
+4109 freizeit~0.6 +kultur
+4110 zeit
+4111 essen +pflanzen
+4113 wildtiere
+4114 wirtschaft
+4115 verwaltung buero~0.65 bewerbung~0.6
+4116 emotionen
+4119 sport freizeit~0.6
+4122 verkehr reisen~0.65
+4123 freizeit
+4124 essen
+4126 emotionen~0.6
+4127 arbeitsvertrag arbeitsplatz~0.65
+4128 gesundheit
+4129 zeit
+4130 finanzen +einkaufen
+4131 gesundheit
+4133 gesundheit beruf tiere~0.65
+4134 wetter~0.6 haus~0.6
+4136 bildung
+4137 wohnung
+4138 wohnung verwaltung~0.65
+4139 emotionen @0.6
+4140 haus @0.6
+4141 verkehr +stadt
+4142 wirtschaft +einkaufen
+4143 freizeit~0.6 haus~0.6
+4145 freizeit~0.6 +kultur +medien
+4146 +medien
+4147 menschen @0.6
+4148 familie
+4151 haus @0.6
+4152 +recht
+4153 insekten
+4155 familie
+4156 ! no topic
+4158 +einkaufen
+4159 essen
+4160 verkehr reisen
+4161 kommunikation
+4162 freizeit zeit~0.6
+4163 emotionen @0.6
+4164 wetter
+4165 haus
+4168 essen kommunikation~0.6
+4169 bewerbung bildung~0.65
+4170 verwaltung buero~0.65
+4171 emotionen @0.6
+4172 tiere freizeit
+4173 gesundheit~0.6 umwelt~0.6
+4174 emotionen +charakter
+4175 +recht
+4176 wohnung haus
+4177 voegel
+4178 kommunikation reisen~0.6
+4179 +geografie
+4180 +koerper gesundheit~0.6
+4181 verkehr
+4182 +einkaufen
+4183 +charakter
+4184 essen
+4185 essen gesundheit~0.6
+4186 +farben
+4187 menschen kommunikation~0.65
+4188 familie
+4189 gesundheit~0.6
+4190 emotionen @0.6
+4191 haus
+4192 kommunikation~0.6 emotionen~0.6
+4193 ! no topic
+4194 +recht
+4196 freizeit~0.6 emotionen~0.6
+4197 gesundheit~0.6 bildung~0.6
+4198 essen
+4199 insekten~0.6
+4200 bildung @0.6
