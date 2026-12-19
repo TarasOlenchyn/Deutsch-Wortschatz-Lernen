@@ -616,8 +616,14 @@ Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `63349f6`. Taras: «�
 - SQL tests on production: `corpus_positions`, `security`, `public_lists`, `rls_progress`, `tags`, `rls_my_stats`, `points_idempotency` PASS; `user_lists` failed 4c (expected strict rank order) → check updated to the shuffled order, then PASS; `rls_vocabulary` failed 7 right after the push (the recompute had just touched ~11,000 rows, so the test words fell outside the first 1,000 rows of a 1-minute `vocab_delta` window) → PASS a minute later, no change.
 - `data/vocab-snapshot.json` regenerated (13,792 words), `SNAPSHOT_VERSION = 4`, modules `?v=21`, `CACHE = 'wortschatz-v27'`. Local check on a fresh origin: «Слова» 13,792, «der/die/das Erste» as three cards, no console errors.
 
+**Follow-up (2026-12-19, Taras)**
+- «ВЧИТИ ЗАВЖДИ ГОТОВИЙ ДО ВИВЧЕННЯ НОВИХ СЛІВ»: the daily new-word limit is now the portion size. Migration `20261219180400_learn_always_ready.sql` adds `p_more` to `get_daily_queue` / `get_list_queue` (old 2-argument versions dropped; grants: authenticated only); `buildQueue({ more })`; «Вчити» loads the next portion when one ends («Денну норму виконано — продовжуємо з новими словами»). Setting renamed «Нових слів за раз». Points/goal/streak unchanged (grading was never limited).
+- «має бути змога повторювати вже вивчені слова»: `#learn/review` — learned words, soonest due first, 20 at a time; normal FSRS grade, stored with `was_due = false`, so no points. Links in «Вчити» and «Слова → Вивчені». No migration.
+- Applied 180400 after Taras's «Так, застосувати» (dry run: only this file). Production tests PASS: `rls_progress` (new 10d/10e), `user_lists`, `tags`, `security`, `public_lists`, `rls_my_stats`, `points_idempotency`. Unit tests 29/29. Browser (localhost, anonymous): next portion after 5 words, also after a reload; review mode through 3 learned words. `?v=23`, `wortschatz-v29`, i18n 14.
+
 **Needs Taras** (покроково, українською)
 1. (зроблено 2026-12-19, Claude) Міграції 180100/180200/180300 застосовано, гілку злито в `main`.
+1b. (зроблено 2026-12-19, Claude) Міграцію 180400 («Вчити» без зупинки) застосовано, злито в `main`.
 2. Відкрийте сайт і подивіться нове меню (Вчити · Слова · Добірки · Я). Якщо щось незрозуміло — скажіть.
 3. Розділяти картки «der, die, das» (#1 артикль, #2 займенник)?
 4. Переклади (пакети 9–24) я продовжую; застосую їх окремо, коли закінчу, з вашого «так».
