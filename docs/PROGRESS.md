@@ -574,3 +574,7 @@ Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` 
 - Fix: `tools/version_assets.py` writes one import-map entry per module into `index.html` (`"./js/x.js": "./js/x.js?v=N"`, 55 modules), so relative imports resolve to the versioned URL without changing any import statement; it also sets `main.js?v=N`, bumps `CACHE` and rewrites the `sw.js` pre-cache list with the same URLs. `--check` reports modules missing from the map. Now `?v=19`, `wortschatz-v25`.
 - Rule for later sessions: after any JS change run `python tools/version_assets.py` (docs/RELEASE.md). New module files are picked up automatically.
 - Tested locally (built-in browser, anonymous): `#lists` (real database: «Ще ніхто не опублікував добірку»), `#learn`, `#leaderboard` — 28 modules loaded, all with `?v=19`, none twice; unit tests 26/26 PASS.
+
+### SMTP postponed (Taras, 2026-12-19)
+
+- In the dashboard: minimum password length already 8. Custom SMTP was prepared (Gmail, `smtp.gmail.com:465`), then Taras decided «відкладаємо, не робимо»: the form was left unsaved, custom SMTP stays **off** (checked after reload). Consequence unchanged: new people on other addresses get no confirmation e-mail; auth templates in `docs/EMAIL_TEMPLATES.md` wait for SMTP.
