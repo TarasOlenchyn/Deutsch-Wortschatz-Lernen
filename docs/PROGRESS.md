@@ -578,3 +578,39 @@ Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` 
 ### SMTP postponed (Taras, 2026-12-19)
 
 - In the dashboard: minimum password length already 8. Custom SMTP was prepared (Gmail, `smtp.gmail.com:465`), then Taras decided «відкладаємо, не робимо»: the form was left unsaved, custom SMTP stays **off** (checked after reload). Consequence unchanged: new people on other addresses get no confirmation e-mail; auth templates in `docs/EMAIL_TEMPLATES.md` wait for SMTP.
+
+## Session 11b — Translations, varied learning, simpler interface (2026-12-19, in progress)
+
+Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `0f59c9a`. **Nothing applied to production, nothing merged.**
+
+**Done**
+- Translations (Taras: «додай переклади сам»): Claude translates the 9,334 TOP-20k proposals without a Ukrainian translation, in 24 batches (`tools/corpus/translate/in_NNN.tsv` → `out_NNN.tsv`, `?` = unsure → stays a proposal). `tools/corpus/translate.py` validates them and generates `data/corpus/translations.tsv` + `supabase/migrations/20261219180000_corpus_uk_translations.sql` (both left untracked until all batches are done). Batches 1–8 done: 3,171 translated, 29 left as proposals. Every translated word gets «не перевірено» (`uk`).
+- Learning order (Taras: «Вчити» must not always start with der/die/das): new words come from a window of the next max(3×limit, 30) unseen words by rank, picked in a daily per-user order (`md5(seed‖id)` on the server, FNV-1a in the browser); the session mixes them between reviews (`mixQueue`). Migration `20261219180200_queue_variety.sql` (`get_daily_queue`, `get_list_queue`, same grants and checks).
+- Card «der, die, das Erste» (id 77) split into «der Erste» (same id, progress kept), «die Erste», «das Erste»; backup `backup.vocabulary_77_20261219` first. Migration `20261219180100_split_erste.sql`.
+- «Слова»: rank filter (ТОП 1 000 … 20 000) removed (Taras: «Прибрати»).
+- Interface simplification (Taras: «ПЛАТФОРМУ МАЄ РОЗУМІТИ НАВІТЬ ДИТИНА», «Так, усе»):
+  - Menu: Вчити · Слова · Добірки · Я. «Головна» → «Вчити» (#home redirects). «Я» = tabs Прогрес · Рейтинг · Акаунт/Налаштування. One help link (header).
+  - Вчити: «Вивчено X з N», first-visit help card; free practice (cards/test/quiz) removed, old links open «Вчити». Local test history in localStorage is left as is.
+  - Слова: search, Теми, Мої добірки, tabs Усі/Вивчаю/Вивчені; no pos/level/sort filters, no «Картки з цих слів», no rank number.
+  - Прогрес: one page for both modes — 3 numbers, bar per level, 14-day activity (`views/progress.js` removed; `charts.js` stays for admin).
+  - Рейтинг: 4 short rules, the rest under «Детальніше».
+  - Акаунт: name, new words per day, translation language, leaderboard visibility, log out. Removed from the UI: corpus, daily goal (stays 20 in the DB, drives points/streaks), time zone, UI language and theme (header buttons), voice, speed, JSON backup.
+  - Help rewritten for the 4 menu items; per-page «Як це працює?» links removed.
+  - Migration `20261219180300_corpus_all_words.sql`: `profiles.corpus_size` → NULL for everyone, backup `backup.profiles_corpus_20261219` first. The browser already ignores the corpus.
+- Versions: `tools/version_assets.py` → modules `?v=20`, `CACHE = 'wortschatz-v26'`; i18n VERSION 12; `style.css?v=15`.
+
+**Files changed**: `index.html`, `sw.js`, `css/style.css`, `i18n/{uk,en}.json`, `js/main.js`, `js/core/{router,i18n}.js`, `js/data/progress.js`, `js/learn/{queue,recall}.js`, `js/views/{account,add,help,home,leaderboard,lists,settings,stats,ui,vocab,word-detail}.js`; removed `js/views/progress.js`, `js/views/practice/*`; `tests/queue.test.js`; `tools/corpus/translate.py`, `tools/corpus/translate/*`; migrations `20261219180100`, `180200`, `180300`.
+
+**Migrations (not applied)**: `20261219180000_corpus_uk_translations.sql` (generated, unfinished), `20261219180100_split_erste.sql`, `20261219180200_queue_variety.sql`, `20261219180300_corpus_all_words.sql`. 180100 + 180200 dry-run on production inside `begin … rollback` (split cards and shuffled queue as expected). All parse with pglast.
+
+**Tests run**: unit tests `tests/index.html` 28/28 PASS. Browser (built-in, localhost, anonymous, after the rebase): Вчити, Слова (+ Вивчені tab), Добірки, Я → Прогрес / Рейтинг / Налаштування, Як це працює, Своє слово, `#practice/test` → `#learn`; no console errors. Not checked in the browser: signed-in pages (Акаунт, Прогрес from the server) — no test account.
+
+**Open issues**
+- Translation batches 9–24 (k 3201–9334) still to do.
+- Cards #1 «der, die, das» (article) and #2 (pronoun): split into der/die/das too? Asked, no answer yet.
+- Unused i18n keys (old filters, practice, corpus texts) are still in the dictionaries; harmless, to prune later.
+
+**Needs Taras** (покроково, українською)
+1. Подивіться спрощений інтерфейс після злиття (або попросіть мене показати локально).
+2. Скажіть «так», щоб я застосував міграції 180100 (картки «Erste»), 180200 (змішаний порядок), 180300 (усім «Усі слова») і, коли закінчу, 180000 (переклади), та злив гілку в `main`.
+3. Розділяти картки «der, die, das» (#1 артикль, #2 займенник)?
