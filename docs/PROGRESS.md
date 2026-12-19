@@ -322,7 +322,13 @@ Worked in branch `claude/session-8-tags-b20a32` (not merged, not pushed). The mi
 - Local browser (python http.server, live publishable key, a mock tag cache in localStorage only for the test, removed afterwards): Vocabulary topic panel, counts incl. subtopics, AND/OR filter, chips, word dialog chips, «Вчити цю тему» → banner and queue (10 food words; subtopic words count for the parent; daily new limit still caps the queue); Admin «Класифікація»: all four tabs render with stubbed RPC answers, ✓ sends `admin_tag_review` with the right item; no console errors. With the real (not yet migrated) database the page degrades: «Теги ще не завантажені».
 - Not run: the admin page against the real RPCs (needs the migrations + admin sign-in).
 
-**Classification result** (state at the end of this session): see the next block; `python -X utf8 tools/classification/build.py --report` recomputes it.
+**Classification result** (end of this session; `python -X utf8 tools/classification/build.py --report` recomputes it)
+- All 41 batches done (`batch_001` … `batch_041`, ids 1–12240): **12,223 active words** classified, nothing left (`build.py --status` → `next: none`).
+- 7,009 words got at least one topic; 5,214 got none (mostly function words, abstract adjectives/verbs, words whose only fitting topic is a proposal). 9,211 topic assignments.
+- 3,212 words have at least one tag with confidence < 0.7 → they import as `needs_review`.
+- Top tags: kommunikation 633, bildung 616, gesundheit 567, essen 492, freizeit 490, beruf 489, verkehr 416, finanzen 390, haus 389, wirtschaft 379, emotionen 370, politik 352, reisen 313, zeit 304, sport 283, familie 258, natur 232, wohnung 224, verwaltung 214, technologie 172.
+- Proposed new topics (`proposed_tags.tsv`, words each): kultur 334, recht 276, medien 252, charakter 242, einkaufen 211, geografie 173, wissenschaft 170, koerper 147, gesellschaft 141, stadt 108, religion 83, militaer 78, mengen 65, pflanzen 53, materialien 38, farben 29, werkzeuge 18.
+- `import.py` dry run: 41 batches, 12,223 words, 7,009 with tags, 0 problems.
 
 **Open issues**
 - Words with only a proposed topic (e.g. countries → `geografie`, law → `recht`) have no topic until the proposal is approved and re-imported with `--with-proposals`.
@@ -344,5 +350,5 @@ Worked in branch `claude/session-8-tags-b20a32` (not merged, not pushed). The mi
    - `python -X utf8 tools/classification/import.py --apply` — справжній імпорт. Звіт збережеться в `tools/classification/reports/`. Повторний запуск нічого не змінює.
 5. **Перевірка на сайті** (Ctrl+F5): Адмін → «Класифікація» (плитки, вкладка «Перевірка» з тегами нижче 70 %); «Словник» → «Теми ▾» → вибрати, напр., «Їжа» → «Вчити цю тему».
 6. **Нові теми (рішення).** `tools/classification/proposed_tags.tsv` — пропозиції з кількістю слів. Щоб прийняти: Адмін → Класифікація → Дерево тегів → «Новий тег» з тим самим slug і назвами з файлу, потім `python -X utf8 tools/classification/import.py --apply --with-proposals` (ці теги прийдуть як «На перевірку»).
-7. **Решта слів.** Класифікацію виконано не для всіх пакетів (див. «Classification result»). Щоб продовжити: скажіть Claude «продовж класифікацію session 8 з batch_NNN» — далі той самий імпорт (крок 4).
+7. **Нові слова пізніше.** Усі 41 пакет (12 223 слова) уже класифіковані. Слова, додані після цього, отримують `needs_classification = true`; щоб їх класифікувати, скажіть Claude «класифікуй нові слова (needs_classification)» — далі той самий імпорт (крок 4).
 8. **Edge Function `classify-words` (необов'язково).** Не створена: у Supabase secrets немає ключа LLM. Якщо колись захочете автоматичну класифікацію нових слів — потрібен ключ API (Dashboard → Edge Functions → Secrets); тоді це окреме завдання.

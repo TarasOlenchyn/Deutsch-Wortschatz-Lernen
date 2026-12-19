@@ -11,7 +11,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 5 | My Progress | done (live; RLS PASS; second real device not tested, simulated by clearing local data) |
 | 6 | Leaderboard | done (live; points + RLS tests PASS; formula in SCORING.md) |
 | 7 | Admin users | done (live; migration applied; anon → 42501 checked; `admin_rpc.sql` PASS) |
-| 8 | Tags and classification | done in branch `claude/session-8-tags-b20a32` (not merged; migrations not applied; classification: see PROGRESS) |
+| 8 | Tags and classification | done in branch `claude/session-8-tags-b20a32` (not merged; migrations not applied; all 12,223 words classified offline, import pending) |
 | 8b | Data enrichment (IPA, examples) | — |
 | 9 | Full i18n, navigation, branding, performance | — |
 | 10 | Security pass and release | — |

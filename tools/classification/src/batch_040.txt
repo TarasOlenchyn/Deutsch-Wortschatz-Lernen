@@ -1,0 +1,294 @@
+11701 +wissenschaft familie~0.6
+11702 beruf
+11703 wetter umwelt~0.6
+11705 wirtschaft
+11706 bildung
+11708 bildung
+11709 bildung emotionen
+11710 +koerper
+11712 +medien
+11713 finanzen wirtschaft~0.6
+11715 +stadt verkehr~0.6
+11716 bildung zeit~0.6
+11717 gesundheit
+11718 reisen verwaltung~0.6
+11720 reisen
+11721 gesundheit
+11722 gesundheit
+11723 ! no topic
+11724 freizeit +kultur +stadt~0.6
+11725 ! no topic
+11726 kommunikation +geografie~0.6
+11727 ! no topic
+11728 bildung beruf
+11729 verkehr
+11730 zeit
+11731 familie~0.6 haus~0.6
+11732 +militaer~0.6
+11733 ! no topic
+11734 kleidung +materialien
+11735 zeit
+11736 haus +materialien~0.6
+11737 +einkaufen +gesellschaft~0.6
+11738 bildung
+11739 haus
+11740 zeit~0.6 +charakter~0.6
+11741 politik
+11742 bildung
+11743 haus~0.6
+11744 bildung
+11745 wetter
+11746 wirtschaft
+11747 verkehr reisen~0.6
+11748 gesundheit technologie~0.6
+11749 kommunikation~0.6
+11750 gesundheit
+11751 bildung +kultur beruf~0.6
+11752 +pflanzen gesundheit~0.6
+11753 ! no topic
+11754 +medien
+11755 finanzen
+11756 trinken
+11757 ! no topic
+11758 tiere natur~0.6
+11759 bildung
+11760 gesundheit internet~0.6
+11761 sport freizeit~0.6
+11762 gesundheit~0.6
+11763 zeit
+11764 kommunikation
+11765 natur
+11766 ! no topic
+11767 arbeitsvertrag zeit
+11768 gesundheit~0.6
+11769 natur
+11770 kleidung freizeit
+11771 familie
+11772 haus natur~0.6
+11773 finanzen wirtschaft
+11774 freizeit
+11775 zeit politik~0.6
+11776 +kultur
+11777 arbeit~0.6 computer~0.6
+11778 ! no topic
+11779 +recht beruf
+11780 zeit reisen~0.6
+11781 arbeitsmarkt
+11782 ! no topic
+11783 +charakter freizeit~0.6
+11784 +werkzeuge
+11785 essen finanzen~0.6
+11786 essen arbeit
+11787 bildung beruf
+11788 beruf computer wirtschaft~0.6
+11789 familie
+11790 ! no topic
+11791 wirtschaft +medien
+11792 gesundheit sport~0.6
+11793 +wissenschaft beruf
+11794 arbeitsplatz~0.6 gesundheit~0.6
+11795 +charakter
+11796 gesundheit
+11797 +gesellschaft freizeit
+11798 ! no topic
+11799 bildung
+11800 freizeit~0.6 +kultur~0.6
+11801 wirtschaft
+11802 ! no topic
+11803 ! no topic
+11804 essen
+11805 ! no topic
+11806 verkehr~0.6 wetter~0.6
+11807 arbeit
+11808 arbeitsvertrag zeit~0.6
+11809 wirtschaft kommunikation
+11810 familie~0.6
+11811 kommunikation +charakter~0.6
+11812 politik~0.6 +gesellschaft
+11813 haustiere
+11814 beruf
+11815 ! no topic
+11816 verkehr~0.6
+11817 verkehr
+11818 internet
+11819 ! no topic
+11820 ! no topic
+11821 ! no topic
+11822 bildung
+11823 +medien
+11824 arbeitsplatz +charakter~0.6
+11825 essen
+11826 essen wirtschaft
+11827 emotionen~0.6
+11828 arbeitsvertrag +recht~0.6
+11829 beruf tiere
+11830 ! no topic
+11831 technologie wirtschaft~0.6
+11832 freizeit~0.6
+11833 ! no topic
+11834 trinken haus~0.6
+11835 wirtschaft kleidung~0.6
+11836 +wissenschaft~0.6
+11837 internet computer~0.6
+11838 wirtschaft beruf
+11839 verkehr
+11840 +medien bildung beruf~0.6
+11841 wirtschaft
+11842 gesundheit
+11843 ! no topic
+11844 +recht politik
+11845 reisen +kultur~0.6
+11846 ! no topic
+11847 haus~0.6
+11848 ! no topic
+11849 reisen freizeit
+11850 +kultur technologie~0.6
+11851 arbeitsvertrag zeit
+11852 gesundheit~0.6
+11853 ! no topic
+11854 +koerper
+11855 sport~0.6
+11856 wirtschaft kleidung~0.6
+11857 gesundheit
+11858 verkehr~0.6
+11859 finanzen
+11860 +medien
+11861 +charakter
+11862 essen gesundheit~0.6
+11863 beruf arbeitsmarkt
+11864 freizeit +medien~0.6
+11865 kommunikation
+11866 wirtschaft freizeit~0.6
+11868 essen~0.6
+11869 ! no topic
+11870 +einkaufen
+11871 +recht politik~0.6
+11872 reisen wohnung~0.6
+11873 ! no topic
+11874 +charakter
+11875 essen umwelt~0.6
+11876 beruf technologie
+11877 kleidung~0.6
+11878 ! no topic
+11879 beruf kommunikation
+11880 politik verwaltung~0.6
+11881 bildung~0.6 freizeit~0.6
+11882 +koerper
+11883 ! no topic
+11884 ! no topic
+11885 ! no topic
+11886 +wissenschaft
+11887 beruf freizeit~0.6
+11888 arbeitsplatz wirtschaft~0.6
+11889 familie
+11890 bildung
+11891 emotionen~0.6
+11892 ! no topic
+11893 finanzen arbeitsvertrag~0.6
+11894 finanzen +einkaufen~0.6
+11895 +stadt
+11896 verkehr
+11897 arbeit
+11898 haus
+11899 verkehr reisen
+11900 ! no topic
+11901 +kultur~0.6
+11902 +medien freizeit~0.6
+11903 ! no topic
+11904 +koerper~0.6
+11905 kommunikation
+11906 +kultur
+11907 ! no topic
+11908 +charakter~0.6
+11909 +recht
+11910 wirtschaft kleidung
+11911 essen gesundheit~0.6
+11912 arbeitsmarkt beruf~0.6
+11913 freizeit~0.6
+11914 kommunikation
+11915 kommunikation~0.6
+11916 +kultur +gesellschaft~0.6
+11917 bildung
+11918 freizeit
+11919 +koerper
+11920 freizeit wirtschaft
+11921 finanzen arbeitsvertrag
+11922 ! no topic
+11923 kleidung~0.6
+11924 bildung +kultur
+11925 trinken
+11926 +medien +kultur~0.6
+11927 kommunikation
+11928 +einkaufen
+11929 freizeit +kultur~0.6
+11930 wirtschaft
+11931 essen +gesellschaft~0.6
+11932 kommunikation internet~0.6
+11933 wirtschaft
+11934 kommunikation~0.6
+11935 gesundheit
+11936 ! no topic
+11937 buero bildung~0.6
+11938 freizeit~0.6
+11939 wirtschaft
+11940 bildung +mengen~0.6 ! grammar term
+11941 ! no topic
+11942 sport
+11943 gesundheit beruf
+11944 reisen +stadt~0.6
+11945 +wissenschaft
+11946 sport freizeit
+11947 familie +militaer~0.6
+11948 +wissenschaft kommunikation
+11949 internet +medien
+11950 zeit~0.6
+11951 ! no topic
+11952 kleidung +einkaufen
+11953 ! no topic
+11954 gesundheit
+11955 ! function word
+11956 +wissenschaft
+11957 wirtschaft +einkaufen~0.6
+11958 reisen +einkaufen~0.6
+11959 ! no topic
+11960 wirtschaft
+11961 +wissenschaft
+11962 buero
+11963 ! no topic
+11964 bildung
+11965 gesundheit
+11966 +koerper
+11967 reisen +kultur~0.6
+11968 kommunikation
+11969 bewerbung arbeitsmarkt
+11970 gesundheit
+11971 bildung +kultur
+11972 freizeit~0.6
+11973 haus~0.6
+11974 zeit kommunikation~0.6
+11975 ! no topic
+11976 politik kommunikation
+11977 computer
+11978 ! no topic
+11979 finanzen
+11980 wohnung familie~0.6
+11981 wirtschaft freizeit~0.6
+11982 gesundheit beruf
+11983 ! no topic
+11984 sport freizeit
+11985 arbeit~0.6
+11986 essen beruf~0.6
+11987 +medien wirtschaft~0.6
+11988 ! no topic
+11989 familie +gesellschaft~0.6
+11990 tiere natur~0.6
+11991 reisen beruf
+11992 finanzen +einkaufen~0.6
+11993 +koerper~0.6
+11994 wirtschaft
+11995 ! no topic
+11996 gesundheit
+11997 ! no topic
+11998 arbeit arbeitsvertrag~0.6
+11999 haus gesundheit~0.6
+12000 +charakter

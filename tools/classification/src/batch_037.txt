@@ -1,0 +1,298 @@
+10801 +militaer~0.6
+10802 wetter natur~0.6
+10803 kleidung +materialien~0.6
+10804 +wissenschaft kommunikation
+10806 reisen freizeit~0.6
+10807 natur umwelt
+10808 +stadt umwelt~0.6
+10809 wirtschaft
+10810 +medien +kultur~0.6
+10811 bildung reisen~0.6
+10812 haus kleidung~0.6
+10813 +kultur
+10814 gesundheit beruf
+10815 arbeitsvertrag
+10816 arbeit
+10818 wirtschaft
+10819 bildung~0.6
+10820 ! no topic
+10821 ! no topic
+10822 arbeit~0.6
+10823 verwaltung familie~0.6 beruf~0.6
+10824 haustiere~0.6
+10825 freizeit +kultur
+10826 +gesellschaft~0.6
+10827 kommunikation
+10828 sport
+10829 essen
+10830 zeit
+10831 ! no topic
+10832 ! no topic
+10833 ! no topic
+10834 ! no topic
+10835 finanzen arbeitsmarkt~0.6
+10836 tiere natur~0.6
+10837 ! no topic
+10838 +pflanzen
+10839 verkehr~0.6
+10840 ! no topic
+10841 verkehr +stadt
+10842 freizeit +kultur beruf~0.6
+10843 ! no topic
+10844 ! no topic
+10845 +recht
+10846 beruf haus
+10847 ! no topic
+10848 gesundheit
+10849 zeit wetter~0.6
+10850 tiere~0.6 gesundheit~0.6
+10851 ! no topic
+10852 technologie~0.6
+10853 verkehr freizeit~0.6
+10854 haus~0.6
+10855 ! no topic
+10856 ! no topic
+10857 essen~0.6 gesundheit~0.6
+10858 +koerper gesundheit~0.6
+10859 politik
+10860 sport freizeit~0.6
+10861 +medien~0.6 bildung~0.6
+10862 ! no topic
+10863 buero~0.6
+10864 +recht
+10865 freizeit bildung~0.6
+10866 ! no topic
+10867 +recht politik~0.6
+10868 computer internet
+10869 ! no topic
+10870 bildung ! grammar term
+10871 +kultur beruf~0.6
+10872 familie
+10873 familie +recht
+10874 kommunikation wirtschaft
+10875 sport freizeit
+10876 ! function word
+10877 ! no topic
+10878 umwelt verwaltung~0.6
+10879 zeit
+10880 ! no topic
+10881 arbeit familie~0.6
+10882 zeit
+10883 freizeit natur +pflanzen~0.6
+10884 wirtschaft
+10885 wirtschaft
+10886 ! no topic
+10887 sport
+10888 kommunikation
+10889 ! no topic
+10890 ! no topic
+10891 ! no topic
+10892 ! no topic
+10893 ! no topic
+10894 +recht~0.6
+10895 ! function word
+10896 freizeit
+10897 kommunikation
+10898 ! no topic
+10899 ! no topic
+10900 arbeit
+10901 ! no topic
+10902 wirtschaft arbeit~0.6
+10903 essen
+10904 wirtschaft
+10905 ! no topic
+10906 umwelt gesundheit~0.6
+10907 tiere voegel~0.6
+10908 wirtschaft
+10909 +einkaufen
+10910 computer internet~0.6
+10911 ! no topic
+10912 verkehr technologie~0.6
+10913 +koerper
+10914 ! no topic
+10915 ! no topic
+10916 arbeit~0.6
+10917 +koerper~0.6
+10918 wirtschaft
+10919 ! no topic
+10920 haus
+10921 wirtschaft politik~0.6
+10922 +einkaufen freizeit
+10923 beruf +gesellschaft
+10924 bildung
+10925 wirtschaft
+10926 ! no topic
+10927 haus~0.6 verkehr~0.6
+10928 ! no topic
+10929 verkehr reisen
+10930 wohnung
+10931 +koerper
+10932 +wissenschaft~0.6
+10933 natur~0.6
+10934 +charakter~0.6
+10935 arbeit~0.6 zeit~0.6
+10936 ! no topic
+10937 ! no topic
+10938 +gesellschaft~0.6
+10939 ! no topic
+10940 +charakter
+10941 ! no topic
+10942 ! no topic
+10943 natur~0.6
+10944 finanzen arbeitsvertrag~0.6
+10945 ! no topic
+10946 ! no topic
+10947 ! no topic
+10948 ! no topic
+10949 +militaer~0.6
+10950 ! no topic
+10951 ! no topic
+10952 sport freizeit
+10953 +wissenschaft +kultur
+10954 tiere~0.6 sport~0.6
+10955 bildung menschen~0.6
+10956 +charakter
+10957 bildung~0.6
+10958 ! no topic
+10959 +charakter
+10960 finanzen
+10961 ! no topic
+10962 ! no topic
+10963 ! no topic
+10964 beruf arbeit
+10965 gesundheit
+10966 arbeit
+10967 reisen verwaltung
+10968 +gesellschaft
+10969 ! no topic
+10970 ! no topic
+10971 sport
+10972 ! no topic
+10973 ! no topic
+10974 ! no topic
+10975 +wissenschaft
+10976 ! no topic
+10977 ! no topic
+10978 gesundheit
+10979 ! no topic
+10980 familie verwaltung
+10981 kommunikation~0.6
+10982 ! no topic
+10983 +koerper
+10984 emotionen~0.6
+10985 haus~0.6
+10986 bildung~0.6 ! grammar term
+10987 kommunikation~0.6
+10988 internet software
+10989 +stadt
+10990 ! no topic
+10991 wirtschaft
+10992 freizeit~0.6
+10993 +wissenschaft technologie
+10994 ! no topic
+10995 kommunikation
+10996 arbeit~0.6
+10997 ! no topic
+10998 +gesellschaft finanzen~0.6
+10999 bildung
+11000 verkehr
+11001 technologie
+11002 ! no topic
+11003 arbeit
+11004 tiere gesundheit~0.6
+11005 wetter
+11006 tiere~0.6
+11007 familie
+11008 ! no topic
+11009 wohnung
+11010 ! no topic
+11011 +medien
+11012 ! no topic
+11013 natur~0.6
+11014 ! no topic
+11015 ! no topic
+11016 internet
+11017 bildung
+11018 arbeitsplatz
+11019 emotionen~0.6
+11020 umwelt~0.6
+11021 freizeit familie~0.6
+11022 ! no topic
+11023 ! no topic
+11024 kommunikation~0.6
+11025 sport
+11026 verkehr
+11027 ! no topic
+11028 bildung
+11029 verkehr
+11030 haus
+11031 gesundheit
+11032 wirtschaft +einkaufen~0.6
+11033 emotionen
+11034 essen wirtschaft
+11035 kommunikation~0.6
+11036 ! no topic
+11037 wohnung~0.6
+11038 ! no topic
+11039 bildung
+11040 tiere
+11041 kommunikation
+11042 verkehr~0.6
+11043 +medien~0.6
+11044 essen gesundheit~0.6
+11045 umwelt beruf +wissenschaft~0.6
+11046 bildung beruf
+11047 +materialien~0.6 kleidung~0.6
+11048 ! no topic
+11049 +einkaufen
+11050 tiere natur~0.6
+11051 ! no topic
+11052 umwelt politik
+11053 umwelt
+11054 ! no topic
+11055 familie emotionen~0.6
+11056 essen
+11057 wohnung~0.6
+11058 +gesellschaft
+11059 gesundheit freizeit~0.6
+11060 ! no topic
+11061 +wissenschaft~0.6
+11062 arbeitsvertrag~0.6 +recht~0.6
+11063 kommunikation~0.6
+11064 ! no topic
+11065 kleidung freizeit~0.6
+11066 wirtschaft
+11067 emotionen~0.6
+11068 kommunikation~0.6
+11069 natur~0.6
+11070 verkehr beruf
+11071 familie reisen
+11072 freizeit~0.6
+11073 +gesellschaft
+11074 ! no topic
+11075 +gesellschaft~0.6
+11076 ! no topic
+11077 computer
+11078 gesundheit
+11079 ! no topic
+11080 sport
+11081 kommunikation~0.6
+11082 gesundheit
+11083 ! no topic
+11084 reisen
+11085 ! no topic
+11086 gesundheit essen~0.6
+11087 ! no topic
+11088 emotionen
+11089 emotionen~0.6 +gesellschaft~0.6
+11090 +materialien~0.6
+11091 politik
+11092 ! no topic
+11093 haus~0.6 gesundheit~0.6
+11094 +kultur
+11095 +kultur
+11096 ! no topic
+11097 +einkaufen~0.6
+11098 ! no topic
+11099 +koerper
+11100 arbeit~0.6

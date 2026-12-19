@@ -1,0 +1,299 @@
+11401 beruf arbeitsmarkt~0.6
+11402 emotionen
+11403 ! no topic
+11404 kommunikation~0.6
+11405 ! no topic
+11406 bildung kommunikation~0.6
+11407 bildung~0.6
+11408 +recht +wissenschaft~0.6
+11409 finanzen arbeitsplatz~0.6
+11410 +wissenschaft +kultur~0.6 beruf~0.6
+11411 +medien
+11412 +wissenschaft~0.6 bildung~0.6
+11413 bildung
+11414 arbeitsplatz~0.6 verkehr~0.6
+11415 +materialien kleidung~0.6
+11416 verkehr technologie~0.6
+11417 emotionen~0.6
+11418 hardware
+11419 ! no topic
+11420 ! no topic
+11421 ! no topic
+11422 bildung
+11423 familie
+11424 bildung +kultur~0.6
+11425 emotionen~0.6 arbeit~0.6
+11426 gesundheit
+11427 finanzen +einkaufen~0.6
+11428 verkehr~0.6
+11429 tiere~0.6
+11430 ! no topic
+11431 bildung~0.6 arbeit~0.6
+11432 wirtschaft
+11434 +gesellschaft
+11435 bildung kommunikation bewerbung~0.6
+11436 technologie~0.6
+11437 verkehr~0.6
+11438 kommunikation
+11439 familie verwaltung
+11440 gesundheit~0.6 +charakter~0.6
+11441 essen~0.6
+11442 haus
+11443 freizeit zeit~0.6
+11444 ! no topic
+11445 +recht
+11446 gesundheit
+11447 ! no topic
+11448 bildung +gesellschaft~0.6
+11449 ! no topic
+11450 +koerper
+11451 umwelt bildung
+11452 kommunikation
+11453 +medien
+11454 haus
+11455 +medien
+11456 +pflanzen~0.6 natur~0.6
+11457 gesundheit
+11458 ! no topic
+11459 kleidung beruf
+11460 kommunikation~0.6
+11461 ! no topic
+11462 computer~0.6
+11463 +gesellschaft bildung~0.6
+11464 ! no topic
+11465 gesundheit kommunikation~0.6
+11466 umwelt~0.6
+11467 +kultur +recht
+11468 +kultur~0.6
+11469 bildung
+11470 arbeitsplatz~0.6
+11471 kommunikation~0.6
+11472 ! no topic
+11473 sport
+11474 wirtschaft
+11475 +einkaufen finanzen~0.6
+11476 computer internet~0.6
+11477 bildung
+11478 wirtschaft
+11479 +gesellschaft
+11480 +medien
+11481 +wissenschaft
+11482 verkehr
+11483 +medien beruf
+11484 kommunikation
+11485 emotionen
+11486 familie~0.6 +charakter~0.6
+11487 +gesellschaft
+11488 buero arbeitsplatz~0.6
+11489 bildung
+11490 ! no topic
+11491 gesundheit
+11492 reisen
+11493 +materialien~0.6
+11494 ! no topic
+11495 wirtschaft arbeitsmarkt~0.6
+11496 +medien +kultur~0.6
+11497 +kultur
+11498 gesundheit
+11499 buero arbeitsplatz
+11500 ! no topic
+11501 finanzen verwaltung~0.6
+11502 essen
+11503 ! no topic
+11504 freizeit gesundheit~0.6
+11505 sport~0.6 verkehr~0.6
+11506 reisen bewerbung~0.6
+11507 verkehr
+11508 ! no topic
+11509 haus
+11510 ! no topic
+11511 beruf
+11512 bildung~0.6
+11513 +koerper~0.6
+11514 +wissenschaft
+11515 finanzen
+11516 ! no topic
+11517 emotionen
+11518 ! no topic
+11519 bildung
+11520 bildung beruf
+11521 +charakter
+11522 ! no topic
+11523 wirtschaft~0.6 +medien~0.6
+11524 ! no topic
+11525 zeit~0.6
+11526 +einkaufen~0.6 kommunikation
+11527 reisen
+11528 reisen
+11529 ! no topic
+11530 ! no topic
+11531 ! no topic
+11532 beruf +kultur~0.6
+11533 wohnung wirtschaft
+11534 +kultur
+11535 ! no topic
+11536 sport
+11537 gesundheit
+11538 gesundheit~0.6
+11539 essen
+11540 arbeit~0.6
+11541 ! no topic
+11542 gesundheit
+11543 wirtschaft +recht~0.6
+11544 bildung reisen
+11545 ! no topic
+11546 arbeit~0.6
+11547 gesundheit~0.6
+11548 +charakter
+11549 bildung beruf
+11550 essen
+11551 wetter
+11552 +recht
+11553 zeit
+11554 ! no topic
+11555 wirtschaft
+11556 +charakter~0.6
+11557 beruf
+11558 finanzen
+11559 freizeit +kultur~0.6 beruf~0.6
+11560 tiere
+11561 buero
+11562 kommunikation
+11563 sport
+11564 ! no topic
+11565 bildung kommunikation
+11566 wirtschaft technologie
+11567 ! no topic
+11568 arbeitsvertrag arbeitsmarkt~0.6
+11569 ! no topic
+11570 +koerper gesundheit~0.6
+11571 kommunikation arbeit~0.6
+11572 wirtschaft
+11573 gesundheit +wissenschaft~0.6
+11574 wirtschaft~0.6
+11575 ! no topic
+11576 familie +gesellschaft~0.6
+11577 familie
+11578 ! no topic
+11579 kommunikation wirtschaft~0.6
+11580 wirtschaft
+11581 +recht~0.6
+11582 +medien wirtschaft~0.6
+11583 bildung
+11584 kommunikation bildung~0.6
+11585 bildung +kultur
+11586 bildung~0.6
+11587 emotionen~0.6
+11588 finanzen
+11589 kommunikation
+11590 ! no topic
+11591 wirtschaft politik
+11592 ! no topic
+11593 buero
+11594 gesundheit
+11595 zeit
+11596 kommunikation~0.6
+11597 ! no topic
+11598 +gesellschaft
+11599 ! no topic
+11600 bildung~0.6
+11601 +einkaufen
+11602 ! no topic
+11603 zeit
+11604 familie
+11605 +medien~0.6
+11606 sport
+11607 +charakter
+11608 ! no topic
+11609 +koerper
+11610 +einkaufen
+11611 essen gesundheit~0.6
+11612 essen wirtschaft
+11613 gesundheit~0.6
+11614 arbeitsplatz
+11615 verkehr
+11616 ! no topic
+11617 technologie~0.6 kommunikation~0.6
+11618 kommunikation
+11619 finanzen
+11620 wirtschaft~0.6
+11621 bildung~0.6
+11622 bildung finanzen beruf~0.6
+11623 bildung~0.6
+11624 zeit~0.6
+11625 kommunikation
+11626 finanzen
+11627 freizeit~0.6
+11628 ! no topic
+11629 gesundheit~0.6
+11630 ! no topic
+11631 bildung
+11632 finanzen
+11633 bildung
+11634 beruf
+11635 +kultur +medien~0.6
+11636 +wissenschaft~0.6
+11637 familie
+11638 computer software
+11639 gesundheit
+11640 kommunikation
+11641 verkehr kommunikation~0.6
+11642 gesundheit~0.6
+11643 technologie~0.6
+11644 +einkaufen
+11645 verkehr wirtschaft
+11646 arbeit +charakter~0.6
+11647 ! no topic
+11648 kommunikation
+11649 reisen arbeit~0.6
+11650 tiere
+11651 kommunikation
+11652 beruf haus~0.6
+11653 verkehr~0.6 +recht~0.6
+11654 haus
+11655 reisen
+11656 ! no topic
+11657 wirtschaft umwelt~0.6
+11658 essen
+11659 tiere~0.6
+11660 +wissenschaft
+11661 gesundheit
+11662 gesundheit~0.6
+11663 arbeitsvertrag~0.6
+11664 natur~0.6 +pflanzen~0.6
+11665 ! function word
+11666 ! no topic
+11667 +charakter~0.6
+11668 +stadt menschen~0.6
+11669 essen freizeit~0.6
+11670 finanzen +einkaufen~0.6
+11671 ! no topic
+11672 arbeitsplatz
+11673 +gesellschaft finanzen~0.6
+11674 beruf familie~0.6
+11675 ! no topic
+11676 +medien
+11677 +einkaufen
+11678 beruf haus~0.6
+11679 ! no topic
+11680 +recht
+11681 ! no topic
+11682 ! no topic
+11683 bildung beruf~0.6
+11684 ! no topic
+11685 ! no topic
+11686 kommunikation~0.6 zeit~0.6
+11687 haus beruf~0.6
+11688 freizeit +kultur beruf~0.6
+11689 kommunikation~0.6
+11690 zeit~0.6
+11691 bildung~0.6
+11692 +charakter~0.6
+11693 emotionen~0.6
+11694 beruf +kultur~0.6
+11695 ! no topic
+11696 +wissenschaft
+11697 gesundheit familie~0.6
+11698 trinken
+11699 bildung
+11700 ! no topic

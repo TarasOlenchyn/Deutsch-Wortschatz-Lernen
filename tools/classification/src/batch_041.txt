@@ -1,0 +1,237 @@
+12001 essen umwelt~0.6 +einkaufen~0.6
+12002 kommunikation
+12003 +kultur +medien~0.6
+12004 +recht~0.6
+12005 kommunikation
+12006 finanzen
+12007 beruf bewerbung~0.6
+12008 ! no topic
+12009 +gesellschaft~0.6
+12010 haus
+12011 haus
+12012 freizeit natur~0.6 +pflanzen~0.6
+12013 bildung +charakter~0.6
+12014 trinken
+12015 kommunikation arbeitsvertrag~0.6
+12016 kommunikation wirtschaft
+12017 arbeitsvertrag freizeit~0.6
+12018 bildung familie~0.6
+12019 freizeit +kultur
+12020 gesundheit
+12021 +mengen
+12022 zeit~0.6
+12023 tiere
+12024 ! no topic
+12025 kommunikation~0.6
+12026 verkehr sport~0.6
+12027 freizeit +kultur~0.6
+12028 arbeitsplatz kommunikation~0.6
+12029 haus
+12030 essen
+12031 verkehr
+12032 kommunikation~0.6
+12033 beruf essen~0.6
+12034 wetter
+12035 finanzen
+12036 ! no topic
+12037 +medien~0.6
+12038 freizeit +kultur~0.6
+12039 verwaltung kommunikation
+12040 technologie~0.6 +recht~0.6
+12041 finanzen +recht
+12042 politik~0.6 +kultur~0.6
+12043 reisen beruf
+12044 kommunikation
+12045 reisen verkehr
+12046 ! no topic
+12047 gesundheit
+12048 gesundheit~0.6
+12049 bildung +charakter~0.6
+12050 +charakter~0.6
+12051 +kultur
+12052 ! no topic
+12053 haus~0.6
+12054 beruf +wissenschaft computer~0.6
+12055 technologie
+12056 verkehr
+12057 gesundheit
+12058 ! no topic
+12059 freizeit +kultur~0.6
+12060 wirtschaft +einkaufen~0.6
+12061 gesundheit~0.6
+12062 zeit
+12063 internet gesundheit~0.6
+12064 kleidung wetter~0.6
+12065 reisen freizeit~0.6
+12066 kommunikation bewerbung~0.6
+12067 ! no topic
+12068 ! no topic
+12069 +einkaufen essen~0.6
+12070 beruf arbeitsplatz~0.6
+12071 bildung
+12072 bildung~0.6
+12073 wirtschaft
+12074 arbeitsplatz bewerbung~0.6
+12075 bildung
+12076 +recht~0.6
+12077 ! no topic
+12078 arbeit zeit~0.6
+12079 +medien
+12080 +medien +militaer~0.6
+12081 natur~0.6
+12082 freizeit
+12083 ! no topic
+12084 internet kommunikation
+12085 haus~0.6
+12086 emotionen
+12087 finanzen +einkaufen~0.6
+12088 ! no topic
+12089 finanzen wirtschaft
+12090 ! no topic
+12091 trinken ! interjection
+12092 reisen
+12093 kleidung
+12094 +medien
+12095 kommunikation +medien~0.6
+12096 bildung arbeitsmarkt~0.6
+12097 bildung familie
+12098 +koerper
+12099 +medien
+12100 ! no topic
+12101 ! no topic
+12102 wirtschaft freizeit~0.6
+12103 ! no topic
+12104 +charakter
+12105 ! no topic
+12106 ! no topic
+12107 kommunikation~0.6
+12108 kleidung sport~0.6
+12109 +einkaufen~0.6
+12110 kommunikation~0.6
+12111 +einkaufen
+12112 gesundheit
+12113 arbeitsplatz zeit~0.6
+12114 +charakter~0.6
+12115 +koerper
+12116 sport
+12117 gesundheit
+12118 bildung
+12119 kommunikation
+12120 ! no topic
+12121 kommunikation
+12122 essen
+12123 kommunikation
+12124 +pflanzen
+12125 +medien
+12126 +charakter arbeit~0.6
+12127 haus~0.6
+12128 bildung beruf
+12129 internet computer~0.6
+12130 buero
+12131 buero kommunikation~0.6
+12132 essen
+12133 haus
+12134 +wissenschaft
+12135 ! no topic
+12136 ! no topic
+12137 +koerper
+12138 ! no topic
+12139 natur +stadt~0.6
+12140 bildung
+12141 bildung beruf
+12142 kommunikation bildung~0.6
+12143 kommunikation
+12144 essen~0.6
+12145 wirtschaft
+12146 +kultur +recht
+12147 sport freizeit
+12148 bildung~0.6
+12149 internet
+12150 arbeitsmarkt
+12151 internet
+12152 finanzen
+12153 computer software
+12154 familie emotionen~0.6
+12155 kommunikation~0.6
+12156 arbeit~0.6
+12157 reisen verwaltung
+12158 gesundheit~0.6 emotionen~0.6
+12159 ! no topic
+12160 bildung
+12161 technologie
+12162 beruf kommunikation
+12163 +wissenschaft kleidung~0.6
+12164 menschen~0.6
+12165 buero~0.6
+12166 wirtschaft technologie
+12167 kommunikation wirtschaft
+12168 finanzen kommunikation~0.6
+12169 bewerbung
+12170 bildung
+12171 bildung
+12172 arbeit reisen~0.6
+12173 kleidung~0.6
+12174 +kultur freizeit~0.6
+12175 gesundheit
+12176 reisen
+12177 zeit
+12178 kommunikation +geografie~0.6
+12179 ! no topic
+12180 bildung
+12181 sport bildung~0.6
+12182 wirtschaft kommunikation
+12183 haus~0.6
+12184 +stadt
+12185 ! no topic
+12186 ! no topic
+12187 kommunikation beruf~0.6
+12188 ! no topic
+12189 ! no topic
+12190 verkehr sport~0.6
+12191 +recht familie~0.6
+12192 +einkaufen
+12193 arbeitsplatz kommunikation~0.6
+12194 +medien
+12195 ! function word
+12196 ! no topic
+12197 finanzen arbeitsvertrag
+12198 familie emotionen~0.6
+12199 bildung
+12200 kommunikation
+12201 kommunikation beruf
+12202 umwelt
+12203 bildung~0.6
+12204 +recht~0.6
+12205 +charakter~0.6
+12206 sport
+12207 arbeitsplatz buero~0.6
+12208 +koerper
+12209 ! no topic
+12210 ! no topic
+12211 gesundheit
+12212 essen
+12213 +stadt~0.6
+12214 wirtschaft
+12215 arbeit
+12216 bildung bewerbung~0.6
+12217 arbeitsplatz beruf~0.6
+12218 kommunikation emotionen~0.6
+12219 bildung wetter~0.6
+12220 wirtschaft
+12221 kommunikation wirtschaft~0.6
+12222 beruf arbeitsmarkt
+12224 finanzen verwaltung +gesellschaft~0.6
+12226 wirtschaft +medien~0.6
+12227 +medien~0.6
+12228 finanzen kommunikation~0.6
+12229 +einkaufen
+12230 wirtschaft
+12231 internet finanzen
+12232 buero~0.6
+12233 arbeitsplatz buero~0.6
+12234 kommunikation~0.6
+12235 kommunikation~0.6
+12236 finanzen wirtschaft
+12237 kommunikation~0.6
+12239 arbeitsplatz kleidung
+12240 arbeitsplatz +charakter~0.6
