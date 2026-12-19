@@ -227,6 +227,14 @@ begin
   if n > 10 then raise exception 'FAIL 10c: % new words, daily limit is 10', n; end if;
   checks := checks + 3;
 
+  -- 10d (session 11b, 20261219180400): p_more = the next portion even after today's limit,
+  -- never more than one portion, never a started word.
+  select count(*) into n from public.get_daily_queue(null, 100, true) q where q.kind = 'new';
+  if n < 1 or n > 10 then raise exception 'FAIL 10d: % new words with p_more', n; end if;
+  select count(*) into n from public.get_daily_queue(null, 100, true) q where q.kind = 'new' and q.vocab_id in (v1, v2);
+  if n <> 0 then raise exception 'FAIL 10e: started word offered as new with p_more'; end if;
+  checks := checks + 2;
+
   -- 11. get_corpus_counts sees A's started word in the top-5000 corpus.
   select studied into n from public.get_corpus_counts() c where c.corpus_size = 5000;
   if n is distinct from 2 and n is distinct from 1 then

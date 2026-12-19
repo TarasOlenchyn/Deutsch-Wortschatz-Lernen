@@ -58,8 +58,29 @@ function next() {
   stopVoice();
   st.cur = pickNext();
   st.phase = 'ask'; st.input = ''; st.usedVoice = false; st.check = null; st.previews = null;
-  if (!st.cur) { renderDone(); return; }
+  if (!st.cur) { if (st.exhausted) renderDone(); else loadMore(); return; }
+  st.seen.add(st.cur.id);
   renderAsk();
+}
+
+/**
+ * Session 11b (Taras: «ВЧИТИ ЗАВЖДИ ГОТОВИЙ ДО ВИВЧЕННЯ НОВИХ СЛІВ»): when today's portion is
+ * finished, the next portion of new words follows at once (daily new-word limit = portion
+ * size). The done screen appears only when no unseen word is left (or nothing loads offline).
+ */
+async function loadMore() {
+  const s = st, my = renderSeq;
+  el.innerHTML = `<div class="flash-wrap recall">${header()}<div class="loading">${esc(t('common.loading'))}</div></div>`;
+  let q = [];
+  try { q = await progress.dailyQueue({ limit: 200, tagIds: s.tagIds, list: s.list, more: true }); }
+  catch (e) { console.warn('learn: next portion', e); }
+  if (s !== st || my !== renderSeq) return;
+  const skip = new Set([...s.seen, ...s.relearn.map(x => x.id)]);
+  const fresh = mixQueue(q.filter(x => !skip.has(x.vocab_id)));
+  if (!fresh.length) { s.exhausted = true; next(); return; }
+  s.queue = fresh.map(x => ({ id: x.vocab_id, kind: x.kind }));
+  s.more = true;
+  next();
 }
 
 function stopVoice() { if (st && st.stopVoice) { st.stopVoice(); st.stopVoice = null; } }
@@ -70,6 +91,7 @@ function header() {
   return `<div class="row"><b>${esc(t('learn.title'))}</b><span class="spacer"></span>
       <span class="muted">${esc(t('learn.progress', { done: st.done, left }))}</span></div>
     <div class="progress"><i style="width:${pct}%"></i></div>
+    ${st.more ? `<div class="muted small learn-more">✓ ${esc(t('learn.morePortion'))}</div>` : ''}
     <div class="muted small learn-total"><a href="${progress.getMode() === 'remote' ? '#progress' : '#stats'}">${esc(learnedLine())}</a></div>
     ${syncLine()}
     ${helpCard()}
@@ -331,6 +353,7 @@ export async function render({ root, arg }) {
       <span class="spacer"></span><a class="btn small" href="#learn">${esc(t('tags.learnAll'))}</a></div>`;
   }
   st = { queue: q.map(x => ({ id: x.vocab_id, kind: x.kind })), relearn: [], done: 0, again: 0, cur: null, phase: 'ask',
+    tagIds, list, seen: new Set(), more: false, exhausted: false,
     input: '', usedVoice: false, check: null, previews: null, stopVoice: null, busy: false, answerMode: 'none' };
   el = document.createElement('div');
   root.innerHTML = banner;

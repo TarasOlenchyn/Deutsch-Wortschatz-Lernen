@@ -24,9 +24,10 @@ const ms = v => (v instanceof Date ? v.getTime() : typeof v === 'number' ? v : D
  * @param {number} o.newLimit
  * @param {number} [o.limit=100]
  * @param {string} [o.seed='']  e.g. user id + local date; same seed → same order
+ * @param {boolean} [o.more=false]  next portion: up to newLimit new words even after today's limit
  * @returns {Array<{vocab_id:number, kind:string, due:string|null, state:number}>}
  */
-export function buildQueue({ cards, words, now, dayStart, dayEnd, newLimit, limit = 100, seed = '' }) {
+export function buildQueue({ cards, words, now, dayStart, dayEnd, newLimit, limit = 100, seed = '', more = false }) {
   const tNow = ms(now), tStart = ms(dayStart), tEnd = ms(dayEnd);
   const inCorpus = new Set(words.map(w => w.id));
   const seen = new Set();
@@ -44,7 +45,8 @@ export function buildQueue({ cards, words, now, dayStart, dayEnd, newLimit, limi
   reviews.sort(byDue);
   learning.sort(byDue);
 
-  const newLeft = Math.max(0, (newLimit | 0) - newToday);
+  // Session 11b: «Вчити» never stops — with `more` the next portion of newLimit new words.
+  const newLeft = more ? Math.max(0, newLimit | 0) : Math.max(0, (newLimit | 0) - newToday);
   const fresh = newLeft ? pickNew(words.filter(w => !seen.has(w.id)), newLeft, seed)
     .map(w => ({ vocab_id: w.id, kind: 'new', due: null, state: 0 })) : [];
 

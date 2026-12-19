@@ -49,6 +49,17 @@ test('new words: daily limit minus new cards introduced today; migration does no
   assert.equal(c.newLeft, 1);
 });
 
+test('more: the next portion of newLimit new words after today\'s limit, never a started word', () => {
+  const today = iso(dayStart + H);
+  const cards = [1, 2, 3].map(id => card(id, 1, dayEnd + D, { first_reviewed_at: today }));
+  assert.equal(buildQueue({ cards, words, now, dayStart, dayEnd, newLimit: 3 }).length, 0);
+  const q = buildQueue({ cards, words, now, dayStart, dayEnd, newLimit: 3, more: true });
+  assert.equal(q.length, 3);
+  assert.ok(q.every(x => x.kind === 'new' && ![1, 2, 3].includes(x.vocab_id)));
+  const all = buildQueue({ cards, words, now, dayStart, dayEnd, newLimit: 50, more: true });
+  assert.equal(all.length, 5); // only the 5 unseen words remain
+});
+
 test('new words: picked from the next max(3n, 30) by rank, order depends on the seed', () => {
   const ws = Array.from({ length: 200 }, (_, i) => ({ id: i + 1, freq_rank: i + 1 }));
   const a = pickNew(ws.slice(), 5, 'u1:2026-12-18').map(w => w.id);

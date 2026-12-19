@@ -217,7 +217,7 @@ function deviceSeed() {
  * the get_daily_queue RPC; otherwise the same ordering computed locally.
  * list: a user list from js/data/lists.js ({ id, items }) → get_list_queue.
  */
-export async function dailyQueue({ limit = 100, tagIds = null, list = null } = {}) {
+export async function dailyQueue({ limit = 100, tagIds = null, list = null, more = false } = {}) {
   await ensure();
   const ids = tagIds && tagIds.length ? tagIds.map(Number).filter(Number.isInteger) : null;
   if (mode === 'remote' && navigator.onLine !== false) {
@@ -226,6 +226,7 @@ export async function dailyQueue({ limit = 100, tagIds = null, list = null } = {
       const args = { p_limit: limit };
       if (ids) args.p_tag_ids = ids;
       if (list) args.p_list_id = list.id;
+      if (more) args.p_more = true;
       const { data, error } = await supabase.rpc(list ? 'get_list_queue' : 'get_daily_queue', args);
       if (!error && Array.isArray(data)) return data.filter(r => vocab.get(r.vocab_id));
       console.warn('progress: get_daily_queue failed, using the local order', error);
@@ -242,7 +243,7 @@ export async function dailyQueue({ limit = 100, tagIds = null, list = null } = {
   }
   const d = today();
   return buildQueue({ cards: cards.values(), words, now: Date.now(), dayStart: d.start, dayEnd: d.end, newLimit: newLimit(), limit,
-    seed: `${uid || deviceSeed()}:${d.date}` });
+    seed: `${uid || deviceSeed()}:${d.date}`, more });
 }
 
 // ---- Rating ----------------------------------------------------------------------------------
