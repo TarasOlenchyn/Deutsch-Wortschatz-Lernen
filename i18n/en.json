@@ -1295,5 +1295,8 @@
   "learn.review.banner": "Reviewing learned words. No points for this, but your memory gets stronger.",
   "learn.kind.repeat": "learned",
   "learn.review.doneTitle": "All learned words reviewed!",
-  "learn.review.none": "No learned words yet"
+  "learn.review.none": "No learned words yet",
+  "auth.signupClosed": "Sign-up is temporarily unavailable. Learn without an account: your progress is saved in this browser and can be moved to an account later.",
+  "auth.learnWithout": "Learn without an account",
+  "settings.anonTextClosed": "Without signing in, progress is saved in this browser only. Sign-up is temporarily unavailable; once it opens, you can move your progress to an account."
 }

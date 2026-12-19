@@ -621,6 +621,9 @@ Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `63349f6`. Taras: «�
 - «має бути змога повторювати вже вивчені слова»: `#learn/review` — learned words, soonest due first, 20 at a time; normal FSRS grade, stored with `was_due = false`, so no points. Links in «Вчити» and «Слова → Вивчені». No migration.
 - Applied 180400 after Taras's «Так, застосувати» (dry run: only this file). Production tests PASS: `rls_progress` (new 10d/10e), `user_lists`, `tags`, `security`, `public_lists`, `rls_my_stats`, `points_idempotency`. Unit tests 29/29. Browser (localhost, anonymous): next portion after 5 words, also after a reload; review mode through 3 learned words. `?v=23`, `wortschatz-v29`, i18n 14.
 
+- Sign-up closed temporarily (Taras: «додай змогу для нових відвідувачів вчити слова без реєстрації … тимчасово поки не налаштуємо розсилку мейлів»): without SMTP new addresses get no confirmation e-mail. `SIGNUP_OPEN = false` in `js/views/auth/register.js`: #register shows «Реєстрація тимчасово недоступна» + ▶ Вчити, the sign-up links in «Вхід» and «Я → Налаштування» are hidden. Learning without an account already worked (local progress, can be moved to an account later). Sign-in unchanged. UI only — Supabase sign-ups are not disabled. **Set `SIGNUP_OPEN = true` once SMTP works.**
+- Translations: batches 9–10 done (3,960 translated, 40 left as proposals).
+
 **Needs Taras** (покроково, українською)
 1. (зроблено 2026-12-19, Claude) Міграції 180100/180200/180300 застосовано, гілку злито в `main`.
 1b. (зроблено 2026-12-19, Claude) Міграцію 180400 («Вчити» без зупинки) застосовано, злито в `main`.

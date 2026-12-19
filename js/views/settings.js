@@ -7,6 +7,7 @@ import { readSettings, setSetting } from '../core/settings.js';
 import { getState } from '../core/auth.js';
 import * as progress from '../data/progress.js';
 import { opts, meTabs } from './ui.js';
+import { SIGNUP_OPEN } from './auth/register.js';
 
 export async function render({ root, navigate }) {
   if (getState().session) { navigate('#account', { replace: true }); return; }
@@ -16,8 +17,8 @@ export async function render({ root, navigate }) {
   ${meTabs('account')}
   <div class="page-head"><div><h1>${esc(t('settings.title'))}</h1></div></div>
   <div class="card settings-signin"><h2>${esc(t('settings.anonTitle'))}</h2>
-    <p class="muted">${esc(t('settings.anonText'))}</p>
-    <div class="row"><a class="btn primary" href="#login">${esc(t('nav.login'))}</a><a class="btn" href="#register">${esc(t('auth.register.link'))}</a></div></div>
+    <p class="muted">${esc(t(SIGNUP_OPEN ? 'settings.anonText' : 'settings.anonTextClosed'))}</p>
+    <div class="row"><a class="btn primary" href="#login">${esc(t('nav.login'))}</a>${SIGNUP_OPEN ? `<a class="btn" href="#register">${esc(t('auth.register.link'))}</a>` : ''}</div></div>
   <div class="card"><div class="form-grid">
     <label class="field span2">${esc(t('account.dailyNew'))}<input type="number" min="5" max="50" id="s-newPerDay" value="${esc(progress.newLimit())}"></label>
     <label class="field span2">${esc(t('account.translationLanguage'))}<select id="s-trLang">${opts([['uk', t('account.tr.uk')], ['en', t('account.tr.en')], ['both', t('account.tr.both')]], s.trLang)}</select></label>

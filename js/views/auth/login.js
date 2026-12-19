@@ -2,6 +2,7 @@ import { supabase, appUrl } from '../../core/supabase.js';
 import { t } from '../../core/i18n.js';
 import { esc, showMsg, busy, takeFlash, toast } from '../../core/dom.js';
 import { errorText } from '../../core/errors.js';
+import { SIGNUP_OPEN } from './register.js';
 
 export function render({ root, arg, navigate }) {
   root.innerHTML = `
@@ -19,7 +20,7 @@ export function render({ root, arg, navigate }) {
       <button class="btn" type="button" id="login-resend" hidden>${esc(t('auth.resend'))}</button>
       <div class="auth-links">
         <a href="#forgot">${esc(t('auth.login.forgot'))}</a>
-        <span>${esc(t('auth.login.noAccount'))} <a href="#register">${esc(t('auth.register.link'))}</a></span>
+        ${SIGNUP_OPEN ? `<span>${esc(t('auth.login.noAccount'))} <a href="#register">${esc(t('auth.register.link'))}</a></span>` : `<a href="#learn">${esc(t('auth.learnWithout'))}</a>`}
       </div>
     </form>
   </div>`;

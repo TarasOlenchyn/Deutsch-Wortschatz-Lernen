@@ -4,9 +4,26 @@ import { esc, showMsg, busy } from '../../core/dom.js';
 import { errorText } from '../../core/errors.js';
 
 export const MIN_PASSWORD = 8;
+/**
+ * Temporary (Taras, 2026-12-19: «додай змогу для нових відвідувачів вчити слова без реєстрації,
+ * це тимчасово поки не налаштуємо розсилку мейлів»): without custom SMTP Supabase sends no
+ * confirmation e-mail to new addresses, so sign-up would be a dead end. While false, #register
+ * shows «learn without an account» instead of the form and the sign-up links are hidden.
+ * Sign-in for existing accounts is unchanged. Set to true once SMTP works.
+ */
+export const SIGNUP_OPEN = false;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function render({ root, navigate }) {
+  if (!SIGNUP_OPEN) {
+    root.innerHTML = `<div class="auth-wrap"><div class="card auth-card">
+      <h1>${esc(t('auth.register.title'))}</h1>
+      <p>${esc(t('auth.signupClosed'))}</p>
+      <a class="btn primary big" href="#learn">▶ ${esc(t('nav.learn'))}</a>
+      <div class="auth-links"><span>${esc(t('auth.register.haveAccount'))} <a href="#login">${esc(t('auth.login.link'))}</a></span></div>
+    </div></div>`;
+    return;
+  }
   root.innerHTML = `
   <div class="auth-wrap">
     <form class="card auth-card" id="reg-form" novalidate>
