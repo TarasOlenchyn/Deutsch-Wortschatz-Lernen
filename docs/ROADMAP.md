@@ -17,7 +17,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 10 | Security pass and release | done, live (merged 2026-12-19; all SQL tests PASS, migration applied; two-user check waits for a second account) |
 | 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | done, live (merged 2026-12-19; migrations applied, corpus_positions + security + RLS tests PASS) |
 | 12 | UX simplification: one word list, one word card, «Як це працює», «Мої добірки» (Taras, 2026-12-19) | done, live (merged 2026-12-19; migrations applied, user_lists.sql + security.sql PASS) |
-| 13 | Platform philosophy: public lists «Добірки», «Усі слова» as default corpus (Taras, 2026-12-19) | built on its own branch; migration not applied yet (waits for Taras's go-ahead; rebased on session 11) |
+| 13 | Platform philosophy: public lists «Добірки», «Усі слова» as default corpus (Taras, 2026-12-19) | done, live (merged 2026-12-19; migration applied, public_lists.sql + security.sql PASS) |
 
 ## Platform principles (Taras, 2026-12-19)
 

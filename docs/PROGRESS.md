@@ -529,7 +529,7 @@ Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). Migrations **
 
 ## Session 13 — Public lists «Добірки», «Усі слова» by default (2026-12-19)
 
-Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` (session 11 merged and live). Implements the platform philosophy (Taras, 2026-12-19; ROADMAP "Philosophy"). **Not merged, migration not applied.**
+Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` (session 11 merged and live). Implements the platform philosophy (Taras, 2026-12-19; ROADMAP "Philosophy"). On Taras's go-ahead («роби», 2026-12-19) the migration was applied and the branch fast-forwarded into `main` and pushed (see Go-live).
 
 **Decisions (Taras, AskUserQuestion 2026-12-19)**: anonymous visitors may browse public lists; a public list shows its author's display name; moderation = an admin hides a list (reversible, logged with a reason the owner sees), no delete. Learning a public list also works without an account (local progress, like all anonymous learning) — the account is needed to copy and publish.
 
@@ -543,10 +543,15 @@ Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` 
 - Changed: `js/data/lists.js`, `js/views/vocab.js`, `js/learn/recall.js`, `js/main.js`, `js/views/help.js`, `js/admin/audit.js`, `js/admin/common.js`, `js/core/settings.js`, `js/data/progress.js`, `js/core/i18n.js` (VERSION 11), `index.html` (nav entry, `style.css?v=14`, `main.js?v=18`), `sw.js` (`wortschatz-v24`, `lists.js` pre-cached), `css/style.css`, `i18n/uk.json`, `i18n/en.json` (39 keys added, 3 changed), `supabase/tests/security.sql` (check 9), `docs/SCHEMA.md`, `docs/ROADMAP.md`.
 - Rebase on session 11 (rechecked in the browser after the rebase: «Слова» 13,790, corpus select incl. TOP 20 000 with «Усі слова» default, `#lists` fallback, unit tests 26/26): conflicts in `index.html`, `sw.js`, `js/core/i18n.js`, `js/data/progress.js`, PROGRESS resolved (versions above main's `main.js?v=17`, i18n 10, `wortschatz-v23`; snapshot `?v=3` kept; anonymous corpus list keeps 20000 with fallback «Усі слова»).
 
-**Migrations**: `20261219170000_public_lists.sql` — **not applied** (needs Taras's go-ahead; production already has session 11's three).
+**Migrations**: `20261219170000_public_lists.sql` — applied to production 2026-12-19 by Claude (`supabase db push --remote`, dry run first: only this file).
+
+**Go-live (2026-12-19)**
+- Dry run listed exactly `20261219170000`; applied without errors. Remote migration list = local (19).
+- Tests on production right after: `public_lists.sql` **PASS** (6 checks, first run), `security.sql` **PASS** (incl. new check 9), `user_lists.sql` PASS, `rls_progress.sql` PASS, `corpus_positions.sql` PASS.
+- Read-only check after the tests: `profiles.corpus_size` default NULL, 0 lists, 0 public lists, 0 list audit rows (tests rolled back), 1 user, 14 cards (unchanged).
 
 **Tests run**
-- No local Postgres/Docker on this machine, so `public_lists.sql` and the new `security.sql` check 9 have **not been run yet**; they run on production right after the migration (both roll back everything they create).
+- No local Postgres/Docker: the SQL tests ran on production after the migration (see Go-live), all PASS.
 - JS unit tests `tests/index.html`: 26/26 PASS.
 - Browser (built-in, localhost, anonymous): against the real database (no migration) `#lists` shows the "not enabled" message, no other errors; with the two read RPCs mocked in the page (local-only fetch stub, not in the repo): list page, search, `#lists/7` with words, «Вчити цю добірку» → `#learn/list/7` learns the list locally, unknown list → «Добірку не знайдено», English UI, 375 px (nav fits), help page; anonymous corpus select shows «Усі слова». Not checked in the browser: signed-in flows (publish checkbox, copy, admin hide) — no test account was used.
 
@@ -556,6 +561,6 @@ Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` 
 - The ROADMAP "Philosophy" section lives on the session-11 branch; this branch only references it.
 
 **Needs Taras** (покроково, українською)
-1. Сесію 11 уже злито й застосовано. Скажіть «Merge and apply» для цієї гілки — Claude застосує `20261219170000_public_lists.sql` (`supabase db push`, спершу dry run) і запустить `public_lists.sql`, `security.sql`, `user_lists.sql`.
+1. (зроблено 2026-12-19, Claude) Міграцію застосовано, тести PASS, гілку злито в `main` і відправлено.
 2. Після цього: «Слова» → 📁 виберіть добірку → «Керувати добіркою» → «Опублікувати в «Добірках»» → перевірте розділ «Добірки» (також у вікні без входу). Як адмін: відкрийте добірку → «Приховати (модерація)» → «Показати приховані» → «Знову показати».
 3. Ваш власний корпус лишається, як був (Топ 5000). Якщо хочете вчити весь словник — «Мій акаунт» → «Корпус слів» → «Усі слова».
