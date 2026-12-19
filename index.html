@@ -22,39 +22,39 @@
   <title>Deutsch Wortschatz lernen</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
+  <a class="skip-link" href="#app" data-i18n="nav.skip">Перейти до змісту</a>
+  <div class="credit-banner" lang="en">Created by Taras Olenchyn · <a href="https://www.linkedin.com/in/tarasolenchyn/" target="_blank" rel="noopener">LinkedIn</a></div>
   <header class="topbar">
-    <a class="brand" href="#home" title="Deutsch Wortschatz lernen">
-      <img class="brand-logo" src="icons/icon.svg" alt="" aria-hidden="true">
+    <a class="brand" href="#home" title="Deutsch Wortschatz lernen" aria-label="Deutsch Wortschatz lernen">
+      <img class="brand-logo" src="icons/icon.svg" alt="" width="32" height="32">
       <span class="brand-text">Deutsch <b>Wortschatz</b> lernen</span>
     </a>
-    <nav class="tabs" id="tabs">
-      <a href="#home" data-shell-view="home" data-i18n-title="nav.home"><span class="ico" aria-hidden="true">🏠</span><span data-i18n="nav.home"></span></a>
-      <a href="#learn" data-shell-view="learn" data-i18n-title="nav.learn"><span class="ico" aria-hidden="true">🧠</span><span data-i18n="nav.learn"></span></a>
-      <a href="#vocab" data-shell-view="vocab" data-i18n-title="nav.vocab"><span class="ico" aria-hidden="true">🔎</span><span data-i18n="nav.vocab"></span></a>
-      <a href="#words" data-shell-view="words" data-i18n-title="nav.words"><span class="ico" aria-hidden="true">📚</span><span data-i18n="nav.words"></span></a>
-      <a href="#practice/cards" data-shell-view="practice/cards" data-i18n-title="nav.cards"><span class="ico" aria-hidden="true">🃏</span><span data-i18n="nav.cards"></span></a>
-      <a href="#practice/test" data-shell-view="practice/test" data-i18n-title="nav.test"><span class="ico" aria-hidden="true">✍️</span><span data-i18n="nav.test"></span></a>
-      <a href="#practice/quiz" data-shell-view="practice/quiz" data-i18n-title="nav.quiz"><span class="ico" aria-hidden="true">🎯</span><span data-i18n="nav.quiz"></span></a>
-      <a href="#stats" data-shell-view="stats progress" data-i18n-title="nav.stats"><span class="ico" aria-hidden="true">📊</span><span data-i18n="nav.stats"></span></a>
-      <a href="#leaderboard" data-shell-view="leaderboard" data-i18n-title="nav.leaderboard"><span class="ico" aria-hidden="true">🏆</span><span data-i18n="nav.leaderboard"></span></a>
-      <a href="#add" data-shell-view="add" data-i18n-title="nav.add"><span class="ico" aria-hidden="true">➕</span><span data-i18n="nav.add"></span></a>
-      <a href="#settings" data-shell-view="settings" data-i18n-title="nav.settings"><span class="ico" aria-hidden="true">⚙️</span><span data-i18n="nav.settings"></span></a>
+    <nav class="mainnav" id="mainnav" data-i18n-aria="nav.main">
+      <a href="#home" data-shell-view="home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl" data-i18n="nav.home"></span><span class="lbl-s" data-i18n="nav.short.home"></span></a>
+      <a href="#learn" data-shell-view="learn practice"><span class="ico" aria-hidden="true">🧠</span><span class="lbl" data-i18n="nav.learn"></span><span class="lbl-s" data-i18n="nav.short.learn"></span></a>
+      <a href="#vocab" data-shell-view="vocab words word add"><span class="ico" aria-hidden="true">🔎</span><span class="lbl" data-i18n="nav.vocab"></span><span class="lbl-s" data-i18n="nav.short.vocab"></span></a>
+      <a href="#stats" data-shell-view="stats progress"><span class="ico" aria-hidden="true">📊</span><span class="lbl" data-i18n="nav.stats"></span><span class="lbl-s" data-i18n="nav.short.stats"></span></a>
+      <a href="#leaderboard" data-shell-view="leaderboard"><span class="ico" aria-hidden="true">🏆</span><span class="lbl" data-i18n="nav.leaderboard"></span><span class="lbl-s" data-i18n="nav.short.leaderboard"></span></a>
+      <a href="#settings" id="nav-account" data-shell-view="account settings login register forgot reset confirm"><span class="ico" aria-hidden="true">👤</span><span class="lbl" data-i18n="nav.account"></span><span class="lbl-s" data-i18n="nav.short.account"></span></a>
+      <a href="#admin/users" id="nav-admin" data-shell-view="admin" hidden><span class="ico" aria-hidden="true">🛠️</span><span class="lbl" data-i18n="nav.admin"></span><span class="lbl-s" data-i18n="nav.short.admin"></span></a>
     </nav>
-    <button class="icon-btn" id="theme-toggle" type="button" data-i18n-title="nav.theme" data-i18n-aria="nav.theme">◐</button>
-    <div class="authbar" id="authbar"></div>
+    <div class="toolbar-top">
+      <button class="icon-btn lang-btn" id="lang-toggle" type="button" data-i18n-title="nav.language" data-i18n-aria="nav.language">EN</button>
+      <button class="icon-btn" id="theme-toggle" type="button" data-i18n-title="nav.theme" data-i18n-aria="nav.theme"><span aria-hidden="true">◐</span></button>
+    </div>
   </header>
 
-  <main id="app">
+  <main id="app" tabindex="-1">
     <div class="loading" id="loading" data-i18n="common.loading">Завантаження…</div>
   </main>
 
   <footer class="footer">
-    <div>Ідея — <a href="https://www.linkedin.com/in/tarasolenchyn/" target="_blank" rel="noopener">Тарас Оленчин</a> · Виконавець — Claude Code</div>
-    <div class="muted small">Частотні ранги: <a href="https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/" target="_blank" rel="noopener">DeReWo</a> © Institut für Deutsche Sprache, Mannheim (CC BY-NC 3.0)</div>
     <div class="muted small" data-i18n="footer.storage"></div>
+    <div class="muted small"><span data-i18n="footer.ranks">Частотні ранги:</span> <a href="https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/" target="_blank" rel="noopener">DeReWo</a> © Institut für Deutsche Sprache, Mannheim (CC BY-NC 3.0)</div>
+    <div class="small"><span data-i18n="footer.copyright">© 2026 Тарас Оленчин</span> · <span data-i18n="footer.impl">Реалізація — Claude Code</span></div>
   </footer>
 
   <div class="modal" id="modal" hidden>
@@ -71,7 +71,7 @@
     }
   }
   </script>
-  <script src="js/forms.js?v=3"></script>
-  <script type="module" src="js/main.js?v=12"></script>
+  <script src="js/forms.js?v=4"></script>
+  <script type="module" src="js/main.js?v=13"></script>
 </body>
 </html>

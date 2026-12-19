@@ -8,11 +8,11 @@ import { openWord } from '../word-detail.js';
 import { esc, opts, fmtDate, today, LEVELS } from '../ui.js';
 import { words, wordByNr, ensureProgress, makeQuestion, inSet, startList, keys } from './common.js';
 
-const QUIZ_GAMES = [
-  ['time', '⏱ На час — 60 секунд'], ['survival', '❤️ Виживання — 3 життя, 10 с на питання'], ['sprint', '⚡ Спринт — 20 питань якнайшвидше'],
+const QUIZ_GAMES = () => [
+  ['time', t('quiz.game.time')], ['survival', t('quiz.game.survival')], ['sprint', t('quiz.game.sprint')],
 ];
-const QUIZ_TYPES = [
-  ['mix', 'Змішані питання'], ['mc', 'DE → UK'], ['mc-de', 'UK → DE'], ['mc-en', 'DE → EN'], ['art', 'Артикль der / die / das'],
+const QUIZ_TYPES = () => [
+  ['mix', t('quiz.type.mix')], ['mc', 'DE → UK'], ['mc-de', 'UK → DE'], ['mc-en', 'DE → EN'], ['art', t('quiz.type.art')],
 ];
 
 let el = null;
@@ -55,7 +55,7 @@ function next() {
 
 function start() {
   const p = pool();
-  if (p.length < 8) { toast('Замало слів для квізу з такими фільтрами'); return; }
+  if (p.length < 8) { toast(t('quiz.tooFew')); return; }
   Q = { pool: p, used: new Set(), score: 0, streak: 0, bestStreak: 0, correct: 0, total: 0, lives: 3, start: Date.now(), mistakes: [], over: false, fb: null };
   next();
   renderQuiz();
@@ -71,17 +71,17 @@ function timer() {
   if (cfg.game === 'time') {
     const left = Math.max(0, 60000 - (now - Q.start));
     if (bar) bar.style.width = (100 * left / 60000) + '%';
-    if (lbl) lbl.textContent = Math.ceil(left / 1000) + ' с';
+    if (lbl) lbl.textContent = Math.ceil(left / 1000) + t('quiz.sec');
     if (!left) end();
   } else if (cfg.game === 'survival') {
     if (Q.locked) return;
     const left = Math.max(0, 10000 - (now - Q.qStart));
     if (bar) bar.style.width = (100 * left / 10000) + '%';
-    if (lbl) lbl.textContent = Math.ceil(left / 1000) + ' с';
+    if (lbl) lbl.textContent = Math.ceil(left / 1000) + t('quiz.sec');
     if (!left) quizAnswer(null);
   } else {
     const sec = (now - Q.start) / 1000;
-    if (lbl) lbl.textContent = sec.toFixed(1) + ' с';
+    if (lbl) lbl.textContent = sec.toFixed(1) + t('quiz.sec');
     if (bar) bar.style.width = (100 * Q.total / 20) + '%';
   }
 }
@@ -133,17 +133,17 @@ function renderQuiz() {
   el.innerHTML = '' +
     '<div class="flash-wrap">' +
       '<div class="quiz-hud">' +
-        '<div><b>' + Q.score + '</b><span>очки</span></div>' +
-        '<div><b>' + (Q.streak ? '🔥 ' + Q.streak : '0') + '</b><span>серія' + (mult > 1 ? ' · ×' + mult : '') + '</span></div>' +
-        (cfg.game === 'survival' ? '<div><b>' + '❤️'.repeat(Math.max(0, Q.lives)) + '<span style="opacity:.25">' + '❤️'.repeat(3 - Math.max(0, Q.lives)) + '</span></b><span>життя</span></div>' : '') +
-        (cfg.game === 'sprint' ? '<div><b>' + Q.total + ' / 20</b><span>питань</span></div>' : '') +
-        '<div><b id="qz-time">…</b><span>час</span></div>' +
-        '<button class="btn small ghost" id="qz-stop">Стоп</button>' +
+        '<div><b>' + Q.score + '</b><span>' + esc(t('quiz.points')) + '</span></div>' +
+        '<div><b>' + (Q.streak ? '🔥 ' + Q.streak : '0') + '</b><span>' + esc(t('quiz.streak')) + '' + (mult > 1 ? ' · ×' + mult : '') + '</span></div>' +
+        (cfg.game === 'survival' ? '<div><b>' + '❤️'.repeat(Math.max(0, Q.lives)) + '<span style="opacity:.25">' + '❤️'.repeat(3 - Math.max(0, Q.lives)) + '</span></b><span>' + esc(t('quiz.lives')) + '</span></div>' : '') +
+        (cfg.game === 'sprint' ? '<div><b>' + Q.total + ' / 20</b><span>' + esc(t('quiz.questions')) + '</span></div>' : '') +
+        '<div><b id="qz-time">…</b><span>' + esc(t('quiz.time')) + '</span></div>' +
+        '<button class="btn small ghost" id="qz-stop">' + esc(t('quiz.stop')) + '</button>' +
       '</div>' +
       '<div class="progress"><i id="qz-bar" style="width:100%"></i></div>' +
       '<div class="card quiz-card' + (fb ? (fb.ok ? ' flash-ok' : ' flash-bad') : '') + '">' +
         '<div class="test-q">' + q.prompt + '</div>' +
-        '<div class="test-hint">' + esc({ mc: 'Оберіть переклад', 'mc-de': 'Оберіть німецьке слово', 'mc-en': 'Choose the translation', art: 'Оберіть артикль: ' + q.hint }[q.mode] || '').replace(/&amp;/g, '&') + '</div>' +
+        '<div class="test-hint">' + esc({ mc: t('quiz.hint.mc'), 'mc-de': t('quiz.hint.mcDe'), 'mc-en': t('quiz.hint.mcEn'), art: t('quiz.hint.art') + q.hint }[q.mode] || '').replace(/&amp;/g, '&') + '</div>' +
         '<div class="choices' + (q.mode === 'art' ? ' art3' : '') + '">' + q.choices.map((c, i) => {
           let cls = 'btn';
           if (fb) {
@@ -152,7 +152,7 @@ function renderQuiz() {
           }
           return '<button class="' + cls + '" data-qa="' + esc(c.n) + '"' + (fb ? ' disabled' : '') + '><span class="kbd">' + (i + 1) + '</span> ' + c.html + '</button>';
         }).join('') + '</div>' +
-        (fb && !fb.ok ? '<div class="feedback bad">' + (fb.a === null ? '⏰ Час вийшов. ' : '✗ ') + 'Правильно: <b>' + esc(q.answer) + '</b></div>' : '') +
+        (fb && !fb.ok ? '<div class="feedback bad">' + (fb.a === null ? t('quiz.timeUp') : '✗ ') + '' + esc(t('quiz.right')) + '<b>' + esc(q.answer) + '</b></div>' : '') +
       '</div>' +
     '</div>';
   el.querySelectorAll('[data-qa]').forEach(b => b.addEventListener('click', () => quizAnswer(b.getAttribute('data-qa'))));
@@ -161,28 +161,28 @@ function renderQuiz() {
 }
 
 function recordsHtml() {
-  const rows = QUIZ_GAMES.map(g => '<tr><td>' + esc(g[1].split(' — ')[0]) + '</td>' + QUIZ_TYPES.map(x => {
+  const rows = QUIZ_GAMES().map(g => '<tr><td>' + esc(g[1].split(' — ')[0]) + '</td>' + QUIZ_TYPES().map(x => {
     const r = rec[g[0] + '|' + x[0]];
     return '<td>' + (r ? '<b>' + r.best + '</b><div class="muted small">' + fmtDate(r.d) + '</div>' : '<span class="muted">—</span>') + '</td>';
   }).join('') + '</tr>').join('');
-  return '<div class="card" style="margin-top:14px"><h3>🏆 Мої рекорди</h3><div style="overflow-x:auto"><table class="stats"><tr><th></th>' +
-    QUIZ_TYPES.map(x => '<th>' + esc(x[1]) + '</th>').join('') + '</tr>' + rows + '</table></div></div>';
+  return '<div class="card" style="margin-top:14px"><h3>' + esc(t('quiz.records')) + '</h3><div style="overflow-x:auto"><table class="stats"><tr><th></th>' +
+    QUIZ_TYPES().map(x => '<th>' + esc(x[1]) + '</th>').join('') + '</tr>' + rows + '</table></div></div>';
 }
 
 function renderSetup() {
   el.innerHTML = '' +
-    '<div class="page-head"><div><h1>🎯 Квіз — тренування на швидкість</h1><div class="muted">Обирайте правильну відповідь з варіантів. Серія з 5 правильних відповідей підвищує множник очок (до ×5).</div></div></div>' +
+    '<div class="page-head"><div><h1>' + esc(t('quiz.title')) + '</h1><div class="muted">' + esc(t('quiz.subtitle')) + '</div></div></div>' +
     '<p class="muted">' + esc(t('practice.noEffectLong')) + '</p>' +
     '<div class="card"><div class="form-grid">' +
-      '<label class="field span2">Гра<select id="qz-game">' + opts(QUIZ_GAMES, cfg.game) + '</select></label>' +
-      '<label class="field span2">Тип питань<select id="qz-type">' + opts(QUIZ_TYPES, cfg.type) + '</select></label>' +
-      '<label class="field span2">Рівень<select id="qz-lvl">' + opts([['', 'Усі']].concat(LEVELS), cfg.lvl) + '</select></label>' +
-      '<label class="field span2">Слова<select id="qz-set">' + opts([['all', t('practice.set.all')], ['studied', t('practice.set.studied')], ['hard', t('practice.set.hard')]], cfg.set) + '</select></label>' +
+      '<label class="field span2">' + esc(t('quiz.game')) + '<select id="qz-game">' + opts(QUIZ_GAMES(), cfg.game) + '</select></label>' +
+      '<label class="field span2">' + esc(t('quiz.type')) + '<select id="qz-type">' + opts(QUIZ_TYPES(), cfg.type) + '</select></label>' +
+      '<label class="field span2">' + esc(t('words.level')) + '<select id="qz-lvl">' + opts([['', t('cards.all')]].concat(LEVELS), cfg.lvl) + '</select></label>' +
+      '<label class="field span2">' + esc(t('test.words')) + '<select id="qz-set">' + opts([['all', t('practice.set.all')], ['studied', t('practice.set.studied')], ['hard', t('practice.set.hard')]], cfg.set) + '</select></label>' +
     '</div><div class="row" style="margin-top:14px"><span class="muted" id="qz-avail"></span><span class="spacer"></span>' +
-      '<button class="btn primary big" id="qz-start">▶ Грати</button></div></div>' +
-    '<p class="muted small" style="text-align:center">Клавіші <span class="kbd">1</span>–<span class="kbd">4</span> — вибір відповіді.</p>' +
+      '<button class="btn primary big" id="qz-start">' + esc(t('quiz.start')) + '</button></div></div>' +
+    '<p class="muted small" style="text-align:center">' + esc(t('quiz.keys1')) + ' <span class="kbd">1</span>–<span class="kbd">4</span> ' + esc(t('quiz.keys2')) + '</p>' +
     recordsHtml();
-  const avail = () => { el.querySelector('#qz-avail').textContent = 'Слів для квізу: ' + pool().length; };
+  const avail = () => { el.querySelector('#qz-avail').textContent = t('quiz.avail') + pool().length; };
   ['game', 'type', 'lvl', 'set'].forEach(k => el.querySelector('#qz-' + k).addEventListener('change', e => { cfg[k] = e.target.value; saveJson('dwl.quizcfg', cfg); avail(); }));
   avail();
   el.querySelector('#qz-start').addEventListener('click', start);
@@ -193,21 +193,21 @@ function renderResult() {
   const uniq = [...new Map(Q.mistakes.map(m => [m.n, m])).values()];
   el.innerHTML = '' +
     '<div class="flash-wrap"><div class="card" style="text-align:center">' +
-      (Q.record && Q.score > 0 ? '<div style="font-size:42px">🏆</div><h2>Новий рекорд!</h2>' : '<div style="font-size:42px">🎯</div><h2>Гру завершено</h2>') +
+      (Q.record && Q.score > 0 ? '<div style="font-size:42px">🏆</div><h2>' + esc(t('quiz.record')) + '</h2>' : '<div style="font-size:42px">🎯</div><h2>' + esc(t('quiz.over')) + '</h2>') +
       '<div class="quiz-hud" style="justify-content:center">' +
-        '<div><b>' + Q.score + '</b><span>очки</span></div>' +
-        '<div><b>' + Q.correct + ' / ' + Q.total + '</b><span>правильно</span></div>' +
-        '<div><b>🔥 ' + Q.bestStreak + '</b><span>найдовша серія</span></div>' +
-        '<div><b>' + Math.round(Q.secs) + ' с</b><span>час</span></div>' +
-        '<div><b>' + (best ? best.best : 0) + '</b><span>рекорд</span></div>' +
+        '<div><b>' + Q.score + '</b><span>' + esc(t('quiz.points')) + '</span></div>' +
+        '<div><b>' + Q.correct + ' / ' + Q.total + '</b><span>' + esc(t('quiz.correct')) + '</span></div>' +
+        '<div><b>🔥 ' + Q.bestStreak + '</b><span>' + esc(t('quiz.bestStreak')) + '</span></div>' +
+        '<div><b>' + Math.round(Q.secs) + '' + esc(t('quiz.sec')) + '</b><span>' + esc(t('quiz.time')) + '</span></div>' +
+        '<div><b>' + (best ? best.best : 0) + '</b><span>' + esc(t('quiz.best')) + '</span></div>' +
       '</div>' +
       '<div class="row" style="justify-content:center;margin-top:12px">' +
-        '<button class="btn primary big" id="qz-again">↻ Ще раз</button>' +
-        '<button class="btn big" id="qz-setup">Налаштування</button>' +
+        '<button class="btn primary big" id="qz-again">' + esc(t('quiz.again')) + '</button>' +
+        '<button class="btn big" id="qz-setup">' + esc(t('quiz.setup')) + '</button>' +
         (uniq.length ? '<button class="btn big" id="qz-learn">🃏 ' + esc(t('practice.mistakesAsCards')) + '</button>' : '') +
       '</div></div>' +
-    (uniq.length ? '<div class="card" style="margin-top:14px"><h3>Помилки</h3><table class="res-table">' + uniq.map(m =>
-      '<tr><td>' + m.prompt + '</td><td><b>' + esc(m.answer) + '</b></td><td><button class="btn small ghost" data-open="' + m.n + '">Про слово</button></td></tr>').join('') +
+    (uniq.length ? '<div class="card" style="margin-top:14px"><h3>' + esc(t('quiz.mistakes')) + '</h3><table class="res-table">' + uniq.map(m =>
+      '<tr><td>' + m.prompt + '</td><td><b>' + esc(m.answer) + '</b></td><td><button class="btn small ghost" data-open="' + m.n + '">' + esc(t('test.aboutWord')) + '</button></td></tr>').join('') +
       '</table></div>' : '') +
     '</div>';
   el.querySelector('#qz-again').addEventListener('click', start);

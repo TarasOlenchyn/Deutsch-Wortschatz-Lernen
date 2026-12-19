@@ -37,6 +37,7 @@ function markNav(name, arg) {
     // data-shell-view may list several route names separated by spaces ("stats progress").
     const on = v.split(' ').some(x => x === name || x === full || (x.includes('/') && full.startsWith(x)));
     a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 }
 

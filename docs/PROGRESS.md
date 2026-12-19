@@ -345,3 +345,39 @@ Worked in branch `claude/session-8-tags-b20a32`. On Taras's go-ahead (2026-12-19
 2. **Нові теми (рішення).** `tools/classification/proposed_tags.tsv` — пропозиції з кількістю слів. Щоб прийняти: Адмін → Класифікація → Дерево тегів → «Новий тег» з тим самим slug і назвами з файлу, потім `python -X utf8 tools/classification/import.py --apply --with-proposals` (ці теги прийдуть як «На перевірку»).
 3. **Нові слова пізніше.** Усі 41 пакет (12 223 слова) уже класифіковані. Слова, додані після цього, отримують `needs_classification = true`; щоб їх класифікувати, скажіть Claude «класифікуй нові слова (needs_classification)» — далі Claude сам імпортує їх так само, як 2026-12-19.
 4. **Edge Function `classify-words` (необов'язково).** Не створена: у Supabase secrets немає ключа LLM. Якщо колись захочете автоматичну класифікацію нових слів — потрібен ключ API (Dashboard → Edge Functions → Secrets); тоді це окреме завдання.
+
+## Session 9 — English UI, navigation, branding, performance (2026-12-19)
+
+Worked in branch `claude/session-9-i18n-nav-0dbcbe`. Not merged, not pushed.
+
+**Done**
+- i18n: every remaining hard-coded string of the views ported from the old app moved to `i18n/uk.json` + `i18n/en.json` (word list `#words`, word dialog, add word + DeReWo suggestions, cards, test, quiz, local statistics, practice hints, word-form tables incl. the adjective table names and "also with sein" note from `js/forms.js`, part-of-speech names via `pos.*`). Admin pages, auth errors (`js/core/errors.js`) and the e-mail redirect pages (`#confirm`, `#reset`, `#forgot`) already used `t()`; a script check finds no literal `t('…')` / `data-i18n` key missing in either dictionary (1,152 keys each, 261 new). The browser check in English found Ukrainian text only in word translations (translation language ≠ interface language).
+- Language: header toggle (UK/EN) and a new selector in «Налаштування»; stored in `profiles.ui_language` when signed in (no schema change needed), else in localStorage (`dwl.uiLang`); restored on load and now also right after sign-in (the profile language wins). The fallback dictionary is no longer loaded before the first render. Tag names already used their uk/en fields (`js/data/tags.js`).
+- Navigation (`index.html`, `js/main.js`, `css/style.css`): Home, Continue learning, Vocabulary, My progress, Leaderboard, My account, and Administration only after `is_admin()` returns true (the profile role is only a pre-check). Desktop: top nav (site name hidden ≤ 1180 px, short labels ≤ 960 px); phone (≤ 760 px): fixed bottom bar with icon + short label. `aria-current="page"`, `aria-label` on the nav and icon buttons, skip link («Перейти до змісту»), visible 3 px focus ring (`--focus`, light/dark). Pages that left the top nav are linked: Vocabulary → «Мої слова й прогрес» (`#words`) and «Додати нове слово»; My account → «Налаштування пристрою»; anonymous «Мій акаунт» → `#settings` with a sign-in/register card; cards/test/quiz from Home.
+- Branding: thin bordeaux `#7b1e2e` banner at the top, in English: "Created by Taras Olenchyn · LinkedIn" (URL `https://www.linkedin.com/in/tarasolenchyn/`, taken from the existing footer). Footer: storage note, DeReWo attribution, «© 2026 Тарас Оленчин · Реалізація — Claude Code» (translated).
+- Performance: admin pages and the leaderboard were already lazy-loaded via `import()`; now they are also removed from the service-worker pre-cache (cached on first use). Vocabulary cache in IndexedDB with snapshot version + field signature + delta cursor exists since session 3 (`js/data/vocab.js`), unchanged.
+- Versions: `css/style.css?v=10`, `js/main.js?v=13`, `js/forms.js?v=4`, i18n `VERSION = '8'`, `CACHE = 'wortschatz-v17'`.
+
+**Files changed**
+- `index.html`, `sw.js`, `css/style.css`, `js/main.js`, `js/core/i18n.js`, `js/core/router.js`, `js/forms.js`, `js/views/{ui,words,stats,word-detail,add,settings,account,vocab}.js`, `js/views/practice/{common,cards,test,quiz}.js`, `i18n/uk.json`, `i18n/en.json`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
+
+**Migrations**: none (`profiles.ui_language` exists since session 2).
+
+**Tests run**
+- `tests/index.html` in the browser: 26 / 26 PASS.
+- Local browser (python http.server, port 8000, anonymous): all routes in EN and UK, no missing-key warnings, no console errors; desktop (1211 px) and mobile (375 px) layouts; Tab/Enter keyboard navigation with visible focus; admin link hidden for anonymous visitors; language toggle stored in localStorage.
+- Contrast (computed in the page, WCAG formula): nav links 4.97 (light) / 6.51 (dark), active nav 10.16 / 7.29, muted text 4.59 / 7.18, banner 10.16 — all ≥ 4.5.
+- Load (local, warm cache, no throttling): FCP = LCP ≈ 0.45 s, 35 requests, 358 KB; no admin/leaderboard module requested on Home.
+- **Lighthouse not run**: no Node.js / Lighthouse CLI on this machine and the built-in browser has no Lighthouse. The ≥ 90 target is therefore not verified.
+
+**Open issues**
+- Signed-in and admin views (account, My progress, admin pages, admin link visible) not checked in the browser this session (no test login); their strings were already in i18n since sessions 2–8.
+- First visit still downloads the 2.2 MB vocabulary snapshot (once, then IndexedDB); a smaller first-load set would help a cold Lighthouse run.
+- `#words` and `#vocab` still overlap (merge carried over since session 4).
+- `manifest.webmanifest` description stays Ukrainian (a manifest has one language).
+
+**Needs Taras** (покроково, українською)
+1. **Перевірте гілку локально або після злиття.** Скажіть Claude «злий сесію 9 у main» — сайт оновиться з `main`. Після цього в Chrome натисніть Ctrl+F5.
+2. **Lighthouse (бо Claude не зміг його запустити).** У Chrome: F12 → вкладка «Lighthouse» → Mode «Navigation», Device «Mobile», категорії «Performance» і «Accessibility» → «Analyze page load». Надішліть Claude обидві цифри (ціль ≥ 90) і, якщо нижче, перелік із розділу «Opportunities/Diagnostics».
+3. **Перевірка з вашим адмін-акаунтом:** увійдіть → у меню має з'явитися «Адміністрування»; перемкніть мову EN/UK → після перезавантаження та на іншому пристрої мова має збегтися (вона зберігається в профілі).
+4. **LinkedIn:** у банері використано https://www.linkedin.com/in/tarasolenchyn/ (з футера сайту). Якщо адреса інша — скажіть Claude.

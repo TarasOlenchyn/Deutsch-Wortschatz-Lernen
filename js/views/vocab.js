@@ -90,6 +90,9 @@ export async function render({ root }) {
   <div class="page-head"><div>
     <h1>${esc(t('vocab.title'))}</h1>
     <div class="muted small" id="v-sync"></div>
+  </div><div class="row">
+    <a class="btn small" href="#words">📚 ${esc(t('words.title'))}</a>
+    <a class="btn small" href="#add">➕ ${esc(t('add.title'))}</a>
   </div></div>
   <div class="card toolbar vocab-toolbar" role="search">
     <input type="search" id="v-q" value="${esc(f.q)}" placeholder="${esc(t('vocab.searchPh'))}" aria-label="${esc(t('vocab.search'))}" autocomplete="off">

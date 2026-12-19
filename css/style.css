@@ -18,6 +18,7 @@
   --st-kann: #16a34a;
   --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 14px rgba(16, 24, 40, .06);
   --radius: 12px;
+  --focus: #1d4ed8;
   color-scheme: light;
 }
 [data-theme="dark"] {
@@ -35,6 +36,7 @@
   --die: #ff7a7a;
   --das: #4fd18b;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
+  --focus: #93c5fd;
   color-scheme: dark;
 }
 
@@ -66,20 +68,33 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .brand-logo { width: 32px; height: 32px; display: block; }
 .brand-text b { color: var(--primary); }
 .brand-text { font-size: 17px; }
-.tabs { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-.tabs a {
-  position: relative;
+/* головна навігація (сесія 9): зверху на десктопі, знизу на телефоні */
+.mainnav { display: flex; gap: 2px; margin-left: auto; min-width: 0; }
+.mainnav a {
   display: flex; align-items: center; gap: 6px;
   padding: 8px 11px; border-radius: 9px;
   color: var(--muted); text-decoration: none; white-space: nowrap; font-weight: 500;
 }
-.tabs a:hover { background: var(--surface-2); color: var(--text); }
-.tabs a.active { background: var(--primary); color: #fff; }
-[data-theme="dark"] .tabs a.active { color: #0f141b; }
-.tabs .badge {
-  font-style: normal; font-size: 11px; line-height: 1;
-  background: var(--accent); color: #1b2330; border-radius: 999px; padding: 3px 6px; font-weight: 700;
+.mainnav a:hover { background: var(--surface-2); color: var(--text); }
+.mainnav a.active { background: var(--primary); color: #fff; }
+[data-theme="dark"] .mainnav a.active { color: #0f141b; }
+.mainnav .lbl-s { display: none; }
+.toolbar-top { display: flex; gap: 6px; flex: none; }
+.credit-banner {
+  background: #7b1e2e; color: #fff; font-size: 12px; line-height: 1.4; text-align: center; padding: 3px 12px;
 }
+.credit-banner a { color: #fff; font-weight: 600; }
+.skip-link {
+  position: absolute; left: 8px; top: -100px; z-index: 100;
+  background: var(--surface); color: var(--primary); padding: 8px 14px; border-radius: 9px; font-weight: 600; box-shadow: var(--shadow);
+}
+.skip-link:focus { top: 8px; }
+main:focus { outline: none; }
+/* видимий фокус для клавіатури (WCAG 2.4.7) */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-visible, label.btn:focus-within {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
 .icon-btn {
   border: 1px solid var(--border); background: var(--surface); border-radius: 9px;
   width: 36px; height: 36px; cursor: pointer; flex: none;
@@ -91,7 +106,7 @@ main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 18px 16
 
 .footer {
   text-align: center; padding: 18px 16px 24px; border-top: 1px solid var(--border);
-  background: var(--surface); color: var(--text); font-size: 14px;
+  background: var(--surface); color: var(--text); font-size: 14px; display: flex; flex-direction: column; gap: 4px;
 }
 .footer a { font-weight: 600; }
 
@@ -326,9 +341,26 @@ table.stats td:first-child, table.stats th:first-child { text-align: left; }
 @media (max-width: 760px) {
   .brand-text { display: none; }
   .topbar { padding: 6px 8px; gap: 6px; }
-  .tabs a { padding: 8px; }
-  .tabs a span:not(.ico) { display: none; }
-  .tabs a .ico { font-size: 18px; }
+  .toolbar-top { margin-left: auto; }
+  /* нижня панель навігації */
+  .mainnav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; gap: 0;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 2px 2px calc(2px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 10px rgba(16, 24, 40, .06);
+  }
+  .mainnav a {
+    flex: 1 1 0; min-width: 0; flex-direction: column; gap: 1px; padding: 5px 2px; border-radius: 8px;
+    font-size: 11px; line-height: 1.2; min-height: 48px; justify-content: center;
+  }
+  .mainnav a .ico { font-size: 19px; line-height: 1; }
+  .mainnav .lbl { display: none; }
+  .mainnav .lbl-s { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .mainnav a.active { background: transparent; color: var(--primary); font-weight: 700; }
+  [data-theme="dark"] .mainnav a.active { color: var(--primary); }
+  .mainnav a.active .ico { transform: scale(1.1); }
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(70px + env(safe-area-inset-bottom)); }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .wrow { grid-template-columns: 1fr auto; grid-template-areas: "w meta" "tr tr"; gap: 4px 10px; }
   .wrow .nr { display: none; }
@@ -357,26 +389,22 @@ table.stats td:first-child, table.stats th:first-child { text-align: left; }
 .quiz-card.flash-bad { border-color: var(--bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 30%, transparent); }
 .choices .btn.ok:disabled, .choices .btn.bad:disabled { opacity: 1; }
 
-/* навігація на середніх екранах: підпис лише в активної вкладки */
-.tabs { min-width: 0; }
-@media (max-width: 1240px) and (min-width: 761px) {
-  .tabs a:not(.active) span:not(.ico) { display: none; }
-  .tabs a .ico { font-size: 17px; }
+/* навігація на середніх екранах: спершу ховаємо назву сайту, потім — короткі підписи */
+@media (max-width: 1180px) and (min-width: 761px) {
+  .brand-text { display: none; }
+  .mainnav a { padding: 8px 9px; }
+}
+@media (max-width: 960px) and (min-width: 761px) {
+  .mainnav .lbl { display: none; }
+  .mainnav .lbl-s { display: inline; }
+  .mainnav a { padding: 8px 7px; gap: 4px; font-size: 14px; }
 }
 
 /* ---------- акаунт і авторизація (модульна оболонка, сесія 2) ---------- */
 input[type="email"], input[type="password"] {
   border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; padding: 8px 10px; min-width: 0; font-size: 15px;
 }
-.authbar { display: flex; align-items: center; gap: 4px; flex: none; }
-.authbar .nav-link {
-  display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 9px;
-  color: var(--muted); text-decoration: none; white-space: nowrap; font-weight: 500;
-}
-.authbar .nav-link:hover { background: var(--surface-2); color: var(--text); }
-.authbar .nav-link.active { background: var(--primary); color: #fff; }
-[data-theme="dark"] .authbar .nav-link.active { color: #0f141b; }
-.authbar .nav-name { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; }
+.settings-signin { margin-bottom: 14px; }
 .lang-btn { font-size: 12px; font-weight: 700; min-width: 36px; }
 .auth-wrap { display: flex; justify-content: center; padding: 12px 0 28px; }
 .auth-card { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; }
@@ -394,8 +422,6 @@ input[type="email"], input[type="password"] {
 .admin-table td, .admin-table th { text-align: left !important; }
 form[aria-busy="true"] { cursor: progress; }
 @media (max-width: 760px) {
-  .authbar .nav-link span:not(.ico) { display: none; }
-  .authbar .nav-link { padding: 8px; }
   .auth-card { padding: 14px; }
 }
 

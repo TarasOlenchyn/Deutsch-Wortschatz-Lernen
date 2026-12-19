@@ -199,9 +199,9 @@
     if (v.partizip) {
       const auxP = v.aux === 'sein' ? IRREG.sein : IRREG.haben;
       const auxPq = v.aux === 'sein' ? ['war', 'warst', 'war', 'waren', 'wart', 'waren'] : ['hatte', 'hattest', 'hatte', 'hatten', 'hattet', 'hatten'];
-      const note = v.auxAlt ? ' (також з «' + v.auxAlt + '»)' : '';
-      res.tenses.push({ name: 'Perfekt', note, rows: PERSONS.map((p, i) => [p, joinV(i, auxP[i], v, v.partizip)]) });
-      res.tenses.push({ name: 'Plusquamperfekt', note, rows: PERSONS.map((p, i) => [p, joinV(i, auxPq[i], v, v.partizip)]) });
+      const auxAlt = v.auxAlt || ''; // the UI shows "also with …" (i18n forms.auxAlt)
+      res.tenses.push({ name: 'Perfekt', auxAlt, rows: PERSONS.map((p, i) => [p, joinV(i, auxP[i], v, v.partizip)]) });
+      res.tenses.push({ name: 'Plusquamperfekt', auxAlt, rows: PERSONS.map((p, i) => [p, joinV(i, auxPq[i], v, v.partizip)]) });
     }
 
     const fut = IRREG.werden;
@@ -343,13 +343,13 @@
     return {
       head,
       tables: [
-        { name: 'з означеним артиклем (schwach)', rows: mk(
+        { key: 'weak', name: 'schwach', rows: mk(
           [['der', 'die', 'das', 'die'], ['den', 'die', 'das', 'die'], ['dem', 'der', 'dem', 'den'], ['des', 'der', 'des', 'der']],
           [['e', 'e', 'e', 'en'], ['en', 'e', 'e', 'en'], ['en', 'en', 'en', 'en'], ['en', 'en', 'en', 'en']]) },
-        { name: 'з неозначеним артиклем (gemischt)', rows: mk(
+        { key: 'mixed', name: 'gemischt', rows: mk(
           [['ein', 'eine', 'ein', 'keine'], ['einen', 'eine', 'ein', 'keine'], ['einem', 'einer', 'einem', 'keinen'], ['eines', 'einer', 'eines', 'keiner']],
           [['er', 'e', 'es', 'en'], ['en', 'e', 'es', 'en'], ['en', 'en', 'en', 'en'], ['en', 'en', 'en', 'en']]) },
-        { name: 'без артикля (stark)', rows: mk(
+        { key: 'strong', name: 'stark', rows: mk(
           [['', '', '', ''], ['', '', '', ''], ['', '', '', ''], ['', '', '', '']],
           [['er', 'e', 'es', 'e'], ['en', 'e', 'es', 'e'], ['em', 'er', 'em', 'en'], ['en', 'er', 'en', 'er']]) },
       ],

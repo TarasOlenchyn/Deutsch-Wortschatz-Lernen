@@ -3,8 +3,9 @@
 import { initI18n, t, setLang, getLang, onLangChange } from './core/i18n.js';
 import { consumeAuthLink, consumeHashError, hashLinkType } from './core/supabase.js';
 import { initAuth, getState, onAuthChange, updateProfile, isAdminHint } from './core/auth.js';
-import { route, startRouter, refresh, navigate, isShellRoute, parse } from './core/router.js';
-import { esc, toast, setFlash } from './core/dom.js';
+import { route, startRouter, refresh, navigate, isShellRoute } from './core/router.js';
+import { toast, setFlash } from './core/dom.js';
+import { supabase } from './core/supabase.js';
 import { errorText } from './core/errors.js';
 import { initTheme } from './core/settings.js';
 import './core/speech.js'; // global [data-speak] buttons
@@ -50,26 +51,54 @@ const ADMIN_PAGES = {
 };
 route('admin',    { load: arg => (ADMIN_PAGES[arg.split('/')[0]] || (() => import('./admin/users.js')))(), auth: true, admin: true });
 
-function renderAuthBar() {
-  const bar = document.getElementById('authbar');
-  if (!bar) return;
-  const st = getState();
-  const other = getLang() === 'uk' ? 'en' : 'uk';
-  const langBtn = `<button class="icon-btn lang-btn" id="lang-toggle" type="button" title="${esc(t('nav.language'))}" aria-label="${esc(t('nav.language'))}">${other.toUpperCase()}</button>`;
-  let links;
-  if (st.session) {
-    const name = (st.profile && st.profile.display_name) || st.user.email || '';
-    links = (isAdminHint() ? `<a href="#admin/users" data-shell-view="admin" class="nav-link">${esc(t('nav.admin'))}</a>` : '') +
-      `<a href="#account" data-shell-view="account" class="nav-link" title="${esc(t('nav.account'))}"><span class="ico" aria-hidden="true">👤</span><span class="nav-name">${esc(name)}</span></a>`;
-  } else {
-    links = `<a href="#login" data-shell-view="login" class="nav-link"><span class="ico" aria-hidden="true">👤</span><span>${esc(t('nav.login'))}</span></a>`;
-  }
-  bar.innerHTML = langBtn + links;
-  const { name } = parse();
-  bar.querySelectorAll('[data-shell-view]').forEach(a => a.classList.toggle('active', a.dataset.shellView === name));
+// Main navigation (index.html #mainnav): Home, Continue learning, Vocabulary, My progress,
+// Leaderboard, My account and — only when the database says is_admin() — Administration.
+let adminFor = null;   // user id the admin check ran for
+let adminOk = false;
+async function checkAdmin(uid) {
+  adminFor = uid;
+  adminOk = false;
+  // The role in the own profile is only a hint that saves the RPC for everyone else;
+  // the link appears only when is_admin() itself returns true (and each admin RPC checks again).
+  if (!uid || !isAdminHint()) return;
+  const { data, error } = await supabase.rpc('is_admin');
+  if (adminFor !== uid) return;
+  adminOk = !error && data === true;
+  updateNav();
+}
 
-  bar.querySelector('#lang-toggle').addEventListener('click', async () => {
-    // Save to the profile first, so a re-rendered account page shows the new value.
+function updateNav() {
+  const st = getState();
+  const uid = st.user ? st.user.id : null;
+  if (uid !== adminFor) checkAdmin(uid).catch(e => console.warn('is_admin', e));
+  const acc = document.getElementById('nav-account');
+  if (acc) {
+    // Signed in: the profile page; anonymous: device settings with sign-in / register.
+    acc.setAttribute('href', st.session ? '#account' : '#settings');
+    const name = st.session ? ((st.profile && st.profile.display_name) || st.user.email || '') : '';
+    acc.title = name ? t('nav.accountOf', { name }) : t('nav.account');
+  }
+  const adm = document.getElementById('nav-admin');
+  if (adm) adm.hidden = !(st.session && adminOk);
+  const lang = document.getElementById('lang-toggle');
+  if (lang) {
+    const other = getLang() === 'uk' ? 'en' : 'uk';
+    lang.textContent = other.toUpperCase();
+    lang.setAttribute('lang', other);
+    lang.setAttribute('aria-label', t('nav.languageTo', { lang: other === 'en' ? 'English' : 'Українська' }));
+  }
+}
+
+function initLangToggle() {
+  // "Skip to content": the hash router owns location.hash, so focus <main> without navigating.
+  const skip = document.querySelector('.skip-link');
+  if (skip) skip.addEventListener('click', e => { e.preventDefault(); document.getElementById('app').focus(); });
+  const btn = document.getElementById('lang-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const other = getLang() === 'uk' ? 'en' : 'uk';
+    // Signed in: the choice is stored in the profile (ui_language) first, so a re-rendered
+    // account page shows the new value; anonymous: localStorage (dwl.uiLang, in setLang).
     const s = getState();
     if (s.session && s.profile && s.profile.ui_language !== other) {
       try { await updateProfile({ ui_language: other }); } catch (e) { console.warn(e); }
@@ -81,7 +110,8 @@ function renderAuthBar() {
 async function boot() {
   await initI18n();
   initTheme();
-  renderAuthBar();
+  initLangToggle();
+  updateNav();
 
   // 1. Email links (?token_hash=…&type=…) are consumed before the router starts.
   const link = await consumeAuthLink();
@@ -92,18 +122,22 @@ async function boot() {
   const st = getState();
   const hashType = hashLinkType();
   if (st.profile && st.profile.ui_language !== getLang()) await setLang(st.profile.ui_language);
-  renderAuthBar(); // the restored session (name / admin link) instead of «Увійти»
+  updateNav(); // the restored session: account link and the admin check
 
-  onAuthChange(({ userChanged }) => {
-    renderAuthBar();
+  onAuthChange(async ({ userChanged }) => {
+    updateNav();
     if (userChanged) {
+      // After sign-in the interface follows the language stored in the profile.
+      const pr = getState().profile;
+      const switchLang = !!(pr && pr.ui_language && pr.ui_language !== getLang());
       progress.ensure().catch(e => console.warn('progress', e));
-      if (isShellRoute()) refresh();
+      if (switchLang) await setLang(pr.ui_language); // onLangChange refreshes the view
+      else if (isShellRoute()) refresh();
       offerImportSoon();
     }
   });
   onLangChange(() => {
-    renderAuthBar();
+    updateNav();
     if (isShellRoute()) refresh();
   });
 

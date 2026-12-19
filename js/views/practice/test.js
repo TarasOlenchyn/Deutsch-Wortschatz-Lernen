@@ -8,10 +8,10 @@ import { openWord } from '../word-detail.js';
 import { esc, opts, shuffle, fmtDate, today, LEVELS } from '../ui.js';
 import { words, wordByNr, ensureProgress, makeQuestion, inSet, startList, keys } from './common.js';
 
-const TEST_MODES = [
-  ['de-uk', 'DE → UK (напишіть переклад)'], ['uk-de', 'UK → DE (слово з артиклем)'], ['de-en', 'DE → EN (напишіть переклад)'],
-  ['mc', 'Вибір з 4 варіантів (DE → UK)'], ['mc-de', 'Вибір з 4 варіантів (UK → DE)'], ['art', 'Артикль: der / die / das'],
-  ['plural', 'Множина іменників'], ['praet', 'Präteritum дієслів'], ['perfekt', 'Perfekt дієслів'],
+const TEST_MODES = () => [
+  ['de-uk', t('test.mode.de-uk')], ['uk-de', t('test.mode.uk-de')], ['de-en', t('test.mode.de-en')],
+  ['mc', t('test.mode.mc')], ['mc-de', t('test.mode.mc-de')], ['art', t('test.mode.art')],
+  ['plural', t('test.mode.plural')], ['praet', t('test.mode.praet')], ['perfekt', t('test.mode.perfekt')],
 ];
 
 let el = null;
@@ -23,8 +23,8 @@ let cleanup = [];
 export function testHistoryHtml() {
   const tests = loadJson('dwl.tests', []);
   if (!tests.length) return '';
-  return '<div class="card" style="margin-top:14px"><h3>Останні тести</h3><table class="stats"><tr><th>Дата</th><th>Режим</th><th>Результат</th></tr>' +
-    tests.slice(-10).reverse().map(x => '<tr><td>' + fmtDate(x.d) + '</td><td>' + esc((TEST_MODES.find(m => m[0] === x.m) || [0, x.m])[1]) + '</td><td>' +
+  return '<div class="card" style="margin-top:14px"><h3>' + esc(t('test.recent')) + '</h3><table class="stats"><tr><th>' + esc(t('test.date')) + '</th><th>' + esc(t('test.modeCol')) + '</th><th>' + esc(t('test.result')) + '</th></tr>' +
+    tests.slice(-10).reverse().map(x => '<tr><td>' + fmtDate(x.d) + '</td><td>' + esc((TEST_MODES().find(m => m[0] === x.m) || [0, x.m])[1]) + '</td><td>' +
       x.s + ' / ' + x.t + ' (' + Math.round(100 * x.s / x.t) + '%)</td></tr>').join('') + '</table></div>';
 }
 
@@ -50,21 +50,21 @@ function renderTest() {
   const fb = T.fb;
   el.innerHTML = '' +
     '<div class="flash-wrap">' +
-      '<div class="row"><b>' + esc(TEST_MODES.find(m => m[0] === T.mode)[1]) + '</b><span class="spacer"></span>' +
-        '<span class="muted">Питання ' + (T.i + 1) + ' / ' + T.qs.length + ' · ✓ ' + T.score + '</span><button class="btn small ghost" id="t-stop">Завершити</button></div>' +
+      '<div class="row"><b>' + esc(TEST_MODES().find(m => m[0] === T.mode)[1]) + '</b><span class="spacer"></span>' +
+        '<span class="muted">' + esc(t('test.question')) + '' + (T.i + 1) + ' / ' + T.qs.length + ' · ✓ ' + T.score + '</span><button class="btn small ghost" id="t-stop">' + esc(t('cards.end')) + '</button></div>' +
       '<div class="progress"><i style="width:' + (100 * T.i / T.qs.length) + '%"></i></div>' +
       '<div class="card">' +
         '<div class="test-q">' + q.prompt + '</div><div class="test-hint">' + esc(q.hint).replace(/&lt;|&gt;/g, '') + '</div>' +
         (q.choices
           ? '<div class="choices' + (q.mode === 'art' ? ' art3' : '') + '">' + q.choices.map((c, i) => '<button class="btn" data-ch="' + esc(c.n) + '"' + (fb ? ' disabled' : '') + '>' +
             (q.mode !== 'art' ? '<span class="kbd">' + (i + 1) + '</span> ' : '') + c.html + '</button>').join('') + '</div>'
-          : '<form class="test-input" id="t-form" autocomplete="off"><input type="text" id="t-ans" autocapitalize="off" spellcheck="false" placeholder="Ваша відповідь…"' +
-            (fb ? ' disabled value="' + esc(fb.given) + '"' : '') + '><button class="btn primary"' + (fb ? ' disabled' : '') + '>Перевірити</button></form>' +
+          : '<form class="test-input" id="t-form" autocomplete="off"><input type="text" id="t-ans" autocapitalize="off" spellcheck="false" placeholder="' + esc(t('test.placeholder')) + '"' +
+            (fb ? ' disabled value="' + esc(fb.given) + '"' : '') + '><button class="btn primary"' + (fb ? ' disabled' : '') + '>' + esc(t('test.check')) + '</button></form>' +
             (!fb && /de|praet|perfekt|plural/.test(q.mode) ? '<div class="row" style="margin-top:6px">' + ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(c => '<button class="btn small" data-ins="' + c + '">' + c + '</button>').join('') + '</div>' : '')) +
-        (fb ? '<div class="feedback ' + (fb.ok ? 'ok' : 'bad') + '">' + (fb.ok ? '✓ Правильно! ' : '✗ Неправильно. ') + 'Відповідь: <b>' + esc(q.answer) + '</b></div>' +
-          '<div class="row" style="margin-top:12px"><button class="btn small ghost" data-open="' + q.n + '">Про слово</button><span class="spacer"></span>' +
-          (!fb.ok && !q.choices ? '<button class="btn small" id="t-accept">Зарахувати як правильну</button>' : '') +
-          '<button class="btn primary" id="t-next">Далі <span class="kbd">Enter</span></button></div>' : '') +
+        (fb ? '<div class="feedback ' + (fb.ok ? 'ok' : 'bad') + '">' + (fb.ok ? t('test.correct') : t('test.wrong')) + '' + esc(t('test.answer')) + '<b>' + esc(q.answer) + '</b></div>' +
+          '<div class="row" style="margin-top:12px"><button class="btn small ghost" data-open="' + q.n + '">' + esc(t('test.aboutWord')) + '</button><span class="spacer"></span>' +
+          (!fb.ok && !q.choices ? '<button class="btn small" id="t-accept">' + esc(t('test.accept')) + '</button>' : '') +
+          '<button class="btn primary" id="t-next">' + esc(t('test.next')) + ' <span class="kbd">Enter</span></button></div>' : '') +
       '</div>' +
     '</div>';
   const inp = el.querySelector('#t-ans');
@@ -98,24 +98,24 @@ function nextQ() { T.i++; T.fb = null; renderTest(); }
 
 function renderSetup() {
   el.innerHTML = '' +
-    '<div class="page-head"><div><h1>Test — перевір себе</h1><div class="muted">Письмові відповіді, вибір варіанта, артиклі, множина та форми дієслів.</div></div></div>' +
+    '<div class="page-head"><div><h1>' + esc(t('test.title')) + '</h1><div class="muted">' + esc(t('test.subtitle')) + '</div></div></div>' +
     '<p class="muted">' + esc(t('practice.noEffectLong')) + '</p>' +
     '<div class="card"><div class="form-grid">' +
-      '<label class="field span2">Режим<select id="t-mode">' + opts(TEST_MODES, cfg.mode) + '</select></label>' +
-      '<label class="field">Рівень<select id="t-lvl">' + opts([['', 'Усі']].concat(LEVELS), cfg.lvl) + '</select></label>' +
-      '<label class="field">Кількість питань<select id="t-count">' + opts([[10, '10'], [20, '20'], [30, '30'], [50, '50']], cfg.count) + '</select></label>' +
-      '<label class="field span2">Слова<select id="t-set">' + opts([['all', t('practice.set.all')], ['studied', t('practice.set.studied')], ['new', t('practice.set.new')], ['hard', t('practice.set.hard')]], cfg.set) + '</select></label>' +
+      '<label class="field span2">' + esc(t('test.modeCol')) + '<select id="t-mode">' + opts(TEST_MODES(), cfg.mode) + '</select></label>' +
+      '<label class="field">' + esc(t('words.level')) + '<select id="t-lvl">' + opts([['', t('cards.all')]].concat(LEVELS), cfg.lvl) + '</select></label>' +
+      '<label class="field">' + esc(t('test.count')) + '<select id="t-count">' + opts([[10, '10'], [20, '20'], [30, '30'], [50, '50']], cfg.count) + '</select></label>' +
+      '<label class="field span2">' + esc(t('test.words')) + '<select id="t-set">' + opts([['all', t('practice.set.all')], ['studied', t('practice.set.studied')], ['new', t('practice.set.new')], ['hard', t('practice.set.hard')]], cfg.set) + '</select></label>' +
       '<div class="field span2" style="justify-content:flex-end"><span class="muted" id="t-avail"></span></div>' +
-    '</div><div class="row" style="margin-top:14px"><span class="spacer"></span><button class="btn primary big" id="t-start">▶ Почати тест</button></div></div>' +
+    '</div><div class="row" style="margin-top:14px"><span class="spacer"></span><button class="btn primary big" id="t-start">' + esc(t('test.start')) + '</button></div></div>' +
     testHistoryHtml();
-  const avail = () => { el.querySelector('#t-avail').textContent = 'Доступно слів для тесту: ' + pool().length; };
+  const avail = () => { el.querySelector('#t-avail').textContent = t('test.avail') + pool().length; };
   ['mode', 'lvl', 'count', 'set'].forEach(k => el.querySelector('#t-' + k).addEventListener('change', e => {
     cfg[k] = k === 'count' ? +e.target.value : e.target.value; saveJson('dwl.testcfg', cfg); avail();
   }));
   avail();
   el.querySelector('#t-start').addEventListener('click', () => {
     const p = pool();
-    if (p.length < 4) { toast('Замало слів для тесту з такими фільтрами'); return; }
+    if (p.length < 4) { toast(t('test.tooFew')); return; }
     const qs = shuffle(p.slice()).slice(0, cfg.count).map(w => makeQuestion(w, cfg.mode, p));
     T = { mode: cfg.mode, qs, i: 0, score: 0, results: [], fb: null };
     renderTest();
@@ -132,11 +132,11 @@ function renderResult() {
   }
   const wrong = T.results.filter(r => !r.ok);
   el.innerHTML = '' +
-    '<div class="page-head"><div><h1>Результат: ' + T.score + ' / ' + total + (total ? ' (' + Math.round(100 * T.score / total) + '%)' : '') + '</h1>' +
-      '<div class="muted">' + esc(TEST_MODES.find(m => m[0] === T.mode)[1]) + '</div></div>' +
+    '<div class="page-head"><div><h1>' + esc(t('test.resultTitle')) + '' + T.score + ' / ' + total + (total ? ' (' + Math.round(100 * T.score / total) + '%)' : '') + '</h1>' +
+      '<div class="muted">' + esc(TEST_MODES().find(m => m[0] === T.mode)[1]) + '</div></div>' +
       '<div class="row">' + (wrong.length ? '<button class="btn" id="t-learn">' + esc(t('practice.mistakesAsCards')) + '</button>' : '') +
-      '<button class="btn primary" id="t-again">Новий тест</button></div></div>' +
-    '<div class="card"><table class="res-table"><tr><th>#</th><th>Питання</th><th>Ваша відповідь</th><th>Правильно</th><th></th></tr>' +
+      '<button class="btn primary" id="t-again">' + esc(t('test.again')) + '</button></div></div>' +
+    '<div class="card"><table class="res-table"><tr><th>#</th><th>' + esc(t('test.questionCol')) + '</th><th>' + esc(t('test.yourAnswer')) + '</th><th>' + esc(t('test.rightCol')) + '</th><th></th></tr>' +
       T.results.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + r.prompt + '</td><td>' + esc(r.given || '—') + '</td><td>' + esc(r.answer) + '</td><td class="' +
         (r.ok ? 'res-ok">✓' : 'res-bad">✗') + '</td></tr>').join('') + '</table></div>';
   el.querySelector('#t-again').addEventListener('click', () => { T = null; renderTest(); });

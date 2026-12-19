@@ -1,9 +1,9 @@
 // #settings: device settings. Learning settings here apply to the anonymous mode; signed-in
 // users have them in their account (profiles). Backup = all local data of this device.
-import { t } from '../core/i18n.js';
+import { t, getLang, setLang } from '../core/i18n.js';
 import { esc, toast, download } from '../core/dom.js';
 import { readSettings, setSetting, saveJson } from '../core/settings.js';
-import { getState } from '../core/auth.js';
+import { getState, updateProfile } from '../core/auth.js';
 import { supabase } from '../core/supabase.js';
 import * as db from '../core/db.js';
 import { backupJson } from '../data/migrate.js';
@@ -32,6 +32,9 @@ export async function render({ root }) {
   const corpusVal = s.corpus === null || s.corpus === 'all' ? 'all' : String(s.corpus);
   el.innerHTML = `
   <div class="page-head"><div><h1>${esc(t('settings.title'))}</h1></div></div>
+  ${signedIn ? '' : `<div class="card settings-signin"><h2>${esc(t('settings.anonTitle'))}</h2>
+    <p class="muted">${esc(t('settings.anonText'))}</p>
+    <div class="row"><a class="btn primary" href="#login">${esc(t('nav.login'))}</a><a class="btn" href="#register">${esc(t('auth.register.link'))}</a></div></div>`}
   <div class="grid grid-2">
     <div class="card"><h2>${esc(t('settings.learning'))}</h2>
       ${signedIn ? `<p class="muted">${esc(t('settings.learningInAccount'))}</p><a class="btn" href="#account">${esc(t('nav.account'))}</a>` : `
@@ -45,6 +48,8 @@ export async function render({ root }) {
       </div>`}
     </div>
     <div class="card"><h2>${esc(t('settings.look'))}</h2><div class="form-grid">
+      <label class="field span4">${esc(t('account.uiLanguage'))}<select id="s-uiLang">${opts([['uk', 'Українська'], ['en', 'English']], getLang())}</select>
+        <span class="hint">${esc(t(signedIn ? 'settings.uiLangSignedIn' : 'settings.uiLangAnon'))}</span></label>
       <label class="field span2">${esc(t('settings.theme'))}<select id="s-theme">${opts([['auto', t('settings.theme.auto')], ['light', t('settings.theme.light')], ['dark', t('settings.theme.dark')]], s.theme)}</select></label>
       <label class="field span2">${esc(t('settings.audio'))}<select id="s-audio">${opts([['auto', t('settings.audio.auto')], ['browser', t('settings.audio.browser')]], s.audio)}</select></label>
       <label class="field span2">${esc(t('settings.rate'))}<select id="s-rate">${opts([[0.6, t('settings.rate.slow')], [0.9, t('settings.rate.normal')], [1.1, t('settings.rate.fast')]], s.rate)}</select></label>
@@ -74,6 +79,14 @@ export async function render({ root }) {
   if (corpus) corpus.addEventListener('change', () => { setSetting('corpus', corpus.value === 'all' ? 'all' : +corpus.value); toast(t('account.saved')); });
   const tr = el.querySelector('#s-trLang');
   if (tr) tr.addEventListener('change', () => setSetting('trLang', tr.value));
+  el.querySelector('#s-uiLang').addEventListener('change', async e => {
+    const l = e.target.value;
+    const st = getState();
+    if (st.session && st.profile && st.profile.ui_language !== l) {
+      try { await updateProfile({ ui_language: l }); } catch (err) { console.warn(err); }
+    }
+    await setLang(l); // re-renders this page
+  });
   ['theme', 'audio'].forEach(k => el.querySelector('#s-' + k).addEventListener('change', e => setSetting(k, e.target.value)));
   el.querySelector('#s-rate').addEventListener('change', e => setSetting('rate', +e.target.value));
 

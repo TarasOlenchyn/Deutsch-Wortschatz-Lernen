@@ -73,7 +73,7 @@ export function makeQuestion(w, mode, pool) {
     q.answer = mode === 'de-en' ? w.en : w.uk;
     q.check = a => checkTr(a, q.answer);
   } else if (mode === 'uk-de') {
-    q.prompt = esc(w.uk); q.hint = w.t + (w.t === 'Substantiv' ? ' — напишіть з артиклем' : '');
+    q.prompt = esc(w.uk); q.hint = esc(w.t) + (w.t === 'Substantiv' ? ' — ' + esc(t('practice.hint.article')) : '');
     const vars = deVariants(w);
     q.answer = (w.a ? w.a + ' ' : '') + vars[0];
     q.check = a => {
@@ -95,18 +95,18 @@ export function makeQuestion(w, mode, pool) {
     q.choices = ['der', 'die', 'das'].map(x => ({ n: x, html: '<span class="' + x + '">' + x + '</span>' }));
     q.answer = w.a; q.check = a => a === w.a;
   } else if (mode === 'plural') {
-    q.prompt = headHtml(w); q.hint = esc(w.uk) + ' — форма множини (без артикля)';
+    q.prompt = headHtml(w); q.hint = esc(w.uk) + ' — ' + esc(t('practice.hint.plural'));
     const vars = String(w.p).replace(/^\(|\)$/g, '').split(/\s*\/\s*|,\s*/).map(v => v.startsWith('-') ? String(w.w).split(',')[0] + v.slice(1) : v)
       .map(v => v.replace(/\((\w+)\)/, '$1'));
     q.answer = 'die ' + w.p;
     q.check = a => { const x = normDe(a).replace(/^die /, ''); return vars.some(v => normDe(v) === x); };
   } else if (mode === 'praet') {
-    q.prompt = esc(w.w); q.hint = esc(w.uk) + ' — 3-тя особа однини (er/sie/es)';
+    q.prompt = esc(w.w); q.hint = esc(w.uk) + ' — ' + esc(t('practice.hint.praet'));
     const vars = stripSich(w.prt).split('/').map(normDe);
     q.answer = w.prt;
     q.check = a => vars.includes(normDe(stripSich(a).replace(/^(er|sie|es) /i, '')));
   } else if (mode === 'perfekt') {
-    q.prompt = esc(w.w); q.hint = esc(w.uk) + ' — напр. «ist gegangen»';
+    q.prompt = esc(w.w); q.hint = esc(w.uk) + ' — ' + esc(t('practice.hint.perfekt'));
     const parts0 = stripSich(w.prf).split(' ');
     const aux = parts0[0].split('/'), parts = parts0.slice(1).join(' ').split('/').map(x => normDe(x));
     q.answer = w.prf;

@@ -1,7 +1,6 @@
-// HTML helpers shared by the views that came from js/app.js. Their remaining Ukrainian
-// literals move to i18n in session 9; everything new here goes through t().
+// HTML helpers shared by the views that came from js/app.js. All UI text goes through t().
 import { esc } from '../core/dom.js';
-import { t, getLang } from '../core/i18n.js';
+import { t, has, getLang } from '../core/i18n.js';
 import { getState } from '../core/auth.js';
 import { readSettings } from '../core/settings.js';
 import * as progress from '../data/progress.js';
@@ -12,11 +11,8 @@ export { esc, speakBtn, speakText };
 export const LEVELS = ['A1', 'A2', 'B1', 'B2+'];
 export const LVL_ORDER = { A1: 1, A2: 2, B1: 3, 'B2+': 4 };
 export const TYPES = ['Substantiv', 'Verb', 'Adjektiv', 'Adverb', 'Präposition', 'Pronomen', 'Konjunktion', 'Interjektion', 'Numerale', 'Artikel', 'Partikel', 'Wendung'];
-export const TYPE_UK = {
-  Substantiv: 'іменник', Verb: 'дієслово', Adjektiv: 'прикметник', Adverb: 'прислівник', Präposition: 'прийменник',
-  Pronomen: 'займенник', Konjunktion: 'сполучник', Interjektion: 'вигук', Numerale: 'числівник', Artikel: 'артикль',
-  Partikel: 'частка', Wendung: 'зворот',
-};
+/** Part of speech in the interface language (the German name stays the value). */
+export function posName(p) { return p && has('pos.' + p) ? t('pos.' + p) : (p || ''); }
 export const DEREWO_URL = 'https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/';
 export const collator = new Intl.Collator('de', { sensitivity: 'base' });
 
@@ -65,7 +61,7 @@ export function pluralText(w) {
   if (w.t !== 'Substantiv') return '';
   const p = String(w.p || '').trim();
   if (!p) return '';
-  if (p === '-') return 'тільки однина';
+  if (p === '-') return t('word.singularOnly');
   return 'Pl. die ' + p;
 }
 

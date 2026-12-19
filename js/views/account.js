@@ -54,7 +54,8 @@ export async function render({ root, navigate }) {
   <div class="page-head"><div>
     <h1>${esc(t('account.title'))}</h1>
     <div class="muted">${esc(st.user.email || '')} · ${esc(t('account.since', { date: created }))}${p.role === 'admin' ? ' · ' + esc(t('account.roleAdmin')) : ''}</div>
-  </div><button class="btn" id="acc-logout">${esc(t('auth.logout'))}</button></div>
+  </div><div class="row"><a class="btn" href="#settings">⚙️ ${esc(t('account.deviceSettings'))}</a>
+    <button class="btn" id="acc-logout">${esc(t('auth.logout'))}</button></div></div>
   ${p.status !== 'active' ? `<div class="msg msg-error" role="alert">${esc(t('account.deactivated'))}</div>` : ''}
   <form class="card account-form" id="acc-form" novalidate>
     <div class="msg" id="acc-msg" hidden></div>

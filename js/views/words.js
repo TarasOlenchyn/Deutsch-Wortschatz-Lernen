@@ -10,7 +10,7 @@ import { openWord, onWordsChanged } from './word-detail.js';
 import { startList } from './practice/common.js';
 import {
   esc, opts, fold, headHtml, trHtml, trLang, lvlChip, stars, speakBtn, speakText, dotHtml,
-  LEVELS, TYPES, TYPE_UK, LVL_ORDER, collator, statusOf, STATUS_ORDER, isDue, lapses,
+  LEVELS, TYPES, posName, LVL_ORDER, collator, statusOf, STATUS_ORDER, isDue, lapses,
 } from './ui.js';
 
 const FILTER_KEY = 'dwl.filter';
@@ -20,6 +20,8 @@ let shown = 100;
 let listCache = null;
 let moreObserver = null;
 let cleanup = [];
+
+function dirLabel() { return f.dir > 0 ? t('words.dirAsc') : t('words.dirDesc'); }
 
 function filteredWords() {
   if (listCache) return listCache;
@@ -69,7 +71,7 @@ function rowHtml(w) {
       (w.t === 'Verb' && w.prf ? '<span class="pl">' + esc(w.prt) + ' · ' + esc(w.prf) + '</span>' : '')) + '</div>' +
     '<div class="tr">' + trHtml(w) + '</div>' +
     '<div class="meta"><span class="chip">' + esc(w.t) + '</span></div>' +
-    '<div class="meta">' + lvlChip(w.l) + (w.custom ? '<span class="chip mine">моє</span>' : '') + '<span class="freq">' + stars(w.h) + '</span></div>' +
+    '<div class="meta">' + lvlChip(w.l) + (w.custom ? '<span class="chip mine">' + esc(t('words.mine')) + '</span>' : '') + '<span class="freq">' + stars(w.h) + '</span></div>' +
     speakBtn(speakText(w)) +
     '</div>';
 }
@@ -78,10 +80,10 @@ function renderList() {
   const list = filteredWords();
   const box = el && el.querySelector('#wlist');
   if (!box) return;
-  el.querySelector('#count').textContent = 'Знайдено слів: ' + list.length + (list.length !== S.words.length ? ' з ' + S.words.length : '');
-  if (!list.length) { box.innerHTML = '<div class="empty">Нічого не знайдено. <a href="#add">Додати нове слово?</a></div>'; return; }
+  el.querySelector('#count').textContent = (list.length !== S.words.length ? t('words.foundOf', { n: list.length, total: S.words.length }) : t('words.found', { n: list.length }));
+  if (!list.length) { box.innerHTML = '<div class="empty">' + esc(t('words.none')) + ' <a href="#add">' + esc(t('words.addNew')) + '</a></div>'; return; }
   box.innerHTML = list.slice(0, shown).map(rowHtml).join('') +
-    (list.length > shown ? '<div class="more" id="more"><button class="btn">Показати ще (' + (list.length - shown) + ')</button></div>' : '');
+    (list.length > shown ? '<div class="more" id="more"><button class="btn">' + esc(t('words.more', { n: list.length - shown })) + '</button></div>' : '');
   const more = el.querySelector('#more');
   if (moreObserver) moreObserver.disconnect();
   if (more) {
@@ -99,7 +101,7 @@ function showMore() {
   const from = shown; shown += 200;
   more.insertAdjacentHTML('beforebegin', list.slice(from, shown).map(rowHtml).join(''));
   if (list.length <= shown) { if (moreObserver) moreObserver.disconnect(); more.remove(); }
-  else more.querySelector('button').textContent = 'Показати ще (' + (list.length - shown) + ')';
+  else more.querySelector('button').textContent = t('words.more', { n: list.length - shown });
 }
 
 export async function render({ root, arg, navigate }) {
@@ -114,42 +116,43 @@ export async function render({ root, arg, navigate }) {
   const tl = trLang();
   const signedIn = !!getState().session;
   el.innerHTML = '' +
-    '<div class="page-head"><div><h1>Словник</h1><div class="muted">Німецька лексика A1–B2+ з перекладом, формами слів і посиланнями на словники</div></div></div>' +
+    '<div class="page-head"><div><h1>' + esc(t('words.title')) + '</h1><div class="muted">' + esc(t('words.subtitle')) + '</div></div>' +
+      '<a class="btn" href="#vocab">🔎 ' + esc(t('nav.vocab')) + '</a></div>' +
     '<div class="toolbar">' +
-      '<div class="search-box"><input type="search" id="f-q" placeholder="🔎 Пошук: слово, переклад, номер…  (клавіша /)" value="' + esc(f.q) + '"></div>' +
-      '<select id="f-lvl" title="Рівень">' + opts([['', 'Усі рівні']].concat(LEVELS), f.lvl) + '</select>' +
-      '<select id="f-type" title="Частина мови">' + opts([['', 'Усі частини мови']].concat(TYPES.map(x => [x, x + (TYPE_UK[x] ? ' — ' + TYPE_UK[x] : '')])), f.type) + '</select>' +
-      '<select id="f-status" title="' + esc(t('words.statusFilter')) + '">' + opts([['', t('words.status.all')], ['new', t('status.new')], ['learning', t('status.learning')],
+      '<div class="search-box"><input type="search" id="f-q" placeholder="' + esc(t('words.search')) + '" aria-label="' + esc(t('words.searchLabel')) + '" value="' + esc(f.q) + '"></div>' +
+      '<select id="f-lvl" title="' + esc(t('words.level')) + '" aria-label="' + esc(t('words.level')) + '">' + opts([['', t('words.allLevels')]].concat(LEVELS), f.lvl) + '</select>' +
+      '<select id="f-type" title="' + esc(t('words.pos')) + '" aria-label="' + esc(t('words.pos')) + '">' + opts([['', t('words.allPos')]].concat(TYPES.map(x => [x, x + ' — ' + posName(x)])), f.type) + '</select>' +
+      '<select id="f-status" title="' + esc(t('words.statusFilter')) + '" aria-label="' + esc(t('words.statusFilter')) + '">' + opts([['', t('words.status.all')], ['new', t('status.new')], ['learning', t('status.learning')],
         ['review', t('status.review')], ['learned', t('status.learned')], ['due', t('words.status.due')], ['hard', t('words.status.hard')],
-        ['mine', 'Мої слова'], ['edited', 'Змінені мною']], f.status) + '</select>' +
-      '<select id="f-theme" title="Тема">' + opts([['', 'Усі теми']].concat(themes(collator)), f.theme) + '</select>' +
-      '<select id="f-sort" title="Сортування">' + opts([['nr', 'За номером'], ['alpha', 'За алфавітом'], ['level', 'За рівнем'], ['freq', 'За частотністю (1–5)'], ['rank', 'За рангом DeReWo'],
+        ['mine', t('practice.set.mine')], ['edited', t('words.edited')]], f.status) + '</select>' +
+      '<select id="f-theme" title="' + esc(t('words.theme')) + '" aria-label="' + esc(t('words.theme')) + '">' + opts([['', t('words.allThemes')]].concat(themes(collator)), f.theme) + '</select>' +
+      '<select id="f-sort" title="' + esc(t('words.sort')) + '" aria-label="' + esc(t('words.sort')) + '">' + opts([['nr', t('words.sort.nr')], ['alpha', t('words.sort.alpha')], ['level', t('words.sort.level')], ['freq', t('words.sort.freq')], ['rank', t('words.sort.rank')],
         ['stage', t('words.sort.status')], ['errors', t('words.sort.lapses')]], f.sort) + '</select>' +
-      '<button class="btn" id="f-dir" title="Напрям сортування">' + (f.dir > 0 ? '↑ А→Я' : '↓ Я→А') + '</button>' +
+      '<button class="btn" id="f-dir" title="' + esc(t('words.sortDir')) + '" aria-label="' + esc(t('words.sortDir')) + '">' + esc(dirLabel()) + '</button>' +
     '</div>' +
     '<div class="list-meta"><span class="muted" id="count"></span>' +
-      '<div class="row">' + (signedIn ? '' : '<span class="muted small">Переклад:</span><div class="seg" id="tr-seg">' +
-        [['uk', 'UK'], ['en', 'EN'], ['both', 'UK + EN']].map(x => '<button data-v="' + x[0] + '" class="' + (tl === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') +
+      '<div class="row">' + (signedIn ? '' : '<span class="muted small">' + esc(t('words.translation')) + '</span><div class="seg" id="tr-seg" role="group" aria-label="' + esc(t('words.translation')) + '">' +
+        [['uk', 'UK'], ['en', 'EN'], ['both', 'UK + EN']].map(x => '<button data-v="' + x[0] + '" aria-pressed="' + (tl === x[0]) + '" class="' + (tl === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') +
       '</div>') + '<button class="btn small" id="f-cards" title="' + esc(t('words.practiceList')) + '">🃏 ' + esc(t('words.practiceList')) + '</button>' +
-      '<button class="btn small ghost" id="f-reset">Скинути фільтри</button></div></div>' +
+      '<button class="btn small ghost" id="f-reset">' + esc(t('words.reset')) + '</button></div></div>' +
     '<div class="wlist" id="wlist"></div>';
 
   const upd = () => { saveJson(FILTER_KEY, f); listCache = null; shown = 100; renderList(); };
   let tq;
   el.querySelector('#f-q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { f.q = e.target.value; upd(); }, 140); });
   ['lvl', 'type', 'status', 'theme', 'sort'].forEach(k => el.querySelector('#f-' + k).addEventListener('change', e => { f[k] = e.target.value; upd(); }));
-  el.querySelector('#f-dir').addEventListener('click', e => { f.dir = -f.dir; e.target.textContent = f.dir > 0 ? '↑ А→Я' : '↓ Я→А'; upd(); });
+  el.querySelector('#f-dir').addEventListener('click', e => { f.dir = -f.dir; e.target.textContent = dirLabel(); upd(); });
   el.querySelector('#f-reset').addEventListener('click', () => { Object.assign(f, { q: '', lvl: '', type: '', status: '', theme: '', sort: 'nr', dir: 1 }); saveJson(FILTER_KEY, f); render({ root, arg: '', navigate }); });
   const seg = el.querySelector('#tr-seg');
   if (seg) seg.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     setSetting('trLang', b.getAttribute('data-v'));
-    seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    seg.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     renderList();
   });
   el.querySelector('#f-cards').addEventListener('click', () => {
     const list = filteredWords().map(w => w.n);
-    if (!list.length) { toast('Список порожній'); return; }
+    if (!list.length) { toast(t('words.empty')); return; }
     startList(list.slice(0, 50), t('words.currentList', { n: Math.min(50, list.length) }));
     navigate('#practice/cards');
   });

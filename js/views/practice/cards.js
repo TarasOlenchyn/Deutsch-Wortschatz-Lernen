@@ -35,7 +35,7 @@ function renderCard() {
     : '<div class="q small-q">' + esc(trMode === 'en' ? (w.en || w.uk) : w.uk) + '</div>';
   const info = '<div class="info">' + esc(w.t) + ' · ' + esc(w.l || '') + (deFront && w.ipa ? ' · ' + esc(w.ipa) : '') + '</div>';
   const extra = [];
-  if (w.t === 'Substantiv' && w.p) extra.push(w.p === '-' ? 'тільки однина' : 'Pl.: die ' + esc(w.p));
+  if (w.t === 'Substantiv' && w.p) extra.push(w.p === '-' ? t('word.singularOnly') : 'Pl.: die ' + esc(w.p));
   if (w.t === 'Verb' && w.prf) extra.push(esc(w.prt) + ' · ' + esc(w.prf));
   if (w.stg) extra.push(esc(w.stg));
   if (w.rek) extra.push(esc(w.rek));
@@ -44,13 +44,13 @@ function renderCard() {
     : '<div style="font-size:26px;font-weight:700">' + headHtml(w) + ' ' + speakBtn(speakText(w)) + '</div>' + (w.ipa ? '<div class="extra">' + esc(w.ipa) + '</div>' : '');
   const ex = w.bde ? '<div class="extra"><i>' + esc(w.bde) + '</i>' + (w.buk ? '<br>' + esc(w.buk) : '') + '</div>' : '';
   const btns = !s.shown
-    ? '<button class="btn primary big" data-c="show">Показати відповідь <span class="kbd">Пробіл</span></button>'
-    : '<button class="btn bad big" data-c="bad">✗ Не згадав <span class="kbd">1</span></button><button class="btn ok big" data-c="good">✓ Згадав <span class="kbd">2</span></button>';
+    ? '<button class="btn primary big" data-c="show">' + esc(t('cards.show')) + ' <span class="kbd">' + esc(t('cards.space')) + '</span></button>'
+    : '<button class="btn bad big" data-c="bad">' + esc(t('cards.bad')) + ' <span class="kbd">1</span></button><button class="btn ok big" data-c="good">' + esc(t('cards.good')) + ' <span class="kbd">2</span></button>';
   const st = statusOf(w.n);
   el.innerHTML = '' +
     '<div class="flash-wrap">' +
       '<div class="row"><b>' + esc(s.title || t('practice.cards')) + '</b><span class="spacer"></span><span class="muted">' + (s.i + 1) + ' / ' + s.queue.length + '</span>' +
-        '<button class="btn small ghost" data-c="end">Завершити</button></div>' +
+        '<button class="btn small ghost" data-c="end">' + esc(t('cards.end')) + '</button></div>' +
       '<div class="progress"><i style="width:' + (100 * s.i / s.queue.length) + '%"></i></div>' +
       '<div class="flash">' +
         '<div class="row" style="justify-content:center">' + front + (deFront ? speakBtn(speakText(w)) : '') + '</div>' + info +
@@ -58,8 +58,8 @@ function renderCard() {
         (s.shown ? '<div class="ans">' + back + (extra.length ? '<div class="extra">' + extra.join(' · ') + '</div>' : '') + ex + '</div>' : '') +
       '</div>' +
       '<div class="flash-actions">' + btns + '</div>' +
-      '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn small ghost" data-c="skip">Пропустити →</button>' +
-        '<button class="btn small ghost" data-c="info">Детальніше про слово</button></div>' +
+      '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn small ghost" data-c="skip">' + esc(t('cards.skip')) + '</button>' +
+        '<button class="btn small ghost" data-c="info">' + esc(t('cards.info')) + '</button></div>' +
       '<p class="muted small" style="text-align:center">' + esc(t('practice.noEffect')) + '</p>' +
     '</div>';
   if (cfg.autoSpeak && deFront && !s.shown) speak(speakText(w));
@@ -84,31 +84,31 @@ function action(c) {
 function renderSetup(done) {
   const r = done && done.queue.length ? done.res : null;
   el.innerHTML = '' +
-    '<div class="page-head"><div><h1>Karten — картки для самоперевірки</h1><div class="muted">Спершу згадайте відповідь вголос, потім перевірте себе.</div></div></div>' +
+    '<div class="page-head"><div><h1>' + esc(t('cards.title')) + '</h1><div class="muted">' + esc(t('cards.subtitle')) + '</div></div></div>' +
     '<p class="muted">' + esc(t('practice.noEffectLong')) + '</p>' +
-    (r ? '<div class="card" style="margin-bottom:14px"><h2>Заняття завершено 🎉</h2><div class="row">' +
-      '<span class="chip">Згадав: ' + r.good + '</span><span class="chip">Не згадав: ' + r.bad + '</span>' +
-      '<span class="chip">Пропущено: ' + r.skip + '</span></div>' +
-      (done.wrong.length ? '<h3 style="margin-top:12px">Слова з помилками</h3>' + miniList([...new Set(done.wrong)].map(n => wordByNr(n)).filter(Boolean)) : '') + '</div>' : '') +
+    (r ? '<div class="card" style="margin-bottom:14px"><h2>' + esc(t('cards.doneTitle')) + '</h2><div class="row">' +
+      '<span class="chip">' + esc(t('cards.resGood')) + '' + r.good + '</span><span class="chip">' + esc(t('cards.resBad')) + '' + r.bad + '</span>' +
+      '<span class="chip">' + esc(t('cards.resSkip')) + '' + r.skip + '</span></div>' +
+      (done.wrong.length ? '<h3 style="margin-top:12px">' + esc(t('cards.wrong')) + '</h3>' + miniList([...new Set(done.wrong)].map(n => wordByNr(n)).filter(Boolean)) : '') + '</div>' : '') +
     '<div class="card"><div class="form-grid">' +
-      '<label class="field span2">Набір карток<select id="c-set">' + opts(setOptions(), cfg.set) + '</select></label>' +
-      '<label class="field span2">Напрям<select id="c-dir">' + opts([['de', 'DE → UK'], ['uk', 'UK → DE'], ['de-en', 'DE → EN'], ['en', 'EN → DE']], cfg.dir) + '</select></label>' +
-      '<label class="field">Рівень<select id="c-lvl">' + opts([['', 'Усі']].concat(LEVELS), cfg.lvl) + '</select></label>' +
-      '<label class="field">Частина мови<select id="c-type">' + opts([['', 'Усі']].concat(TYPES), cfg.type) + '</select></label>' +
-      '<label class="field">Кількість<select id="c-count">' + opts([[10, '10'], [20, '20'], [30, '30'], [50, '50'], [100, '100'], [0, 'Усі']], cfg.count) + '</select></label>' +
-      '<div class="field" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="c-shuffle"' + (cfg.shuffle ? ' checked' : '') + '> Перемішати</label>' +
-        '<label class="check"><input type="checkbox" id="c-speak"' + (cfg.autoSpeak ? ' checked' : '') + '> Автовимова</label></div>' +
+      '<label class="field span2">' + esc(t('cards.set')) + '<select id="c-set">' + opts(setOptions(), cfg.set) + '</select></label>' +
+      '<label class="field span2">' + esc(t('cards.dir')) + '<select id="c-dir">' + opts([['de', 'DE → UK'], ['uk', 'UK → DE'], ['de-en', 'DE → EN'], ['en', 'EN → DE']], cfg.dir) + '</select></label>' +
+      '<label class="field">' + esc(t('words.level')) + '<select id="c-lvl">' + opts([['', t('cards.all')]].concat(LEVELS), cfg.lvl) + '</select></label>' +
+      '<label class="field">' + esc(t('words.pos')) + '<select id="c-type">' + opts([['', t('cards.all')]].concat(TYPES), cfg.type) + '</select></label>' +
+      '<label class="field">' + esc(t('cards.count')) + '<select id="c-count">' + opts([[10, '10'], [20, '20'], [30, '30'], [50, '50'], [100, '100'], [0, t('cards.all')]], cfg.count) + '</select></label>' +
+      '<div class="field" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="c-shuffle"' + (cfg.shuffle ? ' checked' : '') + '> ' + esc(t('cards.shuffle')) + '</label>' +
+        '<label class="check"><input type="checkbox" id="c-speak"' + (cfg.autoSpeak ? ' checked' : '') + '> ' + esc(t('cards.autoSpeak')) + '</label></div>' +
     '</div><div class="row" style="margin-top:14px"><span class="muted" id="c-avail"></span><span class="spacer"></span>' +
-      '<button class="btn primary big" id="c-start">▶ Почати</button></div></div>' +
-    '<p class="muted small" style="text-align:center">Клавіші: <span class="kbd">Пробіл</span> показати відповідь · <span class="kbd">1</span> не згадав · <span class="kbd">2</span> згадав · <span class="kbd">→</span> пропустити</p>';
-  const avail = () => { el.querySelector('#c-avail').textContent = 'Доступно карток: ' + collect().length; };
+      '<button class="btn primary big" id="c-start">' + esc(t('cards.start')) + '</button></div></div>' +
+    '<p class="muted small" style="text-align:center">' + esc(t('cards.keys')) + ' <span class="kbd">' + esc(t('cards.space')) + '</span> ' + esc(t('cards.keyShow')) + ' · <span class="kbd">1</span> ' + esc(t('cards.keyBad')) + ' · <span class="kbd">2</span> ' + esc(t('cards.keyGood')) + ' · <span class="kbd">→</span> ' + esc(t('cards.keySkip')) + '</p>';
+  const avail = () => { el.querySelector('#c-avail').textContent = t('cards.avail') + collect().length; };
   const bind = (id, key, fn) => el.querySelector('#' + id).addEventListener('change', e => { cfg[key] = fn(e.target); saveJson('dwl.cardcfg', cfg); avail(); });
   bind('c-set', 'set', x => x.value); bind('c-dir', 'dir', x => x.value); bind('c-lvl', 'lvl', x => x.value); bind('c-type', 'type', x => x.value);
   bind('c-count', 'count', x => +x.value); bind('c-shuffle', 'shuffle', x => x.checked); bind('c-speak', 'autoSpeak', x => x.checked);
   avail();
   el.querySelector('#c-start').addEventListener('click', () => {
     let list = collect();
-    if (!list.length) { toast('У цьому наборі немає слів'); return; }
+    if (!list.length) { toast(t('practice.emptySet')); return; }
     if (cfg.shuffle) shuffle(list);
     if (cfg.count) list = list.slice(0, cfg.count);
     start(list, setOptions().find(x => x[0] === cfg.set)[1]);

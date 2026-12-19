@@ -5,7 +5,7 @@
 export const LANGS = ['uk', 'en'];
 const FALLBACK = 'uk';
 const LS_KEY = 'dwl.uiLang';
-const VERSION = '7';
+const VERSION = '8';
 
 const dicts = {};
 let lang = FALLBACK;
@@ -30,10 +30,12 @@ async function loadDict(l) {
 
 export async function initI18n() {
   const l = initialLang();
-  await loadDict(FALLBACK);
   if (l !== FALLBACK) {
-    try { await loadDict(l); lang = l; } catch (e) { console.error(e); lang = FALLBACK; }
+    // Both dictionaries carry every key; the fallback only loads in the background.
+    try { await loadDict(l); lang = l; loadDict(FALLBACK).catch(e => console.warn(e)); }
+    catch (e) { console.error(e); await loadDict(FALLBACK); lang = FALLBACK; }
   } else {
+    await loadDict(FALLBACK);
     lang = l;
   }
   document.documentElement.lang = lang;

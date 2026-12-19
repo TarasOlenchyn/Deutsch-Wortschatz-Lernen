@@ -7,7 +7,7 @@ import { t } from '../core/i18n.js';
 import { localDate, addDaysStr } from '../../supabase/functions/_shared/cards.js';
 import { openWord } from './word-detail.js';
 import { testHistoryHtml } from './practice/test.js';
-import { esc, fmtDate, miniList, LEVELS, TYPES, statusOf, lapses } from './ui.js';
+import { esc, fmtDate, miniList, LEVELS, TYPES, statusOf, lapses, locale, posName } from './ui.js';
 
 const BUCKETS = ['new', 'learning', 'review', 'learned'];
 const COLORS = ['var(--st-neu)', 'var(--st-lerne)', 'var(--st-festigen)', 'var(--st-kann)'];
@@ -43,9 +43,9 @@ export async function render({ root }) {
     return { k, c, total: ws.length };
   }).filter(g => g.total);
   const names = BUCKETS.map(b => t('status.' + b));
-  const gTable = (title, gs) => '<div class="card"><h3>' + title + '</h3><table class="stats"><tr><th></th>' + names.map(n => '<th>' + esc(n) + '</th>').join('') +
-    '<th>Всього</th><th>' + esc(t('status.learned')) + '</th><th></th></tr>' +
-    gs.map(g => '<tr><td>' + esc(g.k) + '</td>' + g.c.map(x => '<td>' + x + '</td>').join('') + '<td>' + g.total + '</td><td>' + (100 * g.c[3] / g.total).toFixed(1) + '%</td><td><div class="stack">' +
+  const gTable = (title, gs, label = x => x) => '<div class="card"><h3>' + title + '</h3><table class="stats"><tr><th></th>' + names.map(n => '<th>' + esc(n) + '</th>').join('') +
+    '<th>' + esc(t('stats.total')) + '</th><th>' + esc(t('status.learned')) + '</th><th></th></tr>' +
+    gs.map(g => '<tr><td>' + esc(label(g.k)) + '</td>' + g.c.map(x => '<td>' + x + '</td>').join('') + '<td>' + g.total + '</td><td>' + (100 * g.c[3] / g.total).toFixed(1) + '%</td><td><div class="stack">' +
       g.c.map((x, i) => '<i style="width:' + (100 * x / g.total) + '%;background:' + COLORS[i] + '"></i>').join('') + '</div></td></tr>').join('') + '</table></div>';
   const tot = [0, 0, 0, 0];
   S.words.forEach(w => { tot[idx(statusOf(w.n))]++; });
@@ -57,34 +57,34 @@ export async function render({ root }) {
   for (const c of progress.allCards().values()) lapseTotal += c.lapses || 0;
   const fill = (f, filter) => { const ws = S.words.filter(filter || (() => true)); return [ws.filter(w => w[f]).length, ws.length]; };
   const comp = [
-    ['Вимова (IPA)', fill('ipa')], ['Приклади речень', fill('bde')], ['Переклад EN', fill('en')],
+    [t('stats.fill.ipa'), fill('ipa')], [t('stats.fill.examples'), fill('bde')], [t('stats.fill.en'), fill('en')],
     ['Präteritum / Perfekt', fill('prf', w => w.t === 'Verb')], ['Steigerung', fill('stg', w => w.t === 'Adjektiv')], ['Rektion', fill('rek')],
   ];
-  const wd = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  const wd = d => new Date(d + 'T12:00').toLocaleDateString(locale(), { weekday: 'short' });
   const el = document.createElement('div');
   el.innerHTML = '' +
-    '<div class="page-head"><div><h1>Statistik — твій прогрес</h1><div class="muted">' + esc(t('stats.note')) + '</div></div><div class="legend">' +
+    '<div class="page-head"><div><h1>' + esc(t('stats.title')) + '</h1><div class="muted">' + esc(t('stats.note')) + '</div></div><div class="legend">' +
       names.map((l, i) => '<span><i class="dot" style="background:' + COLORS[i] + '"></i>' + esc(l) + '</span>').join('') + '</div></div>' +
     '<div class="stat-tiles">' +
-      '<div class="tile"><b>' + S.words.length + '</b><span>всього слів</span></div>' +
+      '<div class="tile"><b>' + S.words.length + '</b><span>' + esc(t('stats.allWords')) + '</span></div>' +
       '<div class="tile"><b>' + (100 * (N - tot[0]) / N).toFixed(1) + '%</b><span>' + esc(t('stats.started')) + '</span></div>' +
       '<div class="tile"><b>' + (100 * tot[3] / N).toFixed(1) + '%</b><span>' + esc(t('status.learned')) + '</span></div>' +
       '<div class="tile"><b>' + week + '</b><span>' + esc(t('stats.week')) + '</span></div>' +
       '<div class="tile"><b>' + lapseTotal + '</b><span>' + esc(t('stats.lapses')) + '</span></div>' +
     '</div>' +
-    '<div class="card" style="margin-bottom:14px"><h3>Загальний прогрес</h3><div class="stack" style="height:16px">' +
+    '<div class="card" style="margin-bottom:14px"><h3>' + esc(t('stats.overall')) + '</h3><div class="stack" style="height:16px">' +
       tot.map((x, i) => '<i style="width:' + (100 * x / N) + '%;background:' + COLORS[i] + '" title="' + x + '"></i>').join('') + '</div>' +
       '<div class="legend" style="margin-top:8px">' + names.map((l, i) => '<span>' + esc(l) + ': <b>' + tot[i] + '</b></span>').join('') + '</div></div>' +
     '<div class="grid grid-2">' +
-      gTable('За рівнем (Niveau)', groups('l', LEVELS)) +
-      gTable('За частиною мови (Wortart)', groups('t', TYPES)) +
+      gTable(esc(t('stats.byLevel')), groups('l', LEVELS)) +
+      gTable(esc(t('stats.byPos')), groups('t', TYPES), posName) +
       '<div class="card"><h3>' + esc(t('stats.activity')) + '</h3><div class="bars">' + days.map(([d, c]) =>
         '<div class="b" title="' + fmtDate(d) + ': ' + c + '"><em>' + (c || '') + '</em><i style="height:' + (100 * c / maxD) + '%"></i><span>' +
-        wd[new Date(d + 'T12:00').getDay()] + ' ' + d.slice(8) + '</span></div>').join('') + '</div></div>' +
+        esc(wd(d)) + ' ' + d.slice(8) + '</span></div>').join('') + '</div></div>' +
       '<div class="card"><h3>' + esc(t('stats.hardest')) + '</h3>' + (hard.length ? miniList(hard, w => '<span class="res-bad">' + lapses(w.n) + '</span>') : '<div class="empty">' + esc(t('stats.noLapses')) + '</div>') + '</div>' +
-      '<div class="card"><h3>Повнота даних</h3><table class="stats"><tr><th></th><th>Заповнено</th><th>з</th><th>%</th></tr>' +
-        comp.map(([l, [a, b]]) => '<tr><td>' + l + '</td><td>' + a + '</td><td>' + b + '</td><td>' + (b ? (100 * a / b).toFixed(1) : 0) + '%</td></tr>').join('') + '</table></div>' +
-      '<div>' + (testHistoryHtml() || '<div class="card"><h3>Тести</h3><div class="empty">Ще не було тестів. <a href="#practice/test">Пройти тест</a></div></div>') + '</div>' +
+      '<div class="card"><h3>' + esc(t('stats.completeness')) + '</h3><table class="stats"><tr><th></th><th>' + esc(t('stats.filled')) + '</th><th>' + esc(t('stats.of')) + '</th><th>%</th></tr>' +
+        comp.map(([l, [a, b]]) => '<tr><td>' + esc(l) + '</td><td>' + a + '</td><td>' + b + '</td><td>' + (b ? (100 * a / b).toFixed(1) : 0) + '%</td></tr>').join('') + '</table></div>' +
+      '<div>' + (testHistoryHtml() || '<div class="card"><h3>' + esc(t('stats.tests')) + '</h3><div class="empty">' + esc(t('stats.noTests')) + ' <a href="#practice/test">' + esc(t('stats.takeTest')) + '</a></div></div>') + '</div>' +
     '</div>';
   el.addEventListener('click', e => {
     const li = e.target.closest('[data-open]');
