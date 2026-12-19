@@ -1,7 +1,7 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія.
    Модулі з jsDelivr мають закріплені версії, тому для них — спершу кеш.
    Запити до Supabase (API, Auth) ніколи не кешуються. */
-const CACHE = 'wortschatz-v22';
+const CACHE = 'wortschatz-v23';
 // Admin pages and the leaderboard need the network anyway: they are not pre-cached (most
 // visitors never open them); the fetch handler below caches them on first use.
 const SHELL = [
@@ -16,7 +16,7 @@ const SHELL = [
   'js/views/practice/test.js', 'js/views/settings.js', 'js/views/stats.js', 'js/views/ui.js',
   'js/views/help.js', 'js/views/vocab.js', 'js/views/word-detail.js', 'supabase/functions/_shared/cards.js',
   'supabase/functions/_shared/fsrs-params.js', 'i18n/uk.json?v=10', 'i18n/en.json?v=10',
-  'data/vocab-snapshot.json?v=2', 'icons/icon.svg', 'manifest.webmanifest',
+  'data/vocab-snapshot.json?v=3', 'icons/icon.svg', 'manifest.webmanifest',
 ];
 const CDN = 'https://cdn.jsdelivr.net';
 // Pinned CDN modules for offline learning; best effort (install must not fail on them).
