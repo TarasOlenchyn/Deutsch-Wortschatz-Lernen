@@ -25,6 +25,13 @@ Every session is checked against these:
 2. **Simplicity and function**: a clear, simple UI; duplicate functions are removed, not added.
 3. **Easy progress tracking**: simple, clear reports — what is learned, what remains.
 
+Philosophy (Taras, 2026-12-19):
+- **Stage 1: know and recognise all German words by default.** The word base aims at the whole language; the default learning path is the whole dictionary in frequency order, not a TOP-N subset.
+- **Lists are made by users.** Sets by topic, level, frequency etc. come from users (today: private «Мої добірки», session 12).
+- **Lists are a public section.** Everyone can browse the lists of others and learn a list from there.
+
+Consequences to plan (not done yet): default corpus = «Усі слова» instead of TOP 5000 for new users; public, browsable lists (publish own list, browse, learn, copy) with RLS for owner-only edits and moderation; the dictionary keeps growing past 20,000 by the session-11 pipeline.
+
 ## Session 2 — Supabase foundation
 
 - Migrations: types; `profiles` + `handle_new_user` trigger; `is_admin()`, `is_active()`; column grants on `profiles`; RLS per matrix.
