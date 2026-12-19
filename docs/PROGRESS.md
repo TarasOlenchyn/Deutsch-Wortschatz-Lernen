@@ -581,7 +581,7 @@ Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` 
 
 ## Session 11b — Translations, varied learning, simpler interface (2026-12-19, in progress)
 
-Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `0f59c9a`. **Nothing applied to production, nothing merged.**
+Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `63349f6`. Taras: «Так, застосувати й злити» → migrations 180100/180200/180300 applied and the branch merged into `main` (see Go-live). Translations (180000) not finished, not applied.
 
 **Done**
 - Translations (Taras: «додай переклади сам»): Claude translates the 9,334 TOP-20k proposals without a Ukrainian translation, in 24 batches (`tools/corpus/translate/in_NNN.tsv` → `out_NNN.tsv`, `?` = unsure → stays a proposal). `tools/corpus/translate.py` validates them and generates `data/corpus/translations.tsv` + `supabase/migrations/20261219180000_corpus_uk_translations.sql` (both left untracked until all batches are done). Batches 1–8 done: 3,171 translated, 29 left as proposals. Every translated word gets «не перевірено» (`uk`).
@@ -601,7 +601,7 @@ Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `0f59c9a`. **Nothing 
 
 **Files changed**: `index.html`, `sw.js`, `css/style.css`, `i18n/{uk,en}.json`, `js/main.js`, `js/core/{router,i18n}.js`, `js/data/progress.js`, `js/learn/{queue,recall}.js`, `js/views/{account,add,help,home,leaderboard,lists,settings,stats,ui,vocab,word-detail}.js`; removed `js/views/progress.js`, `js/views/practice/*`; `tests/queue.test.js`; `tools/corpus/translate.py`, `tools/corpus/translate/*`; migrations `20261219180100`, `180200`, `180300`.
 
-**Migrations (not applied)**: `20261219180000_corpus_uk_translations.sql` (generated, unfinished), `20261219180100_split_erste.sql`, `20261219180200_queue_variety.sql`, `20261219180300_corpus_all_words.sql`. 180100 + 180200 dry-run on production inside `begin … rollback` (split cards and shuffled queue as expected). All parse with pglast.
+**Migrations**: `20261219180100_split_erste.sql`, `20261219180200_queue_variety.sql`, `20261219180300_corpus_all_words.sql` — **applied 2026-12-19** by Claude (`supabase db push`, dry run first: exactly these three; the unfinished generated `20261219180000_corpus_uk_translations.sql` was moved out of the folder for the push and stays untracked). Not applied: 180000 (translations). 180100 + 180200 dry-run on production inside `begin … rollback` (split cards and shuffled queue as expected). All parse with pglast.
 
 **Tests run**: unit tests `tests/index.html` 28/28 PASS. Browser (built-in, localhost, anonymous, after the rebase): Вчити, Слова (+ Вивчені tab), Добірки, Я → Прогрес / Рейтинг / Налаштування, Як це працює, Своє слово, `#practice/test` → `#learn`; no console errors. Not checked in the browser: signed-in pages (Акаунт, Прогрес from the server) — no test account.
 
@@ -610,7 +610,14 @@ Branch `claude/eloquent-davinci-1aee29`, rebased on `main` `0f59c9a`. **Nothing 
 - Cards #1 «der, die, das» (article) and #2 (pronoun): split into der/die/das too? Asked, no answer yet.
 - Unused i18n keys (old filters, practice, corpus texts) are still in the dictionaries; harmless, to prune later.
 
+**Go-live (2026-12-19)**
+- Dry run: exactly 180100, 180200, 180300; all applied without errors.
+- Production after: active 13,792 (+2: «die Erste» id 24116, «das Erste» id 24115; id 77 = «der Erste»), `profiles.corpus_size` NULL for all (1 old value in `backup.profiles_corpus_20261219`), backup `backup.vocabulary_77_20261219` 1 row, `user_word_progress` 14, `review_history` 6 (unchanged).
+- SQL tests on production: `corpus_positions`, `security`, `public_lists`, `rls_progress`, `tags`, `rls_my_stats`, `points_idempotency` PASS; `user_lists` failed 4c (expected strict rank order) → check updated to the shuffled order, then PASS; `rls_vocabulary` failed 7 right after the push (the recompute had just touched ~11,000 rows, so the test words fell outside the first 1,000 rows of a 1-minute `vocab_delta` window) → PASS a minute later, no change.
+- `data/vocab-snapshot.json` regenerated (13,792 words), `SNAPSHOT_VERSION = 4`, modules `?v=21`, `CACHE = 'wortschatz-v27'`. Local check on a fresh origin: «Слова» 13,792, «der/die/das Erste» as three cards, no console errors.
+
 **Needs Taras** (покроково, українською)
-1. Подивіться спрощений інтерфейс після злиття (або попросіть мене показати локально).
-2. Скажіть «так», щоб я застосував міграції 180100 (картки «Erste»), 180200 (змішаний порядок), 180300 (усім «Усі слова») і, коли закінчу, 180000 (переклади), та злив гілку в `main`.
+1. (зроблено 2026-12-19, Claude) Міграції 180100/180200/180300 застосовано, гілку злито в `main`.
+2. Відкрийте сайт і подивіться нове меню (Вчити · Слова · Добірки · Я). Якщо щось незрозуміло — скажіть.
 3. Розділяти картки «der, die, das» (#1 артикль, #2 займенник)?
+4. Переклади (пакети 9–24) я продовжую; застосую їх окремо, коли закінчу, з вашого «так».
