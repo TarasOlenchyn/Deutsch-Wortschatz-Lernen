@@ -1,22 +1,25 @@
 /* Офлайн-режим: спершу мережа, якщо її немає — збережена копія.
    Модулі з jsDelivr мають закріплені версії, тому для них — спершу кеш.
    Запити до Supabase (API, Auth) ніколи не кешуються. */
-const CACHE = 'wortschatz-v24';
+const CACHE = 'wortschatz-v25';
 // Admin pages and the leaderboard need the network anyway: they are not pre-cached (most
 // visitors never open them); the fetch handler below caches them on first use.
 const SHELL = [
-  './', 'index.html', 'css/style.css?v=14', 'js/forms.js?v=5', 'js/main.js?v=18', 'js/config.js', 'js/core/auth.js',
-  'js/core/db.js', 'js/core/dom.js', 'js/core/errors.js', 'js/core/i18n.js', 'js/core/router.js',
-  'js/core/settings.js', 'js/core/speech.js', 'js/core/supabase.js', 'js/data/migrate.js',
-  'js/data/lists.js', 'js/data/progress.js', 'js/data/tags.js', 'js/data/vocab.js', 'js/data/words.js', 'js/learn/fsrs.js', 'js/learn/normalize.js',
-  'js/learn/queue.js', 'js/learn/recall.js', 'js/learn/voice.js', 'js/views/account.js', 'js/views/add.js',
-  'js/views/auth/confirm.js', 'js/views/auth/forgot.js', 'js/views/auth/login.js',
-  'js/views/auth/register.js', 'js/views/auth/reset.js', 'js/views/home.js', 'js/views/migrate-dialog.js',
-  'js/views/progress.js', 'js/views/charts.js', 'js/views/practice/cards.js', 'js/views/practice/common.js', 'js/views/practice/quiz.js',
-  'js/views/practice/test.js', 'js/views/settings.js', 'js/views/stats.js', 'js/views/ui.js',
-  'js/views/help.js', 'js/views/lists.js', 'js/views/vocab.js', 'js/views/word-detail.js', 'supabase/functions/_shared/cards.js',
-  'supabase/functions/_shared/fsrs-params.js', 'i18n/uk.json?v=11', 'i18n/en.json?v=11',
-  'data/vocab-snapshot.json?v=3', 'icons/icon.svg', 'manifest.webmanifest',
+  './', 'index.html', 'css/style.css?v=14', 'js/config.js?v=19', 'js/core/auth.js?v=19', 'js/core/db.js?v=19',
+  'js/core/dom.js?v=19', 'js/core/errors.js?v=19', 'js/core/i18n.js?v=19', 'js/core/router.js?v=19',
+  'js/core/settings.js?v=19', 'js/core/speech.js?v=19', 'js/core/supabase.js?v=19', 'js/data/lists.js?v=19',
+  'js/data/migrate.js?v=19', 'js/data/progress.js?v=19', 'js/data/tags.js?v=19', 'js/data/vocab.js?v=19',
+  'js/data/words.js?v=19', 'js/learn/fsrs.js?v=19', 'js/learn/normalize.js?v=19', 'js/learn/queue.js?v=19',
+  'js/learn/recall.js?v=19', 'js/learn/voice.js?v=19', 'js/main.js?v=19', 'js/views/account.js?v=19',
+  'js/views/add.js?v=19', 'js/views/auth/confirm.js?v=19', 'js/views/auth/forgot.js?v=19',
+  'js/views/auth/login.js?v=19', 'js/views/auth/register.js?v=19', 'js/views/auth/reset.js?v=19',
+  'js/views/charts.js?v=19', 'js/views/help.js?v=19', 'js/views/home.js?v=19', 'js/views/lists.js?v=19',
+  'js/views/migrate-dialog.js?v=19', 'js/views/practice/cards.js?v=19', 'js/views/practice/common.js?v=19',
+  'js/views/practice/quiz.js?v=19', 'js/views/practice/test.js?v=19', 'js/views/progress.js?v=19',
+  'js/views/settings.js?v=19', 'js/views/stats.js?v=19', 'js/views/ui.js?v=19', 'js/views/vocab.js?v=19',
+  'js/views/word-detail.js?v=19', 'supabase/functions/_shared/cards.js?v=19',
+  'supabase/functions/_shared/fsrs-params.js?v=19', 'js/forms.js?v=5', 'i18n/uk.json?v=11',
+  'i18n/en.json?v=11', 'data/vocab-snapshot.json?v=3', 'icons/icon.svg', 'manifest.webmanifest',
 ];
 const CDN = 'https://cdn.jsdelivr.net';
 // Pinned CDN modules for offline learning; best effort (install must not fail on them).
@@ -44,8 +47,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  // Revalidate with the server (ETag → 304 is cheap): modules are imported without ?v=,
-  // so the browser's HTTP cache (10 min on GitHub Pages) could mix old and new files.
+  // Revalidate with the server (ETag → 304 is cheap): index.html (with the import map that
+  // versions every module, tools/version_assets.py) must never come from a stale cache.
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' }).then(res => {
       const copy = res.clone();

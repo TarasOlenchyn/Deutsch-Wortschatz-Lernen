@@ -567,3 +567,10 @@ Worked in branch `claude/determined-mendel-225318`, rebased on `main` `28a3d03` 
 1. (зроблено 2026-12-19, Claude) Міграцію застосовано, тести PASS, гілку злито в `main` і відправлено.
 2. Після цього: «Слова» → 📁 виберіть добірку → «Керувати добіркою» → «Опублікувати в «Добірках»» → перевірте розділ «Добірки» (також у вікні без входу). Як адмін: відкрийте добірку → «Приховати (модерація)» → «Показати приховані» → «Знову показати».
 3. Ваш власний корпус лишається, як був (Топ 5000). Якщо хочете вчити весь словник — «Мій акаунт» → «Корпус слів» → «Усі слова».
+
+### Module versioning (session 13 follow-up, 2026-12-19, Taras: «роби сам»)
+
+- Cause: only `js/main.js` had `?v=`; its imports were plain URLs, cached 10 minutes by browsers without an active service worker (first visit, the built-in browser). Seen on the session-13 go-live.
+- Fix: `tools/version_assets.py` writes one import-map entry per module into `index.html` (`"./js/x.js": "./js/x.js?v=N"`, 55 modules), so relative imports resolve to the versioned URL without changing any import statement; it also sets `main.js?v=N`, bumps `CACHE` and rewrites the `sw.js` pre-cache list with the same URLs. `--check` reports modules missing from the map. Now `?v=19`, `wortschatz-v25`.
+- Rule for later sessions: after any JS change run `python tools/version_assets.py` (docs/RELEASE.md). New module files are picked up automatically.
+- Tested locally (built-in browser, anonymous): `#lists` (real database: «Ще ніхто не опублікував добірку»), `#learn`, `#leaderboard` — 28 modules loaded, all with `?v=19`, none twice; unit tests 26/26 PASS.

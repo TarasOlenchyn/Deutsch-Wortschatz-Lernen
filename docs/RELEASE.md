@@ -19,7 +19,7 @@ Live: https://tarasolenchyn.github.io/Deutsch-Wortschatz-Lernen/ (GitHub Pages f
 
 | Path | What |
 |---|---|
-| `index.html`, `sw.js`, `manifest.webmanifest`, `css/style.css`, `icons/` | shell, service worker (`CACHE` versioned), styles |
+| `index.html`, `sw.js`, `manifest.webmanifest`, `css/style.css`, `icons/` | shell, service worker (`CACHE` versioned), styles. Every JS module is versioned through the import map in `index.html`: after a JS change run `python tools/version_assets.py` (bumps all modules' `?v=`, `main.js?v=` and `CACHE`, rewrites the pre-cache list) |
 | `js/main.js`, `js/core/` | router, auth, Supabase client, i18n, IndexedDB, settings, speech, errors |
 | `js/config.js` | public project URL + publishable key only (`config.example.js` = template) |
 | `js/data/` | vocabulary cache, progress (server + local), tags, migration |
