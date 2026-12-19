@@ -1,0 +1,259 @@
+5101 kommunikation~0.6
+5102 reisen verkehr~0.65
+5104 essen~0.6
+5105 politik verwaltung~0.6
+5107 gesundheit~0.6 natur~0.6
+5109 kommunikation
+5110 kommunikation~0.6
+5113 +einkaufen~0.6 +recht~0.6
+5114 familie
+5115 +kultur freizeit~0.6
+5116 arbeitsvertrag
+5117 ! no topic
+5118 familie
+5119 emotionen
+5120 emotionen
+5121 emotionen
+5122 +charakter~0.6
+5124 natur +geografie~0.6
+5125 +einkaufen~0.6 finanzen~0.6
+5126 +recht
+5127 gesundheit beruf
+5128 verwaltung
+5129 wetter
+5130 verkehr~0.6
+5131 emotionen
+5132 menschen +koerper~0.6
+5133 haus~0.6
+5134 +militaer +recht~0.6
+5135 essen gesundheit
+5136 kommunikation
+5137 finanzen +recht~0.6
+5138 finanzen
+5139 verwaltung~0.6
+5140 gesundheit +koerper
+5141 technologie~0.6
+5142 natur
+5143 ! no topic
+5144 emotionen
+5145 umwelt
+5148 wetter umwelt~0.6
+5149 wohnung menschen~0.6
+5150 ! no topic
+5151 ! no topic
+5153 verwaltung
+5154 verwaltung~0.6
+5155 technologie computer~0.6 internet~0.6
+5156 wetter~0.6
+5157 freizeit
+5158 ! no topic
+5159 familie~0.6 emotionen~0.6
+5160 +recht
+5161 ! no topic
+5162 +recht
+5163 hardware computer~0.65
+5164 ! no topic
+5166 kommunikation
+5167 gesundheit beruf
+5168 kommunikation~0.6 +recht~0.6
+5169 emotionen
+5171 zeit~0.6
+5173 +recht verwaltung~0.6
+5174 menschen~0.6 +kultur~0.6
+5175 +geografie
+5176 sport
+5177 politik
+5178 +stadt
+5179 beruf arbeitsmarkt~0.65
+5180 wirtschaft
+5181 wirtschaft +einkaufen~0.6
+5182 finanzen verwaltung
+5183 +recht~0.6
+5184 +geografie
+5185 +geografie
+5186 +geografie
+5187 +materialien kleidung~0.6
+5188 +materialien kleidung~0.6
+5189 kleidung~0.6
+5190 kleidung~0.6
+5191 finanzen wirtschaft~0.6
+5192 technologie~0.6 computer~0.6
+5194 +werkzeuge~0.6
+5195 ! no topic
+5196 kommunikation~0.6 +charakter~0.6
+5197 verkehr~0.6
+5198 zeit
+5199 +recht
+5200 natur +pflanzen~0.6
+5201 tiere
+5202 tiere
+5203 natur
+5204 finanzen~0.6
+5205 verkehr
+5206 freizeit~0.6 beruf~0.6
+5207 freizeit kleidung~0.6
+5208 +wissenschaft
+5209 haus~0.6
+5210 sport~0.6
+5211 zeit
+5212 haus freizeit~0.6
+5213 haus~0.6 verkehr~0.6
+5214 freizeit +kultur~0.6
+5215 kommunikation internet~0.6
+5216 +recht
+5217 +recht gesundheit~0.6
+5218 +recht
+5219 kommunikation
+5220 kommunikation~0.6
+5221 freizeit +kultur
+5222 +militaer +recht~0.6
+5223 emotionen
+5225 kommunikation emotionen~0.6
+5226 +recht finanzen~0.6
+5227 kleidung
+5228 emotionen
+5229 emotionen +charakter~0.6
+5230 arbeitsmarkt finanzen
+5232 ! no topic
+5233 internet
+5234 finanzen arbeitsvertrag~0.6
+5235 ! no topic
+5236 zeit
+5237 essen haus~0.6
+5238 essen haus~0.6
+5239 essen
+5240 essen
+5241 ! no topic
+5242 freizeit~0.6
+5243 kleidung
+5244 haus~0.6 essen~0.6
+5245 bildung beruf
+5246 +werkzeuge
+5247 haus wohnung~0.6
+5248 haus
+5249 sport~0.6
+5250 ! no topic
+5251 emotionen~0.6
+5253 +charakter~0.6
+5254 trinken
+5255 trinken~0.65
+5256 +geografie
+5257 ! no topic
+5258 finanzen
+5259 menschen
+5260 wirtschaft~0.6
+5261 verkehr~0.6 computer~0.6
+5262 +geografie~0.6
+5263 technologie~0.6
+5266 emotionen familie~0.6
+5267 emotionen~0.6
+5268 haus~0.6 +stadt~0.6
+5269 kleidung
+5270 gesundheit
+5272 zeit
+5273 kommunikation~0.6
+5274 natur~0.6
+5276 haus
+5277 kommunikation
+5278 sport
+5279 finanzen~0.6 +einkaufen~0.6
+5281 gesundheit freizeit
+5282 freizeit gesundheit~0.6
+5283 arbeit~0.6 freizeit~0.6
+5284 meerestiere
+5285 politik~0.6 natur~0.6
+5286 technologie~0.6
+5287 essen~0.6 technologie~0.6
+5288 wirtschaft~0.6 arbeit~0.6
+5289 wirtschaft arbeit~0.6
+5290 zeit freizeit~0.6
+5291 +charakter
+5293 verwaltung politik~0.6
+5297 kommunikation~0.6
+5299 emotionen +charakter~0.6
+5300 beruf natur~0.6
+5303 +wissenschaft~0.6
+5304 emotionen~0.6
+5305 technologie~0.6
+5306 politik~0.6
+5307 politik
+5308 ! no topic
+5309 +kultur~0.6
+5310 gesundheit emotionen
+5311 zeit arbeit~0.6
+5312 emotionen
+5313 +religion
+5314 ! no topic
+5315 +militaer~0.6 sport~0.6
+5316 politik~0.6 arbeit~0.6
+5317 familie finanzen~0.6
+5318 +militaer~0.6
+5319 politik
+5320 arbeit~0.6
+5321 verkehr reisen~0.6
+5322 menschen
+5323 essen
+5324 +religion~0.6
+5325 freizeit~0.6
+5327 verkehr gesundheit~0.6
+5329 voegel essen~0.6
+5330 bildung~0.6 +medien~0.6
+5331 bildung +wissenschaft
+5332 +wissenschaft~0.6
+5333 +religion
+5334 +religion +geografie~0.6
+5335 umwelt~0.6
+5336 +religion
+5337 +religion
+5338 ! no topic
+5340 wildtiere
+5341 sport freizeit
+5343 essen natur~0.6
+5344 politik~0.6
+5345 +medien~0.6
+5346 kommunikation verwaltung~0.6
+5347 +geografie
+5348 wirtschaft
+5349 emotionen~0.6
+5350 +kultur
+5351 +kultur
+5352 freizeit~0.6
+5353 wetter
+5354 wetter
+5355 ! no topic
+5356 +einkaufen
+5357 gesundheit beruf
+5358 gesundheit finanzen~0.6
+5359 finanzen
+5360 ! no topic
+5362 freizeit~0.6
+5363 +recht~0.6
+5364 politik +gesellschaft~0.6
+5365 software it
+5366 software computer~0.6
+5367 familie~0.6 menschen~0.6
+5370 sport~0.6
+5371 insekten
+5372 bildung
+5373 wildtiere
+5374 sport
+5375 +wissenschaft natur~0.6
+5376 essen gesundheit
+5378 +kultur
+5379 tiere
+5381 +medien
+5382 +religion
+5383 wirtschaft finanzen
+5384 gesundheit~0.6
+5386 gesundheit
+5388 ! no topic
+5389 ! no topic
+5390 kommunikation~0.6
+5391 sport~0.6
+5393 +charakter
+5394 emotionen~0.6 +charakter~0.6
+5396 zeit
+5397 finanzen~0.6
+5398 sport
+5399 gesundheit~0.6 umwelt~0.6
+5400 politik

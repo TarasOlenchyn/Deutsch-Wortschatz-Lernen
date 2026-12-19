@@ -1,0 +1,266 @@
+5701 familie
+5702 zeit~0.6
+5703 essen
+5704 insekten~0.6
+5705 +farben
+5706 beruf reisen~0.6
+5707 gesundheit
+5708 technologie~0.6
+5710 freizeit reisen~0.6
+5711 umwelt wohnung~0.6
+5712 haus~0.6
+5713 familie
+5714 essen
+5715 finanzen
+5716 essen
+5717 kommunikation emotionen~0.6
+5718 familie
+5719 verkehr
+5720 internet kommunikation
+5722 ! no topic
+5723 wetter~0.6 gesundheit~0.6
+5724 haus~0.6 gesundheit~0.6
+5725 bildung beruf~0.6
+5726 gesundheit kommunikation~0.6
+5727 familie
+5728 verkehr +stadt
+5730 gesundheit~0.6
+5731 gesundheit
+5732 haus umwelt~0.6
+5733 essen~0.6 +pflanzen~0.6
+5734 familie beruf~0.6
+5735 zeit~0.6
+5736 umwelt
+5737 zeit
+5738 haus~0.6
+5739 kleidung~0.6
+5740 +charakter finanzen~0.6
+5741 verkehr
+5742 gesundheit
+5743 wetter
+5745 finanzen +einkaufen~0.6
+5746 +koerper~0.6
+5747 wetter
+5748 finanzen
+5749 wetter
+5750 verkehr reisen~0.6
+5751 zeit
+5753 haus wohnung~0.6
+5754 bildung
+5755 gesundheit haus~0.6
+5756 gesundheit verkehr
+5757 kleidung
+5758 gesundheit~0.6
+5761 +charakter~0.6
+5762 verkehr
+5763 essen
+5764 familie
+5765 emotionen
+5766 reisen freizeit~0.6
+5767 ! no topic
+5768 +einkaufen
+5769 trinken
+5770 zeit~0.6
+5771 bildung politik~0.6
+5772 zeit politik~0.6
+5773 wohnung~0.6
+5774 finanzen~0.6
+5776 reisen
+5777 gesundheit
+5778 kommunikation bildung~0.6
+5779 kleidung
+5780 gesundheit
+5781 verkehr
+5782 finanzen
+5783 trinken haus~0.6
+5784 freizeit bildung~0.6
+5785 verkehr reisen~0.6
+5786 internet computer
+5787 finanzen familie~0.6
+5788 essen
+5790 essen
+5791 essen
+5792 +medien +einkaufen~0.6
+5793 +charakter
+5795 beruf bildung~0.6
+5796 haus~0.6
+5797 reisen
+5799 reisen +stadt
+5800 wetter
+5801 wildtiere
+5803 wildtiere
+5804 kommunikation verkehr~0.6
+5805 technologie freizeit~0.6
+5806 kleidung
+5807 +charakter
+5808 reisen
+5810 reisen
+5811 familie
+5812 wetter
+5813 gesundheit
+5814 bildung
+5816 +koerper~0.6
+5817 +koerper~0.6
+5818 ! no topic
+5819 verwaltung~0.6
+5820 kommunikation freizeit~0.6
+5821 essen haus~0.6
+5823 finanzen
+5824 verkehr sport freizeit~0.6
+5826 +einkaufen
+5827 kommunikation
+5829 finanzen
+5832 +farben
+5833 essen
+5834 essen
+5835 verkehr finanzen~0.6
+5836 +koerper~0.6
+5838 umwelt verkehr
+5839 ! no topic
+5840 reisen
+5843 verkehr reisen
+5844 +einkaufen gesundheit~0.6
+5845 trinken
+5846 +koerper~0.6
+5847 haus
+5848 hardware computer
+5849 finanzen
+5850 kommunikation~0.6
+5851 familie
+5852 emotionen
+5853 +charakter
+5854 trinken
+5856 arbeitsmarkt arbeit~0.6
+5857 ! no topic
+5858 zeit verwaltung~0.6
+5859 bildung
+5861 essen
+5862 trinken
+5863 finanzen
+5865 beruf bildung~0.6
+5866 gesundheit
+5867 +charakter kommunikation~0.6
+5868 kleidung
+5869 +charakter
+5870 beruf kommunikation
+5872 gesundheit
+5873 freizeit gesundheit~0.6
+5874 reisen
+5875 sport beruf
+5876 gesundheit
+5877 essen
+5878 haus~0.6
+5879 familie
+5880 essen
+5882 trinken
+5883 +einkaufen
+5884 kleidung
+5885 +medien wirtschaft~0.6
+5886 freizeit essen~0.6
+5887 familie verwaltung
+5888 emotionen~0.6
+5889 zeit
+5891 ! function word
+5892 kommunikation emotionen~0.6
+5893 essen
+5894 gesundheit
+5895 emotionen
+5896 essen
+5897 essen~0.6 finanzen~0.6
+5898 tiere
+5899 freizeit
+5901 essen
+5902 ! no topic
+5903 kleidung~0.6
+5904 familie
+5905 bildung kommunikation~0.6
+5906 familie
+5907 essen arbeitsplatz~0.6
+5908 computer
+5909 haus essen~0.6
+5910 haus~0.6
+5911 verkehr~0.6
+5912 zeit
+5913 wetter
+5914 insekten
+5915 kommunikation
+5916 bildung zeit~0.6
+5917 buero bildung~0.6
+5918 umwelt~0.6 haus~0.6
+5920 essen
+5921 wetter
+5922 essen
+5923 familie
+5924 haus
+5925 technologie haus~0.6
+5926 wetter
+5927 arbeitsvertrag arbeit~0.6
+5928 familie haus
+5929 arbeitsmarkt verwaltung
+5930 beruf +recht~0.6
+5931 haus~0.6
+5932 essen
+5933 essen
+5934 haus umwelt~0.6
+5935 emotionen~0.6
+5936 reisen verkehr
+5937 wohnung
+5938 verwaltung familie~0.6
+5939 kommunikation
+5940 ! no topic
+5942 +medien +einkaufen~0.6
+5943 reisen essen~0.6
+5944 kommunikation~0.6
+5945 beruf kommunikation
+5946 verkehr
+5947 +farben
+5949 verwaltung
+5950 trinken
+5951 kommunikation
+5952 ! no topic
+5953 +einkaufen finanzen~0.6
+5954 gesundheit
+5955 buero bildung~0.6
+5956 ! no topic
+5958 essen
+5959 haus~0.6
+5960 trinken freizeit~0.6
+5961 gesundheit
+5962 verkehr
+5963 umwelt~0.6 finanzen~0.6
+5964 familie
+5965 haus~0.6
+5966 essen
+5967 bildung reisen
+5968 +charakter emotionen~0.6
+5969 bildung kommunikation
+5970 +einkaufen~0.6
+5971 essen
+5972 ! no topic
+5973 wohnung~0.6 emotionen~0.6
+5974 politik verwaltung reisen~0.6
+5975 familie
+5976 kommunikation
+5978 essen
+5979 gesundheit beruf
+5980 kleidung~0.6
+5981 haus
+5982 wohnung +gesellschaft~0.6
+5983 kommunikation
+5984 gesundheit
+5985 +recht
+5986 gesundheit
+5987 umwelt
+5988 haus
+5989 +charakter~0.6
+5990 buero bildung~0.6
+5991 natur +pflanzen
+5992 +koerper
+5993 haus wohnung~0.6
+5994 haus
+5995 verkehr
+5996 verkehr~0.6
+5997 gesundheit~0.6
+5998 gesundheit~0.6
+5999 bildung buero~0.6
+6000 essen

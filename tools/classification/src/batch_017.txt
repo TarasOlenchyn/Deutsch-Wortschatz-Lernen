@@ -1,0 +1,255 @@
+4801 verkehr~0.65
+4802 reisen
+4803 +farben
+4804 zeit
+4805 voegel essen~0.6
+4806 bildung
+4808 familie
+4809 finanzen~0.6
+4810 essen
+4811 zeit +religion
+4812 essen gesundheit
+4813 +charakter
+4815 gesundheit
+4816 essen
+4818 +charakter~0.6
+4820 hardware technologie~0.6
+4822 wetter
+4823 +charakter
+4826 gesundheit~0.65
+4827 kleidung~0.6 freizeit~0.6
+4828 verkehr technologie~0.6
+4830 essen
+4831 essen
+4832 +charakter
+4833 voegel~0.6
+4834 essen
+4837 haus~0.6
+4840 natur~0.6 +pflanzen
+4841 haus essen~0.6
+4842 haus
+4843 voegel
+4844 verkehr
+4845 essen
+4846 verkehr
+4847 essen
+4848 beruf essen
+4849 reisen
+4850 wetter~0.6
+4851 tiere
+4852 +geografie~0.6
+4853 essen
+4854 verkehr
+4855 kommunikation
+4856 freizeit
+4857 essen
+4858 verkehr
+4859 verkehr
+4860 freizeit~0.6
+4862 essen
+4863 kleidung~0.6 +koerper~0.6
+4864 essen
+4865 wildtiere
+4866 haus~0.6
+4867 kleidung
+4868 sport freizeit
+4869 gesundheit
+4870 technologie~0.6 +militaer~0.6
+4871 essen
+4872 gesundheit beruf
+4873 verkehr reisen~0.65
+4874 +materialien~0.6
+4875 haus wohnung
+4876 essen gesundheit~0.6
+4877 technologie~0.6
+4878 kommunikation
+4879 buero kommunikation~0.65
+4880 verkehr
+4881 verkehr
+4882 zeit~0.6
+4883 kommunikation verwaltung~0.6
+4884 essen
+4885 essen +einkaufen
+4886 finanzen
+4887 trinken
+4888 verkehr
+4889 gesundheit
+4890 technologie~0.6
+4893 buero computer~0.6
+4894 hardware buero~0.6
+4895 haus essen~0.6
+4896 familie
+4897 essen
+4898 zeit
+4899 essen
+4900 sport
+4901 essen
+4902 verkehr
+4903 kommunikation
+4904 zeit haus~0.6
+4905 reisen verkehr
+4906 emotionen +charakter~0.6
+4907 kleidung
+4908 bildung freizeit~0.6
+4909 +religion familie~0.6
+4910 haus wohnung
+4911 +werkzeuge
+4912 essen
+4913 gesundheit
+4914 verkehr~0.6
+4915 familie
+4916 +einkaufen
+4917 wetter~0.6
+4918 ! no topic
+4919 freizeit~0.6
+4920 emotionen
+4921 freizeit
+4922 +einkaufen~0.6
+4923 verkehr~0.65
+4926 +einkaufen
+4927 emotionen gesundheit~0.6
+4929 kommunikation~0.6 emotionen~0.6
+4930 natur wetter~0.6 zeit~0.6
+4932 emotionen
+4933 zeit~0.6
+4935 technologie~0.6
+4936 kommunikation
+4937 menschen arbeit~0.6
+4938 kommunikation~0.6 bildung~0.6
+4939 gesundheit
+4940 +recht +militaer~0.6
+4941 +recht~0.6
+4942 freizeit~0.6
+4943 gesundheit~0.6
+4944 familie
+4945 freizeit~0.6 +religion~0.6
+4946 voegel
+4947 +recht
+4948 +charakter
+4949 +charakter
+4950 haus wohnung~0.6
+4951 bildung
+4952 kleidung
+4953 verwaltung menschen~0.6
+4954 +recht
+4956 +recht
+4957 +recht
+4958 menschen~0.6
+4959 +gesellschaft~0.6
+4961 emotionen wetter~0.6
+4966 kommunikation
+4967 kommunikation~0.6
+4968 tiere
+4969 familie
+4970 gesundheit freizeit~0.6
+4971 natur
+4972 zeit
+4974 ! no topic
+4975 kommunikation
+4976 +charakter
+4977 +charakter
+4978 +charakter bildung~0.6
+4979 technologie hardware~0.6
+4980 emotionen
+4981 bildung
+4983 wirtschaft computer~0.6
+4984 wirtschaft computer~0.6
+4985 essen
+4986 essen
+4987 kleidung~0.6 sport~0.6
+4988 umwelt
+4989 zeit
+4990 politik~0.6
+4991 gesundheit emotionen~0.6
+4992 arbeit~0.6
+4995 politik
+4996 kleidung
+4998 natur~0.6
+5000 emotionen
+5001 wirtschaft finanzen
+5002 ! no topic
+5003 essen trinken~0.6
+5004 +koerper
+5005 +koerper
+5006 +koerper
+5007 +recht~0.6 +religion~0.6
+5008 familie
+5009 freizeit~0.6
+5010 +religion
+5011 +recht
+5012 emotionen
+5013 essen~0.6
+5014 +charakter
+5016 natur +pflanzen
+5017 natur +pflanzen
+5018 natur
+5019 natur +pflanzen
+5020 ! no topic
+5021 haus wohnung~0.6
+5022 haus~0.6 +materialien~0.6
+5025 bildung
+5026 freizeit finanzen~0.6
+5027 +kultur
+5029 essen
+5031 familie finanzen~0.6 +recht
+5032 beruf +recht
+5033 +recht familie~0.6
+5034 finanzen~0.6 verwaltung~0.6
+5036 hardware technologie
+5037 umwelt
+5038 umwelt technologie~0.6
+5041 kommunikation~0.6
+5042 haustiere~0.6
+5044 technologie~0.6 +einkaufen~0.6
+5045 arbeit menschen~0.6
+5046 haus +stadt
+5047 gesundheit
+5048 emotionen~0.6
+5049 zeit
+5050 software internet~0.65
+5051 verkehr reisen
+5052 wirtschaft~0.6
+5053 verkehr
+5054 finanzen~0.6
+5055 +recht~0.6
+5057 kommunikation
+5058 essen~0.6
+5059 sport~0.6
+5061 arbeit~0.6 +charakter~0.6
+5062 +gesellschaft +charakter~0.6
+5063 gesundheit finanzen verwaltung~0.6
+5064 +recht
+5065 emotionen
+5066 arbeit~0.6
+5067 +medien
+5068 kommunikation~0.6 buero~0.6
+5069 finanzen +einkaufen
+5070 internet
+5071 ! no topic
+5072 politik~0.6
+5073 wirtschaft finanzen
+5074 wirtschaft politik
+5076 menschen~0.6
+5077 emotionen~0.6
+5078 ! no topic
+5079 +medien +kultur
+5081 politik verwaltung
+5082 +militaer
+5083 +militaer
+5084 ! no topic
+5085 sport~0.6 +militaer~0.6
+5086 sport
+5087 freizeit zeit~0.6
+5088 gesundheit +koerper
+5089 finanzen beruf~0.6
+5090 voegel essen~0.6
+5091 politik wirtschaft~0.6
+5092 +religion
+5093 finanzen~0.6 +recht~0.6
+5094 kommunikation~0.6 verkehr~0.6
+5095 ! no topic
+5096 computer~0.6 buero~0.6
+5097 ! no topic
+5098 +wissenschaft umwelt~0.6
+5099 +charakter~0.6
+5100 kommunikation

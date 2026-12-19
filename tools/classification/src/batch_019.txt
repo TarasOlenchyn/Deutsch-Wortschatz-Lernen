@@ -1,0 +1,248 @@
+5401 kleidung~0.6 freizeit~0.6
+5402 +kultur emotionen~0.6
+5403 kommunikation~0.6 politik~0.6
+5404 haus~0.6 sport~0.6
+5405 gesundheit~0.6
+5407 +recht
+5408 ! no topic
+5409 finanzen arbeit~0.6
+5410 +einkaufen
+5411 ! no topic
+5412 +kultur
+5413 arbeitsplatz
+5414 +recht
+5417 wirtschaft
+5418 ! no topic
+5419 +charakter~0.6
+5420 +kultur +medien~0.6
+5421 +kultur
+5422 +recht familie~0.6
+5423 emotionen
+5424 gesundheit
+5425 tiere
+5426 haustiere~0.6 tiere~0.6
+5427 freizeit +kultur~0.6
+5428 wirtschaft
+5429 +geografie
+5430 +charakter
+5431 gesundheit
+5432 technologie
+5433 wetter~0.6
+5434 natur trinken~0.6
+5435 natur~0.6
+5436 ! no topic
+5437 +recht politik~0.6
+5438 ! no topic
+5439 menschen
+5440 +recht
+5441 haus~0.6 +einkaufen~0.6
+5442 +geografie~0.6
+5443 menschen
+5444 ! no topic
+5445 arbeitsplatz~0.6
+5446 freizeit reisen~0.6
+5447 sport gesundheit~0.6
+5448 sport~0.6 gesundheit~0.6
+5449 emotionen~0.6
+5450 gesundheit
+5451 essen
+5452 haus wohnung~0.6
+5453 essen gesundheit~0.6
+5454 essen gesundheit~0.6
+5455 gesundheit
+5456 gesundheit
+5458 gesundheit
+5459 beruf bildung~0.6
+5460 tiere
+5461 +charakter
+5462 kleidung
+5463 politik
+5464 +geografie~0.6
+5465 haus
+5467 sport
+5468 +geografie~0.6 politik~0.6
+5470 tiere~0.6
+5471 ! no topic
+5472 zeit
+5474 +charakter
+5475 ! no topic
+5476 +geografie
+5477 +charakter
+5479 ! no topic
+5482 wirtschaft
+5483 haus technologie~0.6
+5484 wohnung
+5485 finanzen
+5486 politik +gesellschaft~0.6
+5487 ! no topic
+5488 +materialien
+5489 wohnung menschen~0.6
+5490 sport
+5492 +charakter
+5493 kommunikation
+5494 ! no topic
+5495 ! no topic
+5497 ! no topic
+5498 emotionen +charakter
+5500 +recht wildtiere~0.6
+5501 beruf
+5503 politik~0.6
+5504 essen natur
+5505 +militaer~0.6
+5506 freizeit~0.6
+5507 kommunikation~0.6 freizeit~0.6
+5508 +recht
+5509 kommunikation
+5511 politik
+5512 +recht
+5513 kommunikation +recht~0.6
+5514 zeit~0.6 freizeit~0.6
+5515 ! no topic
+5516 kleidung~0.6 +materialien~0.6
+5517 finanzen
+5519 bildung internet~0.6
+5520 natur wirtschaft~0.6
+5521 gesundheit
+5522 +recht~0.6 technologie~0.6
+5523 ! no topic
+5524 +recht
+5525 +religion
+5526 essen
+5527 essen~0.6
+5528 ! no topic
+5529 politik~0.6
+5530 haustiere
+5532 +recht~0.6
+5533 kommunikation
+5534 verkehr wohnung~0.6
+5535 emotionen
+5536 verkehr +stadt
+5537 +werkzeuge~0.6 technologie~0.6
+5538 ! no topic
+5540 zeit~0.6
+5541 freizeit~0.6 +kultur~0.6
+5542 bildung beruf arbeitsmarkt~0.6
+5543 ! no topic
+5544 +geografie
+5545 finanzen
+5546 ! no topic
+5547 kommunikation
+5548 haus~0.6 arbeit~0.6
+5549 gesundheit
+5550 +medien
+5552 arbeitsmarkt
+5553 haus~0.6
+5555 haus~0.6 familie~0.6
+5556 arbeit
+5557 +charakter~0.6
+5559 kommunikation~0.6
+5560 verkehr
+5562 menschen
+5563 zeit
+5564 +geografie bildung
+5566 +geografie
+5568 +wissenschaft
+5574 kommunikation
+5575 kommunikation +charakter~0.6
+5576 emotionen
+5577 emotionen
+5580 +kultur~0.6
+5581 bildung +wissenschaft~0.6
+5585 verkehr reisen~0.6
+5588 emotionen
+5589 familie wohnung~0.6
+5590 natur +geografie~0.6
+5591 verkehr
+5596 +wissenschaft
+5597 ! no topic
+5598 emotionen~0.6
+5599 wohnung
+5601 beruf kommunikation
+5602 bildung
+5603 +wissenschaft bildung~0.6
+5605 +medien~0.6
+5607 bildung bewerbung~0.6
+5608 +wissenschaft
+5609 meerestiere natur~0.6
+5610 beruf essen
+5612 ! no topic
+5613 verkehr
+5615 arbeitsvertrag arbeit~0.6
+5616 bildung
+5617 gesundheit haus~0.6
+5619 bildung kommunikation~0.6
+5620 essen
+5621 kommunikation
+5622 essen
+5623 gesundheit
+5624 reisen verkehr
+5625 gesundheit
+5626 finanzen~0.6 +charakter~0.6
+5627 essen
+5628 +werkzeuge
+5629 wetter +medien~0.6
+5630 essen
+5631 ! no topic
+5632 emotionen
+5633 +charakter finanzen~0.6
+5634 essen
+5635 finanzen
+5636 gesundheit
+5637 familie
+5638 gesundheit~0.6 haus~0.6
+5639 gesundheit~0.6
+5640 essen freizeit~0.6
+5641 ! no topic
+5642 emotionen reisen~0.6
+5643 +charakter
+5644 verwaltung~0.6
+5645 freizeit +medien
+5646 wetter~0.6
+5647 gesundheit~0.6 +koerper~0.6
+5648 ! no topic
+5649 gesundheit
+5650 reisen
+5651 bildung
+5652 freizeit
+5653 ! no topic
+5654 voegel
+5655 gesundheit
+5656 familie
+5657 haus
+5658 ! no topic
+5659 gesundheit
+5661 beruf essen~0.6
+5662 finanzen
+5663 gesundheit
+5664 kommunikation
+5666 reisen
+5667 gesundheit~0.6
+5668 reisen freizeit
+5669 kommunikation
+5670 bewerbung
+5671 zeit
+5672 ! no topic
+5673 verkehr
+5675 technologie~0.6
+5676 sport~0.6
+5677 essen
+5678 essen
+5679 essen
+5680 kleidung~0.6
+5681 +charakter
+5682 ! no topic
+5683 +charakter
+5684 beruf technologie~0.6
+5685 tiere
+5686 ! no topic
+5687 gesundheit
+5688 buero hardware~0.6
+5690 ! no topic
+5691 verkehr essen~0.6
+5693 gesundheit
+5694 wildtiere
+5695 +charakter
+5696 computer~0.6
+5697 wohnung
+5698 essen
+5700 freizeit +kultur
