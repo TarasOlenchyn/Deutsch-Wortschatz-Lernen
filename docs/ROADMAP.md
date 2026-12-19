@@ -10,7 +10,7 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 4 | FSRS engine, Active Recall, voice, migration | done (live; RLS PASS; import dialog and voice not checked on real data/device) |
 | 5 | My Progress | done (live; RLS PASS; second real device not tested, simulated by clearing local data) |
 | 6 | Leaderboard | done (live; points + RLS tests PASS; formula in SCORING.md) |
-| 7 | Admin users | — |
+| 7 | Admin users | done (live; migration applied; anon → 42501 checked; `admin_rpc.sql` to be run by Taras) |
 | 8 | Tags and classification | — |
 | 8b | Data enrichment (IPA, examples) | — |
 | 9 | Full i18n, navigation, branding, performance | — |

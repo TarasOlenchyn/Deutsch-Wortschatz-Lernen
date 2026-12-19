@@ -241,3 +241,46 @@
 
 **Needs Taras**
 - Nothing required. Optional: in «Акаунт», untick «Показувати мене в таблиці лідерів» and open «Рейтинг» — you should see your position with the note that others don't see you.
+
+## Session 7 — Admin users (2026-12-18 / 2026-12-19)
+
+Started in one session (stopped on a usage limit after commit `e98f601`), finished in a second one.
+
+**Done**
+- Migration `20261218210000_admin_users.sql`:
+  - `admin_audit_log` (append-only: UPDATE/DELETE refused by trigger; RLS: admins select only; no write grants; rows only from the RPCs; kept when an account is deleted).
+  - Trigger `profiles_keep_admin`: the last active admin can never be demoted or deactivated, whatever the path (RPC, SQL editor, two admins at once) → `DW002`.
+  - `admin_list_users` (server-side search by e-mail/name/id, filters role/status/corpus/registration date/activity, sort by date/last login/learned/points, paging; columns per PROMPTS.md incl. week/month/all-time positions), `admin_user_detail` (account, stats, daily series, word lists, review history, ranking, audit rows), `admin_set_status`, `admin_set_role` (self-action → `DW001`, last admin → `DW002`, admin rows locked against races, audit row only when something changed), `admin_audit_list`, `admin_corpus_stats` (users and average progress per corpus).
+  - Every `admin_*` function: SECURITY DEFINER, `search_path = ''`, EXECUTE for `authenticated` only, `is_admin()` check → 42501. E-mail / last sign-in are read from `auth.users` inside them only; no hash or token leaves them.
+- Admin UI, lazy-loaded (`import()` per page): Users list with filters and paging, user detail (stats, chart, words, history, audit, confirm dialogs for status/role), Audit log page, Corpus analytics page. i18n uk + en; `js/core/errors.js` maps DW001/DW002.
+- Deactivated accounts: already blocked from writing progress and hidden from the leaderboard by session 4/6 (`is_active()`, `apply_review`, `leaderboard()`); the test checks it again through the admin action.
+- Second session: `isAdmin()` in the router now retries once after 400 ms and, if the check itself fails twice, shows «Не вдалося відкрити сторінку» instead of «Немає доступу». Cause of the transient «no access» seen on the audit page: any failed `is_admin` request (network blip, expired token being refreshed) used to be shown as "not an admin". Not reproduced on demand (it is a race); the change only affects the error path, the database still decides access.
+- `docs/SCHEMA.md` §2.8/§3 brought in line with the migration (nullable `actor_id`, keep-admin trigger, `admin_audit_list`, `admin_corpus_stats`, error codes).
+
+**Files changed**
+- New: `supabase/migrations/20261218210000_admin_users.sql`, `supabase/tests/admin_rpc.sql`, `js/admin/common.js`, `js/admin/user.js`, `js/admin/audit.js`, `js/admin/analytics.js`.
+- Changed: `js/admin/users.js`, `js/admin/nav.js`, `js/core/errors.js`, `js/core/i18n.js` (`VERSION = '6'`), `js/core/router.js`, `js/main.js`, `css/style.css` (`?v=8`), `i18n/uk.json`, `i18n/en.json`, `index.html` (`main.js?v=11`), `sw.js` (`CACHE = 'wortschatz-v15'`), `docs/SCHEMA.md`, `docs/ROADMAP.md`, `docs/PROGRESS.md`.
+
+**Migrations**: `20261218210000_admin_users.sql` — applied on the linked project (checked 2026-12-19 with `supabase migration list --linked`: local = remote for all 10 migrations).
+
+**Tests run**
+- Public API with the publishable key (anon): `admin_list_users`, `admin_corpus_stats`, `admin_audit_list` → **42501** permission denied.
+- Read-only query on the live DB: 0 leftover test users (`admtest-%`), 0 audit rows, 1 active admin.
+- `supabase/tests/admin_rpc.sql` (11 groups: anon and regular user get 42501 on every admin RPC and cannot touch the audit log; list filters/sort/paging/no secret columns; detail; self-action refused; status change + audit + deactivated user cannot review and leaves the board; grant/revoke admin; last admin cannot be demoted or deactivated; audit log append-only and kept on deletion; corpus stats; all rolled back): **not run in session 7** — Supabase CLI 3.7.0 now refuses SQL on the production project from an agent without the owner's confirmation. See Needs Taras.
+- Local (python http.server, anonymous): `#admin/audit` → `#login/admin/audit`, no console errors.
+
+**Open issues**
+- `admin_rpc.sql` still to be run (Needs Taras 1).
+- Admin pages were not clicked through live as Taras in the second session (no access to his signed-in browser while he was away).
+- Desktop nav crowding with «Адмін» (from session 6) — session 9.
+
+**Needs Taras**
+1. Запустити SQL-тест адмін-функцій (він нічого не залишає в базі — усе відкочується):
+   1. Відкрийте https://supabase.com/dashboard → проєкт **Deutsch Wortschatz lernen** → ліворуч **SQL Editor** → **New query** (або «+»).
+   2. У VS Code / Блокноті відкрийте файл `supabase/tests/admin_rpc.sql`, виділіть усе (Ctrl+A), скопіюйте (Ctrl+C) і вставте в поле запиту (Ctrl+V).
+   3. Натисніть **Run** (Ctrl+Enter). Якщо з'явиться попередження про «destructive operations», натисніть **Run query**.
+   4. Очікуваний результат: унизу повідомлення `admin_rpc: PASS` (у вкладці Results або Messages). Якщо бачите `FAIL …` — скопіюйте текст помилки і надішліть мені.
+   - Альтернатива в терміналі (PowerShell, у папці проєкту): `supabase db query --remote --yes -f supabase/tests/admin_rpc.sql` — очікувано `admin_rpc: PASS`.
+2. Запушити: `git push` (у папці проєкту), коли захочете, щоб зміни з'явилися на сайті.
+3. Після пушу (через 1–2 хв) відкрийте сайт, увійдіть, натисніть «Адмін» → «Користувачі», «Журнал», «Аналітика» — кожна сторінка має відкритися без «Немає доступу». Якщо щось не так — напишіть, що саме бачите.
+

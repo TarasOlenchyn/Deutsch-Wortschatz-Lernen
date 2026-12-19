@@ -40,9 +40,17 @@ function markNav(name, arg) {
   });
 }
 
+/** true / false from the database; null when the check itself failed twice. */
 async function isAdmin() {
-  const { data, error } = await supabase.rpc('is_admin');
-  return !error && data === true;
+  // One retry after a short pause: a single failed request (network, token refresh)
+  // must not show "no access" to an admin. The database still checks every admin RPC.
+  for (let i = 0; i < 2; i++) {
+    if (i) await new Promise(r => setTimeout(r, 400));
+    const { data, error } = await supabase.rpc('is_admin');
+    if (!error) return data === true;
+    console.warn('is_admin', error);
+  }
+  return null;
 }
 
 export async function refresh() {
@@ -62,10 +70,14 @@ export async function refresh() {
   const st = getState();
   if (def.auth && !st.session) { navigate('#login/' + name + (arg ? '/' + arg : ''), { replace: true }); return; }
   if (def.guest && st.session) { navigate('#account', { replace: true }); return; }
-  if (def.admin && !(await isAdmin())) {
+  if (def.admin) {
+    const ok = await isAdmin();
     if (token !== seq) return;
-    root.innerHTML = `<div class="auth-wrap"><div class="card"><h1>${esc(t('admin.forbiddenTitle'))}</h1><p class="muted">${esc(t('admin.forbidden'))}</p></div></div>`;
-    return;
+    if (ok === null) { root.innerHTML = `<div class="empty">${esc(t('err.loadView'))}</div>`; return; }
+    if (!ok) {
+      root.innerHTML = `<div class="auth-wrap"><div class="card"><h1>${esc(t('admin.forbiddenTitle'))}</h1><p class="muted">${esc(t('admin.forbidden'))}</p></div></div>`;
+      return;
+    }
   }
 
   let mod;

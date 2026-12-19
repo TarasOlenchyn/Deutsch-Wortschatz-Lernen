@@ -166,7 +166,7 @@ Indexes: `(vocab_id, at desc)`, `(actor_id, at desc)`, `(at desc)`.
 
 ### 2.8 `admin_audit_log` (append-only, session 7)
 
-`id bigint identity PK`, `actor_id uuid not null`, `target_user_id uuid null`, `action text not null` (`set_status`, `set_role`, …), `details jsonb`, `at timestamptz default now()`. FKs to `profiles on delete set null`. Index `(target_user_id, at desc)`, `(at desc)`.
+`id bigint identity PK`, `actor_id uuid null` (nullable so audit rows survive account deletion), `target_user_id uuid null`, `action text not null` (`set_status`, `set_role`), `details jsonb` (< 4 KB), `at timestamptz default now()`. FKs to `profiles on delete set null`. Indexes `(target_user_id, at desc)`, `(at desc)`, `(actor_id, at desc)`. UPDATE/DELETE refused by trigger. Trigger `profiles_keep_admin` on `profiles`: the last active admin can never be demoted or deactivated, on any path (DW002).
 
 ### 2.9 `tags`, `tag_parents`
 
@@ -214,7 +214,8 @@ PK `(vocab_id, tag_id)`. Indexes: `(tag_id)`, `(status) where status <> 'verifie
 | `my_leaderboard_position(p_period text default 'week')` | SECURITY DEFINER, stable | authenticated | own row even if hidden: pos (NULL with 0 points or deactivated), numbers, visible, active, ranked, period_start |
 | `leaderboard_rows(p_period, p_include uuid)`, `leaderboard_since(p_period)` | SECURITY DEFINER / stable | rows: — (internal); since: all | shared rows of both boards (with user ids, so not callable by clients); period start, 22023 for an unknown period |
 | `admin_list_users(…)`, `admin_user_detail(uuid)` | SECURITY DEFINER | authenticated (checks `is_admin()`, raises 42501) | reads `auth.users` email / last_sign_in_at; never hashes or tokens |
-| `admin_set_status(uuid, account_status)`, `admin_set_role(uuid, app_role)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | refuses self-action and removing the last admin; writes `admin_audit_log` |
+| `admin_set_status(uuid, account_status, reason)`, `admin_set_role(uuid, app_role, reason)` | SECURITY DEFINER | authenticated (checks `is_admin()`) | refuses self-action (DW001) and removing the last admin (DW002); writes `admin_audit_log` |
+| `admin_audit_list(target, action, limit, offset)`, `admin_corpus_stats()` | SECURITY DEFINER | authenticated (checks `is_admin()`, raises 42501) | audit log page (paged, filters); users and average progress per corpus |
 | `vocab_delta(p_since, p_after_id, p_limit)` | SECURITY DEFINER, stable | anon, authenticated | client cache sync (ADR 0001): active rows with data, archived rows as id only, keyset on `(updated_at, id)` |
 | `vocab_fold(text)` | immutable | all | lower case, ß→ss, `unaccent`; used for `search_text` and admin search |
 | `admin_vocab_search(…)`, `admin_vocab_stats()`, `admin_vocab_history(id)` | SECURITY DEFINER | authenticated (checks `is_admin()`, raises 42501) | admin list views (all / proposed / incomplete / duplicates), counts, audit history |
