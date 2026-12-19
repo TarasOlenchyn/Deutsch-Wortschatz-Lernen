@@ -15,8 +15,15 @@ Maps PROMPTS.md sessions 2–10 to concrete tasks after the session-1 decisions 
 | 8b | Data enrichment (IPA, examples) | — |
 | 9 | Full i18n, navigation, branding, performance | done, live (merged 2026-12-19; Lighthouse mobile 100/100/100/100) |
 | 10 | Security pass and release | done, live (merged 2026-12-19; all SQL tests PASS, migration applied; two-user check waits for a second account) |
-| 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | in progress (own session/branch) |
+| 11 | Corpus pipeline by Claude Code, 20,000 words (Taras, 2026-12-18; after session 10) | done on branch `claude/eloquent-davinci-1aee29`, not applied (waits for Taras's go-ahead) |
 | 12 | UX simplification: one word list, one word card, «Як це працює», «Мої добірки» (Taras, 2026-12-19) | done, live (merged 2026-12-19; migrations applied, user_lists.sql + security.sql PASS) |
+
+## Platform principles (Taras, 2026-12-19)
+
+Every session is checked against these:
+1. **Continuous growth of the vocabulary** is the focus: every feature must help learn more words or keep them.
+2. **Simplicity and function**: a clear, simple UI; duplicate functions are removed, not added.
+3. **Easy progress tracking**: simple, clear reports — what is learned, what remains.
 
 ## Session 2 — Supabase foundation
 
@@ -107,6 +114,12 @@ Taras's architecture remark, to be done after sessions 7–10:
 Constraints that stay (CLAUDE.md): vocabulary IDs are never deleted or renumbered and learning progress is never dropped. A wrong "numbering" is therefore fixed in `freq_rank` (and the display order), never by changing `id`. Translations, ranks and grammar are not invented: uncertain data is marked for review. Destructive data operations need a backup first.
 
 To decide in this session (they touch earlier work): what happens to the admin vocabulary editor and CSV import (session 3), user word proposals (`propose_word`, custom words → proposals), the corpus choices 5k/7k/10k/15k/all (add 20k?), and the classification manager (session 8). Until then sessions 7–10 should not add new admin word-entry features.
+
+Decided with Taras (2026-12-19) and implemented on branch `claude/eloquent-davinci-1aee29` ([ADR 0007](adr/0007-dictionary-position.md), [CORPORA.md §5](CORPORA.md)):
+- `source_rank` (DeReWo line) + derived gap-free `freq_rank` (dictionary position); corpora mean "the N most frequent words of our dictionary".
+- Corpus choice TOP 20,000 added. New words with a Wiktionary Ukrainian translation go live flagged «не перевірено»; without one they wait as proposals.
+- Admin vocabulary editor: corrections only; CSV import and JSON export removed (`admin_vocab_import` revoked). `propose_word` and the classification of new words (session-8 process) stay.
+- Next: translations for the ~9,300 proposals without uk, classification of the new words, session 8b (IPA, examples).
 
 ## Session 12 — UX simplification (Taras, 2026-12-19)
 

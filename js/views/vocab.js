@@ -18,7 +18,7 @@ export const POS = ['Substantiv', 'Verb', 'Adjektiv', 'Adverb', 'Präposition', 
   'Interjektion', 'Numerale', 'Artikel', 'Partikel', 'Wendung'];
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'B2+', 'C1', 'C2'];
 export const STATUSES = ['all', 'learning', 'learned', 'new', 'due'];
-const CORPORA = [1000, 5000, 7000, 10000, 15000];
+const CORPORA = [1000, 5000, 7000, 10000, 15000, 20000];
 const ROW_H = 60;
 const OVERSCAN = 12;
 const LS_KEY = 'dwl.vocabFilter';

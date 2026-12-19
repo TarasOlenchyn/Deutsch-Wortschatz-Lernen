@@ -10,7 +10,7 @@ import { backupJson } from '../data/migrate.js';
 import * as progress from '../data/progress.js';
 import { opts, today } from './ui.js';
 
-const CORPORA = [5000, 7000, 10000, 15000];
+const CORPORA = [5000, 7000, 10000, 15000, 20000];
 
 async function corpusCounts() {
   if (navigator.onLine === false) return null;

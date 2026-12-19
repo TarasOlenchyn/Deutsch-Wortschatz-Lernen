@@ -10,31 +10,12 @@ import { POS, LEVELS, posLabel, lvlChip, headHtml, rankHtml } from '../views/voc
 import { adminNav } from './nav.js';
 
 const PAGE = 50;
-const CHUNK = 500;
 const FLAGS = ['uk', 'en', 'pos', 'level', 'article', 'plural', 'rank', 'ipa', 'example', 'forms'];
 const VIEWS = ['all', 'proposed', 'incomplete', 'duplicates'];
 const STATUSES = ['active', 'proposed', 'rejected', 'archived'];
 const EXPORT_FIELDS = ['id', 'lemma', 'article', 'plural', 'pos', 'level', 'importance', 'uk', 'en', 'alt_uk', 'alt_en',
   'ipa', 'praeteritum', 'perfekt', 'steigerung', 'rektion', 'example_de', 'example_uk', 'notes', 'freq_rank',
-  'freq_class', 'rank_source', 'unverified_fields', 'status', 'created_at', 'updated_at'];
-// Accepted import headers (lower case) → column. Includes the short names of the old words.json
-// and the columns of data/missing_top15000.tsv.
-const HEADERS = {
-  lemma: 'lemma', w: 'lemma', wort: 'lemma', word: 'lemma',
-  article: 'article', a: 'article', artikel: 'article',
-  plural: 'plural', p: 'plural',
-  pos: 'pos', t: 'pos', wortart: 'pos',
-  level: 'level', l: 'level', niveau: 'level',
-  importance: 'importance', h: 'importance',
-  uk: 'uk', en: 'en', alt_uk: 'alt_uk', alt_en: 'alt_en', ipa: 'ipa', aussprache: 'ipa',
-  praeteritum: 'praeteritum', prt: 'praeteritum', perfekt: 'perfekt', prf: 'perfekt',
-  steigerung: 'steigerung', stg: 'steigerung', rektion: 'rektion', rek: 'rektion',
-  example_de: 'example_de', bde: 'example_de', example_uk: 'example_uk', buk: 'example_uk',
-  notes: 'notes', no: 'notes', notiz: 'notes',
-  freq_rank: 'freq_rank', fr: 'freq_rank', rank: 'freq_rank', freq_class: 'freq_class', fk: 'freq_class',
-  rank_source: 'rank_source', unverified_fields: 'unverified_fields',
-};
-
+  'source_rank', 'freq_class', 'rank_source', 'unverified_fields', 'status', 'created_at', 'updated_at'];
 let S = null;
 
 const loc = () => (getLang() === 'en' ? 'en-GB' : 'uk-UA');
@@ -52,9 +33,7 @@ export async function render({ root }) {
   <div class="page-head"><div><h1>${esc(t('av.title'))}</h1><div class="muted small" id="av-stats">${esc(t('common.loading'))}</div></div>
     <div class="row">
       <button class="btn primary" id="av-new" type="button">${esc(t('av.new'))}</button>
-      <button class="btn" id="av-import" type="button">${esc(t('av.import'))}</button>
       <button class="btn" id="av-csv" type="button">${esc(t('av.exportCsv'))}</button>
-      <button class="btn" id="av-json" type="button">${esc(t('av.exportJson'))}</button>
     </div></div>
   <div class="seg av-views" role="tablist">${VIEWS.map(v => `<button type="button" role="tab" data-view="${v}" class="${v === 'all' ? 'on' : ''}">${esc(t('av.view.' + v))}</button>`).join('')}</div>
   <form class="card toolbar av-toolbar" id="av-filter" role="search">
@@ -87,9 +66,7 @@ export async function render({ root }) {
     S.f.view = b.dataset.view; S.page = 0; S.selected.clear(); loadPage();
   }));
   $('av-new').addEventListener('click', () => editWord(null));
-  $('av-import').addEventListener('click', importDialog);
-  $('av-csv').addEventListener('click', () => exportRows('csv'));
-  $('av-json').addEventListener('click', () => exportRows('json'));
+  $('av-csv').addEventListener('click', exportRows);
   $('av-unsel').addEventListener('click', () => { S.selected.clear(); paintTable(); });
   root.querySelectorAll('[data-bulk]').forEach(b => b.addEventListener('click', () => bulk(b.dataset.bulk)));
 
@@ -125,7 +102,7 @@ function searchQuery(f, opts) {
   else if (f.sort === 'id') q = q.order('id');
   else if (f.sort === 'updated') q = q.order('updated_at', { ascending: false }).order('id', { ascending: false });
   else if (f.view === 'duplicates') q = q.order('lemma').order('id');
-  else q = q.order('freq_rank', { ascending: true, nullsFirst: false }).order('id');
+  else q = q.order('source_rank', { ascending: true, nullsFirst: false }).order('id');
   return q;
 }
 
@@ -276,7 +253,7 @@ function editWord(w) {
         ${inp('rektion', t('vocab.f.rektion'), w.rektion, { span: true, attrs: ' lang="de"' })}
         ${inp('example_de', t('av.f.exampleDe'), w.example_de, { area: true, span: true, attrs: ' lang="de"' })}
         ${inp('example_uk', t('av.f.exampleUk'), w.example_uk, { area: true, span: true })}
-        ${inp('freq_rank', t('vocab.f.rank'), w.freq_rank, { type: 'number', attrs: ' min="1"' })}
+        ${inp('source_rank', t('av.f.sourceRank'), w.source_rank, { type: 'number', attrs: ' min="1"' })}
         ${inp('freq_class', t('av.f.freqClass'), w.freq_class, { type: 'number', attrs: ' min="0" max="40"' })}
         ${sel('rank_source', t('av.f.rankSource'), w.rank_source, [['', '—'], ['derewo', 'DeReWo'], ['derived', t('av.rank.derived')], ['manual', t('av.rank.manual')]])}
         ${inp('notes', t('vocab.f.notes'), w.notes, { area: true, span: true })}
@@ -301,7 +278,7 @@ function editWord(w) {
     const fd = new FormData(form);
     const p = {};
     for (const k of ['lemma', 'article', 'plural', 'pos', 'level', 'importance', 'uk', 'en', 'ipa', 'praeteritum',
-      'perfekt', 'steigerung', 'rektion', 'example_de', 'example_uk', 'notes', 'freq_rank', 'freq_class', 'rank_source']) {
+      'perfekt', 'steigerung', 'rektion', 'example_de', 'example_uk', 'notes', 'source_rank', 'freq_class', 'rank_source']) {
       const v = String(fd.get(k) ?? '').trim();
       p[k] = v === '' ? null : v;
     }
@@ -351,156 +328,9 @@ function fmtVal(v) {
   return s.length > 120 ? s.slice(0, 117) + '…' : s;
 }
 
-// ---- Import (CSV / TSV) -------------------------------------------------------------
-
-/** RFC 4180-style parser (quotes, doubled quotes, CR/LF). */
-export function parseDelimited(text, delim) {
-  const rows = [];
-  let row = [], field = '', q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) {
-      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; } else field += c;
-    } else if (c === '"' && field === '') q = true;
-    else if (c === delim) { row.push(field); field = ''; }
-    else if (c === '\n' || c === '\r') {
-      if (c === '\r' && text[i + 1] === '\n') i++;
-      row.push(field); field = '';
-      if (row.some(x => x !== '')) rows.push(row);
-      row = [];
-    } else field += c;
-  }
-  row.push(field);
-  if (row.some(x => x !== '')) rows.push(row);
-  return rows;
-}
-
-function toImportRows(text) {
-  text = text.replace(/^\uFEFF/, '');
-  const first = text.split(/\r?\n/, 1)[0] || '';
-  const delim = first.includes('\t') ? '\t' : (first.split(';').length > first.split(',').length ? ';' : ',');
-  const table = parseDelimited(text, delim);
-  if (table.length < 2) return { rows: [], ignored: [], error: 'av.imp.noRows' };
-  const head = table[0].map(h => h.trim().toLowerCase().replace(/\s*\(.*\)$/, ''));
-  const cols = head.map(h => HEADERS[h] || null);
-  if (!cols.includes('lemma')) return { rows: [], ignored: [], error: 'av.imp.noLemma' };
-  const ignored = head.filter((h, i) => !cols[i] && h);
-  const rows = table.slice(1).map(r => {
-    const o = {};
-    cols.forEach((c, i) => { if (c && r[i] != null && r[i].trim() !== '') o[c] = r[i].trim(); });
-    return o;
-  });
-  return { rows, ignored, delim };
-}
-
-function importDialog() {
-  const dlg = openDialog(`
-    <div class="wd-head"><h2>${esc(t('av.import'))}</h2>
-      <button class="icon-btn wd-close" type="button" data-dlg-close aria-label="${esc(t('common.close'))}">✕</button></div>
-    <p class="muted small">${esc(t('av.imp.help'))}</p>
-    <form id="imp-form" class="account-form" novalidate>
-      <div class="msg" id="imp-msg" hidden></div>
-      <label class="field"><span>${esc(t('av.imp.file'))}</span><input type="file" id="imp-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label>
-      <label class="field"><span>${esc(t('av.imp.paste'))}</span><textarea id="imp-text" rows="4" placeholder="lemma&#9;article&#9;pos&#9;level&#9;uk&#9;en"></textarea></label>
-      <label class="field"><span>${esc(t('av.imp.status'))}</span><select id="imp-status">
-        ${opt('proposed', t('av.status.proposed'), 'proposed')}${opt('active', t('av.status.active'), '')}</select></label>
-      <div class="row dlg-actions">
-        <button class="btn" type="submit" id="imp-check">${esc(t('av.imp.check'))}</button>
-        <button class="btn primary" type="button" id="imp-run" disabled>${esc(t('av.imp.run'))}</button>
-      </div>
-    </form>
-    <div id="imp-preview"></div>`, { wide: true, label: t('av.import') });
-
-  const form = dlg.querySelector('#imp-form');
-  const msg = dlg.querySelector('#imp-msg');
-  const preview = dlg.querySelector('#imp-preview');
-  const runBtn = dlg.querySelector('#imp-run');
-  let parsed = null, results = null;
-
-  dlg.querySelector('#imp-file').addEventListener('change', async e => {
-    const file = e.target.files[0];
-    if (file) dlg.querySelector('#imp-text').value = await file.text();
-    runBtn.disabled = true;
-  });
-  dlg.querySelector('#imp-text').addEventListener('input', () => { runBtn.disabled = true; });
-  dlg.querySelector('#imp-status').addEventListener('change', () => { runBtn.disabled = true; });
-
-  async function runChunks(dry) {
-    const status = dlg.querySelector('#imp-status').value;
-    const out = [];
-    for (let i = 0; i < parsed.rows.length; i += CHUNK) {
-      const { data, error } = await supabase.rpc('admin_vocab_import', { p_rows: parsed.rows.slice(i, i + CHUNK), p_status: status, p_dry_run: dry });
-      if (error) throw error;
-      // rows are numbered per chunk; make them global, and catch duplicates across chunks
-      data.forEach(r => out.push(Object.assign({}, r, { i: r.i + i })));
-    }
-    if (dry) {
-      const seen = new Set();
-      out.forEach(r => {
-        const w = parsed.rows[r.i - 1];
-        const k = [String(w.lemma || '').toLowerCase(), w.pos || '', w.article || ''].join('|');
-        if (r.result === 'new' && seen.has(k)) { r.result = 'duplicate'; r.reason = 'file'; }
-        seen.add(k);
-      });
-    }
-    return out;
-  }
-
-  function paint(res, dry) {
-    const c = { new: 0, duplicate: 0, invalid: 0 };
-    res.forEach(r => { c[r.result]++; });
-    const shown = res.slice(0, 300);
-    preview.innerHTML = `
-      <div class="msg msg-${dry ? 'info' : 'ok'}" role="status">${esc(t(dry ? 'av.imp.summaryDry' : 'av.imp.summary', { n: num(c.new), d: num(c.duplicate), x: num(c.invalid), total: num(res.length) }))}
-        ${parsed.ignored.length ? '<br>' + esc(t('av.imp.ignored', { cols: parsed.ignored.join(', ') })) : ''}</div>
-      <div class="table-wrap"><table class="stats admin-table">
-        <thead><tr><th>#</th><th>${esc(t('av.col.word'))}</th><th>${esc(t('vocab.pos'))}</th><th>${esc(t('vocab.level'))}</th><th>${esc(t('vocab.f.uk'))}</th><th>${esc(t('av.imp.result'))}</th></tr></thead>
-        <tbody>${shown.map(r => {
-          const w = parsed.rows[r.i - 1] || {};
-          const why = r.result === 'duplicate' ? (r.reason === 'file' ? t('av.imp.dupFile') : t('av.imp.dupDb', { id: r.id, status: t('av.status.' + r.status) }))
-            : r.result === 'invalid' ? (r.reason === 'incomplete' ? t('av.imp.incomplete') : r.reason === 'lemma' ? t('av.needLemma') : r.reason || '') : (r.id ? '№ ' + r.id : '');
-          return `<tr class="imp-${r.result}"><td>${r.i}</td><td lang="de">${esc((w.article ? w.article + ' ' : '') + (w.lemma || ''))}</td><td>${esc(w.pos || '')}</td><td>${esc(w.level || '')}</td><td>${esc(w.uk || '')}</td>
-            <td><b>${esc(t('av.imp.r.' + r.result))}</b> <span class="muted small">${esc(why)}</span></td></tr>`;
-        }).join('')}</tbody></table></div>
-      ${res.length > shown.length ? `<p class="muted small">${esc(t('av.imp.more', { n: num(res.length - shown.length) }))}</p>` : ''}`;
-    return c;
-  }
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    showMsg(msg, null, '');
-    parsed = toImportRows(dlg.querySelector('#imp-text').value);
-    if (parsed.error) { showMsg(msg, 'error', t(parsed.error)); preview.innerHTML = ''; return; }
-    await busy(form, async () => {
-      try {
-        results = await runChunks(true);
-        const c = paint(results, true);
-        runBtn.disabled = !c.new;
-      } catch (err) { showMsg(msg, 'error', errorText(err)); }
-    });
-    runBtn.disabled = !(results && results.some(r => r.result === 'new'));
-  });
-  runBtn.addEventListener('click', async () => {
-    const status = dlg.querySelector('#imp-status').value;
-    const n = results.filter(r => r.result === 'new').length;
-    if (!confirm(t('av.imp.confirm', { n: num(n), status: t('av.status.' + status) }))) return;
-    const keep = new Set(results.filter(r => r.result === 'new').map(r => r.i));
-    const all = parsed.rows;
-    parsed.rows = all.filter((_, idx) => keep.has(idx + 1));
-    await busy(form, async () => {
-      try {
-        const res = await runChunks(false);
-        paint(res, false);
-        afterWrite();
-      } catch (err) { showMsg(msg, 'error', errorText(err)); }
-    });
-    runBtn.disabled = true;
-  });
-}
-
 // ---- Export -------------------------------------------------------------------------
 
-async function exportRows(kind) {
+async function exportRows() {
   const rows = [];
   try {
     for (let from = 0; ; from += 1000) {
@@ -511,9 +341,7 @@ async function exportRows(kind) {
     }
   } catch (e) { toast(errorText(e)); return; }
   const stamp = new Date().toISOString().slice(0, 10);
-  if (kind === 'json') {
-    download(`vocabulary-${stamp}.json`, JSON.stringify(rows.map(r => Object.fromEntries(EXPORT_FIELDS.map(f => [f, r[f]]))), null, 1), 'application/json');
-  } else {
+  {
     const cell = v => {
       const s = v == null ? '' : Array.isArray(v) ? v.join('; ') : String(v);
       return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;

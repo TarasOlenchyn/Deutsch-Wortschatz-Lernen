@@ -35,3 +35,19 @@ To rebuild after a new DeReWo download: `python tools/derewo_gaps.py tools/derew
 ## Candidate list (`tools/candidates.tsv`, `data/candidates.json`)
 
 449 frequent words prepared in an earlier session with translations; 187 are still shown on the legacy "Додати" page. Used as the translation source for the matching proposals above.
+
+## Corpus pipeline sources (session 11, downloaded 2026-12-19)
+
+All files live in git-ignored `tools/sources/` (DeReWo in `tools/derewo/`). Re-download from the URLs; the SHA-256 identify the exact versions used for `data/corpus/`.
+
+| Source | Use | Licence | File / SHA-256 |
+|---|---|---|---|
+| **DeReWo** (above) | the only rank source: `source_rank` = line of the entry | CC BY-NC 3.0 | `.txt` `7feb3136…74ca5` |
+| **German Wiktionary** via wiktextract / kaikki.org — https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz | POS, gender → article, plural, Präteritum, Perfekt, uk and en translations of new words; detects names, inflected forms, abbreviations | Wiktionary text: CC BY-SA 4.0 (and GFDL). Extraction: Ylonen, *Wiktextract*, LREC 2022 | `de-extract.jsonl.gz` `39ea5598…f24c5` |
+| **English Wiktionary**, German entries, via kaikki.org — https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz | English gloss when the German edition has no English translation; second check for names/forms | CC BY-SA 4.0 (and GFDL) | `kaikki-German.jsonl.gz` `e16ea346…b520` |
+| **Leipzig Corpora Collection**, `deu_news_2023_1M` — https://downloads.wortschatz-leipzig.de/corpora/deu_news_2023_1M.tar.gz | check only: a new word that occurs neither here nor in OpenSubtitles is not activated; `leipzig_pm` (per million) in the TSVs | terms on https://wortschatz.uni-leipzig.de/en/usage — page blocks automated reading, **to be confirmed by Taras** (see PROGRESS "Needs Taras"); no Leipzig numbers are shown in the app | `.tar.gz` `392065f3…1ba` |
+| **OpenSubtitles 2018** word list by hermitdave/FrequencyWords — https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt | check only (spoken language), `subtitles_pm` | content CC BY-SA 4.0, code MIT | `de_50k.txt` `d9e50546…705b` |
+
+Attribution: the app already names DeReWo/IDS wherever ranks are shown. Translations, genders and plurals of words added in session 11 come from Wiktionary (CC BY-SA 4.0): the "Джерела" footer/help must name Wiktionary next to DeReWo (done in `i18n` `footer.*`, see PROGRESS session 11).
+
+What was derived (details and rules: [CORPORA.md §5](CORPORA.md)): `data/corpus/rematch.tsv` (every existing word re-matched), `data/corpus/candidates.tsv` (new words, filled proposals, rejections), `data/corpus/excluded.tsv` (DeReWo entries that are not words to learn, with the reason), `data/corpus/report.md`, `data/corpus/audit.md|tsv` (card completeness). `data/missing_top15000.tsv` and `data/derived_ranks.tsv` are superseded by these files (kept for history).

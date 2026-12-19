@@ -6,7 +6,7 @@ import { errorText } from '../core/errors.js';
 import { supabase } from '../core/supabase.js';
 import { corpusLabel } from './settings.js';
 
-const CORPORA = [5000, 7000, 10000, 15000];
+const CORPORA = [5000, 7000, 10000, 15000, 20000];
 
 async function corpusCounts() {
   if (navigator.onLine === false) return null;

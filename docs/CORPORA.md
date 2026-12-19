@@ -51,3 +51,35 @@ Facts computed from `data/words.json` at commit 3d1f4d6 (12,223 words). Rank `fr
 - **Still unranked: 214** (proper nouns, phrases like "um… zu", prefixes like "Haupt-", new loanwords, plural-only nouns). They are in "All words" only.
 - **Missing TOP-15000 lemmas: 6,543** proposals (`data/missing_top15000.tsv`), 662 excluded automatically; 181 carry translations from `tools/candidates.tsv`, the rest have none and wait for the admin. See [DATA_SOURCES.md](DATA_SOURCES.md).
 - Rank counts after the import: 25 of the 26 derived ranks are ≤ 5000 (only *bester* is above), so `fr ≤ 5000` grows from 4,168 to 4,193 active words; `get_corpus_counts()` (session 4) shows the live numbers.
+
+## 5. Corpus pipeline (session 11, 2026-12-19, [ADR 0007](adr/0007-dictionary-position.md))
+
+Supersedes §1–§4 for numbering and the 20k growth. Sources and licences: [DATA_SOURCES.md](DATA_SOURCES.md) "Corpus pipeline sources".
+
+**Two numbers per word**
+- `source_rank` = line in DeReWo (evidence; audited; the admin may correct it).
+- `freq_rank` = gap-free **dictionary position** 1…N among active words, ordered by `(source_rank, id)`; recomputed by `vocab_recompute_positions()` from triggers after insert and after changes of `status` / `source_rank`. Homographs (same DeReWo line) get consecutive positions, the older id first. Inactive or unranked words have no position. Corpus N = the N most frequent words of our dictionary; clients keep filtering `freq_rank <= N`.
+
+**Rerun** (all inputs git-ignored under `tools/sources/`, `tools/derewo/`):
+1. `python -X utf8 tools/corpus/wiktionary.py` — Wiktionary dumps → `tools/sources/lexicon.json.gz`.
+2. `python -X utf8 tools/corpus/dump_vocab.py` — read-only dump of the live vocabulary (Supabase CLI, linked main checkout).
+3. `python -X utf8 tools/corpus/build.py` — re-match, clean, grow → `data/corpus/{rematch,candidates,excluded}.tsv`, `report.md`. Manual decisions: `tools/corpus/review.tsv`.
+4. `python -X utf8 tools/corpus/make_sql.py` — → `supabase/migrations/20261219160100_corpus_20k_data.sql` (generated, idempotent).
+5. `python -X utf8 tools/corpus/audit.py` — card completeness → `data/corpus/audit.md`.
+
+**Matching rules** (`build.py`, `match_word`)
+- Lemma keys: `(sich)`, `pl.`, `der, die, das X` → `X`; multi-form entries (`jeder, jede, jedes`, DeReWo `jede(r,s)`) share one key set.
+- Candidates must fit the POS (DeReWo tag if any; `Pronomen` → PRON, then DET; `Partikel`/`Interjektion` → ADV); the best (lowest) line wins.
+- Pronoun forms (`ihnen` → `sie`, `mich` → `ich`, `deren` → `der`) and plural-only nouns (`Zinsen` → `Zins`) take the lemma's line as `derived`.
+- DeReWo tail entries (class ≥ 20) are weak evidence: a stem rule tries the base adjective/numeral; when only a tail entry or a derived rank matches and the old rank was better, the old rank is kept and flagged `rank` (`innere`, `nächste`).
+- Variant spellings (`Email`) count only if no other word of the same POS has that spelling.
+- Article fix: a lemma that lists its own articles (id 77 *der, die, das Erste*) has no `article`; only nouns have one.
+
+**Growth to 20,000**: walk the cleaned DeReWo list (excluded: not in Wiktionary, inflected forms, proper nouns, VRZ particles, contractions, artifacts, abbreviations) until 20,000 entries are covered by an active word or a candidate. New data come from Wiktionary only (uk ≤ 3 words of the first senses, en, gender → article, plural, verb forms); level `B2+`, flags `level`, `uk`, `en` (+ `article`/`pos` when missing or ambiguous). With a Ukrainian translation → active + «не перевірено»; without → `proposed` with a note (Taras, 2026-12-19). Homographs of an active word, words absent from both check corpora and the 54 manual demotions in `review.tsv` stay proposed.
+
+**Results** (dump of 2026-12-19, 18,766 rows)
+- Re-match of 12,223 active words: 11,978 same, 22 changed, 13 newly ranked, 9 kept + flagged, 201 unranked. Fixed: id 77 1 → 2850, *erste* 2850 → 1204, *dies-* 293,209 → 26, *ihnen* → 25, *Zinsen* → *Zins* 3023.
+- TOP 20,000 ends at DeReWo line 21,593; 1,593 entries excluded with reasons (`excluded.tsv`).
+- Import: 592 new active + 998 old proposals approved (all flagged), 4,654 new + 5,063 old proposals stay proposed (9,334 without a Ukrainian translation), 482 old proposals rejected with reason. Nothing deleted.
+- Predicted after import: 13,612 active ranked words; TOP 5,000 / 7,000 / 10,000 exact; TOP 15,000 and 20,000 = 13,612 until the proposals get translations.
+- Card audit (`audit.md`, 12,223 active before import): IPA missing 56 %, examples missing 98 %, topic missing 43 %, plural missing 7 %; level, article, verb forms complete. 611 level-vs-frequency hints (e.g. *Staat* B2+ at rank < 500).

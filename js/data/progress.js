@@ -69,7 +69,7 @@ export function corpusSize() {
   const p = profile();
   if (p) return p.corpus_size ?? null;
   const c = readSettings().corpus;
-  return c === null || c === 'all' ? null : [5000, 7000, 10000, 15000].includes(+c) ? +c : 5000;
+  return c === null || c === 'all' ? null : [5000, 7000, 10000, 15000, 20000].includes(+c) ? +c : 5000;
 }
 export function today(now = new Date()) { return dayRange(now, tz()); }
 

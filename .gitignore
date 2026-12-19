@@ -10,3 +10,6 @@ tools/classification/input/
 .env
 .env.*
 !.env.example
+
+# Corpus pipeline sources (session 11; large downloads, see docs/DATA_SOURCES.md)
+tools/sources/

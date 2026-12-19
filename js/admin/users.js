@@ -9,7 +9,7 @@ import { num, pctText, dateText, agoText, corpusText, roleChip, statusChip, errB
 
 const PAGE = 50;
 const SORTS = ['created', 'last_sign_in', 'last_activity', 'name', 'email', 'studied', 'learned', 'reviews', 'points', 'streak'];
-const CORPORA = ['5000', '7000', '10000', '15000', 'all'];
+const CORPORA = ['5000', '7000', '10000', '15000', '20000', 'all'];
 const ACTIVITY = ['active7', 'active30', 'inactive30', 'never'];
 const DEFAULTS = { q: '', status: '', role: '', corpus: '', activity: '', from: '', to: '', sort: 'created', dir: 'desc' };
 

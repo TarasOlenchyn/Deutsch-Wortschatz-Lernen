@@ -472,3 +472,43 @@ Worked in branch `claude/magical-satoshi-dc9a74`. On Taras's go-ahead (2026-12-1
 1. (зроблено 2026-12-19, Claude) Міграції застосовано, тести PASS, гілку злито в `main` і відправлено.
 2. Після злиття: увійдіть у свій акаунт → «Слова» → «Теми» → позначте тему → «Зберегти як добірку» → «Вчити цю добірку». Відкрийте будь-яке слово → «Додати до добірки» і «Історія повторень».
 3. Необов'язково: Lighthouse (Chrome F12 → Lighthouse → Mobile) на живому сайті після злиття — має лишитися ≥ 90.
+
+## Session 11 — Corpus pipeline, 20,000 words (2026-12-19)
+
+Branch `claude/eloquent-davinci-1aee29` (based on `main` f5ca11e). **Not applied to production** — waits for Taras's go-ahead.
+
+**Done**
+- Decisions with Taras (2026-12-19): new words with a Wiktionary Ukrainian translation → active + «не перевірено»; without → proposals; corpus choice TOP 20,000 added; admin vocabulary editor = corrections only (CSV import, JSON export removed); `propose_word` and the classification of new words stay. Platform principles recorded in ROADMAP.md.
+- Numbering fixed ([ADR 0007](adr/0007-dictionary-position.md)): `source_rank` = DeReWo line (evidence), `freq_rank` = gap-free dictionary position 1…N among active words, recomputed by triggers. The `#N` in «Слова» and «Частотність №» in the card now count our dictionary.
+- Reproducible pipeline `tools/corpus/` (wiktionary → dump → build → make_sql → audit), rules and results in [CORPORA.md §5](CORPORA.md); sources, versions, SHA-256 and licences in DATA_SOURCES.md (German + English Wiktionary CC BY-SA 4.0, Leipzig and OpenSubtitles as check signals only).
+- Re-match of all 12,223 active words: 22 corrected, 13 newly ranked, 9 kept + flagged `rank`. Fixed id 77 *der, die, das Erste*: rank 1 → 2850, `article` removed (its lemma lists the articles; the derived gender tag «Чоловічий рід» disappears with it). Scan: no other lemma with its own article, no article on a non-noun.
+- Growth: TOP 20,000 of the cleaned DeReWo list; 592 new active words + 998 old proposals approved (all flagged «не перевірено»: level B2+, uk, en), 9,717 TOP-20k words wait as proposals (9,334 without a Ukrainian translation in Wiktionary), 482 old non-word proposals rejected with reason, 54 manual demotions (`tools/corpus/review.tsv`: slurs, wrong senses, inflected forms). Nothing deleted, no id changed, progress untouched.
+- Card audit (`data/corpus/audit.md`): of 12,223 active words 30 have a complete card; missing IPA 56 %, examples 98 %, topic 43 %, plural 7 %. 611 level-vs-frequency hints.
+- UI: corpus selector TOP 20 000 (settings, account, «Слова», admin users), Wiktionary credit in the footer, admin vocabulary editor edits `source_rank`; import/JSON export removed (−22 i18n keys).
+
+**Files changed**
+- New: `tools/corpus/{wiktionary,dump_vocab,build,make_sql,audit}.py`, `tools/corpus/review.tsv`, `data/corpus/{rematch,candidates,excluded,audit}.tsv`, `data/corpus/{report,audit}.md`, `docs/adr/0007-dictionary-position.md`, `supabase/migrations/20261219160000_corpus_pipeline.sql`, `supabase/migrations/20261219160100_corpus_20k_data.sql` (generated), `supabase/tests/corpus_positions.sql`.
+- Changed: `js/admin/vocab.js`, `js/admin/users.js`, `js/views/{account,settings,vocab}.js`, `js/data/progress.js`, `js/core/i18n.js` (VERSION 10), `i18n/uk.json`, `i18n/en.json`, `index.html` (footer, `main.js?v=17`), `sw.js` (`CACHE = 'wortschatz-v22'`), `.gitignore` (`tools/sources/`), `docs/{CORPORA,DATA_SOURCES,ROADMAP,PROGRESS}.md`.
+
+**Migrations** (not applied)
+- `20261219160000_corpus_pipeline.sql`: backup `backup.vocabulary_20261219` first; `source_rank` column (copied from `freq_rank` on first run), `vocab_recompute_positions()` + triggers, audit ignores `freq_rank`, `admin_vocab_save` writes `source_rank`, `corpus_size` 20000 in checks / `get_corpus_counts` / admin stats, `admin_vocab_import` revoked.
+- `20261219160100_corpus_20k_data.sql`: article fixes, re-matched ranks, proposals filled / approved / rejected, new words inserted, positions recomputed. Every change guarded by id + lemma (an admin edit wins), idempotent.
+
+**Tests run**
+- Production read-only queries (status counts, full dump, id 77 tags). Syntax of both migrations and the test file parsed with pglast (31 + 40 statements, all PL/pgSQL bodies). **Not executed against any database** (no local Postgres/Docker).
+- Browser (built-in, local static server): «Слова» shows TOP 20 000, footer credit, no console errors. Admin pages not checked (need a sign-in).
+
+**Open issues**
+- TOP 15,000 / 20,000 hold 13,612 words until the ~9,300 proposals get Ukrainian translations.
+- New words have level B2+ (rule, flagged); a B2/C1/C2 split needs an open list. Topics for the new words: session-8 classification run.
+- `data/vocab-snapshot.json` must be regenerated after the migration (`tools/export_vocab.py`) — until then clients get the new words by delta sync.
+- Leipzig licence page could not be read (bot check).
+- The corpus choice exists in both «Налаштування» and «Акаунт» — a duplicate to remove (principle 2).
+- The frontend needs the `source_rank` column (admin editor): apply the migrations before merging this branch.
+
+**Needs Taras** (покроково, українською)
+1. Дайте Claude дозвіл застосувати міграції: Claude виконає `supabase db push --linked --dry-run`, покаже список, потім `supabase db push --linked` (лише `20261219160000` і `20261219160100`), і запустить `supabase/tests/corpus_positions.sql` — усі рядки мають бути PASS.
+2. Після PASS — дозвіл злити гілку `claude/eloquent-davinci-1aee29` у `main` і відправити (Claude оновить `data/vocab-snapshot.json`, `?v` і `CACHE`).
+3. Вирішіть щодо ~9 300 слів без українського перекладу: (а) Claude готує переклади з позначкою «не перевірено», (б) чекати іншого відкритого джерела, (в) лишити як пропозиції.
+4. Підтвердьте ліцензію Leipzig Corpora (https://wortschatz.uni-leipzig.de/en/download) або залиште її лише як сигнал перевірки (так зараз).
+5. Перегляньте `tools/corpus/review.tsv` (54 слова, які я не додав автоматично) і 611 підказок рівня в `data/corpus/audit.md`.
