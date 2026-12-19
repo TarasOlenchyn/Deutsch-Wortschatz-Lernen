@@ -44,7 +44,7 @@ async function renderBrowse() {
   const signedIn = !!getState().session;
   st.root.innerHTML = `
   <div class="page-head"><div><h1>${esc(t('pl.title'))}</h1>
-    <div class="muted small">${esc(t('pl.subtitle'))} · <a href="#help/lists">${esc(t('help.link'))}</a></div></div></div>
+    <div class="muted small">${esc(t('pl.subtitle'))}</div></div></div>
   <div class="card row pl-tools">
     <input type="search" id="pl-q" maxlength="60" placeholder="${esc(t('pl.search'))}" aria-label="${esc(t('pl.search'))}" autocomplete="off">
     ${st.admin ? `<label class="row small"><input type="checkbox" id="pl-hidden"> ${esc(t('pl.admin.showHidden'))}</label>` : ''}

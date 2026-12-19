@@ -20,7 +20,8 @@ route('forgot',   { load: () => import('./views/auth/forgot.js') });
 route('reset',    { load: () => import('./views/auth/reset.js') });
 route('account',  { load: () => import('./views/account.js'), auth: true });
 route('vocab',    { load: () => import('./views/vocab.js') });
-route('home',     { load: () => import('./views/home.js') });
+// Session 11b (simplification): «Головна» is part of «Вчити».
+route('home',     { redirect: () => '#learn' });
 route('learn',    { load: () => import('./learn/recall.js') });
 route('help',     { load: () => import('./views/help.js') });
 // Session 13: «Добірки», the public lists of users (browse also without an account).
@@ -29,23 +30,19 @@ route('lists',    { load: () => import('./views/lists.js') });
 // #word/<id> opens the word card on top of the list.
 route('words',    { redirect: () => '#vocab' });
 route('word',     { load: () => import('./views/vocab.js') });
-route('practice', { load: arg => {
-  const kind = arg.split('/')[0];
-  if (kind === 'test') return import('./views/practice/test.js');
-  if (kind === 'quiz') return import('./views/practice/quiz.js');
-  return import('./views/practice/cards.js');
-} });
+// Free practice (cards / test / quiz) was removed in session 11b: old links open «Вчити».
+route('practice', { redirect: () => '#learn' });
 // Signed in: "My Progress" from the server; anonymous: the local statistics page.
 route('stats',    { load: () => import('./views/stats.js'), redirect: () => (getState().session ? '#progress' : null) });
-route('progress', { load: () => import('./views/progress.js'), auth: true });
+route('progress', { load: () => import('./views/stats.js'), auth: true });
 route('leaderboard', { load: () => import('./views/leaderboard.js') });
 route('add',      { load: () => import('./views/add.js') });
 route('settings', { load: () => import('./views/settings.js') });
 // Old routes of the legacy app (bookmarks keep working).
-route('today',    { redirect: () => '#home' });
+route('today',    { redirect: () => '#learn' });
 route('cards',    { redirect: () => '#practice/cards' });
-route('test',     { redirect: () => '#practice/test' });
-route('quiz',     { redirect: () => '#practice/quiz' });
+route('test',     { redirect: () => '#learn' });
+route('quiz',     { redirect: () => '#learn' });
 // Admin pages are lazy-loaded (ADR 0003); every admin RPC checks is_admin() itself.
 const ADMIN_PAGES = {
   vocab: () => import('./admin/vocab.js'),
@@ -56,8 +53,8 @@ const ADMIN_PAGES = {
 };
 route('admin',    { load: arg => (ADMIN_PAGES[arg.split('/')[0]] || (() => import('./admin/users.js')))(), auth: true, admin: true });
 
-// Main navigation (index.html #mainnav): Home, Learn, Words, Lists, Progress,
-// Leaderboard, My account and — only when the database says is_admin() — Administration.
+// Main navigation (index.html #mainnav): Learn, Words, Lists, Me (progress, leaderboard,
+// account) and — only when the database says is_admin() — Administration.
 let adminFor = null;   // user id the admin check ran for
 let adminOk = false;
 async function checkAdmin(uid) {
@@ -78,10 +75,10 @@ function updateNav() {
   if (uid !== adminFor) checkAdmin(uid).catch(e => console.warn('is_admin', e));
   const acc = document.getElementById('nav-account');
   if (acc) {
-    // Signed in: the profile page; anonymous: device settings with sign-in / register.
-    acc.setAttribute('href', st.session ? '#account' : '#settings');
+    // «Я»: progress, leaderboard and account / settings as tabs (js/views/ui.js meTabs).
+    acc.setAttribute('href', st.session ? '#progress' : '#stats');
     const name = st.session ? ((st.profile && st.profile.display_name) || st.user.email || '') : '';
-    acc.title = name ? t('nav.accountOf', { name }) : t('nav.account');
+    acc.title = name ? t('nav.accountOf', { name }) : t('nav.me');
   }
   const adm = document.getElementById('nav-admin');
   if (adm) adm.hidden = !(st.session && adminOk);

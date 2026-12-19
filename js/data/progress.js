@@ -64,13 +64,12 @@ export function dailyGoal() {
   const n = Number(readSettings().dailyGoal);
   return Number.isFinite(n) ? Math.min(500, Math.max(5, Math.round(n))) : 20;
 }
-/** Rank-based corpus size, null = all words. */
-export function corpusSize() {
-  const p = profile();
-  if (p) return p.corpus_size ?? null;
-  const c = readSettings().corpus;
-  return c === null || c === 'all' ? null : [5000, 7000, 10000, 15000, 20000].includes(+c) ? +c : null;
-}
+/**
+ * Rank-based corpus size, null = all words. Session 11b: the corpus choice is gone from the
+ * interface («Усі слова» for everyone, migration 20261219180300 clears profiles.corpus_size);
+ * a value still stored in an old profile or device setting is ignored.
+ */
+export function corpusSize() { return null; }
 export function today(now = new Date()) { return dayRange(now, tz()); }
 
 let corpusCache = { key: '', list: [] };

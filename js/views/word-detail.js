@@ -100,7 +100,7 @@ function progressHtml(w) {
   const note = w.custom ? t('word.progress.custom') : t('word.progress.note');
   if (!c) {
     return '<div class="srs-box"><div><b>' + esc(statusLabel('new')) + '</b><span>' + esc(t('word.progress.none')) + '</span></div></div>' +
-      '<p class="muted small">' + esc(note) + ' <a href="#help/learning" data-close>' + esc(t('help.statusLink')) + '</a></p>';
+      '<p class="muted small">' + esc(note) + '</p>';
   }
   return '<div class="srs-box">' +
     '<div><b><span class="dot st-' + STATUS_DOT[st] + '"></span> ' + esc(statusLabel(st)) + '</b><span>' + esc(t('word.progress.state')) + (c._pending ? ' · ' + esc(t('word.progress.pending')) : '') + '</span></div>' +
@@ -108,7 +108,7 @@ function progressHtml(w) {
     '<div><b>' + esc(fmtDateTime(c.due)) + '</b><span>' + esc(t('word.progress.due')) + '</span></div>' +
     '<div><b>' + esc(c.reps) + ' / ' + esc(c.lapses) + '</b><span>' + esc(t('word.progress.repsLapses')) + '</span></div>' +
     '<div><b>' + esc(t('word.progress.days', { n: (Math.round(c.stability * 10) / 10).toLocaleString() })) + '</b><span>' + esc(t('word.progress.stability')) + '</span></div>' +
-    '</div><p class="muted small">' + esc(note) + ' <a href="#help/learning" data-close>' + esc(t('help.statusLink')) + '</a></p>' +
+    '</div><p class="muted small">' + esc(note) + '</p>' +
     (getState().session && !w.custom ? '<details class="wd-hist" data-hist="' + w.n + '"><summary>' + esc(t('progress.drawer.history')) + '</summary><div class="wd-hist-body"><div class="loading">' + esc(t('common.loading')) + '</div></div></details>' : '');
 }
 

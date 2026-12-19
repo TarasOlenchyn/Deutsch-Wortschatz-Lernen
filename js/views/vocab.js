@@ -17,11 +17,11 @@ import { errorText } from '../core/errors.js';
 export const POS = ['Substantiv', 'Verb', 'Adjektiv', 'Adverb', 'Präposition', 'Pronomen', 'Konjunktion',
   'Interjektion', 'Numerale', 'Artikel', 'Partikel', 'Wendung'];
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'B2+', 'C1', 'C2'];
-export const STATUSES = ['all', 'learning', 'learned', 'new', 'due'];
+// Session 11b simplification: three tabs (all / learning / learned).
+export const STATUSES = ['all', 'learning', 'learned'];
 const ROW_H = 60;
 const OVERSCAN = 12;
 const LS_KEY = 'dwl.vocabFilter';
-const PRACTICE_MAX = 50;
 const DEF = { q: '', pos: '', level: '', sort: 'rank', tags: [], status: 'all', list: null };
 
 let cleanup = [];
@@ -33,7 +33,8 @@ function loadFilter() {
     f.tags = Array.isArray(f.tags) ? f.tags.map(Number).filter(Number.isInteger) : [];
     if (!STATUSES.includes(f.status)) f.status = 'all';
     f.list = Number.isInteger(f.list) ? f.list : null;
-    delete f.rmin; delete f.rmax; // rank filter removed (session 11b); sort by rank stays
+    delete f.rmin; delete f.rmax; // rank, part-of-speech, level and sort filters removed (session 11b)
+    f.pos = ''; f.level = ''; f.sort = 'rank';
     return f;
   } catch (e) { return { ...DEF, tags: [] }; }
 }
@@ -146,13 +147,11 @@ export async function render({ root, arg, navigate }) {
   if (f.list != null && !lists.get(f.list)) f.list = null;
   saveFilter(f);
   state = { root, all, f, rows: [], base: [], range: [-1, -1], navigate };
-  if (!['rank', 'alpha', 'due'].includes(f.sort)) f.sort = 'rank';
-  const more = !!(f.pos || f.level || f.sort !== 'rank');
 
   root.innerHTML = `
   <div class="page-head"><div>
     <h1>${esc(t('wl.title'))}</h1>
-    <div class="muted small"><span id="v-sync"></span> · <a href="#help/words">${esc(t('help.link'))}</a></div>
+    <div class="muted small"><span id="v-sync"></span></div>
   </div></div>
   <div class="status-tabs" role="group" aria-label="${esc(t('wl.statusLabel'))}" id="v-status">
     ${STATUSES.map(s => `<button type="button" data-status="${s}" aria-pressed="${s === f.status}" class="${s === f.status ? 'on' : ''}">
@@ -162,21 +161,11 @@ export async function render({ root, arg, navigate }) {
     <input type="search" id="v-q" value="${esc(f.q)}" placeholder="${esc(t('vocab.searchPh'))}" aria-label="${esc(t('vocab.search'))}" autocomplete="off">
     <button class="btn" id="v-tags-btn" type="button" aria-expanded="false" aria-controls="v-tagpanel">${esc(t('tags.filter'))}</button>
     <span id="v-list-wrap"></span>
-    <details class="wl-more"${more ? ' open' : ''}><summary class="btn">${esc(t('wl.moreFilters'))}</summary>
-      <div class="wl-more-body">
-        <select id="v-pos" aria-label="${esc(t('vocab.pos'))}">${opt('', t('vocab.allPos'), f.pos)}${POS.map(p => opt(p, posLabel(p), f.pos)).join('')}</select>
-        <select id="v-level" aria-label="${esc(t('vocab.level'))}">${opt('', t('vocab.allLevels'), f.level)}${LEVELS.map(l => opt(l, l, f.level)).join('')}</select>
-        <select id="v-sort" aria-label="${esc(t('vocab.sort'))}">
-          ${opt('rank', t('vocab.sortRank'), f.sort)}${opt('alpha', t('vocab.sortAlpha'), f.sort)}${opt('due', t('wl.sortDue'), f.sort)}
-        </select>
-      </div>
-    </details>
   </div>
   <div class="card tag-panel" id="v-tagpanel" hidden></div>
   <div class="wl-active" id="v-active"></div>
   <div class="list-meta"><span id="v-count" aria-live="polite"></span>
     <div class="row">
-      <button class="btn small" id="v-cards" type="button" title="${esc(t('wl.cardsHint'))}">🃏 ${esc(t('wl.cards'))}</button>
       <button class="btn small ghost" id="v-reset" type="button">${esc(t('vocab.reset'))}</button>
     </div></div>
   <div class="vlist" id="v-list" role="list"></div>`;
@@ -186,13 +175,12 @@ export async function render({ root, arg, navigate }) {
   const update = (debounce) => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      f.q = $('v-q').value; f.pos = $('v-pos').value; f.level = $('v-level').value; f.sort = $('v-sort').value;
+      f.q = $('v-q').value;
       saveFilter(f);
       refilter();
     }, debounce ? 160 : 0);
   };
   $('v-q').addEventListener('input', () => update(true));
-  ['v-pos', 'v-level', 'v-sort'].forEach(id => $(id).addEventListener('change', () => update(false)));
   $('v-status').addEventListener('click', e => {
     const b = e.target.closest('[data-status]');
     if (!b) return;
@@ -202,7 +190,7 @@ export async function render({ root, arg, navigate }) {
   });
   $('v-reset').addEventListener('click', () => {
     Object.assign(f, { ...DEF, tags: [] });
-    $('v-q').value = ''; $('v-pos').value = ''; $('v-level').value = ''; $('v-sort').value = 'rank';
+    $('v-q').value = '';
     $('v-status').querySelectorAll('[data-status]').forEach(x => { const on = x.dataset.status === 'all'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
     saveFilter(f); refilter(); paintTags(); paintListSelect();
   });
@@ -231,13 +219,6 @@ export async function render({ root, arg, navigate }) {
     if (e.target.closest('#v-tags-clear')) { f.tags = []; saveFilter(f); refilter(); paintTags(); }
     if (e.target.closest('#v-save-list')) saveAsList();
     if (e.target.closest('#v-manage-list')) manageList(f.list);
-  });
-  $('v-cards').addEventListener('click', async () => {
-    const ids = state.rows.map(w => w.id).slice(0, PRACTICE_MAX);
-    if (!ids.length) { toast(t('words.empty')); return; }
-    const { startList } = await import('./practice/common.js');
-    startList(ids, t('words.currentList', { n: ids.length }));
-    navigate('#practice/cards');
   });
   $('v-list').addEventListener('click', e => {
     const row = e.target.closest('[data-id]');
@@ -321,7 +302,7 @@ function paint() {
     const w = state.rows[i];
     const st = progress.status(w.id);
     html += `<div class="vrow" role="listitem" tabindex="0" data-id="${w.id}" style="top:${i * ROW_H}px">
-      <div class="v-rank"><span class="dot st-${DOT[st]}" title="${esc(t('status.' + st))}"></span><span class="sr-only">${esc(t('status.' + st))}</span> ${rankHtml(w)}</div>
+      <div class="v-rank"><span class="dot st-${DOT[st]}" title="${esc(t('status.' + st))}"></span><span class="sr-only">${esc(t('status.' + st))}</span></div>
       <div class="v-w"><b lang="de">${headHtml(w)}</b><span class="v-sub">${esc(posLabel(w.pos))}${w.plural && w.pos === 'Substantiv' ? ' · ' + esc(t('vocab.pl')) + ' ' + esc(w.plural) : ''}${topicLine(w)}</span></div>
       <div class="v-tr">${trHtml(w, tl)}</div>
       <div class="v-lvl">${lvlChip(w.level)}</div>

@@ -93,3 +93,18 @@ export function miniList(words, extra) {
     '<li data-open="' + w.n + '">' + dotHtml(w.n) + '<span class="w">' + headHtml(w) + '</span><span class="t">' + esc(w.uk) + '</span>' +
     (extra ? extra(w) : '') + speakBtn(speakText(w)) + '</li>').join('') + '</ul>';
 }
+
+/**
+ * Tabs of «Я» (session 11b simplification): Progress · Leaderboard · Account (signed in) or
+ * Settings (anonymous). One menu item instead of three; each tab stays its own route.
+ */
+export function meTabs(active) {
+  const signed = !!getState().session;
+  const tabs = [
+    ['progress', signed ? '#progress' : '#stats', 'nav.stats'],
+    ['leaderboard', '#leaderboard', 'nav.leaderboard'],
+    ['account', signed ? '#account' : '#settings', signed ? 'nav.account' : 'nav.settings'],
+  ];
+  return `<nav class="status-tabs me-tabs" aria-label="${esc(t('nav.me'))}">${tabs.map(([k, href, key]) =>
+    `<a href="${href}" class="${k === active ? 'on' : ''}"${k === active ? ' aria-current="page"' : ''}>${esc(t(key))}</a>`).join('')}</nav>`;
+}

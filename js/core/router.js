@@ -11,7 +11,7 @@ let seq = 0;
 let started = false;
 
 /** def: { load: (arg) => import(...), auth?: true, admin?: true, guest?: true } or { redirect: arg => '#…' } */
-export const DEFAULT_ROUTE = '#home';
+export const DEFAULT_ROUTE = '#learn';
 export function route(name, def) { routes[name] = def; }
 export function owns(name) { return name in routes; }
 

@@ -5,7 +5,7 @@ import { t } from '../core/i18n.js';
 import { esc } from '../core/dom.js';
 import { supabase } from '../core/supabase.js';
 import { getState } from '../core/auth.js';
-import { locale } from './ui.js';
+import { locale, meTabs } from './ui.js';
 
 const PERIODS = ['week', 'month', 'all'];
 const LIMIT = 100;
@@ -64,17 +64,18 @@ function rulesCard() {
   const p = getState().profile;
   const goal = p && p.daily_goal ? t('lb.rules.goalN', { n: p.daily_goal }) : t('lb.rules.goalAny');
   const rule = (pts, text) => `<tr><td class="lb-pts">+${pts}</td><td>${esc(text)}</td></tr>`;
-  return `<details class="card lb-rules" open><summary><h2>${esc(t('lb.rules.title'))}</h2></summary>
+  return `<div class="card lb-rules"><h2 class="h3">${esc(t('lb.rules.title'))}</h2>
     <table class="ftab"><tbody>
       ${rule(10, t('lb.rules.learned'))}
       ${rule(2, t('lb.rules.review'))}
       ${rule(20, t('lb.rules.goal', { goal }))}
       ${rule(50, t('lb.rules.streak'))}
     </tbody></table>
-    <p>${esc(t('lb.rules.none'))}</p>
-    <p>${esc(t('lb.rules.periods'))}</p>
-    <p>${esc(t('lb.rules.columns'))}</p>
-    <p class="muted small">${esc(t('lb.rules.start'))}</p></details>`;
+    <details><summary>${esc(t('help.card.more'))}</summary>
+      <p>${esc(t('lb.rules.none'))}</p>
+      <p>${esc(t('lb.rules.periods'))}</p>
+      <p>${esc(t('lb.rules.columns'))}</p>
+      <p class="muted small">${esc(t('lb.rules.start'))}</p></details></div>`;
 }
 
 async function load() {
@@ -98,7 +99,7 @@ async function load() {
 }
 
 function draw() {
-  el.innerHTML = `<div class="page-head"><div><h1>${esc(t('lb.title'))}</h1>
+  el.innerHTML = `${meTabs('leaderboard')}<div class="page-head"><div><h1>${esc(t('lb.title'))}</h1>
       <div class="muted" id="lb-sub">${esc(t('lb.sub.' + period))}</div></div>${periodSeg()}</div>
     <div id="lb-data" aria-live="polite"></div>
     ${rulesCard()}`;

@@ -1,28 +1,24 @@
 // «Як це працює» (#help, #help/<section>), session 12: one page that says where each
 // function is and what it does — learning (FSRS), the word list, the word card, own lists,
-// where the words come from, free practice. All text via i18n (help.*).
+// where the words come from (session 11b: four menu items, no free practice). All text via i18n (help.*).
 import { t } from '../core/i18n.js';
 import { esc } from '../core/dom.js';
 import { getState } from '../core/auth.js';
 
 // [section id, paragraph count, [link href, link label key] …]
 const SECTIONS = [
-  ['learning', 6, [['#learn', 'help.go.learn'], ['#settings', 'help.go.settings', 'anon'], ['#account', 'help.go.settings', 'auth']]],
+  ['learning', 5, [['#learn', 'help.go.learn'], ['#settings', 'help.go.settings', 'anon'], ['#account', 'help.go.settings', 'auth']]],
   ['words', 3, [['#vocab', 'help.go.words'], ['#vocab/learned', 'help.go.learned']]],
   ['wcard', 2, []],
   ['lists', 6, [['#vocab', 'help.go.words'], ['#lists', 'pl.title']]],
   ['source', 4, [['#add', 'help.go.add']]],
-  ['practice', 2, [['#practice/cards', 'nav.cards'], ['#practice/test', 'nav.test'], ['#practice/quiz', 'nav.quiz']]],
 ];
 // Where is what: [place label key, route, what it does key]
 const WHERE = [
-  ['nav.home', '#home', 'help.where.home'],
   ['nav.learn', '#learn', 'help.where.learn'],
   ['nav.vocab', '#vocab', 'help.where.words'],
   ['nav.lists', '#lists', 'help.where.lists'],
-  ['nav.stats', '#progress', 'help.where.progress'],
-  ['nav.leaderboard', '#leaderboard', 'help.where.leaderboard'],
-  ['nav.account', '#account', 'help.where.account'],
+  ['nav.me', '#progress', 'help.where.me'],
 ];
 const RATINGS = ['again', 'hard', 'good', 'easy'];
 

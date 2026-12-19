@@ -7,12 +7,10 @@ import { t } from '../core/i18n.js';
 import { toast } from '../core/dom.js';
 import { speak, speakBtn, speakText } from '../core/speech.js';
 import { openWord, dictLinks } from './word-detail.js';
-import { startList } from './practice/common.js';
 import { esc, opts, miniList, LEVELS, TYPES, collator } from './ui.js';
 
 const FIELDS = ['w', 'a', 'p', 't', 'l', 'h', 'uk', 'en', 'ipa', 'prt', 'prf', 'stg', 'rek', 'bde', 'buk', 'th', 'no'];
 let el = null;
-let nav = null;
 
 function renderAdd(editNr) {
   const found = editNr ? S.byNr.get(+editNr) : null;
@@ -50,7 +48,7 @@ function renderAdd(editNr) {
       (w ? '<button type="button" class="btn" id="a-cancel">' + esc(t('common.cancel')) + '</button>' : '') +
       '<button class="btn primary big">' + esc(w ? '💾 ' + t('add.saveChanges') : '➕ ' + t('add.addWord')) + '</button></div></form>' +
     '<div class="card" style="margin-top:14px"><div class="row"><h2 style="margin:0">' + esc(t('add.mine', { n: mine.length })) + '</h2><span class="spacer"></span>' +
-      (mine.length ? '<button class="btn small" id="a-cards">🃏 ' + esc(t('add.learnCards')) + '</button>' : '') + '</div>' +
+      '</div>' +
       (mine.length ? miniList(mine.slice().reverse(), x => '<a class="btn small" href="#add/' + x.n + '" aria-label="' + esc(t('word.edit')) + '">✎</a>') : '<div class="empty">' + esc(t('add.noMine')) + '</div>') + '</div>' +
 ''
 
@@ -86,8 +84,6 @@ function renderAdd(editNr) {
   });
   const cancel = el.querySelector('#a-cancel');
   if (cancel) cancel.addEventListener('click', () => history.back());
-  const cards = el.querySelector('#a-cards');
-  if (cards) cards.addEventListener('click', () => { startList(mine.map(x => x.n), t('practice.set.mine')); nav('#practice/cards'); });
 
   el.querySelector('#add-form').addEventListener('submit', e => {
     e.preventDefault();
@@ -113,7 +109,6 @@ function renderAdd(editNr) {
 }
 
 export async function render({ root, arg, navigate }) {
-  nav = navigate;
   root.innerHTML = `<div class="loading">${esc(t('common.loading'))}</div>`;
   await import('../data/words.js').then(m => m.ready());
   el = document.createElement('div');

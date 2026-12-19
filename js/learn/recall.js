@@ -8,7 +8,8 @@ import * as progress from '../data/progress.js';
 import * as tags from '../data/tags.js';
 import * as lists from '../data/lists.js';
 import { getState } from '../core/auth.js';
-import { t } from '../core/i18n.js';
+import { t, getLang } from '../core/i18n.js';
+import { loadJson, saveJson } from '../core/settings.js';
 import { esc, toast } from '../core/dom.js';
 import { speak, speakBtn, speakText } from '../core/speech.js';
 import { checkAnswer, expectedFor, splitAlternatives } from './normalize.js';
@@ -67,10 +68,11 @@ function header() {
   const left = st.queue.length + st.relearn.length + (st.cur ? 1 : 0);
   const pct = st.done + left ? Math.round(100 * st.done / (st.done + left)) : 100;
   return `<div class="row"><b>${esc(t('learn.title'))}</b><span class="spacer"></span>
-      <span class="muted">${esc(t('learn.progress', { done: st.done, left }))}</span>
-      <a class="btn small ghost" href="#home">${esc(t('learn.finish'))}</a></div>
+      <span class="muted">${esc(t('learn.progress', { done: st.done, left }))}</span></div>
     <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="muted small learn-total"><a href="${progress.getMode() === 'remote' ? '#progress' : '#stats'}">${esc(learnedLine())}</a></div>
     ${syncLine()}
+    ${helpCard()}
     ${progress.getMode() === 'local' ? `<div class="msg msg-info small" role="status">${esc(t('learn.anon'))} <a href="#login">${esc(t('nav.login'))}</a></div>` : ''}`;
 }
 
@@ -98,9 +100,7 @@ function renderAsk() {
       <div id="r-voice" class="muted small recall-voice" aria-live="polite"></div>
       <div class="row"><button type="button" class="btn ghost small" id="r-dunno">${esc(t('learn.dontKnow'))}</button></div>
     </div>
-    <p class="muted small" style="text-align:center">${esc(t('learn.keysAsk'))}</p>
-    ${st.done ? '' : `<p class="muted small learn-how">${esc(t('learn.how'))} <a href="#help/learning">${esc(t('help.link'))}</a></p>`}
-    ${st.done ? '' : practiceHtml()}</div>`;
+    </div>`;
   const inp = el.querySelector('#r-ans');
   inp.focus();
   inp.addEventListener('input', () => { inp.classList.remove('interim'); });
@@ -247,13 +247,22 @@ function nextDue() {
   return Number.isFinite(min) ? new Date(min).toISOString() : null;
 }
 
-/** Free practice (Cards / Test / Quiz): never changes the FSRS schedule or points. */
-function practiceHtml() {
-  return `<div class="card practice-box"><h2 class="h3">${esc(t('learn.practice.title'))}</h2>
-    <p class="muted small">${esc(t('learn.practice.hint'))}</p>
-    <div class="row"><a class="btn small" href="#practice/cards">🃏 ${esc(t('nav.cards'))}</a>
-      <a class="btn small" href="#practice/test">✍️ ${esc(t('nav.test'))}</a>
-      <a class="btn small" href="#practice/quiz">🎯 ${esc(t('nav.quiz'))}</a></div></div>`;
+/** «Вивчено X з N» (session 11b: «Головна» merged into «Вчити»; same status as «Слова»). */
+function learnedLine() {
+  let learned = 0;
+  for (const id of progress.allCards().keys()) if (vocab.get(id) && progress.status(id) === 'learned') learned++;
+  const loc = getLang() === 'en' ? 'en-GB' : 'uk-UA';
+  return t('me.ofAll', { n: learned.toLocaleString(loc), total: vocab.size().toLocaleString(loc) });
+}
+
+/** First visit only: four steps of how learning works (dismissed for good with ✕ / OK). */
+function helpCard() {
+  if (loadJson('dwl.helpSeen', false)) return '';
+  const step = (n, key) => `<li><b>${n}.</b> ${esc(t(key))}</li>`;
+  return `<div class="card help-card" id="learn-help"><div class="row"><h2 class="h3">${esc(t('help.card.title'))}</h2><span class="spacer"></span>
+      <button type="button" class="icon-btn" data-help-ok aria-label="${esc(t('help.card.hide'))}" title="${esc(t('help.card.hide'))}">✕</button></div>
+    <ol class="help-steps">${step(1, 'help.card.s1')}${step(2, 'help.card.s2')}${step(3, 'help.card.s3')}${step(4, 'help.card.s4')}</ol>
+    <div class="row"><button type="button" class="btn small" data-help-ok>${esc(t('help.card.ok'))}</button></div></div>`;
 }
 
 function renderDone() {
@@ -265,11 +274,9 @@ function renderDone() {
       <p>${esc(st.done ? t('learn.doneText', { n: st.done, again: st.again }) : t('learn.nothing'))}</p>
       ${nd ? `<p class="muted">${esc(t('learn.nextDue', { at: fmtDateTime(nd) }))}</p>` : ''}
       <div class="row" style="justify-content:center">
-        <a class="btn primary" href="#home">${esc(t('learn.toHome'))}</a>
-        <a class="btn" href="#vocab/learning">${esc(t('learn.seeWords'))}</a>
+        <a class="btn primary" href="#vocab/learning">${esc(t('learn.seeWords'))}</a>
       </div>
-    </div>
-    ${practiceHtml()}</div>`;
+    </div></div>`;
 }
 
 let renderSeq = 0;
@@ -328,6 +335,12 @@ export async function render({ root, arg }) {
   el = document.createElement('div');
   root.innerHTML = banner;
   root.appendChild(el);
+  el.addEventListener('click', e => {
+    if (!e.target.closest('[data-help-ok]')) return;
+    saveJson('dwl.helpSeen', true);
+    const card = el.querySelector('#learn-help');
+    if (card) card.remove();
+  });
   next();
 
   const onKey = e => {
