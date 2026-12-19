@@ -453,6 +453,7 @@ Worked in branch `claude/magical-satoshi-dc9a74`. On Taras's go-ahead (2026-12-1
 **Go-live (2026-12-19)**
 - After `20261219150000`: `user_lists.sql` PASS, but `security.sql` FAIL 4b — Supabase's default privileges had left `authenticated` with TRUNCATE (bypasses RLS), REFERENCES, TRIGGER and table-wide UPDATE on the two new tables. Both tables were empty (0 lists, 0 items). Fixed at once by `20261219150100_user_lists_grants.sql` (revoke all, then exact grants, like every other table); `security.sql` allow-list extended with the five intended writes.
 - After the fix on production: `security` PASS, `user_lists` PASS, `rls_progress` PASS, `rls_vocabulary` PASS. Remote migration list = local (15). Production still 1 user, 14 cards, 12,223 active words.
+- `main` = `f99674f` (with the article fix), live: `sw.js` `wortschatz-v21`. Live check in Taras's session, read only: new navigation, word card of id 77 shows «der, die, das Erste», «Мої добірки» loads from the database (0 lists). All 54 pre-cached files answer 200 (`index.html` once 503, 200 on retry). The built-in browser refuses to register the service worker ("unknown error when fetching the script") although `sw.js` is served with 200 — not checked in Chrome (Claude in Chrome not connected).
 
 **Tests run**
 - JS unit tests `tests/index.html`: **26/26 PASS**.
