@@ -204,6 +204,15 @@ async function loadTodayRemote() {
   if (!error) todayRemote = { date: d.date, reviews: data ? data.reviews : 0, again: data ? data.again : 0, new_cards: data ? data.new_cards : 0 };
 }
 
+/** Random id of this browser, for the local new-word order of anonymous users. */
+function deviceSeed() {
+  try {
+    let v = localStorage.getItem('dwl.seed');
+    if (!v) { v = Math.random().toString(36).slice(2, 10); localStorage.setItem('dwl.seed', v); }
+    return v;
+  } catch { return 'local'; }
+}
+
 /**
  * Today's queue as [{ vocab_id, kind }]. Signed in and online with nothing pending:
  * the get_daily_queue RPC; otherwise the same ordering computed locally.
@@ -233,7 +242,8 @@ export async function dailyQueue({ limit = 100, tagIds = null, list = null } = {
     if (m) words = words.filter(m);
   }
   const d = today();
-  return buildQueue({ cards: cards.values(), words, now: Date.now(), dayStart: d.start, dayEnd: d.end, newLimit: newLimit(), limit });
+  return buildQueue({ cards: cards.values(), words, now: Date.now(), dayStart: d.start, dayEnd: d.end, newLimit: newLimit(), limit,
+    seed: `${uid || deviceSeed()}:${d.date}` });
 }
 
 // ---- Rating ----------------------------------------------------------------------------------

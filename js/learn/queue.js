@@ -3,8 +3,11 @@
 //   1. reviews (state 2) due before the end of the local day, most overdue first
 //      (kind 'overdue' if due before today, else 'due');
 //   2. learning / relearning cards due within 20 minutes ('learning');
-//   3. new words by frequency rank (no rank last, then id), up to newLimit minus the new
-//      cards introduced today ('new').
+//   3. new words ('new'), up to newLimit minus the new cards introduced today: taken from the
+//      next max(3 × that number, 30) unseen words by frequency rank, in a pseudo-random order
+//      that depends on the seed (user + day), so the start is not always «der, die, das».
+//      The server hashes with md5, this fallback with FNV-1a: same rule, different picks.
+// mixQueue() then spreads the new cards between the reviews.
 // Pure functions, no imports (tests/queue.test.js).
 
 export const LEARN_AHEAD_MS = 20 * 60 * 1000;
@@ -20,9 +23,10 @@ const ms = v => (v instanceof Date ? v.getTime() : typeof v === 'number' ? v : D
  * @param {number|Date} o.dayEnd    end of the local day (exclusive)
  * @param {number} o.newLimit
  * @param {number} [o.limit=100]
+ * @param {string} [o.seed='']  e.g. user id + local date; same seed → same order
  * @returns {Array<{vocab_id:number, kind:string, due:string|null, state:number}>}
  */
-export function buildQueue({ cards, words, now, dayStart, dayEnd, newLimit, limit = 100 }) {
+export function buildQueue({ cards, words, now, dayStart, dayEnd, newLimit, limit = 100, seed = '' }) {
   const tNow = ms(now), tStart = ms(dayStart), tEnd = ms(dayEnd);
   const inCorpus = new Set(words.map(w => w.id));
   const seen = new Set();
@@ -41,11 +45,46 @@ export function buildQueue({ cards, words, now, dayStart, dayEnd, newLimit, limi
   learning.sort(byDue);
 
   const newLeft = Math.max(0, (newLimit | 0) - newToday);
-  const fresh = newLeft ? words.filter(w => !seen.has(w.id)).sort(byRank).slice(0, newLeft)
+  const fresh = newLeft ? pickNew(words.filter(w => !seen.has(w.id)), newLeft, seed)
     .map(w => ({ vocab_id: w.id, kind: 'new', due: null, state: 0 })) : [];
 
   const iso = x => ({ ...x, due: x.due == null ? null : new Date(x.due).toISOString() });
   return [...reviews, ...learning].map(iso).concat(fresh).slice(0, Math.max(1, limit));
+}
+
+/** n words from the next max(3n, 30) by rank, ordered by hash(seed + id). */
+export function pickNew(unseen, n, seed = '') {
+  const win = unseen.sort(byRank).slice(0, Math.max(n * 3, 30));
+  const h = new Map(win.map(w => [w.id, fnv(`${seed}:${w.id}`)]));
+  return win.sort((a, b) => h.get(a.id) - h.get(b.id) || a.id - b.id).slice(0, n);
+}
+
+function fnv(str) {
+  let x = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 0x01000193); }
+  return x >>> 0;
+}
+
+/**
+ * Session order: learning cards first (they are due within minutes), then reviews with the
+ * new cards spread evenly between them (instead of all new words at the end).
+ * Input and output: [{ vocab_id, kind, … }].
+ */
+export function mixQueue(q) {
+  const learning = q.filter(x => x.kind === 'learning');
+  const rev = q.filter(x => x.kind === 'overdue' || x.kind === 'due');
+  const fresh = q.filter(x => x.kind === 'new');
+  const other = q.filter(x => !['learning', 'overdue', 'due', 'new'].includes(x.kind));
+  const out = [...learning];
+  if (!fresh.length) return out.concat(rev, other);
+  const step = (rev.length + 1) / fresh.length;
+  let r = 0;
+  fresh.forEach((f, i) => {
+    const until = Math.min(rev.length, Math.floor(step * i));
+    while (r < until) out.push(rev[r++]);
+    out.push(f);
+  });
+  return out.concat(rev.slice(r), other);
 }
 
 export function byRank(a, b) {

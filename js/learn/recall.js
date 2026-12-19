@@ -12,7 +12,7 @@ import { t } from '../core/i18n.js';
 import { esc, toast } from '../core/dom.js';
 import { speak, speakBtn, speakText } from '../core/speech.js';
 import { checkAnswer, expectedFor, splitAlternatives } from './normalize.js';
-import { LEARN_AHEAD_MS } from './queue.js';
+import { LEARN_AHEAD_MS, mixQueue } from './queue.js';
 import * as voice from './voice.js';
 import { syncLine } from '../views/home.js';
 import { headHtml, lvlChip, posLabel } from '../views/vocab.js';
@@ -310,7 +310,7 @@ export async function render({ root, arg }) {
     if (!list) { root.innerHTML = `<div class="flash-wrap"><div class="msg msg-error" role="alert">${esc(t('lists.notFound'))}</div><a class="btn" href="#lists">${esc(t('pl.title'))}</a></div>`; return; }
   }
   if (my !== renderSeq) return;
-  const q = await progress.dailyQueue({ limit: 200, tagIds, list });
+  const q = mixQueue(await progress.dailyQueue({ limit: 200, tagIds, list }));
   if (my !== renderSeq) return;
   let banner = '';
   if (list) {
