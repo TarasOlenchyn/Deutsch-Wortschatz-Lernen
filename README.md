@@ -50,6 +50,10 @@ python tools/export_vocab.py              # новий data/vocab-snapshot.json 
 
 Частотні ранги взято з Korpusbasierte Wortgrundformenliste [DeReWo](https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/), v-ww-bll-320000g-2012-12-31-1.0, © Institut für Deutsche Sprache, Mannheim, 2013, ліцензія [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/deed.de).
 
+## Ліцензія
+
+Код розповсюджується за ліцензією [MIT](LICENSE). Вона не поширюється на дані словника (`data/` і дані слів у `supabase/migrations/`): вони зберігають ліцензії своїх джерел, зокрема CC BY-NC 3.0 (DeReWo) і CC BY-SA 4.0 (Вікісловник). Докладно: [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+
 ## Структура
 
 | Файл | Призначення |
